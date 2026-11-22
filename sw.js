@@ -1,5 +1,5 @@
-const CACHE='portal-v19';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg?v=4'];
+const CACHE='portal-v20';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg?v=5'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
