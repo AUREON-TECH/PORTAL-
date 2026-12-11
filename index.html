@@ -1,124 +1,3204 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070d1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PORTAL X"><meta name="description" content="PORTAL X — Sua operação conectada. Todos os aplicativos em um único acesso."><link rel="icon" href="./icon.svg?v=4" type="image/svg+xml"><link rel="manifest" href="./manifest.webmanifest"><title>PORTAL X | Sua operação conectada</title><style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#f1f6ff;background:#070d1a;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse 80% 42% at 88% -9%,#183e6d 0%,transparent 75%),radial-gradient(ellipse 60% 45% at -18% 99%,#102b48 0%,transparent 82%),#070d1a}
-button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:24px 28px 45px;min-height:100dvh}.top,.brandrow,.topactions,.section-head,.toolbar,.chiprow,.modalactions,.modalhead,.searchrow{display:flex;align-items:center}.top{justify-content:space-between;gap:16px;padding-bottom:24px;border-bottom:1px solid #ffffff12}.brandrow{gap:13px}.mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #4fa4dd78;border-radius:15px;background:linear-gradient(145deg,#16466f,#12223c);box-shadow:0 8px 30px #02071188;color:#7cdbff;font-size:26px}.brand{font-size:22px;font-weight:900;letter-spacing:.13em;line-height:1.06}.brand b{color:#67c9ff}.subtitle{color:#7f99b5;font-size:10px;letter-spacing:.18em;margin-top:6px}.topactions{gap:9px}.btn{border:1px solid #ffffff21;background:#172840;color:#dcecff;padding:11px 15px;border-radius:12px;font-weight:650;font-size:13px;transition:background .2s,transform .2s}.btn:hover{background:#25415e}.btn:active{transform:scale(.97)}.btn-primary{background:linear-gradient(130deg,#1282ca,#356ce2);border-color:#4caef8a0;color:#fff;box-shadow:0 8px 23px #0476db30}.btn-primary:hover{background:#258bd0}.btn-danger{border-color:#b04f6070;color:#ffb9c4}.iconbtn{display:grid;place-items:center;border:1px solid #ffffff1b;background:#192942;color:#a8c6df;border-radius:10px;width:38px;height:38px;font-size:20px}.iconbtn:hover{background:#284365}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:30px 0 22px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#66cbff;font-weight:750}.intro h1{font-size:clamp(27px,4vw,39px);line-height:1.13;letter-spacing:-.045em;margin:9px 0 6px}.intro h1 em{font-style:normal;color:#65c7ff}.intro p{color:#91a8c2;font-size:14px;margin:0}.pillstatus{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:11px;color:#a8bed2;background:#13253a;border:1px solid #ffffff17;padding:9px 11px;border-radius:100px}.dot{width:7px;height:7px;background:#42d6ad;border-radius:50%;box-shadow:0 0 11px #42d6ad88}.mainpanel{padding:22px;border:1px solid #ffffff15;border-radius:25px;background:linear-gradient(153deg,#10213a99,#111d3080);box-shadow:0 20px 70px #00000025,inset 0 1px #ffffff0a}.section-head{justify-content:space-between;gap:10px;margin-bottom:17px}.heading{font-size:16px;font-weight:800;letter-spacing:-.02em}.count{font-size:11px;font-weight:700;border-radius:99px;padding:3px 8px;margin-left:6px;background:#203854;color:#a8dfff}.searchrow{gap:10px}.search{width:235px;background:#0b172b;border:1px solid #32465f;border-radius:12px;color:#edf8ff;padding:11px 14px;outline:none;font-size:13px}.search:focus{border-color:#5dbfff;box-shadow:0 0 0 3px #5dbfff17}.chiprow{gap:8px;flex-wrap:wrap;margin:0 0 22px}.chip{border:1px solid #ffffff18;color:#95abc5;background:#15263d;border-radius:100px;font-size:12px;padding:8px 14px;transition:background .2s,color .2s}.chip.active{background:#22639a70;border-color:#54baff88;color:#ddf4ff;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.app{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:156px;padding:15px 8px 11px;border-radius:20px;border:1px solid #ffffff19;background:linear-gradient(147deg,#1b2f4a,#101b2e);box-shadow:inset 0 1px 0 #ffffff0c,0 8px 19px #0002;transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer}.app:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 12px 29px #0006}.app:active{transform:scale(.965)}.app:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid #7bd5ff;outline-offset:3px}.appicon{position:relative;isolation:isolate;width:76px;height:76px;border-radius:23px;display:grid;place-items:center;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 60%,#ffffff26);background:radial-gradient(circle at 23% 17%,color-mix(in srgb,var(--c) 55%,#fff) 0%,transparent 52%),linear-gradient(145deg,color-mix(in srgb,var(--c) 45%,#14273f),color-mix(in srgb,var(--c) 16%,#0a1528) 78%);color:#f8fcff;box-shadow:0 12px 29px #0005,0 0 25px color-mix(in srgb,var(--c) 15%,transparent),inset 0 1px 0 #ffffff60;transition:transform .22s,box-shadow .22s}.appicon:before{content:'';position:absolute;inset:0;background:linear-gradient(130deg,#ffffff31,transparent 35%,transparent 68%,#00000026);pointer-events:none}.app:hover .appicon{transform:translateY(-2px) scale(1.045);box-shadow:0 16px 32px #0008,0 0 30px color-mix(in srgb,var(--c) 30%,transparent)}.appicon svg{position:relative;z-index:1;width:39px;height:39px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 5px #0006)}.appname{font-size:12px;font-weight:800;line-height:1.25;margin-top:12px;color:#edf5ff;overflow-wrap:anywhere}.fav,.edit{position:absolute;top:9px;width:29px;height:29px;display:grid;place-items:center;border-radius:9px;border:1px solid transparent;background:transparent;color:#728daa;font-size:17px}.fav{left:9px}.fav.on{color:#ffd071}.edit{right:9px;font-size:15px}.fav:hover,.edit:hover,.fav:focus-visible,.edit:focus-visible{background:#24415c;border-color:#ffffff1d;color:#fff}.app.add{border-style:dashed;border-color:#44617e;background:#10213986;color:#d9edff}.app.add .appicon{color:#78cbff;border-color:#3b78a1;background:#163e5c77;font-size:33px}.app.add .appname{color:#cde4fc}.empty{grid-column:1/-1;text-align:center;padding:30px 10px;color:#93a9c3;font-size:13px}.hint{color:#6f87a5;font-size:11px;margin-top:17px;line-height:1.55}.footer{display:flex;justify-content:space-between;gap:12px;color:#6682a3;font-size:11px;margin-top:23px}.backdrop{position:fixed;inset:0;z-index:20;background:#020713dc;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px}.hidden{display:none!important}.dialog{width:min(490px,100%);max-height:94dvh;overflow-y:auto;background:linear-gradient(165deg,#1b304a,#101c30);border:1px solid #4a6e8c75;border-radius:23px;box-shadow:0 25px 80px #0009;padding:24px}.modalhead{justify-content:space-between}.dialog h2{margin:0;font-size:20px}.dialog p{color:#90a9c4;font-size:13px;line-height:1.5}.field{display:block;color:#b9cde2;font-size:12px;margin-top:15px}.field input{display:block;margin-top:7px;width:100%;background:#0c182b;border:1px solid #39536c;border-radius:11px;color:white;padding:12px;outline:none}.field input:focus{border-color:#59bdff}.modalactions{justify-content:flex-end;gap:9px;margin-top:22px;flex-wrap:wrap}.settingsbuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.settingsbuttons .btn{min-height:46px}.msg{background:#102238;border:1px solid #ffffff16;color:#b0c4db;padding:13px;border-radius:13px;font-size:12px;line-height:1.6}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:50;background:#213c58;border:1px solid #6fb9ed;color:white;padding:11px 17px;border-radius:12px;box-shadow:0 12px 35px #0009;font-size:13px;max-width:90vw;text-align:center}
-@media(max-width:880px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{max-width:760px}}
-@media(max-width:600px){.wrap{padding:12px 13px 22px}.top{gap:6px;padding-bottom:13px}.brandrow{gap:8px}.mark{width:38px;height:38px;font-size:21px;border-radius:12px}.brand{font-size:16px;letter-spacing:.09em}.subtitle{font-size:8px;letter-spacing:.08em;margin-top:4px}.topactions{gap:5px}.topactions .btn{font-size:11px;padding:9px 9px;border-radius:9px}.topactions .iconbtn{width:34px;height:34px;font-size:18px}.intro{padding:22px 2px 19px}.intro h1{font-size:27px;margin:6px 0}.intro p{font-size:11px}.eyebrow{font-size:9px}.pillstatus{display:none}.mainpanel{padding:13px 10px 17px;border-radius:19px}.section-head{margin-bottom:12px;flex-wrap:wrap}.heading{font-size:14px}.search{width:100%;padding:9px 11px;font-size:12px}.searchrow{flex:1;max-width:175px}.chiprow{gap:6px;margin-bottom:14px}.chip{padding:7px 10px;font-size:11px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.app{min-height:clamp(108px,19dvh,138px);border-radius:16px;padding:10px 3px 8px}.appicon{width:clamp(45px,13vw,58px);height:clamp(45px,13vw,58px);border-radius:15px;font-size:19px}.appicon svg{width:29px;height:29px}.appname{margin-top:8px;font-size:clamp(9px,2.7vw,11px);line-height:1.19}.fav,.edit{top:2px;width:23px;height:23px;font-size:13px;border-radius:7px}.fav{left:2px}.edit{right:2px}.hint{font-size:10px}.footer{font-size:10px}.dialog{padding:18px}}
-@media(max-width:350px){.wrap{padding:10px 8px}.intro h1{font-size:24px}.grid{gap:5px}.appname{font-size:9px}.chip{padding:6px 8px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-.mark{display:block;flex-shrink:0;object-fit:contain;border:0;background:none;box-shadow:0 6px 22px #008bdf20}.brand{letter-spacing:.055em}.brand b{color:#16cef0}.subtitle{color:#b4c6dd;letter-spacing:.12em}.brandrow{min-width:0}@media(max-width:350px){.brandrow{gap:6px}.brand{font-size:14px}.topactions{gap:4px}.topactions .btn{padding:9px 7px}.mark{width:34px;height:34px}}
-[hidden]{display:none!important}@media(max-width:600px){.top{flex-wrap:wrap}.topactions{margin-left:auto}.topactions .btn{padding:8px}.brand{font-size:15px}}
-body:not(.portal-owner) .fav,body:not(.portal-owner) .edit,body:not(.portal-owner) [data-filter="favorite"]{display:none!important}
+<!doctype html>
+<html lang="pt-BR">
 
-body:not(.portal-owner) .app .edit{display:none!important}
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#070d1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PORTAL X">
+    <meta name="description" content="PORTAL X — Sua operação conectada. Todos os aplicativos em um único acesso.">
+    <link rel="icon" href="./icon.svg?v=5" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <title>PORTAL X | Sua operação conectada</title>
+    <style>
+        :root {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            color: #f1f6ff;
+            background: #070d1a;
+            color-scheme: dark
+        }
 
-/* PORTAL X command center */
-.wrap{max-width:1280px;padding-top:22px}.intro{padding:27px 2px 20px}.command-panel{padding:22px;border:1px solid #ffffff18;border-radius:24px;background:linear-gradient(135deg,#10253fef,#101b2eec);box-shadow:0 22px 65px #0004;margin-bottom:18px;position:relative;overflow:hidden}.command-panel:after{content:"";position:absolute;width:360px;height:260px;right:-100px;top:-150px;background:radial-gradient(circle,#2378b84a,transparent 70%);pointer-events:none}.command-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;position:relative;z-index:1}.command-title{font-size:23px;font-weight:850;letter-spacing:-.04em;margin-top:6px}.command-subtitle{color:#91a9c2;font-size:12px;margin-top:5px}.command-tag{border:1px solid #55bdf044;background:#0e2c49;color:#7bd4ff;border-radius:99px;padding:8px 12px;font-size:9px;font-weight:850;letter-spacing:.15em;white-space:nowrap}.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:20px;position:relative;z-index:1}.summary-card{background:#0b1729a8;border:1px solid #ffffff12;border-radius:15px;padding:14px;display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center}.summary-icon{grid-row:span 2;color:#70cfff;font-size:21px}.summary-label{color:#8ea6bf;font-size:10px}.summary-card strong{font-size:23px;line-height:1.2;margin-top:3px}.summary-card small{grid-column:2;color:#627f9d;font-size:9px;margin-top:3px}.quick-start{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #ffffff12;margin-top:18px;padding-top:16px;position:relative;z-index:1}.quick-start>div:first-child{display:grid;gap:4px;min-width:180px}.quick-start b{font-size:12px}.quick-start span{font-size:10px;color:#829ab4}.quick-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.quick-link{border:1px solid #ffffff1c;background:#172d47;color:#d9edff;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:750}.quick-link:hover{border-color:#55bfff88;background:#1c3c5d}.section-note{font-size:10px;color:#7892ad;margin-top:5px}.workspace{display:grid;gap:22px}.area-section{border:1px solid #ffffff12;border-radius:18px;background:#0b172888;padding:16px}.area-head{display:flex;align-items:center;gap:11px;margin-bottom:13px}.area-symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--area-bg);color:var(--area-color);font-size:18px;border:1px solid color-mix(in srgb,var(--area-color) 30%,transparent)}.area-head h3{font-size:13px;margin:0;font-weight:850}.area-head p{font-size:10px;color:#8199b2;margin:4px 0 0}.area-count{margin-left:auto;font-size:10px;color:#8da6c0;background:#1b3048;padding:5px 8px;border-radius:99px}.area-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.area-grid .app{min-height:140px}.mainpanel{padding:20px}.hint{margin-top:18px}.empty{grid-column:1/-1}
-@media(max-width:850px){.area-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.wrap{padding:12px 12px 22px}.intro{padding:20px 2px 15px}.intro h1{font-size:27px}.command-panel{padding:15px;border-radius:19px}.command-title{font-size:19px}.command-tag{font-size:8px;padding:7px 8px}.summary-grid{gap:7px;margin-top:15px}.summary-card{padding:10px;grid-template-columns:23px 1fr}.summary-card strong{font-size:19px}.summary-label{font-size:9px}.summary-card small{font-size:8px}.quick-start{align-items:flex-start;flex-direction:column}.quick-actions{justify-content:flex-start}.quick-link{padding:8px 10px;font-size:10px}.mainpanel{padding:13px 10px 16px}.area-section{padding:11px;border-radius:15px}.area-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.area-grid .app{min-height:clamp(105px,18dvh,132px)}.area-head{gap:8px}.area-symbol{width:32px;height:32px}.area-head h3{font-size:12px}.area-head p{font-size:9px}.area-count{font-size:9px}.section-head{align-items:flex-start}.section-head>div:first-child{min-width:0}.searchrow{max-width:150px}.chiprow{gap:6px}.chip{padding:7px 9px;font-size:10px}}
-</style><style id="compact-portal-v6">.wrap{max-width:1280px;padding:12px 20px 16px}.top{padding-bottom:9px}.intro{padding:10px 2px 8px;align-items:center}.intro h1{font-size:23px;margin:3px 0}.intro p,.command-head,.quick-start,.summary-card small,.section-note,.area-head p,.hint{display:none}.command-panel{padding:7px 10px;margin-bottom:9px;border-radius:14px}.summary-grid{margin:0;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}.summary-card{padding:6px 9px;grid-template-columns:22px 1fr;border-radius:9px}.summary-card strong{font-size:17px;margin:0}.summary-icon{font-size:17px}.mainpanel{padding:10px;border-radius:15px}.section-head{margin-bottom:7px}.search{padding:7px 10px}.chiprow{margin-bottom:8px;gap:5px}.chip{padding:5px 10px}.workspace{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}.area-section{padding:8px;border-radius:12px}.area-head{margin-bottom:6px;gap:6px}.area-symbol{width:25px;height:25px;border-radius:7px;font-size:13px}.area-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.area-grid .app{min-height:82px;padding:6px 3px;border-radius:11px}.appicon{width:39px;height:39px;border-radius:12px}.appicon svg{width:23px;height:23px}.appname{margin-top:5px;font-size:10px}.fav,.edit{top:2px;width:22px;height:22px;font-size:12px}.fav{left:2px}.edit{right:2px}.area-grid .app.add{display:none}.footer{margin-top:8px}.workspace>.empty{grid-column:1/-1}@media(max-width:700px){.wrap{padding:8px}.top{gap:4px}.topactions{gap:4px}.intro h1{font-size:19px}.summary-card{padding:4px;grid-template-columns:1fr}.summary-icon{display:none}.summary-label{font-size:9px}.summary-card strong{font-size:15px}.workspace{grid-template-columns:1fr;gap:6px}.area-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.area-grid .app{min-height:74px}.appname{font-size:9px}.mainpanel{padding:7px}.area-section{padding:6px}.chip{padding:5px 7px}.appicon{width:34px;height:34px}.appicon svg{width:21px;height:21px}} </style><style>#aureonCommand{margin-top:12px;padding:12px 16px;border:1px solid #28445e;border-radius:14px;background:#122135}#aureonCommand[hidden]{display:none!important}#aureonCommand h3{margin:0 0 10px;color:#72d4ff}#aureonCommand h3 small{font-weight:400;color:#a8bfd4}#commandForm{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px;align-items:center}#commandForm select,#commandForm textarea{background:#0b1728;color:#e7f3ff;border:1px solid #38516c;border-radius:8px;padding:8px;width:100%}#commandForm textarea{grid-column:3;grid-row:1/3;min-height:65px}#commandForm input{max-width:100%;font-size:11px}#commandForm label{font-size:11px}#commandMessage{font-size:12px;color:#8ed8f5}#commandHistory p{font-size:12px;overflow-wrap:anywhere}@media(max-width:700px){#commandForm{grid-template-columns:1fr 1fr}#commandForm textarea{grid-column:1/-1;grid-row:auto}}</style></head><style id="apps-first-v7">.intro,.command-panel{display:none!important}.wrap{padding-top:8px!important}.top{margin-bottom:8px}.mainpanel{padding:10px!important}.workspace{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}.area-grid .app{min-height:92px!important}.appicon{width:44px;height:44px}.appname{font-size:11px!important}.footer{margin-top:8px}@media(max-width:700px){.workspace{grid-template-columns:1fr}.area-grid .app{min-height:74px!important}.appicon{width:34px;height:34px}.appname{font-size:10px!important}}</style><body>
-<main class="wrap">
-<header class="top"><div class="brandrow"><img class="mark" src="./icon.svg?v=4" width="48" height="48" alt="" aria-hidden="true"><div><div class="brand">PORTAL <b>X</b></div><div class="subtitle">by AUREON</div></div></div><div class="topactions"><button id="manageAccess" class="btn" type="button" hidden>Acessos</button><button id="account" class="btn" type="button">Entrar</button><button id="install" class="btn btn-primary" type="button">Instalar</button><button hidden id="addTop" class="btn" type="button">+ App</button><button hidden id="settings" class="iconbtn" aria-label="Configurações" title="Configurações" type="button">⚙</button></div></header>
-<section class="intro"><div><div class="eyebrow" id="accessLabel">Central de comando AUREON</div><h1 id="welcomeTitle">Sua operação <em>conectada.</em></h1><p id="welcomeText">Acesse seus sistemas por área de trabalho, com tudo organizado em um só lugar.</p></div><div class="pillstatus"><span class="dot"></span><span id="workspaceStatus">Ambiente seguro</span></div></section>
-<section class="command-panel" aria-label="Resumo do Portal X"><div class="command-head"><div><div class="eyebrow">VISÃO GERAL</div><div class="command-title">Central de comando</div><div class="command-subtitle">Um ponto de entrada para acompanhar, executar e decidir.</div></div><div class="command-tag">AUREON ECOSYSTEM</div></div><div class="summary-grid"><div class="summary-card"><span class="summary-icon">▦</span><span class="summary-label">Sistemas disponíveis</span><strong id="statApps">—</strong><small>Conforme seu perfil</small></div><div class="summary-card"><span class="summary-icon">⌘</span><span class="summary-label">Áreas de trabalho</span><strong id="statAreas">—</strong><small>Operação organizada</small></div><div class="summary-card"><span class="summary-icon">★</span><span class="summary-label">Seus favoritos</span><strong id="statFavorites">—</strong><small>Acesso rápido</small></div><div class="summary-card"><span class="summary-icon">◈</span><span class="summary-label">Seu perfil</span><strong id="statProfile">—</strong><small id="statProfileHint">Permissões individuais</small></div></div><div class="quick-start"><div><b>Comece por aqui</b><span>Atalhos para os sistemas mais usados na rotina.</span></div><div class="quick-actions" id="quickActions"></div></div></section>
-<section class="mainpanel" aria-label="Aplicativos e áreas de trabalho"><div class="section-head"><div><div class="heading">Seu ambiente de trabalho <span id="count" class="count">—</span></div><div class="section-note">Encontre cada ferramenta pela sua finalidade.</div></div><div class="searchrow"><input id="search" class="search" type="search" placeholder="⌕ Buscar aplicativo..." aria-label="Buscar aplicativo" autocomplete="off"></div></div>
-<div id="filters" class="chiprow" role="group" aria-label="Filtros de aplicativos"><button type="button" data-filter="all" class="chip active">Visão geral</button><button type="button" data-filter="favorite" class="chip">★ Favoritos</button><button type="button" data-filter="operation" class="chip">Operação</button><button type="button" data-filter="people" class="chip">Pessoas</button><button type="button" data-filter="strategy" class="chip">Estratégia</button><button type="button" data-filter="control" class="chip">Controle</button></div>
-<div id="workspace" class="workspace"></div><div class="hint">A disponibilidade dos aplicativos depende do seu perfil de acesso. Use ★ para salvar favoritos. Os acessos administrativos permanecem restritos ao proprietário.</div></section>
-<footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v5.0</span></footer></main>
-<div id="backdrop" class="backdrop hidden"><form id="editor" class="dialog"><div class="modalhead"><h2 id="modalTitle">Adicionar aplicativo</h2><button id="close" type="button" class="iconbtn" aria-label="Fechar">×</button></div><p>Personalize o acesso aos seus sistemas.</p>
-<label class="field">Nome<input id="fieldName" maxlength="45" required placeholder="Nome do aplicativo"></label>
-<label class="field">Descrição<input id="fieldDescription" maxlength="100" placeholder="Para que serve"></label>
-<label class="field">Endereço do aplicativo<input id="fieldUrl" type="url" placeholder="https://..."></label>
-<label class="field">Sigla do ícone (até 3 letras)<input id="fieldSymbol" maxlength="3" placeholder="APP"></label>
-<label class="field">Cor do ícone<input id="fieldColor" type="color" value="#56bfff" style="height:44px;padding:5px"></label>
-<label class="field">Categoria<select id="fieldCategory" style="display:block;margin-top:7px;width:100%;background:#0c182b;border:1px solid #39536c;border-radius:11px;color:white;padding:12px"><option value="operation">Operação</option><option value="management">Gestão</option></select></label>
-<div class="modalactions"><button id="delete" type="button" class="btn btn-danger hidden">Excluir</button><button id="moveLeft" type="button" class="btn hidden" title="Mover para o início">←</button><button id="moveRight" type="button" class="btn hidden" title="Mover para o fim">→</button><button id="cancel" type="button" class="btn">Cancelar</button><button class="btn btn-primary" type="submit">Salvar</button></div></form></div>
-<div id="settingsBackdrop" class="backdrop hidden"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modalhead"><h2 id="settingsTitle">Configurações</h2><button id="settingsClose" class="iconbtn" type="button" aria-label="Fechar">×</button></div><p>Gerencie seus aplicativos e preserve suas personalizações.</p><div class="msg">Seus favoritos e aplicativos adicionados ficam neste navegador. Para usar em outro aparelho, exporte e importe uma cópia. Não é necessário criar uma conta.</div><div class="settingsbuttons"><button id="export" type="button" class="btn">↓ Exportar dados</button><button id="import" type="button" class="btn">↑ Importar dados</button></div><input id="importFile" type="file" accept="application/json,.json" class="hidden"><div class="modalactions"><button id="reset" class="btn btn-danger" type="button">Restaurar aplicativos padrão</button><button id="settingsDone" class="btn btn-primary" type="button">Concluir</button></div></div></div>
-<div id="loginBackdrop" class="backdrop hidden"><form id="loginForm" class="dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modalhead"><h2 id="loginTitle">Seu Portal X</h2><button type="button" id="loginClose" class="iconbtn" aria-label="Fechar">×</button></div><p>Entre para acessar seus aplicativos pessoais.</p><label class="field">E-mail<input id="loginEmail" type="email" autocomplete="username" required></label><label class="field">Senha<input id="loginPassword" type="password" autocomplete="current-password" required></label><p id="loginMessage" role="status"></p><div class="modalactions"><button class="btn btn-primary" id="loginSubmit" type="submit">Entrar</button></div></form></div><div id="accessBackdrop" class="backdrop hidden"><section class="dialog" style="width:min(760px,100%)" role="dialog" aria-modal="true" aria-labelledby="accessTitle"><div class="modalhead"><h2 id="accessTitle">Gerenciar acessos</h2><button id="accessClose" class="iconbtn" type="button" aria-label="Fechar acessos">×</button></div><p>Escolha os aplicativos de cada pessoa. RAIO X, ARENA X1 e CAPTA EVOLVE são liberados por padrão para profissionais ativos. Todos precisam entrar com login individual.</p><div id="accessMembers"></div><p id="accessMessage" role="status"></p><button id="newMember" class="btn" type="button">+ Pessoa</button></section></div><div id="toast" role="status" class="toast hidden"></div><script>
-(()=>{'use strict';
-const defaults=[{"id":"raiox","name":"RAIO X","description":"Resultados, indicadores, metas e rankings","url":"https://aureon-tech.github.io/RAIO-X/","symbol":"RX","color":"#4ae3b6","category":"management"},{"id":"bmw","name":"ARENA X1 · BMW","description":"Campanha BMW X1, pontuação e ranking","url":"https://aureon-tech.github.io/ARENA-X1/","symbol":"X1","color":"#f7d680","category":"management"},{"id":"repo-modulo-de-treinamentos","name":"CAPTA EVOLVE","description":"Educação, aprendizado e evolução em captação e vendas","url":"https://aureon-tech.github.io/modulo-de-treinamentos/","symbol":"CE","color":"#f9c16a","category":"operation"}];
-const companyIds=new Set(defaults.map(a=>a.id));
-const iconPaths={"target":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","chart":"<path d=\"M3 3v18h18M7 17v-5m5 5V8m5 9V5\"/>","strategy":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M9 3v18M3 10h18M15 10v11\"/>","network":"<circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"4\" cy=\"18\" r=\"2\"/><circle cx=\"20\" cy=\"18\" r=\"2\"/><circle cx=\"12\" cy=\"13\" r=\"2\"/><path d=\"M12 6v5M10 14.5l-4.5 2.5m8-2.5 4.5 2.5\"/>","clipboard":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"17\" rx=\"2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"m8.5 13 1.5 1.5 3-3M8.5 18h7\"/>","trophy":"<path d=\"M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-6-3h4\"/>","pulse":"<path d=\"M2 12h4l3-7 5 14 3-7h5\"/>","gift":"<rect x=\"3\" y=\"10\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M2 7h20v4H2zM12 7v14M12 7C4-1 2 7 7 7m5 0c8-8 10 0 5 0\"/>","ascend":"<path d=\"M3 19 10 12l4 3 7-10M15 5h6v6\"/>","shield":"<path d=\"M12 2 20 6v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z\"/><path d=\"m9 12 2 2 4-4\"/>","wallet":"<rect x=\"3\" y=\"6\" width=\"18\" height=\"15\" rx=\"3\"/><path d=\"M5 6V4a2 2 0 0 1 2-2h10M15 13h6v5h-6a2.5 2.5 0 0 1 0-5Z\"/>","star":"<path d=\"m12 2 3.1 6.3 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1z\"/>","calendar":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 10h18M8 14h3m-3 4h7\"/>","briefcase":"<rect x=\"3\" y=\"7\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M9 7V4h6v3M3 13c5 3 13 3 18 0\"/>","building":"<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-4h4v4\"/>","bot":"<rect x=\"4\" y=\"7\" width=\"16\" height=\"14\" rx=\"4\"/><path d=\"M12 3v4m-2-4h4M4 12H2m20 0h-2\"/><circle cx=\"9\" cy=\"13\" r=\"1\"/><circle cx=\"15\" cy=\"13\" r=\"1\"/><path d=\"M9 17h6\"/>","chip":"<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M9 9h6v6H9zM9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4\"/>","home":"<path d=\"m3 11 9-8 9 8v10H3zM9 21v-7h6v7\"/>","heart":"<path d=\"M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z\"/>","football":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 7 4 3-1.5 5h-5L8 10zM12 7V3m4 7 4-2m-5.5 7 3 4M9.5 15l-3 4M8 10 4 8\"/>","car":"<path d=\"M4 16 6 8h12l2 8M5 16h14M4 13h16M6 19v2m12-2v2\"/><circle cx=\"7\" cy=\"16\" r=\"1\"/><circle cx=\"17\" cy=\"16\" r=\"1\"/>","food":"<path d=\"M3 14c1-6 17-6 18 0H3Zm0 4h18M5 14v4m14-4v4M4 21h16M8 5v4m5-6v5m5-3v4\"/>","book":"<path d=\"M12 6C9 4 5 4 3 5v15c3-1 6-.5 9 1 3-1.5 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v15\"/>","shopping":"<path d=\"M4 8h16l-1 13H5zM9 9V6a3 3 0 0 1 6 0v3\"/>","spark":"<path d=\"m12 2 2.7 6.8L22 12l-7.3 3.2L12 22l-2.7-6.8L2 12l7.3-3.2z\"/>","money":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5c-2-2-7-1-7 2s7 1 7 4-5 4-7 1.5M12 5v14\"/>","link":"<path d=\"M10 14a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2\"/>","users":"<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6m0 4a6 6 0 0 1 4 6\"/>","layers":"<path d=\"m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5\"/>"};
-const appIconTypes={"capta":"target","raiox":"chart","lx":"strategy","nexus":"network","diario":"clipboard","bmw":"trophy","repo-pulsador-":"pulse","repo-aureon-brindes":"gift","repo-ascend":"ascend","repo-aureon-base":"shield","repo-finanx":"wallet","repo-captapro":"star","repo-aureon-task":"clipboard","repo-captaup-analytics-":"chart","repo-target-x":"target","repo-board":"strategy","repo-anota-es-rbs":"book","repo-aureon-link":"link","repo-capta-city":"building","repo-rasultados-e-perfomance":"chart","repo-arena-sx":"trophy","repo-gamificacao300":"star","repo-sala-de-vendas-kim":"users","repo-modulo-de-treinamentos":"book","repo-consultoria-e-relat-rio":"briefcase","repo-oh-my-dog":"food","repo-aureon-commerce-os":"shopping","repo-aureon-invest-ai":"chart","repo-aureon-one.":"layers","repo-aureon-i30":"car","repo-crpay":"wallet","repo-w.i.l-pay":"money","repo--xion-bank-":"building","repo-borderox":"money","repo-tradevision":"chart","repo-neyvix":"spark","repo-nubyx":"chip","repo-amyra":"spark","repo-authority-os":"shield","repo-rbs-git-agent":"bot","repo-tron-ia":"chip","repo-drak-ai":"bot","repo-campos-pass":"target","repo-mundo-da-sarah":"heart","repo-casamento-josy-luiz":"heart","repo-imobili-ria-elizabete":"home","repo-invicta-im-veis-":"building","repo-adron.motors":"car","repo-campeonatosfut":"football","repo-conexao-ela":"heart","repo-conex-o-ela":"heart","repo-ela":"heart","repo-vigora":"pulse","repo-fraternidade-stoa-viva":"users","repo-aureon-tech.github.io":"layers"};
-const iconType=a=>appIconTypes[a.id]||(/finan|pay|bank|invest|trade/i.test(a.name)?'wallet':/ia|ai|agent|tech|bot/i.test(a.name)?'bot':/relat|analytic|result/i.test(a.name)?'chart':/capta|target/i.test(a.name)?'target':/imob|casa|home/i.test(a.name)?'home':/amor|ela|casamento/i.test(a.name)?'heart':'layers');
-const svgIcon=a=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+(iconPaths[iconType(a)]||iconPaths.layers)+'</svg>';
-const key='portal-apps-v1',el=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const valid=url=>{try{const u=new URL(url);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch{return ''}};
-const resolveLegacyUrl=url=>{const raw=String(url||'');if(/^https:\/\/(?:raphaelbuenocaptacao-creator|aureon-tech)\.github\.io\/NEXUS\/?(?:[?#].*)?$/i.test(raw))return 'https://aureon-tech.github.io/PORTAL-/nexus/';return raw.replace(/^https:\/\/raphaelbuenocaptacao-creator\.github\.io\/LX-Strategic\/?(?:[?#].*)?$/i,'https://aureon-tech.github.io/LX-Strategic/')};
-const normalized=a=>({id:String(a.id||('app-'+Date.now())),name:String(a.name||'Aplicativo').slice(0,45),description:String(a.description||'').slice(0,100),url:valid(resolveLegacyUrl(a.url||'')),symbol:String(a.symbol||'APP').slice(0,3).toUpperCase(),color:/^#[0-9a-f]{6}$/i.test(a.color)?a.color:'#52baff',category:a.category==='operation'?'operation':'management',favorite:!!a.favorite});
-let storageReady=true,storageError='';
-const load=()=>[];
+        * {
+            box-sizing: border-box
+        }
 
-const API='https://veznreiamwstlulkpocz.supabase.co',APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',SESSION_KEY='portal-x-session-v1';
-let portalOwner=false,portalSession=null,portalUserId=null,catalogRequest=0;
-async function api(path,options={},token){const r=await fetch(API+path,{...options,cache:'no-store',headers:{apikey:APIKEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...options.headers}});const d=await r.json().catch(()=>null);if(!r.ok)throw Error(path.startsWith('/functions/')?(d?.message||'Não foi possível salvar.'):(r.status===400||r.status===401?'E-mail ou senha inválidos.':'Não foi possível conectar. Tente novamente.'));return d;}
-async function catalog(session){const request=++catalogRequest;
- let token=session?.access_token;
- if(session&&session.expires_at<Date.now()/1000+30){const fresh=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})});session={...fresh,expires_at:Date.now()/1000+fresh.expires_in};token=session.access_token;}
- let isOwner=false;if(session){const identity=await api('/auth/v1/user',{},token);portalUserId=identity.id;const owners=await api('/rest/v1/portal_owners?select=user_id',{},token);isOwner=!!owners?.length;if(!isOwner){const members=await api('/rest/v1/portal_members?select=id,active',{},token);if(!members?.some(m=>m.active))throw Error('Seu acesso ainda não foi liberado por Raphael.');}}
- const rows=await api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,public_access&order=sort_order',{},token);
- if(!Array.isArray(rows)||!rows.length)throw Error('Catálogo indisponível.');
- if(request!==catalogRequest)return;portalOwner=isOwner;portalSession=session;
- if(session)sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));else sessionStorage.removeItem(SESSION_KEY);
- companyIds.clear();rows.forEach(a=>companyIds.add(a.id));defaults.splice(0,defaults.length,...rows);
- let saved=[];if(session&&portalUserId){try{const prefs=await api('/rest/v1/portal_user_preferences?select=apps&user_id=eq.'+encodeURIComponent(portalUserId),{},token);saved=Array.isArray(prefs?.[0]?.apps)?prefs[0].apps:[]}catch{}}
- apps=rows.map(a=>{const custom=isOwner?saved.find(x=>x.id===a.id):null;return {...normalized(custom?{...a,...custom,id:a.id}:a),favorite:!!saved.find(x=>x.id===a.id)?.favorite,public_access:a.public_access}});
- if(isOwner){for(const custom of saved){if(!rows.some(a=>a.id===custom.id)&&custom.id&&valid(custom.url))apps.push(normalized(custom));}}
- if(!saved.length)apps.sort((a,b)=>Number(!!b.public_access)-Number(!!a.public_access));
- if(saved.length){const positions=new Map(saved.map((a,i)=>[a.id,i]));apps.sort((a,b)=>(positions.get(a.id)??999)-(positions.get(b.id)??999));}render();
-}
-el('account').onclick=async()=>{if(portalSession){const token=portalSession?.access_token;catalogRequest++;portalOwner=false;portalSession=null;portalUserId=null;sessionStorage.removeItem(SESSION_KEY);localStorage.setItem('portal-x-logout',String(Date.now()));apps=[];filter='all';el('search').value='';render();closeSettings();closeEditor();el('accessBackdrop').classList.add('hidden');el('accessMembers').innerHTML='';membersForAccess=[];grantsForAccess=[];api('/auth/v1/logout',{method:'POST'},token).catch(()=>{});return;}el('loginBackdrop').classList.remove('hidden');el('loginEmail').focus();};
-el('loginClose').onclick=()=>el('loginBackdrop').classList.add('hidden');
-el('loginBackdrop').onclick=e=>{if(e.target===el('loginBackdrop'))el('loginBackdrop').classList.add('hidden');};
-el('loginForm').onsubmit=async e=>{e.preventDefault();el('loginSubmit').disabled=true;el('loginMessage').textContent='Conferindo seu acesso…';try{const result=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:el('loginEmail').value.trim(),password:el('loginPassword').value})});await catalog({...result,expires_at:Date.now()/1000+result.expires_in});el('loginPassword').value='';el('loginMessage').textContent='';el('loginBackdrop').classList.add('hidden');notify(portalOwner?'Bem-vindo, Raphael.':'Bem-vindo ao Portal X.');if(portalOwner&&new URLSearchParams(location.search).get('return')==='lx'&&apps.some(a=>a.id==='lx'))launchApp('lx');}catch(err){el('loginMessage').textContent=err.message;}finally{el('loginSubmit').disabled=false;}};
-async function restorePortal(){let saved=null;try{saved=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null')}catch{}
- if(!saved){portalOwner=false;portalSession=null;portalUserId=null;apps=[];render();return}
- try{await catalog(saved)}catch{sessionStorage.removeItem(SESSION_KEY);portalOwner=false;portalSession=null;portalUserId=null;apps=[];render();notify('Sua sessão expirou. Entre novamente.');}}
+        html {
+            scroll-behavior: smooth
+        }
 
-window.addEventListener('pageshow',e=>{if(e.persisted)restorePortal()});
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background: radial-gradient(ellipse 80% 42% at 88% -9%, #183e6d 0%, transparent 75%), radial-gradient(ellipse 60% 45% at -18% 99%, #102b48 0%, transparent 82%), #070d1a
+        }
 
-let apps=load(),filter='all',editing=null,installPrompt=null,toastTimer;
-function persist(next){if(!portalSession||!portalUserId){notify('Entre na sua conta para personalizar.');return false}
- apps=next;const safe=portalOwner?next:next.map(({id,favorite})=>({id,favorite}));
- api('/rest/v1/portal_user_preferences?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:portalUserId,apps:safe,updated_at:new Date().toISOString()})},portalSession.access_token).catch(()=>notify('Não foi possível sincronizar suas preferências.'));
- return true;}
+        button,
+        input,
+        select {
+            font: inherit
+        }
 
-function notify(message){const node=el('toast');node.textContent=message;node.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.add('hidden'),2800)}
-function areaFor(a){const id=a.id||'';if(['lx','nexus','atlas'].includes(id))return 'strategy';if(['diario','repo-modulo-de-treinamentos','repo-aureon-task','repo-anota-es-rbs'].includes(id))return 'people';if(['control','repo-aureon-brindes'].includes(id))return 'control';return 'operation';}
-const areaMeta={operation:{title:'Operação',desc:'Acompanhamento diário, produção e execução.',symbol:'◉',color:'#58c9ff',bg:'#123b56'},people:{title:'Pessoas e desenvolvimento',desc:'Equipe, rotina, treinamento e organização.',symbol:'♙',color:'#64dfb6',bg:'#123d39'},strategy:{title:'Inteligência e estratégia',desc:'Planejamento, processos e visão de longo prazo.',symbol:'⌘',color:'#c1a2ff',bg:'#30234c'},control:{title:'Controle e administração',desc:'Custos, governança e administração dos sistemas.',symbol:'▤',color:'#f2c56c',bg:'#44351d'}};
-function cardMarkup(a){return '<article class="app" data-id="'+esc(a.id)+'" tabindex="0" role="link" aria-label="Abrir '+esc(a.name)+'" style="--c:'+esc(a.color)+'"><button class="fav '+(a.favorite?'on':'')+'" type="button" aria-label="'+(a.favorite?'Remover dos':'Adicionar aos')+' favoritos: '+esc(a.name)+'" aria-pressed="'+!!a.favorite+'" data-fav="'+esc(a.id)+'">'+(a.favorite?'★':'☆')+'</button><button class="edit" type="button" title="Editar" aria-label="Editar '+esc(a.name)+'" data-edit="'+esc(a.id)+'">✎</button><div class="appicon">'+svgIcon(a)+'</div><div class="appname">'+esc(a.name)+'</div><div class="appdesc">'+esc(a.description||'')+'</div></article>'}
-function launchApp(id){const app=apps.find(a=>a.id===id);if(!app||!portalSession||!portalUserId)return;const href=valid(resolveLegacyUrl(app.url));if(!href){if(portalOwner)openEditor(app.id);return}api('/rest/v1/portal_access_events',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:portalUserId,app_id:app.id,event_type:'open'})},portalSession.access_token).catch(()=>notify('Não foi possível registrar o acesso.'));window.location.assign(href)}
-function renderCommand(){let p=el('aureonCommand');if(!p){p=document.createElement('section');p.id='aureonCommand';document.querySelector('.mainpanel').after(p);p.innerHTML='<h3>AUREON COMMAND <small> • Central de registros</small></h3><form id="commandForm"><select id="commandApp" required></select><select id="commandAction"><option value="note">Anotação</option><option value="results">Atualizar resultados</option><option value="task">Tarefa</option><option value="upload">Importar arquivo</option></select><textarea id="commandBody" placeholder="Escreva sua informação..." maxlength="20000"></textarea><label>Arquivo CSV ou TXT (opcional)<input id="commandFile" type="file" accept=".csv,.txt"></label><button class="btn btn-primary" type="submit">Registrar comando</button></form><p id="commandMessage" role="status"></p><details><summary>Histórico de comandos</summary><button class="btn" id="commandRefresh">Atualizar histórico</button><div id="commandHistory"></div></details>';el('commandRefresh').onclick=loadCommands;el('commandForm').onsubmit=async e=>{e.preventDefault();if(!portalOwner||!portalSession)return;const b=e.target.querySelector('button');b.disabled=true;try{const f=el('commandFile').files[0];if(f&&(f.size>2000000||!/\.(csv|txt)$/i.test(f.name)))throw Error('Use CSV ou TXT de até 2 MB.');const body=el('commandBody').value.trim();if(!body&&!f)throw Error('Informe uma anotação ou arquivo.');await api('/rest/v1/portal_commands',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({app_id:el('commandApp').value,action:el('commandAction').value,body,filename:f?.name||null,file_text:f?await f.text():null})},portalSession.access_token);el('commandBody').value='';el('commandFile').value='';el('commandMessage').textContent='Registrado na fila. Ainda não aplicado ao aplicativo.';await loadCommands()}catch(err){el('commandMessage').textContent=err.message}finally{b.disabled=false}}}p.hidden=!portalOwner;if(!portalOwner){el('commandHistory').replaceChildren();el('commandBody').value='';el('commandFile').value='';el('commandMessage').textContent='';return}const sel=el('commandApp'),old=sel.value;sel.replaceChildren(...apps.map(a=>new Option(a.name,a.id)));if(apps.some(a=>a.id===old))sel.value=old}async function loadCommands(){if(!portalOwner||!portalSession)return;const token=portalSession.access_token;try{const rows=await api('/rest/v1/portal_commands?select=id,app_id,action,body,filename,status,created_at&order=created_at.desc&limit=30',{},token);if(!portalOwner||portalSession?.access_token!==token)return;const h=el('commandHistory');h.replaceChildren();for(const r of rows){const d=document.createElement('p');d.textContent=(apps.find(a=>a.id===r.app_id)?.name||r.app_id)+' • '+r.action+' • '+r.status+' • '+(r.body||r.filename||'').slice(0,160);h.append(d)}if(!rows.length)h.textContent='Nenhum comando registrado.'}catch(e){el('commandMessage').textContent=e.message}}
-function render(){renderCommand();document.body.classList.toggle('portal-owner',portalOwner);['addTop','settings'].forEach(id=>el(id).hidden=!portalOwner);el('account').textContent=portalSession?'Sair':'Entrar';if(el('manageAccess'))el('manageAccess').hidden=!portalOwner;el('accessLabel').textContent=portalOwner?'AMBIENTE EXECUTIVO • ADMINISTRADOR':portalSession?'AMBIENTE DE TRABALHO • PROFISSIONAL':'PORTAL X • ACESSO RESTRITO';el('welcomeTitle').innerHTML=portalOwner?'Sua central de <em>comando.</em>':'Seu espaço de <em>trabalho.</em>';el('welcomeText').textContent=portalOwner?'Visão executiva, operação, pessoas e estratégia em um único ambiente.':'Acesse as ferramentas liberadas para sua função e acompanhe sua rotina.';el('workspaceStatus').textContent=portalOwner?'Acesso administrativo completo':portalSession?'Acesso individual autorizado':'Aguardando autenticação';const q=el('search').value.trim().toLocaleLowerCase('pt-BR');const ordered=portalOwner?[...apps].sort((a,b)=>Number(b.id==='lx')-Number(a.id==='lx')):apps;const found=ordered.filter(a=>(filter==='all'||(filter==='favorite'&&a.favorite)||(filter===areaFor(a)))&&(a.name+' '+a.description).toLocaleLowerCase('pt-BR').includes(q));const areas=['operation','people','strategy','control'].filter(k=>found.some(a=>areaFor(a)===k));el('count').textContent=String(found.length);el('statApps').textContent=String(apps.length);el('statAreas').textContent=String(new Set(apps.map(areaFor)).size);el('statFavorites').textContent=String(apps.filter(a=>a.favorite).length);el('statProfile').textContent=portalOwner?'Gestor':portalSession?'Profissional':'Visitante';el('statProfileHint').textContent=portalOwner?'Visão completa e permissões':portalSession?'Aplicativos liberados':'Entre para acessar';document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});const quickIds=portalOwner?['lx','raiox','diario']:apps.slice(0,3).map(a=>a.id);el('quickActions').innerHTML=quickIds.map(id=>apps.find(a=>a.id===id)).filter(Boolean).map(a=>'<button class="quick-link" type="button" data-launch="'+esc(a.id)+'">'+esc(portalOwner&&a.id==='lx'?'LX STRATEGIC · Abrir central':a.name)+'</button>').join('')||'<span>Seus atalhos aparecerão aqui.</span>';el('workspace').innerHTML='<div class="launcher-grid">'+found.map(cardMarkup).join('')+'</div>'+(!found.length?'<div class="empty">Nenhum aplicativo disponível nesta seleção.</div>':'');el('workspace').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const next=apps.map(a=>a.id===b.dataset.fav?{...a,favorite:!a.favorite}:a);if(persist(next))render()});el('workspace').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(b.dataset.edit));el('workspace').querySelectorAll('article.app').forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('button'))return;launchApp(card.dataset.id)});card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();launchApp(card.dataset.id)}})});el('quickActions').querySelectorAll('[data-launch]').forEach(b=>b.onclick=()=>launchApp(b.dataset.launch));const tile=el('addTile');if(tile)tile.onclick=()=>openEditor(null)}
+        button {
+            cursor: pointer
+        }
 
-function openEditor(id){if(!portalOwner)return;editing=id;const a=apps.find(x=>x.id===id);el('modalTitle').textContent=a?'Editar aplicativo':'Adicionar aplicativo';el('fieldName').value=a?.name||'';el('fieldDescription').value=a?.description||'';el('fieldUrl').value=a?.url||'';el('fieldSymbol').value=a?.symbol||'';el('fieldColor').value=a?.color||'#56bfff';el('fieldCategory').value=a?.category||'operation';['delete','moveLeft','moveRight'].forEach(k=>el(k).classList.toggle('hidden',!a));el('backdrop').classList.remove('hidden');el('fieldName').focus()}
-function closeEditor(){el('backdrop').classList.add('hidden')}
-function closeSettings(){el('settingsBackdrop').classList.add('hidden')}
-el('addTop').onclick=()=>openEditor(null);el('cancel').onclick=closeEditor;el('close').onclick=closeEditor;
-el('backdrop').addEventListener('click',e=>{if(e.target===el('backdrop'))closeEditor()});
-el('editor').onsubmit=e=>{e.preventDefault();const a=apps.find(x=>x.id===editing);const url=el('fieldUrl').value.trim();if(url&&!valid(url)){notify('Use um endereço https:// válido.');return}const newApp=normalized({id:a?.id||('app-'+Date.now().toString(36)),name:el('fieldName').value.trim(),description:el('fieldDescription').value.trim(),url,symbol:el('fieldSymbol').value.trim()||'APP',color:el('fieldColor').value,category:el('fieldCategory').value,favorite:a?.favorite||false});const next=a?apps.map(x=>x.id===a.id?newApp:x):[...apps,newApp];if(persist(next)){closeEditor();render();notify('Aplicativo salvo.')}};
-el('delete').onclick=()=>{if(!editing)return;const a=apps.find(x=>x.id===editing);if(a&&confirm('Excluir '+a.name+' deste dispositivo?')){if(persist(apps.filter(x=>x.id!==editing))){closeEditor();render();notify('Aplicativo excluído.')}}};
-function move(d){const i=apps.findIndex(a=>a.id===editing);const j=i+d;if(i<0||j<0||j>=apps.length)return;const next=apps.slice();[next[i],next[j]]=[next[j],next[i]];if(persist(next)){render();notify('Ordem atualizada.')}}
-el('moveLeft').onclick=()=>move(-1);el('moveRight').onclick=()=>move(1);
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});el('search').oninput=render;
-el('settings').onclick=()=>el('settingsBackdrop').classList.remove('hidden');el('settingsClose').onclick=closeSettings;el('settingsDone').onclick=closeSettings;
-el('settingsBackdrop').addEventListener('click',e=>{if(e.target===el('settingsBackdrop'))closeSettings()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEditor();closeSettings()}});
-el('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'PORTAL',version:3,apps},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='portal-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Backup criado.')};
-el('import').onclick=()=>el('importFile').click();
-el('importFile').onchange=async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>1024*1024){notify('Arquivo muito grande.');return}try{const data=JSON.parse(await file.text());if(data.app!=='PORTAL'||!Array.isArray(data.apps)||data.apps.length>100)throw Error('Formato inválido');const ids=new Set();const next=data.apps.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&companyIds.has(x.id)&&!ids.has(x.id)&&(ids.add(x.id),true)).map(normalized).map(x=>({...x,url:defaults.find(d=>d.id===x.id).url}));if(!confirm('Substituir aplicativos deste dispositivo pelo backup?'))return;if(persist(next)){closeSettings();render();notify('Backup importado.')}}catch(err){notify('Backup inválido ou danificado.')}};
-el('reset').onclick=()=>{if(confirm('Restaurar todos os aplicativos padrão neste dispositivo? Suas personalizações serão substituídas.')){if(persist(defaults.map(a=>({...a,favorite:false})))){closeSettings();render();notify('Aplicativos restaurados.')}}};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
-el('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else alert('Android: abra o menu do Chrome e escolha Instalar aplicativo. iPhone: abra no Safari, toque em Compartilhar e selecione Adicionar à Tela de Início.')};
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
 
-let membersForAccess=[],grantsForAccess=[];
-function drawAccess(){el('accessMembers').innerHTML=membersForAccess.map(m=>'<form data-member="'+esc(m.id||'new')+'" class="msg" style="margin:12px 0"><label class="field">Nome<input name="name" value="'+esc(m.display_name)+'" required maxlength="100"></label><label class="field">E-mail<input name="email" type="email" value="'+esc(m.email||'')+'" autocomplete="off"></label><label class="field">Senha inicial (somente para uma conta nova)<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Deixe vazio se a conta já existe"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" '+(m.active?'checked':'')+'> Acesso ativo</label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">'+defaults.filter(a=>!['raiox','bmw','repo-modulo-de-treinamentos'].includes(a.id)).map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(grantsForAccess.some(g=>g.member_id===m.id&&g.app_id===a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div><button type="submit" class="btn btn-primary" style="margin-top:16px">Salvar acesso</button><span data-save-message role="status" style="display:block;margin-top:8px"></span></form>').join('');el('accessMembers').querySelectorAll('form').forEach(form=>form.onsubmit=async e=>{e.preventDefault();if(!portalOwner)return;const fields=new FormData(form),button=form.querySelector('button'),message=form.querySelector('[data-save-message]');button.disabled=true;message.textContent='Salvando…';try{const result=await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({id:form.dataset.member==='new'?null:form.dataset.member,name:fields.get('name'),email:fields.get('email'),password:fields.get('password'),active:fields.has('active'),apps:fields.getAll('app')})},portalSession.access_token);form.querySelector('[name="password"]').value='';message.textContent='Acesso salvo.';await loadAccess();el('accessMessage').textContent='Acesso salvo.';}catch(err){message.textContent=err.message;}finally{button.disabled=false;}});}
-async function loadAccess(draw=true){if(!portalOwner)return;[membersForAccess,grantsForAccess]=await Promise.all([api('/rest/v1/portal_members?select=id,display_name,email,active,user_id&order=created_at',{},portalSession.access_token),api('/rest/v1/portal_app_grants?select=member_id,app_id',{},portalSession.access_token)]);if(draw)drawAccess();}
-el('manageAccess').onclick=async()=>{if(!portalOwner)return;el('accessBackdrop').classList.remove('hidden');el('accessMessage').textContent='Carregando pessoas…';try{await loadAccess();el('accessMessage').textContent='Somente o administrador pode alterar estas permissões.';await loadAccessHistory();}catch(err){el('accessMessage').textContent=err.message;}};
-el('accessClose').onclick=()=>el('accessBackdrop').classList.add('hidden');
-async function loadAccessHistory(){let panel=el('accessHistory');if(!panel){panel=document.createElement('section');panel.id='accessHistory';el('accessMembers').after(panel)}try{const logs=await api('/rest/v1/portal_access_events?select=user_id,app_id,accessed_at&order=accessed_at.desc&limit=60',{},portalSession.access_token);const names=new Map(membersForAccess.filter(m=>m.user_id).map(m=>[m.user_id,m.display_name]));const appNames=new Map(defaults.map(a=>[a.id,a.name]));panel.innerHTML='<h3>Últimos acessos registrados</h3>'+(!logs.length?'<p>Nenhum acesso registrado ainda.</p>':logs.map(x=>'<div class="msg" style="margin:6px 0">'+esc(names.get(x.user_id)||'Administrador')+' · '+esc(appNames.get(x.app_id)||x.app_id)+' · '+esc(new Date(x.accessed_at).toLocaleString('pt-BR'))+'</div>').join(''))}catch{panel.innerHTML='<p>Histórico indisponível no momento.</p>'}}
-el('newMember').onclick=()=>{membersForAccess.push({id:'',display_name:'',email:'',active:false});drawAccess();};
-window.addEventListener('focus',()=>{if(portalSession&&!portalOwner)restorePortal();});
+        a {
+            color: inherit
+        }
 
-render();restorePortal().then(()=>{if(!portalSession)el('loginBackdrop').classList.remove('hidden')});if(new URLSearchParams(location.search).get('login')==='1')el('loginBackdrop').classList.remove('hidden');if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-})();</script><style id="launcher-v8">.wrap{max-width:1440px!important;margin:auto!important;padding:14px 24px!important}.workspace{gap:14px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.area-section{padding:12px!important;background:linear-gradient(145deg,#142337,#101a2a)!important}.area-head{margin-bottom:10px!important}.area-grid{gap:9px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}.area-grid .app{min-height:116px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s,border-color .15s,background .15s}.area-grid .app:hover{transform:translateY(-2px);border-color:#59c7ff;background:#203650}.area-grid .appicon{width:52px!important;height:52px!important;border-radius:15px!important}.area-grid .appicon svg{width:28px!important;height:28px!important}.area-grid .appname{font-size:12px!important;line-height:1.25!important;margin-top:8px!important;text-align:center}.mainpanel{padding:14px!important}.section-head{margin-bottom:10px!important}.chiprow{margin-bottom:12px!important}.area-grid .app:focus-visible{outline:2px solid #67d5ff;outline-offset:2px}@media(max-width:700px){.wrap{padding:8px!important}.workspace{grid-template-columns:1fr!important;gap:7px!important}.area-section{padding:7px!important}.area-grid{gap:5px!important}.area-grid .app{min-height:82px!important}.area-grid .appicon{width:36px!important;height:36px!important}.area-grid .appicon svg{width:22px!important;height:22px!important}.area-grid .appname{font-size:10px!important;margin-top:5px!important}.mainpanel{padding:7px!important}}</style><style id="launcher-reference-v10">.workspace{display:block!important}.launcher-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.launcher-grid .app{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:106px;padding:12px 6px;background:#17283a;border:1px solid #35465c;border-radius:13px}.launcher-grid .appicon{width:44px;height:44px;background:none!important;box-shadow:none!important;border:0!important}.launcher-grid .appicon svg{width:34px;height:34px;color:var(--c)}.launcher-grid .appname{font-size:13px!important;margin-top:5px}.launcher-grid .appdesc{font-size:11px;color:#b9c7d6;text-align:center;margin-top:5px}.wrap{max-width:1100px!important}.mainpanel{padding:10px!important}.chiprow{margin-bottom:8px!important}@media(max-width:600px){.launcher-grid{gap:6px}.launcher-grid .app{min-height:92px;padding:8px 3px}.launcher-grid .appname{font-size:10px!important}.launcher-grid .appdesc{font-size:9px}.launcher-grid .appicon{width:32px;height:32px}.launcher-grid .appicon svg{width:27px;height:27px}}</style></body></html>
+        .wrap {
+            max-width: 1120px;
+            margin: auto;
+            padding: 24px 28px 45px;
+            min-height: 100dvh
+        }
+
+        .top,
+        .brandrow,
+        .topactions,
+        .section-head,
+        .toolbar,
+        .chiprow,
+        .modalactions,
+        .modalhead,
+        .searchrow {
+            display: flex;
+            align-items: center
+        }
+
+        .top {
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #ffffff12
+        }
+
+        .brandrow {
+            gap: 13px
+        }
+
+        .mark {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            border: 1px solid #4fa4dd78;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #16466f, #12223c);
+            box-shadow: 0 8px 30px #02071188;
+            color: #7cdbff;
+            font-size: 26px
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: .13em;
+            line-height: 1.06
+        }
+
+        .brand b {
+            color: #67c9ff
+        }
+
+        .subtitle {
+            color: #7f99b5;
+            font-size: 10px;
+            letter-spacing: .18em;
+            margin-top: 6px
+        }
+
+        .topactions {
+            gap: 9px
+        }
+
+        .btn {
+            border: 1px solid #ffffff21;
+            background: #172840;
+            color: #dcecff;
+            padding: 11px 15px;
+            border-radius: 12px;
+            font-weight: 650;
+            font-size: 13px;
+            transition: background .2s, transform .2s
+        }
+
+        .btn:hover {
+            background: #25415e
+        }
+
+        .btn:active {
+            transform: scale(.97)
+        }
+
+        .btn-primary {
+            background: linear-gradient(130deg, #1282ca, #356ce2);
+            border-color: #4caef8a0;
+            color: #fff;
+            box-shadow: 0 8px 23px #0476db30
+        }
+
+        .btn-primary:hover {
+            background: #258bd0
+        }
+
+        .btn-danger {
+            border-color: #b04f6070;
+            color: #ffb9c4
+        }
+
+        .iconbtn {
+            display: grid;
+            place-items: center;
+            border: 1px solid #ffffff1b;
+            background: #192942;
+            color: #a8c6df;
+            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            font-size: 20px
+        }
+
+        .iconbtn:hover {
+            background: #284365
+        }
+
+        .intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            padding: 30px 0 22px
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: #66cbff;
+            font-weight: 750
+        }
+
+        .intro h1 {
+            font-size: clamp(27px, 4vw, 39px);
+            line-height: 1.13;
+            letter-spacing: -.045em;
+            margin: 9px 0 6px
+        }
+
+        .intro h1 em {
+            font-style: normal;
+            color: #65c7ff
+        }
+
+        .intro p {
+            color: #91a8c2;
+            font-size: 14px;
+            margin: 0
+        }
+
+        .pillstatus {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 11px;
+            color: #a8bed2;
+            background: #13253a;
+            border: 1px solid #ffffff17;
+            padding: 9px 11px;
+            border-radius: 100px
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: #42d6ad;
+            border-radius: 50%;
+            box-shadow: 0 0 11px #42d6ad88
+        }
+
+        .mainpanel {
+            padding: 22px;
+            border: 1px solid #ffffff15;
+            border-radius: 25px;
+            background: linear-gradient(153deg, #10213a99, #111d3080);
+            box-shadow: 0 20px 70px #00000025, inset 0 1px #ffffff0a
+        }
+
+        .section-head {
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 17px
+        }
+
+        .heading {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -.02em
+        }
+
+        .count {
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 99px;
+            padding: 3px 8px;
+            margin-left: 6px;
+            background: #203854;
+            color: #a8dfff
+        }
+
+        .searchrow {
+            gap: 10px
+        }
+
+        .search {
+            width: 235px;
+            background: #0b172b;
+            border: 1px solid #32465f;
+            border-radius: 12px;
+            color: #edf8ff;
+            padding: 11px 14px;
+            outline: none;
+            font-size: 13px
+        }
+
+        .search:focus {
+            border-color: #5dbfff;
+            box-shadow: 0 0 0 3px #5dbfff17
+        }
+
+        .chiprow {
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 22px
+        }
+
+        .chip {
+            border: 1px solid #ffffff18;
+            color: #95abc5;
+            background: #15263d;
+            border-radius: 100px;
+            font-size: 12px;
+            padding: 8px 14px;
+            transition: background .2s, color .2s
+        }
+
+        .chip.active {
+            background: #22639a70;
+            border-color: #54baff88;
+            color: #ddf4ff;
+            font-weight: 700
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 13px
+        }
+
+        .app {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-width: 0;
+            min-height: 156px;
+            padding: 15px 8px 11px;
+            border-radius: 20px;
+            border: 1px solid #ffffff19;
+            background: linear-gradient(147deg, #1b2f4a, #101b2e);
+            box-shadow: inset 0 1px 0 #ffffff0c, 0 8px 19px #0002;
+            transition: transform .18s, border-color .18s, box-shadow .18s;
+            cursor: pointer
+        }
+
+        .app:hover {
+            transform: translateY(-3px);
+            border-color: color-mix(in srgb, var(--c) 55%, transparent);
+            box-shadow: 0 12px 29px #0006
+        }
+
+        .app:active {
+            transform: scale(.965)
+        }
+
+        .app:focus-visible,
+        .chip:focus-visible,
+        .btn:focus-visible {
+            outline: 2px solid #7bd5ff;
+            outline-offset: 3px
+        }
+
+        .appicon {
+            position: relative;
+            isolation: isolate;
+            width: 76px;
+            height: 76px;
+            border-radius: 23px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid color-mix(in srgb, var(--c) 60%, #ffffff26);
+            background: radial-gradient(circle at 23% 17%, color-mix(in srgb, var(--c) 55%, #fff) 0%, transparent 52%), linear-gradient(145deg, color-mix(in srgb, var(--c) 45%, #14273f), color-mix(in srgb, var(--c) 16%, #0a1528) 78%);
+            color: #f8fcff;
+            box-shadow: 0 12px 29px #0005, 0 0 25px color-mix(in srgb, var(--c) 15%, transparent), inset 0 1px 0 #ffffff60;
+            transition: transform .22s, box-shadow .22s
+        }
+
+        .appicon:before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(130deg, #ffffff31, transparent 35%, transparent 68%, #00000026);
+            pointer-events: none
+        }
+
+        .app:hover .appicon {
+            transform: translateY(-2px) scale(1.045);
+            box-shadow: 0 16px 32px #0008, 0 0 30px color-mix(in srgb, var(--c) 30%, transparent)
+        }
+
+        .appicon svg {
+            position: relative;
+            z-index: 1;
+            width: 39px;
+            height: 39px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.85;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 3px 5px #0006)
+        }
+
+        .appname {
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-top: 12px;
+            color: #edf5ff;
+            overflow-wrap: anywhere
+        }
+
+        .fav,
+        .edit {
+            position: absolute;
+            top: 9px;
+            width: 29px;
+            height: 29px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #728daa;
+            font-size: 17px
+        }
+
+        .fav {
+            left: 9px
+        }
+
+        .fav.on {
+            color: #ffd071
+        }
+
+        .edit {
+            right: 9px;
+            font-size: 15px
+        }
+
+        .fav:hover,
+        .edit:hover,
+        .fav:focus-visible,
+        .edit:focus-visible {
+            background: #24415c;
+            border-color: #ffffff1d;
+            color: #fff
+        }
+
+        .app.add {
+            border-style: dashed;
+            border-color: #44617e;
+            background: #10213986;
+            color: #d9edff
+        }
+
+        .app.add .appicon {
+            color: #78cbff;
+            border-color: #3b78a1;
+            background: #163e5c77;
+            font-size: 33px
+        }
+
+        .app.add .appname {
+            color: #cde4fc
+        }
+
+        .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 30px 10px;
+            color: #93a9c3;
+            font-size: 13px
+        }
+
+        .hint {
+            color: #6f87a5;
+            font-size: 11px;
+            margin-top: 17px;
+            line-height: 1.55
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #6682a3;
+            font-size: 11px;
+            margin-top: 23px
+        }
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: #020713dc;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .dialog {
+            width: min(490px, 100%);
+            max-height: 94dvh;
+            overflow-y: auto;
+            background: linear-gradient(165deg, #1b304a, #101c30);
+            border: 1px solid #4a6e8c75;
+            border-radius: 23px;
+            box-shadow: 0 25px 80px #0009;
+            padding: 24px
+        }
+
+        .modalhead {
+            justify-content: space-between
+        }
+
+        .dialog h2 {
+            margin: 0;
+            font-size: 20px
+        }
+
+        .dialog p {
+            color: #90a9c4;
+            font-size: 13px;
+            line-height: 1.5
+        }
+
+        .field {
+            display: block;
+            color: #b9cde2;
+            font-size: 12px;
+            margin-top: 15px
+        }
+
+        .field input {
+            display: block;
+            margin-top: 7px;
+            width: 100%;
+            background: #0c182b;
+            border: 1px solid #39536c;
+            border-radius: 11px;
+            color: white;
+            padding: 12px;
+            outline: none
+        }
+
+        .field input:focus {
+            border-color: #59bdff
+        }
+
+        .modalactions {
+            justify-content: flex-end;
+            gap: 9px;
+            margin-top: 22px;
+            flex-wrap: wrap
+        }
+
+        .settingsbuttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-top: 17px
+        }
+
+        .settingsbuttons .btn {
+            min-height: 46px
+        }
+
+        .msg {
+            background: #102238;
+            border: 1px solid #ffffff16;
+            color: #b0c4db;
+            padding: 13px;
+            border-radius: 13px;
+            font-size: 12px;
+            line-height: 1.6
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: #213c58;
+            border: 1px solid #6fb9ed;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px #0009;
+            font-size: 13px;
+            max-width: 90vw;
+            text-align: center
+        }
+
+        @media(max-width:880px) {
+            .grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+
+            .wrap {
+                max-width: 760px
+            }
+        }
+
+        @media(max-width:600px) {
+            .wrap {
+                padding: 12px 13px 22px
+            }
+
+            .top {
+                gap: 6px;
+                padding-bottom: 13px
+            }
+
+            .brandrow {
+                gap: 8px
+            }
+
+            .mark {
+                width: 38px;
+                height: 38px;
+                font-size: 21px;
+                border-radius: 12px
+            }
+
+            .brand {
+                font-size: 16px;
+                letter-spacing: .09em
+            }
+
+            .subtitle {
+                font-size: 8px;
+                letter-spacing: .08em;
+                margin-top: 4px
+            }
+
+            .topactions {
+                gap: 5px
+            }
+
+            .topactions .btn {
+                font-size: 11px;
+                padding: 9px 9px;
+                border-radius: 9px
+            }
+
+            .topactions .iconbtn {
+                width: 34px;
+                height: 34px;
+                font-size: 18px
+            }
+
+            .intro {
+                padding: 22px 2px 19px
+            }
+
+            .intro h1 {
+                font-size: 27px;
+                margin: 6px 0
+            }
+
+            .intro p {
+                font-size: 11px
+            }
+
+            .eyebrow {
+                font-size: 9px
+            }
+
+            .pillstatus {
+                display: none
+            }
+
+            .mainpanel {
+                padding: 13px 10px 17px;
+                border-radius: 19px
+            }
+
+            .section-head {
+                margin-bottom: 12px;
+                flex-wrap: wrap
+            }
+
+            .heading {
+                font-size: 14px
+            }
+
+            .search {
+                width: 100%;
+                padding: 9px 11px;
+                font-size: 12px
+            }
+
+            .searchrow {
+                flex: 1;
+                max-width: 175px
+            }
+
+            .chiprow {
+                gap: 6px;
+                margin-bottom: 14px
+            }
+
+            .chip {
+                padding: 7px 10px;
+                font-size: 11px
+            }
+
+            .grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px
+            }
+
+            .app {
+                min-height: clamp(108px, 19dvh, 138px);
+                border-radius: 16px;
+                padding: 10px 3px 8px
+            }
+
+            .appicon {
+                width: clamp(45px, 13vw, 58px);
+                height: clamp(45px, 13vw, 58px);
+                border-radius: 15px;
+                font-size: 19px
+            }
+
+            .appicon svg {
+                width: 29px;
+                height: 29px
+            }
+
+            .appname {
+                margin-top: 8px;
+                font-size: clamp(9px, 2.7vw, 11px);
+                line-height: 1.19
+            }
+
+            .fav,
+            .edit {
+                top: 2px;
+                width: 23px;
+                height: 23px;
+                font-size: 13px;
+                border-radius: 7px
+            }
+
+            .fav {
+                left: 2px
+            }
+
+            .edit {
+                right: 2px
+            }
+
+            .hint {
+                font-size: 10px
+            }
+
+            .footer {
+                font-size: 10px
+            }
+
+            .dialog {
+                padding: 18px
+            }
+        }
+
+        @media(max-width:350px) {
+            .wrap {
+                padding: 10px 8px
+            }
+
+            .intro h1 {
+                font-size: 24px
+            }
+
+            .grid {
+                gap: 5px
+            }
+
+            .appname {
+                font-size: 9px
+            }
+
+            .chip {
+                padding: 6px 8px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *:before,
+            *:after {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+
+        .mark {
+            display: block;
+            flex-shrink: 0;
+            object-fit: contain;
+            border: 0;
+            background: none;
+            box-shadow: 0 6px 22px #008bdf20
+        }
+
+        .brand {
+            letter-spacing: .055em
+        }
+
+        .brand b {
+            color: #16cef0
+        }
+
+        .subtitle {
+            color: #b4c6dd;
+            letter-spacing: .12em
+        }
+
+        .brandrow {
+            min-width: 0
+        }
+
+        @media(max-width:350px) {
+            .brandrow {
+                gap: 6px
+            }
+
+            .brand {
+                font-size: 14px
+            }
+
+            .topactions {
+                gap: 4px
+            }
+
+            .topactions .btn {
+                padding: 9px 7px
+            }
+
+            .mark {
+                width: 34px;
+                height: 34px
+            }
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        @media(max-width:600px) {
+            .top {
+                flex-wrap: wrap
+            }
+
+            .topactions {
+                margin-left: auto
+            }
+
+            .topactions .btn {
+                padding: 8px
+            }
+
+            .brand {
+                font-size: 15px
+            }
+        }
+
+        body:not(.portal-owner) .edit {
+            display: none !important
+        }
+
+        body:not(.portal-logged) .fav,
+        body:not(.portal-logged) [data-filter="favorite"] {
+            display: none !important
+        }
+
+        body:not(.portal-owner) .app .edit {
+            display: none !important
+        }
+
+        /* PORTAL X command center */
+        .wrap {
+            max-width: 1280px;
+            padding-top: 22px
+        }
+
+        .intro {
+            padding: 27px 2px 20px
+        }
+
+        .command-panel {
+            padding: 22px;
+            border: 1px solid #ffffff18;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #10253fef, #101b2eec);
+            box-shadow: 0 22px 65px #0004;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .command-panel:after {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 260px;
+            right: -100px;
+            top: -150px;
+            background: radial-gradient(circle, #2378b84a, transparent 70%);
+            pointer-events: none
+        }
+
+        .command-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            position: relative;
+            z-index: 1
+        }
+
+        .command-title {
+            font-size: 23px;
+            font-weight: 850;
+            letter-spacing: -.04em;
+            margin-top: 6px
+        }
+
+        .command-subtitle {
+            color: #91a9c2;
+            font-size: 12px;
+            margin-top: 5px
+        }
+
+        .command-tag {
+            border: 1px solid #55bdf044;
+            background: #0e2c49;
+            color: #7bd4ff;
+            border-radius: 99px;
+            padding: 8px 12px;
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: .15em;
+            white-space: nowrap
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 11px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1
+        }
+
+        .summary-card {
+            background: #0b1729a8;
+            border: 1px solid #ffffff12;
+            border-radius: 15px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: 28px 1fr;
+            column-gap: 8px;
+            align-items: center
+        }
+
+        .summary-icon {
+            grid-row: span 2;
+            color: #70cfff;
+            font-size: 21px
+        }
+
+        .summary-label {
+            color: #8ea6bf;
+            font-size: 10px
+        }
+
+        .summary-card strong {
+            font-size: 23px;
+            line-height: 1.2;
+            margin-top: 3px
+        }
+
+        .summary-card small {
+            grid-column: 2;
+            color: #627f9d;
+            font-size: 9px;
+            margin-top: 3px
+        }
+
+        .quick-start {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            border-top: 1px solid #ffffff12;
+            margin-top: 18px;
+            padding-top: 16px;
+            position: relative;
+            z-index: 1
+        }
+
+        .quick-start>div:first-child {
+            display: grid;
+            gap: 4px;
+            min-width: 180px
+        }
+
+        .quick-start b {
+            font-size: 12px
+        }
+
+        .quick-start span {
+            font-size: 10px;
+            color: #829ab4
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+
+        .quick-link {
+            border: 1px solid #ffffff1c;
+            background: #172d47;
+            color: #d9edff;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 11px;
+            font-weight: 750
+        }
+
+        .quick-link:hover {
+            border-color: #55bfff88;
+            background: #1c3c5d
+        }
+
+        .section-note {
+            font-size: 10px;
+            color: #7892ad;
+            margin-top: 5px
+        }
+
+        .workspace {
+            display: grid;
+            gap: 22px
+        }
+
+        .area-section {
+            border: 1px solid #ffffff12;
+            border-radius: 18px;
+            background: #0b172888;
+            padding: 16px
+        }
+
+        .area-head {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 13px
+        }
+
+        .area-symbol {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--area-bg);
+            color: var(--area-color);
+            font-size: 18px;
+            border: 1px solid color-mix(in srgb, var(--area-color) 30%, transparent)
+        }
+
+        .area-head h3 {
+            font-size: 13px;
+            margin: 0;
+            font-weight: 850
+        }
+
+        .area-head p {
+            font-size: 10px;
+            color: #8199b2;
+            margin: 4px 0 0
+        }
+
+        .area-count {
+            margin-left: auto;
+            font-size: 10px;
+            color: #8da6c0;
+            background: #1b3048;
+            padding: 5px 8px;
+            border-radius: 99px
+        }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 11px
+        }
+
+        .area-grid .app {
+            min-height: 140px
+        }
+
+        .mainpanel {
+            padding: 20px
+        }
+
+        .hint {
+            margin-top: 18px
+        }
+
+        .empty {
+            grid-column: 1/-1
+        }
+
+        @media(max-width:850px) {
+            .area-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:600px) {
+            .wrap {
+                padding: 12px 12px 22px
+            }
+
+            .intro {
+                padding: 20px 2px 15px
+            }
+
+            .intro h1 {
+                font-size: 27px
+            }
+
+            .command-panel {
+                padding: 15px;
+                border-radius: 19px
+            }
+
+            .command-title {
+                font-size: 19px
+            }
+
+            .command-tag {
+                font-size: 8px;
+                padding: 7px 8px
+            }
+
+            .summary-grid {
+                gap: 7px;
+                margin-top: 15px
+            }
+
+            .summary-card {
+                padding: 10px;
+                grid-template-columns: 23px 1fr
+            }
+
+            .summary-card strong {
+                font-size: 19px
+            }
+
+            .summary-label {
+                font-size: 9px
+            }
+
+            .summary-card small {
+                font-size: 8px
+            }
+
+            .quick-start {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .quick-actions {
+                justify-content: flex-start
+            }
+
+            .quick-link {
+                padding: 8px 10px;
+                font-size: 10px
+            }
+
+            .mainpanel {
+                padding: 13px 10px 16px
+            }
+
+            .area-section {
+                padding: 11px;
+                border-radius: 15px
+            }
+
+            .area-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 7px
+            }
+
+            .area-grid .app {
+                min-height: clamp(105px, 18dvh, 132px)
+            }
+
+            .area-head {
+                gap: 8px
+            }
+
+            .area-symbol {
+                width: 32px;
+                height: 32px
+            }
+
+            .area-head h3 {
+                font-size: 12px
+            }
+
+            .area-head p {
+                font-size: 9px
+            }
+
+            .area-count {
+                font-size: 9px
+            }
+
+            .section-head {
+                align-items: flex-start
+            }
+
+            .section-head>div:first-child {
+                min-width: 0
+            }
+
+            .searchrow {
+                max-width: 150px
+            }
+
+            .chiprow {
+                gap: 6px
+            }
+
+            .chip {
+                padding: 7px 9px;
+                font-size: 10px
+            }
+        }
+    </style>
+    <style id="compact-portal-v6">
+        .wrap {
+            max-width: 1280px;
+            padding: 12px 20px 16px
+        }
+
+        .top {
+            padding-bottom: 9px
+        }
+
+        .intro {
+            padding: 10px 2px 8px;
+            align-items: center
+        }
+
+        .intro h1 {
+            font-size: 23px;
+            margin: 3px 0
+        }
+
+        .intro p,
+        .command-head,
+        .quick-start,
+        .summary-card small,
+        .section-note,
+        .area-head p,
+        .hint {
+            display: none
+        }
+
+        .command-panel {
+            padding: 7px 10px;
+            margin-bottom: 9px;
+            border-radius: 14px
+        }
+
+        .summary-grid {
+            margin: 0;
+            gap: 7px;
+            grid-template-columns: repeat(4, minmax(0, 1fr))
+        }
+
+        .summary-card {
+            padding: 6px 9px;
+            grid-template-columns: 22px 1fr;
+            border-radius: 9px
+        }
+
+        .summary-card strong {
+            font-size: 17px;
+            margin: 0
+        }
+
+        .summary-icon {
+            font-size: 17px
+        }
+
+        .mainpanel {
+            padding: 10px;
+            border-radius: 15px
+        }
+
+        .section-head {
+            margin-bottom: 7px
+        }
+
+        .search {
+            padding: 7px 10px
+        }
+
+        .chiprow {
+            margin-bottom: 8px;
+            gap: 5px
+        }
+
+        .chip {
+            padding: 5px 10px
+        }
+
+        .workspace {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            align-items: start
+        }
+
+        .area-section {
+            padding: 8px;
+            border-radius: 12px
+        }
+
+        .area-head {
+            margin-bottom: 6px;
+            gap: 6px
+        }
+
+        .area-symbol {
+            width: 25px;
+            height: 25px;
+            border-radius: 7px;
+            font-size: 13px
+        }
+
+        .area-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px
+        }
+
+        .area-grid .app {
+            min-height: 82px;
+            padding: 6px 3px;
+            border-radius: 11px
+        }
+
+        .appicon {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px
+        }
+
+        .appicon svg {
+            width: 23px;
+            height: 23px
+        }
+
+        .appname {
+            margin-top: 5px;
+            font-size: 10px
+        }
+
+        .fav,
+        .edit {
+            top: 2px;
+            width: 22px;
+            height: 22px;
+            font-size: 12px
+        }
+
+        .fav {
+            left: 2px
+        }
+
+        .edit {
+            right: 2px
+        }
+
+        .area-grid .app.add {
+            display: none
+        }
+
+        .footer {
+            margin-top: 8px
+        }
+
+        .workspace>.empty {
+            grid-column: 1/-1
+        }
+
+        @media(max-width:700px) {
+            .wrap {
+                padding: 8px
+            }
+
+            .top {
+                gap: 4px
+            }
+
+            .topactions {
+                gap: 4px
+            }
+
+            .intro h1 {
+                font-size: 19px
+            }
+
+            .summary-card {
+                padding: 4px;
+                grid-template-columns: 1fr
+            }
+
+            .summary-icon {
+                display: none
+            }
+
+            .summary-label {
+                font-size: 9px
+            }
+
+            .summary-card strong {
+                font-size: 15px
+            }
+
+            .workspace {
+                grid-template-columns: 1fr;
+                gap: 6px
+            }
+
+            .area-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr))
+            }
+
+            .area-grid .app {
+                min-height: 74px
+            }
+
+            .appname {
+                font-size: 9px
+            }
+
+            .mainpanel {
+                padding: 7px
+            }
+
+            .area-section {
+                padding: 6px
+            }
+
+            .chip {
+                padding: 5px 7px
+            }
+
+            .appicon {
+                width: 34px;
+                height: 34px
+            }
+
+            .appicon svg {
+                width: 21px;
+                height: 21px
+            }
+        }
+    </style>
+    <style>
+        #aureonCommand {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border: 1px solid #28445e;
+            border-radius: 14px;
+            background: #122135
+        }
+
+        #aureonCommand[hidden] {
+            display: none !important
+        }
+
+        #aureonCommand h3 {
+            margin: 0 0 10px;
+            color: #72d4ff
+        }
+
+        #aureonCommand h3 small {
+            font-weight: 400;
+            color: #a8bfd4
+        }
+
+        #commandForm {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr;
+            gap: 8px;
+            align-items: center
+        }
+
+        #commandForm select,
+        #commandForm textarea {
+            background: #0b1728;
+            color: #e7f3ff;
+            border: 1px solid #38516c;
+            border-radius: 8px;
+            padding: 8px;
+            width: 100%
+        }
+
+        #commandForm textarea {
+            grid-column: 3;
+            grid-row: 1/3;
+            min-height: 65px
+        }
+
+        #commandForm input {
+            max-width: 100%;
+            font-size: 11px
+        }
+
+        #commandForm label {
+            font-size: 11px
+        }
+
+        #commandMessage {
+            font-size: 12px;
+            color: #8ed8f5
+        }
+
+        #commandHistory p {
+            font-size: 12px;
+            overflow-wrap: anywhere
+        }
+
+        @media(max-width:700px) {
+            #commandForm {
+                grid-template-columns: 1fr 1fr
+            }
+
+            #commandForm textarea {
+                grid-column: 1/-1;
+                grid-row: auto
+            }
+        }
+    </style>
+</head>
+<style id="apps-first-v7">
+    .intro,
+    .command-panel {
+        display: none !important
+    }
+
+    .wrap {
+        padding-top: 8px !important
+    }
+
+    .top {
+        margin-bottom: 8px
+    }
+
+    .mainpanel {
+        padding: 10px !important
+    }
+
+    .workspace {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important
+    }
+
+    .area-grid .app {
+        min-height: 92px !important
+    }
+
+    .appicon {
+        width: 44px;
+        height: 44px
+    }
+
+    .appname {
+        font-size: 11px !important
+    }
+
+    .footer {
+        margin-top: 8px
+    }
+
+    @media(max-width:700px) {
+        .workspace {
+            grid-template-columns: 1fr
+        }
+
+        .area-grid .app {
+            min-height: 74px !important
+        }
+
+        .appicon {
+            width: 34px;
+            height: 34px
+        }
+
+        .appname {
+            font-size: 10px !important
+        }
+    }
+</style>
+
+    <style id="portal-x-v6">
+        .offline-notice {
+            background: #3a2c10;
+            border: 1px solid #c99a3f66;
+            color: #ffd9a0;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-bottom: 12px
+        }
+
+        .stay-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #b9cde2;
+            font-size: 12px;
+            margin-top: 15px;
+            cursor: pointer
+        }
+
+        .stay-row input {
+            width: 16px;
+            height: 16px;
+            accent-color: #2f9be8
+        }
+
+        .login-links {
+            margin-top: 12px
+        }
+
+        .linkbtn {
+            background: none;
+            border: 0;
+            color: #7cc8ff;
+            font-size: 12px;
+            padding: 0;
+            text-decoration: underline
+        }
+
+        .linkbtn:hover {
+            color: #a8dcff
+        }
+
+        #resetMessage,
+        #resetFormMessage {
+            font-size: 12px;
+            color: #8ed8f5;
+            line-height: 1.5
+        }
+
+        .launcher-grid {
+            gap: 12px !important
+        }
+
+        .launcher-grid .app {
+            background: linear-gradient(160deg, #1a2f47, #121f31) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 6px 18px #00000059, inset 0 1px 0 #ffffff0d !important;
+            transition: transform .18s, border-color .18s, box-shadow .18s, background .18s !important
+        }
+
+        .launcher-grid .app:hover {
+            transform: translateY(-3px) !important;
+            border-color: color-mix(in srgb, var(--c) 60%, transparent) !important;
+            box-shadow: 0 14px 30px #00000080, 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent) !important
+        }
+
+        .launcher-grid .appdesc {
+            color: #9db4cc !important
+        }
+
+        .mainpanel {
+            background: linear-gradient(153deg, #12254099, #121e3180) !important
+        }
+
+        .search:focus {
+            border-color: #5dbfff !important;
+            box-shadow: 0 0 0 3px #5dbfff26 !important
+        }
+
+        .chip {
+            transition: background .18s, color .18s, border-color .18s
+        }
+
+        .chip:hover {
+            border-color: #54baff88;
+            color: #ddf4ff
+        }
+
+        .chip.active {
+            box-shadow: 0 4px 14px #1d6fb033
+        }
+
+        .cmd-filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 10px 0
+        }
+
+        .cmd-filters select {
+            background: #0b1728;
+            color: #e7f3ff;
+            border: 1px solid #38516c;
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 12px
+        }
+
+        .cmd-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #0b1728;
+            border: 1px solid #ffffff14;
+            border-radius: 10px;
+            padding: 9px 11px;
+            margin: 7px 0
+        }
+
+        .cmd-item p {
+            flex: 1;
+            min-width: 180px;
+            margin: 0;
+            font-size: 12px
+        }
+
+        .cmd-status {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            border-radius: 99px;
+            padding: 4px 9px;
+            white-space: nowrap
+        }
+
+        .cmd-pendente {
+            background: #3a2c10;
+            color: #ffd9a0;
+            border: 1px solid #c99a3f66
+        }
+
+        .cmd-aplicado {
+            background: #0f3527;
+            color: #7ce8bd;
+            border: 1px solid #42d6ad55
+        }
+
+        .cmd-toggle {
+            font-size: 11px;
+            padding: 7px 10px
+        }
+
+        @media(max-width:600px) {
+            .launcher-grid {
+                gap: 8px !important
+            }
+
+            .launcher-grid .app {
+                border-radius: 14px !important
+            }
+
+            .top {
+                flex-wrap: wrap
+            }
+
+            .cmd-item p {
+                flex-basis: 100%
+            }
+        }
+    </style>
+
+<body>
+    <main class="wrap">
+        <header class="top">
+            <div class="brandrow"><img class="mark" src="./icon.svg?v=5" width="48" height="48" alt="" aria-hidden="true">
+                <div>
+                    <div class="brand">PORTAL <b>X</b></div>
+                    <div class="subtitle">by AUREON</div>
+                </div>
+            </div>
+            <div class="topactions"><button id="manageAccess" class="btn" type="button" hidden>Acessos</button><button id="account" class="btn" type="button">Entrar</button><button id="install" class="btn btn-primary" type="button" hidden>Instalar</button><button hidden id="addTop" class="btn" type="button">+ App</button><button hidden id="settings" class="iconbtn" aria-label="Configurações" title="Configurações" type="button">⚙</button></div>
+        </header>
+        <section class="intro">
+            <div>
+                <div class="eyebrow" id="accessLabel">Central de comando AUREON</div>
+                <h1 id="welcomeTitle">Sua operação <em>conectada.</em></h1>
+                <p id="welcomeText">Acesse seus sistemas por área de trabalho, com tudo organizado em um só lugar.</p>
+            </div>
+            <div class="pillstatus"><span class="dot"></span><span id="workspaceStatus">Ambiente seguro</span></div>
+        </section>
+        <section class="command-panel" aria-label="Resumo do Portal X">
+            <div class="command-head">
+                <div>
+                    <div class="eyebrow">VISÃO GERAL</div>
+                    <div class="command-title">Central de comando</div>
+                    <div class="command-subtitle">Um ponto de entrada para acompanhar, executar e decidir.</div>
+                </div>
+                <div class="command-tag">AUREON ECOSYSTEM</div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card"><span class="summary-icon">▦</span><span class="summary-label">Sistemas disponíveis</span><strong id="statApps">—</strong><small>Conforme seu perfil</small></div>
+                <div class="summary-card"><span class="summary-icon">⌘</span><span class="summary-label">Áreas de trabalho</span><strong id="statAreas">—</strong><small>Operação organizada</small></div>
+                <div class="summary-card"><span class="summary-icon">★</span><span class="summary-label">Seus favoritos</span><strong id="statFavorites">—</strong><small>Acesso rápido</small></div>
+                <div class="summary-card"><span class="summary-icon">◈</span><span class="summary-label">Seu perfil</span><strong id="statProfile">—</strong><small id="statProfileHint">Permissões individuais</small></div>
+            </div>
+            <div class="quick-start">
+                <div><b>Comece por aqui</b><span>Atalhos para os sistemas mais usados na rotina.</span></div>
+                <div class="quick-actions" id="quickActions"></div>
+            </div>
+        </section>
+        <section class="mainpanel" aria-label="Aplicativos e áreas de trabalho">
+            <div class="section-head">
+                <div>
+                    <div class="heading">Seu ambiente de trabalho <span id="count" class="count">—</span></div>
+                    <div class="section-note">Encontre cada ferramenta pela sua finalidade.</div>
+                </div>
+                <div class="searchrow"><input id="search" class="search" type="search" placeholder="⌕ Buscar aplicativo..." aria-label="Buscar aplicativo" autocomplete="off"></div>
+            </div>
+            <div id="filters" class="chiprow" role="group" aria-label="Filtros de aplicativos"><button type="button" data-filter="all" class="chip active">Visão geral</button><button type="button" data-filter="favorite" class="chip">★ Favoritos</button><button type="button" data-filter="operation" class="chip">Operação</button><button type="button" data-filter="people" class="chip">Pessoas</button><button type="button" data-filter="strategy" class="chip">Estratégia</button><button type="button" data-filter="control" class="chip">Controle</button></div>
+            <div id="offlineNotice" class="offline-notice hidden" role="status">⚠ Sem conexão com o servidor — mostrando a última grade salva.</div>
+            <div id="workspace" class="workspace"></div>
+            <div class="hint">A disponibilidade dos aplicativos depende do seu perfil de acesso. Use ★ para salvar favoritos. Os acessos administrativos permanecem restritos ao proprietário.</div>
+        </section>
+        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v6.0</span></footer>
+    </main>
+    <div id="backdrop" class="backdrop hidden">
+        <form id="editor" class="dialog">
+            <div class="modalhead">
+                <h2 id="modalTitle">Adicionar aplicativo</h2><button id="close" type="button" class="iconbtn" aria-label="Fechar">×</button>
+            </div>
+            <p>Personalize o acesso aos seus sistemas.</p>
+            <label class="field">Nome<input id="fieldName" maxlength="45" required placeholder="Nome do aplicativo"></label>
+            <label class="field">Descrição<input id="fieldDescription" maxlength="100" placeholder="Para que serve"></label>
+            <label class="field">Endereço do aplicativo<input id="fieldUrl" type="url" placeholder="https://..."></label>
+            <label class="field">Sigla do ícone (até 3 letras)<input id="fieldSymbol" maxlength="3" placeholder="APP"></label>
+            <label class="field">Cor do ícone<input id="fieldColor" type="color" value="#56bfff" style="height:44px;padding:5px"></label>
+            <label class="field">Área<select id="fieldCategory" style="display:block;margin-top:7px;width:100%;background:#0c182b;border:1px solid #39536c;border-radius:11px;color:white;padding:12px">
+                    <option value="operation">Operação</option>
+                    <option value="people">Pessoas</option>
+                    <option value="strategy">Estratégia</option>
+                    <option value="control">Controle</option>
+                </select></label>
+            <div class="modalactions"><button id="delete" type="button" class="btn btn-danger hidden">Excluir</button><button id="moveLeft" type="button" class="btn hidden" title="Mover para o início">←</button><button id="moveRight" type="button" class="btn hidden" title="Mover para o fim">→</button><button id="cancel" type="button" class="btn">Cancelar</button><button class="btn btn-primary" type="submit">Salvar</button></div>
+        </form>
+    </div>
+    <div id="settingsBackdrop" class="backdrop hidden">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+            <div class="modalhead">
+                <h2 id="settingsTitle">Configurações</h2><button id="settingsClose" class="iconbtn" type="button" aria-label="Fechar">×</button>
+            </div>
+            <p>Gerencie seus aplicativos e preserve suas personalizações.</p>
+            <div class="msg">Seus favoritos e aplicativos ficam salvos na sua conta e sincronizam entre aparelhos. A exportação inclui o catálogo completo, as páginas, os membros e os acessos — guarde esse arquivo como backup do portal.</div>
+            <div class="settingsbuttons"><button id="export" type="button" class="btn">↓ Exportar backup completo</button><button id="import" type="button" class="btn">↑ Importar dados</button></div><input id="importFile" type="file" accept="application/json,.json" class="hidden">
+            <div class="modalactions"><button id="reset" class="btn btn-danger" type="button">Restaurar aplicativos padrão</button><button id="settingsDone" class="btn btn-primary" type="button">Concluir</button></div>
+        </div>
+    </div>
+    <div id="loginBackdrop" class="backdrop hidden">
+        <form id="loginForm" class="dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <div class="modalhead">
+                <h2 id="loginTitle">Seu Portal X</h2><button type="button" id="loginClose" class="iconbtn" aria-label="Fechar">×</button>
+            </div>
+            <p>Entre para acessar seus aplicativos pessoais.</p><label class="field">E-mail<input id="loginEmail" type="email" autocomplete="username" required></label><label class="field">Senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+            <label class="stay-row"><input id="loginStay" type="checkbox" checked> Manter conectado neste aparelho</label>
+            <div class="login-links"><button type="button" id="forgotPassword" class="linkbtn">Esqueci a senha</button></div>
+            <p id="resetMessage" role="status"></p>
+            <p id="loginMessage" role="status"></p>
+            <div class="modalactions"><button class="btn btn-primary" id="loginSubmit" type="submit">Entrar</button></div>
+        </form>
+    </div>
+    <div id="resetBackdrop" class="backdrop hidden">
+        <form id="resetForm" class="dialog" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+            <div class="modalhead">
+                <h2 id="resetTitle">Criar nova senha</h2><button type="button" id="resetClose" class="iconbtn" aria-label="Fechar">×</button>
+            </div>
+            <p>Defina uma nova senha para acessar o Portal X.</p><label class="field">Nova senha<input id="resetPassword" type="password" autocomplete="new-password" required minlength="8"></label><label class="field">Confirmar nova senha<input id="resetPasswordConfirm" type="password" autocomplete="new-password" required minlength="8"></label>
+            <p id="resetFormMessage" role="status"></p>
+            <div class="modalactions"><button class="btn btn-primary" id="resetSubmit" type="submit">Salvar nova senha</button></div>
+        </form>
+    </div>
+    <div id="accessBackdrop" class="backdrop hidden">
+        <section class="dialog" style="width:min(760px,100%)" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+            <div class="modalhead">
+                <h2 id="accessTitle">Gerenciar acessos</h2><button id="accessClose" class="iconbtn" type="button" aria-label="Fechar acessos">×</button>
+            </div>
+            <p>Escolha os aplicativos de cada pessoa. RAIO X, ARENA X1 e CAPTA EVOLVE são liberados por padrão para profissionais ativos. Todos precisam entrar com login individual.</p>
+            <div id="accessMembers"></div>
+            <p id="accessMessage" role="status"></p><button id="newMember" class="btn" type="button">+ Pessoa</button>
+        </section>
+    </div>
+    <div id="toast" role="status" class="toast hidden"></div>
+    <script>
+        (() => {
+            'use strict';
+            const defaults = [{
+                "id": "raiox",
+                "name": "RAIO X",
+                "description": "Resultados, indicadores, metas e rankings",
+                "url": "https://aureon-tech.github.io/RAIO-X/",
+                "symbol": "RX",
+                "color": "#4ae3b6",
+                "category": "management"
+            }, {
+                "id": "bmw",
+                "name": "ARENA X1 · BMW",
+                "description": "Campanha BMW X1, pontuação e ranking",
+                "url": "https://aureon-tech.github.io/ARENA-X1/",
+                "symbol": "X1",
+                "color": "#f7d680",
+                "category": "management"
+            }, {
+                "id": "repo-modulo-de-treinamentos",
+                "name": "CAPTA EVOLVE",
+                "description": "Educação, aprendizado e evolução em captação e vendas",
+                "url": "https://aureon-tech.github.io/modulo-de-treinamentos/",
+                "symbol": "CE",
+                "color": "#f9c16a",
+                "category": "operation"
+            }];
+            const companyIds = new Set(defaults.map(a => a.id));
+            const iconPaths = {
+                "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>",
+                "chart": "<path d=\"M3 3v18h18M7 17v-5m5 5V8m5 9V5\"/>",
+                "strategy": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M9 3v18M3 10h18M15 10v11\"/>",
+                "network": "<circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"4\" cy=\"18\" r=\"2\"/><circle cx=\"20\" cy=\"18\" r=\"2\"/><circle cx=\"12\" cy=\"13\" r=\"2\"/><path d=\"M12 6v5M10 14.5l-4.5 2.5m8-2.5 4.5 2.5\"/>",
+                "clipboard": "<rect x=\"5\" y=\"5\" width=\"14\" height=\"17\" rx=\"2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"m8.5 13 1.5 1.5 3-3M8.5 18h7\"/>",
+                "trophy": "<path d=\"M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-6-3h4\"/>",
+                "pulse": "<path d=\"M2 12h4l3-7 5 14 3-7h5\"/>",
+                "gift": "<rect x=\"3\" y=\"10\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M2 7h20v4H2zM12 7v14M12 7C4-1 2 7 7 7m5 0c8-8 10 0 5 0\"/>",
+                "ascend": "<path d=\"M3 19 10 12l4 3 7-10M15 5h6v6\"/>",
+                "shield": "<path d=\"M12 2 20 6v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z\"/><path d=\"m9 12 2 2 4-4\"/>",
+                "wallet": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"15\" rx=\"3\"/><path d=\"M5 6V4a2 2 0 0 1 2-2h10M15 13h6v5h-6a2.5 2.5 0 0 1 0-5Z\"/>",
+                "star": "<path d=\"m12 2 3.1 6.3 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1z\"/>",
+                "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 10h18M8 14h3m-3 4h7\"/>",
+                "briefcase": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M9 7V4h6v3M3 13c5 3 13 3 18 0\"/>",
+                "building": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-4h4v4\"/>",
+                "bot": "<rect x=\"4\" y=\"7\" width=\"16\" height=\"14\" rx=\"4\"/><path d=\"M12 3v4m-2-4h4M4 12H2m20 0h-2\"/><circle cx=\"9\" cy=\"13\" r=\"1\"/><circle cx=\"15\" cy=\"13\" r=\"1\"/><path d=\"M9 17h6\"/>",
+                "chip": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M9 9h6v6H9zM9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4\"/>",
+                "home": "<path d=\"m3 11 9-8 9 8v10H3zM9 21v-7h6v7\"/>",
+                "heart": "<path d=\"M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z\"/>",
+                "football": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 7 4 3-1.5 5h-5L8 10zM12 7V3m4 7 4-2m-5.5 7 3 4M9.5 15l-3 4M8 10 4 8\"/>",
+                "car": "<path d=\"M4 16 6 8h12l2 8M5 16h14M4 13h16M6 19v2m12-2v2\"/><circle cx=\"7\" cy=\"16\" r=\"1\"/><circle cx=\"17\" cy=\"16\" r=\"1\"/>",
+                "food": "<path d=\"M3 14c1-6 17-6 18 0H3Zm0 4h18M5 14v4m14-4v4M4 21h16M8 5v4m5-6v5m5-3v4\"/>",
+                "book": "<path d=\"M12 6C9 4 5 4 3 5v15c3-1 6-.5 9 1 3-1.5 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v15\"/>",
+                "shopping": "<path d=\"M4 8h16l-1 13H5zM9 9V6a3 3 0 0 1 6 0v3\"/>",
+                "spark": "<path d=\"m12 2 2.7 6.8L22 12l-7.3 3.2L12 22l-2.7-6.8L2 12l7.3-3.2z\"/>",
+                "money": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5c-2-2-7-1-7 2s7 1 7 4-5 4-7 1.5M12 5v14\"/>",
+                "link": "<path d=\"M10 14a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2\"/>",
+                "users": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6m0 4a6 6 0 0 1 4 6\"/>",
+                "layers": "<path d=\"m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5\"/>"
+            };
+            const appIconTypes = {
+                "capta": "target",
+                "raiox": "chart",
+                "lx": "strategy",
+                "nexus": "network",
+                "diario": "clipboard",
+                "bmw": "trophy",
+                "repo-pulsador-": "pulse",
+                "repo-aureon-brindes": "gift",
+                "repo-ascend": "ascend",
+                "repo-aureon-base": "shield",
+                "repo-finanx": "wallet",
+                "repo-captapro": "star",
+                "repo-aureon-task": "clipboard",
+                "repo-captaup-analytics-": "chart",
+                "repo-target-x": "target",
+                "repo-board": "strategy",
+                "repo-anota-es-rbs": "book",
+                "repo-aureon-link": "link",
+                "repo-capta-city": "building",
+                "repo-rasultados-e-perfomance": "chart",
+                "repo-arena-sx": "trophy",
+                "repo-gamificacao300": "star",
+                "repo-sala-de-vendas-kim": "users",
+                "repo-modulo-de-treinamentos": "book",
+                "repo-consultoria-e-relat-rio": "briefcase",
+                "repo-oh-my-dog": "food",
+                "repo-aureon-commerce-os": "shopping",
+                "repo-aureon-invest-ai": "chart",
+                "repo-aureon-one.": "layers",
+                "repo-aureon-i30": "car",
+                "repo-crpay": "wallet",
+                "repo-w.i.l-pay": "money",
+                "repo--xion-bank-": "building",
+                "repo-borderox": "money",
+                "repo-tradevision": "chart",
+                "repo-neyvix": "spark",
+                "repo-nubyx": "chip",
+                "repo-amyra": "spark",
+                "repo-authority-os": "shield",
+                "repo-rbs-git-agent": "bot",
+                "repo-tron-ia": "chip",
+                "repo-drak-ai": "bot",
+                "repo-campos-pass": "target",
+                "repo-mundo-da-sarah": "heart",
+                "repo-casamento-josy-luiz": "heart",
+                "repo-imobili-ria-elizabete": "home",
+                "repo-invicta-im-veis-": "building",
+                "repo-adron.motors": "car",
+                "repo-campeonatosfut": "football",
+                "repo-conexao-ela": "heart",
+                "repo-conex-o-ela": "heart",
+                "repo-ela": "heart",
+                "repo-vigora": "pulse",
+                "repo-fraternidade-stoa-viva": "users",
+                "repo-aureon-tech.github.io": "layers"
+            };
+            const iconType = a => appIconTypes[a.id] || (/finan|pay|bank|invest|trade/i.test(a.name) ? 'wallet' : /ia|ai|agent|tech|bot/i.test(a.name) ? 'bot' : /relat|analytic|result/i.test(a.name) ? 'chart' : /capta|target/i.test(a.name) ? 'target' : /imob|casa|home/i.test(a.name) ? 'home' : /amor|ela|casamento/i.test(a.name) ? 'heart' : 'layers');
+            const svgIcon = a => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">' + (iconPaths[iconType(a)] || iconPaths.layers) + '</svg>';
+            const key = 'portal-apps-v1',
+                el = id => document.getElementById(id);
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            } [c]));
+            const valid = url => {
+                try {
+                    const u = new URL(url);
+                    return u.protocol === 'https:' ? u.href : ''
+                } catch {
+                    return ''
+                }
+            };
+            const resolveLegacyUrl = url => {
+                const raw = String(url || '');
+                if (/^https:\/\/(?:raphaelbuenocaptacao-creator|aureon-tech)\.github\.io\/NEXUS\/?(?:[?#].*)?$/i.test(raw)) return 'https://aureon-tech.github.io/PORTAL-/nexus/';
+                return raw.replace(/^https:\/\/raphaelbuenocaptacao-creator\.github\.io\/LX-Strategic\/?(?:[?#].*)?$/i, 'https://aureon-tech.github.io/LX-Strategic/')
+            };
+            const normalized = a => ({
+                id: String(a.id || ('app-' + Date.now())),
+                name: String(a.name || 'Aplicativo').slice(0, 45),
+                description: String(a.description || '').slice(0, 100),
+                url: valid(resolveLegacyUrl(a.url || '')),
+                symbol: String(a.symbol || 'APP').slice(0, 3).toUpperCase(),
+                color: /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : '#52baff',
+                category: a.category === 'operation' ? 'operation' : 'management',
+                area: ['operation', 'people', 'strategy', 'control'].includes(a.area) ? a.area : undefined,
+                favorite: !!a.favorite
+            });
+
+            const API = 'https://veznreiamwstlulkpocz.supabase.co',
+                APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
+                SESSION_KEY = 'portal-x-session-v1',
+                CACHE_KEY = 'portal-x-catalog-cache-v1',
+                SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
+            let stayConnected = false,
+                usingCache = false;
+            function saveSession(session) {
+                const payload = JSON.stringify({
+                    ...session,
+                    savedAt: Date.now()
+                });
+                if (stayConnected) {
+                    localStorage.setItem(SESSION_KEY, payload);
+                    sessionStorage.removeItem(SESSION_KEY)
+                } else {
+                    sessionStorage.setItem(SESSION_KEY, payload);
+                    localStorage.removeItem(SESSION_KEY)
+                }
+            }
+            function loadSavedSession() {
+                for (const store of [localStorage, sessionStorage]) {
+                    try {
+                        const saved = JSON.parse(store.getItem(SESSION_KEY) || 'null');
+                        if (saved && saved.access_token) {
+                            if (saved.savedAt && Date.now() - saved.savedAt > SESSION_MAX_AGE) {
+                                store.removeItem(SESSION_KEY);
+                                continue
+                            }
+                            stayConnected = store === localStorage;
+                            return saved
+                        }
+                    } catch {}
+                }
+                return null
+            }
+            function clearSavedSession() {
+                localStorage.removeItem(SESSION_KEY);
+                sessionStorage.removeItem(SESSION_KEY)
+            }
+            function loadCatalogCache() {
+                try {
+                    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+                    if (!cached || !Array.isArray(cached.apps) || !cached.apps.length) return false;
+                    apps = cached.apps.map(normalized);
+                    usingCache = true;
+                    render();
+                    return true
+                } catch {
+                    return false
+                }
+            }
+            let portalOwner = false,
+                portalSession = null,
+                portalUserId = null,
+                catalogRequest = 0;
+            async function api(path, options = {}, token) {
+                const r = await fetch(API + path, {
+                    ...options,
+                    cache: 'no-store',
+                    headers: {
+                        apikey: APIKEY,
+                        'Content-Type': 'application/json',
+                        ...(token ? {
+                            Authorization: 'Bearer ' + token
+                        } : {}),
+                        ...options.headers
+                    }
+                });
+                const d = await r.json().catch(() => null);
+                if (!r.ok) throw Error(path.startsWith('/functions/') ? (d?.message || 'Não foi possível salvar.') : (r.status === 400 || r.status === 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível conectar. Tente novamente.'));
+                return d;
+            }
+            async function catalog(session) {
+                const request = ++catalogRequest;
+                let token = session?.access_token;
+                if (session && session.expires_at < Date.now() / 1000 + 30) {
+                    const fresh = await api('/auth/v1/token?grant_type=refresh_token', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            refresh_token: session.refresh_token
+                        })
+                    });
+                    session = {
+                        ...fresh,
+                        expires_at: Date.now() / 1000 + fresh.expires_in
+                    };
+                    token = session.access_token;
+                }
+                let isOwner = false;
+                if (session) {
+                    const identity = await api('/auth/v1/user', {}, token);
+                    portalUserId = identity.id;
+                    const owners = await api('/rest/v1/portal_owners?select=user_id', {}, token);
+                    isOwner = !!owners?.length;
+                    if (!isOwner) {
+                        const members = await api('/rest/v1/portal_members?select=id,active', {}, token);
+                        if (!members?.some(m => m.active)) throw Error('Seu acesso ainda não foi liberado por Raphael.');
+                    }
+                }
+                const rows = await api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,area,public_access&order=sort_order', {}, token).catch(() => api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,public_access&order=sort_order', {}, token));
+                if (!Array.isArray(rows) || !rows.length) throw Error('Catálogo indisponível.');
+                if (request !== catalogRequest) return;
+                portalOwner = isOwner;
+                portalSession = session;
+                if (session) saveSession(session);
+                else clearSavedSession();
+                companyIds.clear();
+                rows.forEach(a => companyIds.add(a.id));
+                defaults.splice(0, defaults.length, ...rows);
+                let saved = [];
+                if (session && portalUserId) {
+                    try {
+                        const prefs = await api('/rest/v1/portal_user_preferences?select=apps&user_id=eq.' + encodeURIComponent(portalUserId), {}, token);
+                        saved = Array.isArray(prefs?.[0]?.apps) ? prefs[0].apps : []
+                    } catch {}
+                }
+                apps = rows.map(a => {
+                    const custom = isOwner ? saved.find(x => x.id === a.id) : null;
+                    return {
+                        ...normalized(custom ? {
+                            ...a,
+                            ...custom,
+                            id: a.id
+                        } : a),
+                        favorite: !!saved.find(x => x.id === a.id)?.favorite,
+                        public_access: a.public_access
+                    }
+                });
+                if (isOwner) {
+                    for (const custom of saved) {
+                        if (!rows.some(a => a.id === custom.id) && custom.id && valid(custom.url)) apps.push(normalized(custom));
+                    }
+                }
+                if (!saved.length) apps.sort((a, b) => Number(!!b.public_access) - Number(!!a.public_access));
+                if (saved.length) {
+                    const positions = new Map(saved.map((a, i) => [a.id, i]));
+                    apps.sort((a, b) => (positions.get(a.id) ?? 999) - (positions.get(b.id) ?? 999));
+                }
+                usingCache = false;
+                try {
+                    localStorage.setItem(CACHE_KEY, JSON.stringify({
+                        apps,
+                        savedAt: Date.now()
+                    }))
+                } catch {}
+                render();
+            }
+            el('account').onclick = async () => {
+                if (portalSession) {
+                    const token = portalSession?.access_token;
+                    catalogRequest++;
+                    portalOwner = false;
+                    portalSession = null;
+                    portalUserId = null;
+                    clearSavedSession();
+                    localStorage.setItem('portal-x-logout', String(Date.now()));
+                    apps = [];
+                    filter = 'all';
+                    el('search').value = '';
+                    render();
+                    closeSettings();
+                    closeEditor();
+                    el('accessBackdrop').classList.add('hidden');
+                    el('accessMembers').innerHTML = '';
+                    membersForAccess = [];
+                    grantsForAccess = [];
+                    api('/auth/v1/logout', {
+                        method: 'POST'
+                    }, token).catch(() => {});
+                    return;
+                }
+                el('loginBackdrop').classList.remove('hidden');
+                el('loginEmail').focus();
+            };
+            el('loginClose').onclick = () => el('loginBackdrop').classList.add('hidden');
+            el('loginBackdrop').onclick = e => {
+                if (e.target === el('loginBackdrop')) el('loginBackdrop').classList.add('hidden');
+            };
+            el('loginForm').onsubmit = async e => {
+                e.preventDefault();
+                stayConnected = el('loginStay').checked;
+                el('loginSubmit').disabled = true;
+                el('loginMessage').textContent = 'Conferindo seu acesso…';
+                try {
+                    const result = await api('/auth/v1/token?grant_type=password', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            email: el('loginEmail').value.trim(),
+                            password: el('loginPassword').value
+                        })
+                    });
+                    await catalog({
+                        ...result,
+                        expires_at: Date.now() / 1000 + result.expires_in
+                    });
+                    el('loginPassword').value = '';
+                    el('loginMessage').textContent = '';
+                    el('loginBackdrop').classList.add('hidden');
+                    notify(portalOwner ? 'Bem-vindo, Raphael.' : 'Bem-vindo ao Portal X.');
+                    if (portalOwner && new URLSearchParams(location.search).get('return') === 'lx' && apps.some(a => a.id === 'lx')) launchApp('lx');
+                } catch (err) {
+                    el('loginMessage').textContent = err.message;
+                } finally {
+                    el('loginSubmit').disabled = false;
+                }
+            };
+            el('forgotPassword').onclick = async () => {
+                const email = el('loginEmail').value.trim();
+                if (!email) {
+                    el('resetMessage').textContent = 'Digite seu e-mail acima e toque em "Esqueci a senha".';
+                    el('loginEmail').focus();
+                    return
+                }
+                el('resetMessage').textContent = 'Enviando o link de recuperação…';
+                try {
+                    const r = await fetch(API + '/auth/v1/recover', {
+                        method: 'POST',
+                        headers: {
+                            apikey: APIKEY,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            email,
+                            redirect_to: location.origin + location.pathname
+                        })
+                    });
+                    if (!r.ok) throw Error('send-failed');
+                    el('resetMessage').textContent = 'Se o e-mail estiver cadastrado, você receberá o link para criar uma nova senha.';
+                } catch {
+                    el('resetMessage').textContent = 'Não foi possível enviar o link. Confira o e-mail e tente novamente.'
+                }
+            };
+            function checkRecoveryLink() {
+                const hash = new URLSearchParams(location.hash.slice(1));
+                if (hash.get('type') === 'recovery' && hash.get('access_token')) {
+                    el('resetBackdrop').classList.remove('hidden');
+                    el('resetPassword').focus()
+                }
+            }
+            el('resetClose').onclick = () => el('resetBackdrop').classList.add('hidden');
+            el('resetForm').onsubmit = async e => {
+                e.preventDefault();
+                const hash = new URLSearchParams(location.hash.slice(1));
+                const token = hash.get('access_token');
+                const pw = el('resetPassword').value,
+                    pw2 = el('resetPasswordConfirm').value;
+                if (!token) {
+                    el('resetFormMessage').textContent = 'Link inválido ou expirado. Peça um novo link de recuperação.';
+                    return
+                }
+                if (pw.length < 8) {
+                    el('resetFormMessage').textContent = 'A nova senha precisa ter pelo menos 8 caracteres.';
+                    return
+                }
+                if (pw !== pw2) {
+                    el('resetFormMessage').textContent = 'As senhas não coincidem.';
+                    return
+                }
+                el('resetSubmit').disabled = true;
+                el('resetFormMessage').textContent = 'Atualizando sua senha…';
+                try {
+                    const r = await fetch(API + '/auth/v1/user', {
+                        method: 'PUT',
+                        headers: {
+                            apikey: APIKEY,
+                            'Content-Type': 'application/json',
+                            Authorization: 'Bearer ' + token
+                        },
+                        body: JSON.stringify({
+                            password: pw
+                        })
+                    });
+                    if (!r.ok) throw Error('update-failed');
+                    history.replaceState(null, '', location.pathname + location.search);
+                    el('resetBackdrop').classList.add('hidden');
+                    el('resetPassword').value = '';
+                    el('resetPasswordConfirm').value = '';
+                    el('resetFormMessage').textContent = '';
+                    el('loginBackdrop').classList.remove('hidden');
+                    el('loginMessage').textContent = 'Senha atualizada. Entre com a nova senha.';
+                } catch {
+                    el('resetFormMessage').textContent = 'Não foi possível atualizar a senha. O link pode ter expirado — peça um novo.';
+                } finally {
+                    el('resetSubmit').disabled = false
+                }
+            };
+            async function restorePortal() {
+                const saved = loadSavedSession();
+                if (!saved) {
+                    portalOwner = false;
+                    portalSession = null;
+                    portalUserId = null;
+                    apps = [];
+                    render();
+                    return
+                }
+                try {
+                    await catalog(saved)
+                } catch {
+                    portalSession = saved;
+                    portalUserId = saved.user?.id || portalUserId;
+                    if (loadCatalogCache()) {
+                        notify('Sem conexão com o servidor — mostrando a última grade salva.');
+                        return
+                    }
+                    clearSavedSession();
+                    portalOwner = false;
+                    portalSession = null;
+                    portalUserId = null;
+                    apps = [];
+                    render();
+                    notify('Sua sessão expirou. Entre novamente.');
+                }
+            }
+
+            window.addEventListener('pageshow', e => {
+                if (e.persisted) restorePortal()
+            });
+
+            let apps = [],
+                filter = 'all',
+                editing = null,
+                installPrompt = null,
+                toastTimer;
+
+            async function syncCatalogApp(app, isEdit) {
+                if (!portalOwner || !portalSession) return;
+                try {
+                    await api('/rest/v1/portal_apps?on_conflict=id', {
+                        method: 'POST',
+                        headers: {
+                            Prefer: 'resolution=merge-duplicates,return=minimal'
+                        },
+                        body: JSON.stringify({
+                            id: app.id,
+                            name: app.name,
+                            description: app.description,
+                            url: app.url,
+                            symbol: app.symbol,
+                            color: app.color,
+                            category: app.category
+                        })
+                    }, portalSession.access_token);
+                    try {
+                        await api('/rest/v1/portal_apps?id=eq.' + encodeURIComponent(app.id), {
+                            method: 'PATCH',
+                            body: JSON.stringify({
+                                area: app.area
+                            })
+                        }, portalSession.access_token)
+                    } catch {}
+                    if (!isEdit) {
+                        companyIds.add(app.id);
+                        notify('Aplicativo salvo no catálogo — visível para todos.')
+                    }
+                } catch {
+                    notify('Salvo só na sua visão — não foi possível gravar no catálogo. Verifique as permissões da tabela portal_apps.')
+                }
+            }
+            async function syncCatalogDelete(id) {
+                if (!portalOwner || !portalSession) return false;
+                try {
+                    await api('/rest/v1/portal_apps?id=eq.' + encodeURIComponent(id), {
+                        method: 'DELETE'
+                    }, portalSession.access_token);
+                    companyIds.delete(id);
+                    return true
+                } catch {
+                    return false
+                }
+            }
+            function persist(next) {
+                if (!portalSession || !portalUserId) {
+                    notify('Entre na sua conta para personalizar.');
+                    return false
+                }
+                apps = next;
+                const safe = portalOwner ? next : next.map(({
+                    id,
+                    favorite
+                }) => ({
+                    id,
+                    favorite
+                }));
+                api('/rest/v1/portal_user_preferences?on_conflict=user_id', {
+                    method: 'POST',
+                    headers: {
+                        Prefer: 'resolution=merge-duplicates,return=minimal'
+                    },
+                    body: JSON.stringify({
+                        user_id: portalUserId,
+                        apps: safe,
+                        updated_at: new Date().toISOString()
+                    })
+                }, portalSession.access_token).catch(() => notify('Não foi possível sincronizar suas preferências.'));
+                return true;
+            }
+
+            function notify(message) {
+                const node = el('toast');
+                node.textContent = message;
+                node.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => node.classList.add('hidden'), 2800)
+            }
+
+            function areaFor(a) {
+                if (a.area && areaMeta[a.area]) return a.area;
+                const id = a.id || '';
+                if (['lx', 'nexus', 'atlas'].includes(id)) return 'strategy';
+                if (['diario', 'repo-modulo-de-treinamentos', 'repo-aureon-task', 'repo-anota-es-rbs'].includes(id)) return 'people';
+                if (['control', 'repo-aureon-brindes'].includes(id)) return 'control';
+                return 'operation';
+            }
+            const areaMeta = {
+                operation: {
+                    title: 'Operação',
+                    desc: 'Acompanhamento diário, produção e execução.',
+                    symbol: '◉',
+                    color: '#58c9ff',
+                    bg: '#123b56'
+                },
+                people: {
+                    title: 'Pessoas e desenvolvimento',
+                    desc: 'Equipe, rotina, treinamento e organização.',
+                    symbol: '♙',
+                    color: '#64dfb6',
+                    bg: '#123d39'
+                },
+                strategy: {
+                    title: 'Inteligência e estratégia',
+                    desc: 'Planejamento, processos e visão de longo prazo.',
+                    symbol: '⌘',
+                    color: '#c1a2ff',
+                    bg: '#30234c'
+                },
+                control: {
+                    title: 'Controle e administração',
+                    desc: 'Custos, governança e administração dos sistemas.',
+                    symbol: '▤',
+                    color: '#f2c56c',
+                    bg: '#44351d'
+                }
+            };
+
+            function cardMarkup(a) {
+                return '<article class="app" data-id="' + esc(a.id) + '" tabindex="0" role="link" aria-label="Abrir ' + esc(a.name) + '" style="--c:' + esc(a.color) + '"><button class="fav ' + (a.favorite ? 'on' : '') + '" type="button" aria-label="' + (a.favorite ? 'Remover dos' : 'Adicionar aos') + ' favoritos: ' + esc(a.name) + '" aria-pressed="' + !!a.favorite + '" data-fav="' + esc(a.id) + '">' + (a.favorite ? '★' : '☆') + '</button><button class="edit" type="button" title="Editar" aria-label="Editar ' + esc(a.name) + '" data-edit="' + esc(a.id) + '">✎</button><div class="appicon">' + svgIcon(a) + '</div><div class="appname">' + esc(a.name) + '</div><div class="appdesc">' + esc(a.description || '') + '</div></article>'
+            }
+
+            function launchApp(id) {
+                const app = apps.find(a => a.id === id);
+                if (!app || !portalSession || !portalUserId) return;
+                const href = valid(resolveLegacyUrl(app.url));
+                if (!href) {
+                    if (portalOwner) openEditor(app.id);
+                    return
+                }
+                api('/rest/v1/portal_access_events', {
+                    method: 'POST',
+                    headers: {
+                        Prefer: 'return=minimal'
+                    },
+                    body: JSON.stringify({
+                        user_id: portalUserId,
+                        app_id: app.id,
+                        event_type: 'open'
+                    })
+                }, portalSession.access_token).catch(() => notify('Não foi possível registrar o acesso.'));
+                window.location.assign(href)
+            }
+
+            function renderCommand() {
+                let p = el('aureonCommand');
+                if (!p) {
+                    p = document.createElement('section');
+                    p.id = 'aureonCommand';
+                    document.querySelector('.mainpanel').after(p);
+                    p.innerHTML = '<h3>AUREON COMMAND <small> • Central de registros</small></h3><form id="commandForm"><select id="commandApp" required></select><select id="commandAction"><option value="note">Anotação</option><option value="results">Atualizar resultados</option><option value="task">Tarefa</option><option value="upload">Importar arquivo</option></select><textarea id="commandBody" placeholder="Escreva sua informação..." maxlength="20000"></textarea><label>Arquivo CSV ou TXT (opcional)<input id="commandFile" type="file" accept=".csv,.txt"></label><button class="btn btn-primary" type="submit">Registrar comando</button></form><p id="commandMessage" role="status"></p><details open><summary>Histórico de comandos</summary><div class="cmd-filters"><select id="commandFilterApp" aria-label="Filtrar por aplicativo"></select><select id="commandFilterStatus" aria-label="Filtrar por status"><option value="all">Todos os status</option><option value="pendente">Pendentes</option><option value="aplicado">Aplicados</option></select><button class="btn" id="commandRefresh" type="button">Atualizar histórico</button></div><div id="commandHistory"></div></details>';
+                    el('commandRefresh').onclick = loadCommands;
+                    el('commandFilterApp').onchange = loadCommands;
+                    el('commandFilterStatus').onchange = loadCommands;
+                    el('commandForm').onsubmit = async e => {
+                        e.preventDefault();
+                        if (!portalOwner || !portalSession) return;
+                        const b = e.target.querySelector('button');
+                        b.disabled = true;
+                        try {
+                            const f = el('commandFile').files[0];
+                            if (f && (f.size > 2000000 || !/\.(csv|txt)$/i.test(f.name))) throw Error('Use CSV ou TXT de até 2 MB.');
+                            const body = el('commandBody').value.trim();
+                            if (!body && !f) throw Error('Informe uma anotação ou arquivo.');
+                            await api('/rest/v1/portal_commands', {
+                                method: 'POST',
+                                headers: {
+                                    Prefer: 'return=minimal'
+                                },
+                                body: JSON.stringify({
+                                    app_id: el('commandApp').value,
+                                    action: el('commandAction').value,
+                                    body,
+                                    filename: f?.name || null,
+                                    file_text: f ? await f.text() : null
+                                })
+                            }, portalSession.access_token);
+                            el('commandBody').value = '';
+                            el('commandFile').value = '';
+                            el('commandMessage').textContent = 'Comando registrado como pendente.';
+                            await loadCommands()
+                        } catch (err) {
+                            el('commandMessage').textContent = err.message
+                        } finally {
+                            b.disabled = false
+                        }
+                    }
+                }
+                p.hidden = !portalOwner;
+                if (!portalOwner) {
+                    el('commandHistory').replaceChildren();
+                    el('commandBody').value = '';
+                    el('commandFile').value = '';
+                    el('commandMessage').textContent = '';
+                    return
+                }
+                const sel = el('commandApp'),
+                    old = sel.value;
+                sel.replaceChildren(...apps.map(a => new Option(a.name, a.id)));
+                if (apps.some(a => a.id === old)) sel.value = old;
+                const fsel = el('commandFilterApp');
+                if (fsel) {
+                    const fold = fsel.value;
+                    fsel.replaceChildren(new Option('Todos os aplicativos', 'all'), ...apps.map(a => new Option(a.name, a.id)));
+                    if (fold === 'all' || apps.some(a => a.id === fold)) fsel.value = fold || 'all'
+                }
+            }
+            async function loadCommands() {
+                if (!portalOwner || !portalSession) return;
+                const token = portalSession.access_token;
+                const filterApp = el('commandFilterApp')?.value || 'all',
+                    filterStatus = el('commandFilterStatus')?.value || 'all';
+                try {
+                    const rows = await api('/rest/v1/portal_commands?select=id,app_id,action,body,filename,status,created_at&order=created_at.desc&limit=30', {}, token);
+                    if (!portalOwner || portalSession?.access_token !== token) return;
+                    const h = el('commandHistory');
+                    h.replaceChildren();
+                    const shown = rows.filter(r => (filterApp === 'all' || r.app_id === filterApp) && (filterStatus === 'all' || (r.status || 'pendente') === filterStatus));
+                    for (const r of shown) {
+                        const status = r.status || 'pendente';
+                        const d = document.createElement('div');
+                        d.className = 'cmd-item';
+                        const badge = document.createElement('span');
+                        badge.className = 'cmd-status cmd-' + status;
+                        badge.textContent = status === 'aplicado' ? 'Aplicado' : 'Pendente';
+                        const info = document.createElement('p');
+                        info.textContent = (apps.find(a => a.id === r.app_id)?.name || r.app_id) + ' • ' + r.action + ' • ' + (r.body || r.filename || '').slice(0, 160);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'btn cmd-toggle';
+                        btn.textContent = status === 'aplicado' ? 'Voltar para pendente' : 'Marcar como aplicado';
+                        btn.onclick = async () => {
+                            btn.disabled = true;
+                            try {
+                                await api('/rest/v1/portal_commands?id=eq.' + encodeURIComponent(r.id), {
+                                    method: 'PATCH',
+                                    body: JSON.stringify({
+                                        status: status === 'aplicado' ? 'pendente' : 'aplicado'
+                                    })
+                                }, portalSession.access_token);
+                                await loadCommands()
+                            } catch (err) {
+                                el('commandMessage').textContent = err.message;
+                                btn.disabled = false
+                            }
+                        };
+                        d.append(badge, info, btn);
+                        h.append(d)
+                    }
+                    if (!shown.length) h.textContent = rows.length ? 'Nenhum comando nesta seleção.' : 'Nenhum comando registrado.'
+                } catch (e) {
+                    el('commandMessage').textContent = e.message
+                }
+            }
+
+            function render() {
+                renderCommand();
+                el('offlineNotice').classList.toggle('hidden', !usingCache);
+                document.body.classList.toggle('portal-logged', !!portalSession);
+                document.body.classList.toggle('portal-owner', portalOwner);
+                ['addTop', 'settings'].forEach(id => el(id).hidden = !portalOwner);
+                el('account').textContent = portalSession ? 'Sair' : 'Entrar';
+                if (el('manageAccess')) el('manageAccess').hidden = !portalOwner;
+                el('accessLabel').textContent = portalOwner ? 'AMBIENTE EXECUTIVO • ADMINISTRADOR' : portalSession ? 'AMBIENTE DE TRABALHO • PROFISSIONAL' : 'PORTAL X • ACESSO RESTRITO';
+                el('welcomeTitle').innerHTML = portalOwner ? 'Sua central de <em>comando.</em>' : 'Seu espaço de <em>trabalho.</em>';
+                el('welcomeText').textContent = portalOwner ? 'Visão executiva, operação, pessoas e estratégia em um único ambiente.' : 'Acesse as ferramentas liberadas para sua função e acompanhe sua rotina.';
+                el('workspaceStatus').textContent = portalOwner ? 'Acesso administrativo completo' : portalSession ? 'Acesso individual autorizado' : 'Aguardando autenticação';
+                const q = el('search').value.trim().toLocaleLowerCase('pt-BR');
+                const ordered = portalOwner ? [...apps].sort((a, b) => Number(b.id === 'lx') - Number(a.id === 'lx')) : apps;
+                const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && (a.name + ' ' + a.description).toLocaleLowerCase('pt-BR').includes(q));
+                el('count').textContent = String(found.length);
+                el('statApps').textContent = String(apps.length);
+                el('statAreas').textContent = String(new Set(apps.map(areaFor)).size);
+                el('statFavorites').textContent = String(apps.filter(a => a.favorite).length);
+                el('statProfile').textContent = portalOwner ? 'Gestor' : portalSession ? 'Profissional' : 'Visitante';
+                el('statProfileHint').textContent = portalOwner ? 'Visão completa e permissões' : portalSession ? 'Aplicativos liberados' : 'Entre para acessar';
+                document.querySelectorAll('[data-filter]').forEach(b => {
+                    const active = b.dataset.filter === filter;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active))
+                });
+                const quickIds = portalOwner ? ['lx', 'raiox', 'diario'] : apps.slice(0, 3).map(a => a.id);
+                el('quickActions').innerHTML = quickIds.map(id => apps.find(a => a.id === id)).filter(Boolean).map(a => '<button class="quick-link" type="button" data-launch="' + esc(a.id) + '">' + esc(portalOwner && a.id === 'lx' ? 'LX STRATEGIC · Abrir central' : a.name) + '</button>').join('') || '<span>Seus atalhos aparecerão aqui.</span>';
+                el('workspace').innerHTML = '<div class="launcher-grid">' + found.map(cardMarkup).join('') + '</div>' + (!found.length ? '<div class="empty">Nenhum aplicativo disponível nesta seleção.</div>' : '');
+                el('workspace').querySelectorAll('[data-fav]').forEach(b => b.onclick = () => {
+                    const next = apps.map(a => a.id === b.dataset.fav ? {
+                        ...a,
+                        favorite: !a.favorite
+                    } : a);
+                    if (persist(next)) render()
+                });
+                el('workspace').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditor(b.dataset.edit));
+                el('workspace').querySelectorAll('article.app').forEach(card => {
+                    card.addEventListener('click', event => {
+                        if (event.target.closest('button')) return;
+                        launchApp(card.dataset.id)
+                    });
+                    card.addEventListener('keydown', event => {
+                        if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+                            event.preventDefault();
+                            launchApp(card.dataset.id)
+                        }
+                    })
+                });
+                el('quickActions').querySelectorAll('[data-launch]').forEach(b => b.onclick = () => launchApp(b.dataset.launch));
+            }
+
+            function openEditor(id) {
+                if (!portalOwner) return;
+                editing = id;
+                const a = apps.find(x => x.id === id);
+                el('modalTitle').textContent = a ? 'Editar aplicativo' : 'Adicionar aplicativo';
+                el('fieldName').value = a?.name || '';
+                el('fieldDescription').value = a?.description || '';
+                el('fieldUrl').value = a?.url || '';
+                el('fieldSymbol').value = a?.symbol || '';
+                el('fieldColor').value = a?.color || '#56bfff';
+                el('fieldCategory').value = a?.area || areaFor(a || {}) || 'operation';
+                ['delete', 'moveLeft', 'moveRight'].forEach(k => el(k).classList.toggle('hidden', !a));
+                el('backdrop').classList.remove('hidden');
+                el('fieldName').focus()
+            }
+
+            function closeEditor() {
+                el('backdrop').classList.add('hidden')
+            }
+
+            function closeSettings() {
+                el('settingsBackdrop').classList.add('hidden')
+            }
+            el('addTop').onclick = () => openEditor(null);
+            el('cancel').onclick = closeEditor;
+            el('close').onclick = closeEditor;
+            el('backdrop').addEventListener('click', e => {
+                if (e.target === el('backdrop')) closeEditor()
+            });
+            el('editor').onsubmit = e => {
+                e.preventDefault();
+                const a = apps.find(x => x.id === editing);
+                const url = el('fieldUrl').value.trim();
+                if (url && !valid(url)) {
+                    notify('Use um endereço https:// válido.');
+                    return
+                }
+                const newApp = normalized({
+                    id: a?.id || ('app-' + Date.now().toString(36)),
+                    name: el('fieldName').value.trim(),
+                    description: el('fieldDescription').value.trim(),
+                    url,
+                    symbol: el('fieldSymbol').value.trim() || 'APP',
+                    color: el('fieldColor').value,
+                    category: el('fieldCategory').value === 'operation' ? 'operation' : 'management',
+                    area: el('fieldCategory').value,
+                    favorite: a?.favorite || false
+                });
+                const next = a ? apps.map(x => x.id === a.id ? newApp : x) : [...apps, newApp];
+                if (persist(next)) {
+                    closeEditor();
+                    render();
+                    notify('Aplicativo salvo.');
+                    syncCatalogApp(newApp, !!a)
+                }
+            };
+            el('delete').onclick = async () => {
+                if (!editing) return;
+                const a = apps.find(x => x.id === editing);
+                if (a && confirm('Excluir ' + a.name + ' do catálogo? Todos os membros deixarão de vê-lo.')) {
+                    const removed = await syncCatalogDelete(editing);
+                    if (!removed) {
+                        notify('Não foi possível excluir do catálogo. Verifique as permissões da tabela portal_apps.');
+                        return
+                    }
+                    if (persist(apps.filter(x => x.id !== editing))) {
+                        closeEditor();
+                        render();
+                        notify('Aplicativo excluído do catálogo.')
+                    }
+                }
+            };
+
+            function move(d) {
+                const i = apps.findIndex(a => a.id === editing);
+                const j = i + d;
+                if (i < 0 || j < 0 || j >= apps.length) return;
+                const next = apps.slice();
+                [next[i], next[j]] = [next[j], next[i]];
+                if (persist(next)) {
+                    render();
+                    notify('Ordem atualizada.')
+                }
+            }
+            el('moveLeft').onclick = () => move(-1);
+            el('moveRight').onclick = () => move(1);
+            document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {
+                filter = b.dataset.filter;
+                render()
+            });
+            el('search').oninput = render;
+            el('settings').onclick = () => el('settingsBackdrop').classList.remove('hidden');
+            el('settingsClose').onclick = closeSettings;
+            el('settingsDone').onclick = closeSettings;
+            el('settingsBackdrop').addEventListener('click', e => {
+                if (e.target === el('settingsBackdrop')) closeSettings()
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeEditor();
+                    closeSettings()
+                }
+            });
+            el('export').onclick = async () => {
+                const token = portalSession?.access_token;
+                const backup = {
+                    app: 'PORTAL',
+                    version: 4,
+                    exportedAt: new Date().toISOString(),
+                    apps
+                };
+                if (portalOwner && token) {
+                    try {
+                        const [catalogRows, pages, members, grants] = await Promise.all([
+                            api('/rest/v1/portal_apps?select=*&order=sort_order', {}, token),
+                            api('/rest/v1/portal_pages?select=*', {}, token).catch(() => null),
+                            api('/rest/v1/portal_members?select=*', {}, token).catch(() => null),
+                            api('/rest/v1/portal_app_grants?select=*', {}, token).catch(() => null)
+                        ]);
+                        backup.catalog = catalogRows;
+                        if (pages) backup.pages = pages;
+                        if (members) backup.members = members;
+                        if (grants) backup.grants = grants;
+                        backup.partial = !pages || !members || !grants
+                    } catch {
+                        backup.catalogError = 'Não foi possível ler o catálogo do servidor; o backup contém apenas suas preferências.'
+                    }
+                }
+                const blob = new Blob([JSON.stringify(backup, null, 2)], {
+                    type: 'application/json'
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'portal-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                notify(backup.catalog ? 'Backup completo criado.' : 'Backup criado.')
+            };
+            el('import').onclick = () => el('importFile').click();
+            el('importFile').onchange = async e => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (!file) return;
+                if (file.size > 1024 * 1024) {
+                    notify('Arquivo muito grande.');
+                    return
+                }
+                try {
+                    const data = JSON.parse(await file.text());
+                    if (data.app !== 'PORTAL' || !Array.isArray(data.apps) || data.apps.length > 100) throw Error('Formato inválido');
+                    const ids = new Set();
+                    const next = data.apps.filter(x => x && typeof x === 'object' && typeof x.id === 'string' && companyIds.has(x.id) && !ids.has(x.id) && (ids.add(x.id), true)).map(normalized);
+                    if (!confirm('Substituir os aplicativos deste portal pelo backup? Suas personalizações serão substituídas.')) return;
+                    if (persist(next)) {
+                        closeSettings();
+                        render();
+                        notify('Backup importado.')
+                    }
+                } catch (err) {
+                    notify('Backup inválido ou danificado.')
+                }
+            };
+            el('reset').onclick = () => {
+                if (confirm('Restaurar os aplicativos padrão neste portal? Suas personalizações serão substituídas.')) {
+                    if (persist(defaults.map(a => ({
+                            ...a,
+                            favorite: false
+                        })))) {
+                        closeSettings();
+                        render();
+                        notify('Aplicativos restaurados.')
+                    }
+                }
+            };
+            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+            if (isIOS && !isStandalone) el('install').hidden = false;
+            window.addEventListener('beforeinstallprompt', e => {
+                e.preventDefault();
+                installPrompt = e;
+                el('install').hidden = false
+            });
+            window.addEventListener('appinstalled', () => {
+                el('install').hidden = true
+            });
+            el('install').onclick = async () => {
+                if (installPrompt) {
+                    installPrompt.prompt();
+                    await installPrompt.userChoice;
+                    installPrompt = null;
+                    el('install').hidden = true
+                } else if (isIOS) alert('No Safari, toque em Compartilhar e selecione Adicionar à Tela de Início.');
+                else alert('Para instalar, abra o menu do navegador e escolha Instalar aplicativo.')
+            };
+
+            let membersForAccess = [],
+                grantsForAccess = [];
+
+            function drawAccess() {
+                el('accessMembers').innerHTML = membersForAccess.map(m => '<form data-member="' + esc(m.id || 'new') + '" class="msg" style="margin:12px 0"><label class="field">Nome<input name="name" value="' + esc(m.display_name) + '" required maxlength="100"></label><label class="field">E-mail<input name="email" type="email" value="' + esc(m.email || '') + '" autocomplete="off"></label><label class="field">Senha inicial (somente para uma conta nova)<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Deixe vazio se a conta já existe"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" ' + (m.active ? 'checked' : '') + '> Acesso ativo</label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + defaults.filter(a => !['raiox', 'bmw', 'repo-modulo-de-treinamentos'].includes(a.id)).map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + (grantsForAccess.some(g => g.member_id === m.id && g.app_id === a.id) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div><button type="submit" class="btn btn-primary" style="margin-top:16px">Salvar acesso</button><span data-save-message role="status" style="display:block;margin-top:8px"></span></form>').join('');
+                el('accessMembers').querySelectorAll('form').forEach(form => form.onsubmit = async e => {
+                    e.preventDefault();
+                    if (!portalOwner) return;
+                    const fields = new FormData(form),
+                        button = form.querySelector('button'),
+                        message = form.querySelector('[data-save-message]');
+                    button.disabled = true;
+                    message.textContent = 'Salvando…';
+                    try {
+                        const result = await api('/functions/v1/portal-manage-member', {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                id: form.dataset.member === 'new' ? null : form.dataset.member,
+                                name: fields.get('name'),
+                                email: fields.get('email'),
+                                password: fields.get('password'),
+                                active: fields.has('active'),
+                                apps: fields.getAll('app')
+                            })
+                        }, portalSession.access_token);
+                        form.querySelector('[name="password"]').value = '';
+                        message.textContent = 'Acesso salvo.';
+                        await loadAccess();
+                        el('accessMessage').textContent = 'Acesso salvo.';
+                    } catch (err) {
+                        message.textContent = err.message;
+                    } finally {
+                        button.disabled = false;
+                    }
+                });
+            }
+            async function loadAccess(draw = true) {
+                if (!portalOwner) return;
+                [membersForAccess, grantsForAccess] = await Promise.all([api('/rest/v1/portal_members?select=id,display_name,email,active,user_id&order=created_at', {}, portalSession.access_token), api('/rest/v1/portal_app_grants?select=member_id,app_id', {}, portalSession.access_token)]);
+                if (draw) drawAccess();
+            }
+            el('manageAccess').onclick = async () => {
+                if (!portalOwner) return;
+                el('accessBackdrop').classList.remove('hidden');
+                el('accessMessage').textContent = 'Carregando pessoas…';
+                try {
+                    await loadAccess();
+                    el('accessMessage').textContent = 'Somente o administrador pode alterar estas permissões.';
+                    await loadAccessHistory();
+                } catch (err) {
+                    el('accessMessage').textContent = err.message;
+                }
+            };
+            el('accessClose').onclick = () => el('accessBackdrop').classList.add('hidden');
+            async function loadAccessHistory() {
+                let panel = el('accessHistory');
+                if (!panel) {
+                    panel = document.createElement('section');
+                    panel.id = 'accessHistory';
+                    el('accessMembers').after(panel)
+                }
+                try {
+                    const logs = await api('/rest/v1/portal_access_events?select=user_id,app_id,accessed_at&order=accessed_at.desc&limit=60', {}, portalSession.access_token);
+                    const names = new Map(membersForAccess.filter(m => m.user_id).map(m => [m.user_id, m.display_name]));
+                    const appNames = new Map(defaults.map(a => [a.id, a.name]));
+                    panel.innerHTML = '<h3>Últimos acessos registrados</h3>' + (!logs.length ? '<p>Nenhum acesso registrado ainda.</p>' : logs.map(x => '<div class="msg" style="margin:6px 0">' + esc(names.get(x.user_id) || 'Administrador') + ' · ' + esc(appNames.get(x.app_id) || x.app_id) + ' · ' + esc(new Date(x.accessed_at).toLocaleString('pt-BR')) + '</div>').join(''))
+                } catch {
+                    panel.innerHTML = '<p>Histórico indisponível no momento.</p>'
+                }
+            }
+            el('newMember').onclick = () => {
+                membersForAccess.push({
+                    id: '',
+                    display_name: '',
+                    email: '',
+                    active: false
+                });
+                drawAccess();
+            };
+            window.addEventListener('focus', () => {
+                if (portalSession && !portalOwner) restorePortal();
+            });
+            window.addEventListener('storage', e => {
+                if (e.key === 'portal-x-logout' && portalSession) {
+                    catalogRequest++;
+                    portalOwner = false;
+                    portalSession = null;
+                    portalUserId = null;
+                    apps = [];
+                    filter = 'all';
+                    render()
+                }
+            });
+
+            render();
+            checkRecoveryLink();
+            restorePortal().then(() => {
+                if (!portalSession) el('loginBackdrop').classList.remove('hidden')
+            });
+            if (new URLSearchParams(location.search).get('login') === '1') el('loginBackdrop').classList.remove('hidden');
+            if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        })();
+    </script>
+    <style id="launcher-v8">
+        .wrap {
+            max-width: 1440px !important;
+            margin: auto !important;
+            padding: 14px 24px !important
+        }
+
+        .workspace {
+            gap: 14px !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important
+        }
+
+        .area-section {
+            padding: 12px !important;
+            background: linear-gradient(145deg, #142337, #101a2a) !important
+        }
+
+        .area-head {
+            margin-bottom: 10px !important
+        }
+
+        .area-grid {
+            gap: 9px !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important
+        }
+
+        .area-grid .app {
+            min-height: 116px !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform .15s, border-color .15s, background .15s
+        }
+
+        .area-grid .app:hover {
+            transform: translateY(-2px);
+            border-color: #59c7ff;
+            background: #203650
+        }
+
+        .area-grid .appicon {
+            width: 52px !important;
+            height: 52px !important;
+            border-radius: 15px !important
+        }
+
+        .area-grid .appicon svg {
+            width: 28px !important;
+            height: 28px !important
+        }
+
+        .area-grid .appname {
+            font-size: 12px !important;
+            line-height: 1.25 !important;
+            margin-top: 8px !important;
+            text-align: center
+        }
+
+        .mainpanel {
+            padding: 14px !important
+        }
+
+        .section-head {
+            margin-bottom: 10px !important
+        }
+
+        .chiprow {
+            margin-bottom: 12px !important
+        }
+
+        .area-grid .app:focus-visible {
+            outline: 2px solid #67d5ff;
+            outline-offset: 2px
+        }
+
+        @media(max-width:700px) {
+            .wrap {
+                padding: 8px !important
+            }
+
+            .workspace {
+                grid-template-columns: 1fr !important;
+                gap: 7px !important
+            }
+
+            .area-section {
+                padding: 7px !important
+            }
+
+            .area-grid {
+                gap: 5px !important
+            }
+
+            .area-grid .app {
+                min-height: 82px !important
+            }
+
+            .area-grid .appicon {
+                width: 36px !important;
+                height: 36px !important
+            }
+
+            .area-grid .appicon svg {
+                width: 22px !important;
+                height: 22px !important
+            }
+
+            .area-grid .appname {
+                font-size: 10px !important;
+                margin-top: 5px !important
+            }
+
+            .mainpanel {
+                padding: 7px !important
+            }
+        }
+    </style>
+    <style id="launcher-reference-v10">
+        .workspace {
+            display: block !important
+        }
+
+        .launcher-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px
+        }
+
+        .launcher-grid .app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 106px;
+            padding: 12px 6px;
+            background: #17283a;
+            border: 1px solid #35465c;
+            border-radius: 13px
+        }
+
+        .launcher-grid .appicon {
+            width: 44px;
+            height: 44px;
+            background: none !important;
+            box-shadow: none !important;
+            border: 0 !important
+        }
+
+        .launcher-grid .appicon svg {
+            width: 34px;
+            height: 34px;
+            color: var(--c)
+        }
+
+        .launcher-grid .appname {
+            font-size: 13px !important;
+            margin-top: 5px
+        }
+
+        .launcher-grid .appdesc {
+            font-size: 11px;
+            color: #b9c7d6;
+            text-align: center;
+            margin-top: 5px
+        }
+
+        .wrap {
+            max-width: 1100px !important
+        }
+
+        .mainpanel {
+            padding: 10px !important
+        }
+
+        .chiprow {
+            margin-bottom: 8px !important
+        }
+
+        @media(max-width:600px) {
+            .launcher-grid {
+                gap: 6px
+            }
+
+            .launcher-grid .app {
+                min-height: 92px;
+                padding: 8px 3px
+            }
+
+            .launcher-grid .appname {
+                font-size: 10px !important
+            }
+
+            .launcher-grid .appdesc {
+                font-size: 9px
+            }
+
+            .launcher-grid .appicon {
+                width: 32px;
+                height: 32px
+            }
+
+            .launcher-grid .appicon svg {
+                width: 27px;
+                height: 27px
+            }
+        }
+    </style>
+</body>
+
+</html>
