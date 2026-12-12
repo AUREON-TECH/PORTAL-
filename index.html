@@ -1425,6 +1425,67 @@
         }
     </style>
 
+<style id="room-hours">
+    .room-hours {
+        margin-top: 12px;
+        padding: 14px 16px;
+        border: 1px solid #d2a35b66;
+        border-radius: 14px;
+        background: linear-gradient(153deg, #1c1a12, #131316)
+    }
+
+    .room-hours h2 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        color: #e8c87e
+    }
+
+    .room-hours h2 small {
+        font-weight: 400;
+        color: #a9a49b;
+        font-size: 12px
+    }
+
+    .room-hours p {
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: #cfccc4
+    }
+
+    .room-hours dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 14px;
+        margin: 0;
+        font-size: 13px
+    }
+
+    .room-hours dt {
+        color: #a9a49b
+    }
+
+    .room-hours dd {
+        margin: 0;
+        color: #f4f3ef;
+        font-weight: 600
+    }
+
+    .room-hours dd b {
+        color: #e8c87e
+    }
+
+    @media(max-width:700px) {
+        .room-hours dl {
+            grid-template-columns: 1fr;
+            gap: 2px
+        }
+
+        .room-hours dd {
+            margin-bottom: 6px
+        }
+    }
+</style>
+
 <body>
     <main class="wrap">
         <header class="top">
@@ -1447,9 +1508,21 @@
             <div id="filters" class="chiprow" role="group" aria-label="Filtros de aplicativos"><button type="button" data-filter="all" class="chip active">Visão geral</button><button type="button" data-filter="favorite" class="chip">★ Favoritos</button><button type="button" data-filter="operation" class="chip">Operação</button><button type="button" data-filter="people" class="chip">Pessoas</button><button type="button" data-filter="strategy" class="chip">Estratégia</button><button type="button" data-filter="control" class="chip">Controle</button></div>
             <div id="offlineNotice" class="offline-notice hidden" role="status">⚠ Sem conexão com o servidor — mostrando a última grade salva.</div>
             <div id="workspace" class="workspace"></div>
+            <section class="room-hours" aria-label="Horário da sala">
+                <h2>🕐 Horário da sala <small>· DREAMS HOUSE &amp; ROMANTIC</small></h2>
+                <p>Horário de funcionamento da operação.</p>
+                <dl>
+                    <dt>Domingo a quinta-feira</dt>
+                    <dd>Abre às <b>16h30</b></dd>
+                    <dt>Sexta-feira e sábado</dt>
+                    <dd>Abre às <b>15h30</b></dd>
+                    <dt>Todos os dias</dt>
+                    <dd>Sala aberta até as <b>22h00</b></dd>
+                </dl>
+            </section>
             <div class="hint">A disponibilidade dos aplicativos depende do seu perfil de acesso. Use ★ para salvar favoritos. Os acessos administrativos permanecem restritos ao proprietário.</div>
         </section>
-        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.0</span></footer>
+        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.1</span></footer>
     </main>
     <div id="backdrop" class="backdrop hidden">
         <form id="editor" class="dialog">
