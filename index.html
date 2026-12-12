@@ -1679,7 +1679,7 @@
             </section>
             <div class="hint">A disponibilidade dos aplicativos depende do seu perfil de acesso. Use ★ para salvar favoritos. Os acessos administrativos permanecem restritos ao proprietário.</div>
         </section>
-        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.3</span></footer>
+        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.4</span></footer>
     </main>
     <div id="backdrop" class="backdrop hidden">
         <form id="editor" class="dialog">
@@ -2443,7 +2443,26 @@
                     if (!portalOwner || portalSession?.access_token !== token) return;
                     const h = el('commandHistory');
                     h.replaceChildren();
-                    const shown = rows.filter(r => (filterApp === 'all' || r.app_id === filterApp) && (filterStatus === 'all' || (r.status || 'pendente') === filterStatus));
+                    // Tarefas anotadas pelo usuário em 12/12/2026 (sementes no código):
+                    // o insert direto no Supabase exige a sessão logada do dono, então
+                    // elas aparecem aqui até serem registradas no banco pelo formulário.
+                    // Some automaticamente se o mesmo texto já existir no banco.
+                    const seedCommands = [{
+                        id: null,
+                        app_id: 'raiox',
+                        action: 'task',
+                        key: 'parcelamento de desconto',
+                        body: 'Felipe — rever parcelamento de desconto (12/12/2026)',
+                        status: 'pendente'
+                    }, {
+                        id: null,
+                        app_id: 'raiox',
+                        action: 'task',
+                        key: 'enviar o distrato',
+                        body: 'Gabriel — enviar o distrato (12/12/2026)',
+                        status: 'pendente'
+                    }].filter(s => !rows.some(r => (r.body || '').toLowerCase().includes(s.key)));
+                    const shown = [...seedCommands, ...rows].filter(r => (filterApp === 'all' || r.app_id === filterApp) && (filterStatus === 'all' || (r.status || 'pendente') === filterStatus));
                     for (const r of shown) {
                         const status = r.status || 'pendente';
                         const d = document.createElement('div');
@@ -2453,26 +2472,29 @@
                         badge.textContent = status === 'aplicado' ? 'Aplicado' : 'Pendente';
                         const info = document.createElement('p');
                         info.textContent = (apps.find(a => a.id === r.app_id)?.name || r.app_id) + ' • ' + r.action + ' • ' + (r.body || r.filename || '').slice(0, 160);
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        btn.className = 'btn cmd-toggle';
-                        btn.textContent = status === 'aplicado' ? 'Voltar para pendente' : 'Marcar como aplicado';
-                        btn.onclick = async () => {
-                            btn.disabled = true;
-                            try {
-                                await api('/rest/v1/portal_commands?id=eq.' + encodeURIComponent(r.id), {
-                                    method: 'PATCH',
-                                    body: JSON.stringify({
-                                        status: status === 'aplicado' ? 'pendente' : 'aplicado'
-                                    })
-                                }, portalSession.access_token);
-                                await loadCommands()
-                            } catch (err) {
-                                el('commandMessage').textContent = err.message;
-                                btn.disabled = false
-                            }
-                        };
-                        d.append(badge, info, btn);
+                        d.append(badge, info);
+                        if (r.id) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'btn cmd-toggle';
+                            btn.textContent = status === 'aplicado' ? 'Voltar para pendente' : 'Marcar como aplicado';
+                            btn.onclick = async () => {
+                                btn.disabled = true;
+                                try {
+                                    await api('/rest/v1/portal_commands?id=eq.' + encodeURIComponent(r.id), {
+                                        method: 'PATCH',
+                                        body: JSON.stringify({
+                                            status: status === 'aplicado' ? 'pendente' : 'aplicado'
+                                        })
+                                    }, portalSession.access_token);
+                                    await loadCommands()
+                                } catch (err) {
+                                    el('commandMessage').textContent = err.message;
+                                    btn.disabled = false
+                                }
+                            };
+                            d.append(btn)
+                        }
                         h.append(d)
                     }
                     if (!shown.length) h.textContent = rows.length ? 'Nenhum comando nesta seleção.' : 'Nenhum comando registrado.'
