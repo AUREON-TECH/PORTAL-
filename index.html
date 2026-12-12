@@ -4,19 +4,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#070d1a">
+    <meta name="theme-color" content="#0a0a0b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="PORTAL X">
     <meta name="description" content="PORTAL X — Sua operação conectada. Todos os aplicativos em um único acesso.">
-    <link rel="icon" href="./icon.svg?v=5" type="image/svg+xml">
+    <link rel="icon" href="./icon.svg?v=6" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <link rel="manifest" href="./manifest.webmanifest">
     <title>PORTAL X | Sua operação conectada</title>
     <style>
         :root {
             font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-            color: #f1f6ff;
-            background: #070d1a;
+            color: #f4f3ef;
+            background: #0a0a0b;
             color-scheme: dark
         }
 
@@ -31,7 +32,7 @@
         body {
             margin: 0;
             min-height: 100dvh;
-            background: radial-gradient(ellipse 80% 42% at 88% -9%, #183e6d 0%, transparent 75%), radial-gradient(ellipse 60% 45% at -18% 99%, #102b48 0%, transparent 82%), #070d1a
+            background: radial-gradient(ellipse 80% 42% at 88% -9%, #3a2f18 0%, transparent 75%), radial-gradient(ellipse 60% 45% at -18% 99%, #241d10 0%, transparent 82%), #0a0a0b
         }
 
         button,
@@ -89,11 +90,11 @@
             place-items: center;
             width: 48px;
             height: 48px;
-            border: 1px solid #4fa4dd78;
+            border: 1px solid #d2a35b78;
             border-radius: 15px;
-            background: linear-gradient(145deg, #16466f, #12223c);
-            box-shadow: 0 8px 30px #02071188;
-            color: #7cdbff;
+            background: linear-gradient(145deg, #2b2413, #151517);
+            box-shadow: 0 8px 30px #00000088;
+            color: #e8c87e;
             font-size: 26px
         }
 
@@ -105,11 +106,11 @@
         }
 
         .brand b {
-            color: #67c9ff
+            color: #e8c87e
         }
 
         .subtitle {
-            color: #7f99b5;
+            color: #98938a;
             font-size: 10px;
             letter-spacing: .18em;
             margin-top: 6px
@@ -121,8 +122,8 @@
 
         .btn {
             border: 1px solid #ffffff21;
-            background: #172840;
-            color: #dcecff;
+            background: #1d1d21;
+            color: #e8e5de;
             padding: 11px 15px;
             border-radius: 12px;
             font-weight: 650;
@@ -131,7 +132,7 @@
         }
 
         .btn:hover {
-            background: #25415e
+            background: #26262b
         }
 
         .btn:active {
@@ -139,14 +140,14 @@
         }
 
         .btn-primary {
-            background: linear-gradient(130deg, #1282ca, #356ce2);
-            border-color: #4caef8a0;
-            color: #fff;
-            box-shadow: 0 8px 23px #0476db30
+            background: linear-gradient(130deg, #d2a35b, #b98a3e);
+            border-color: #d2a35ba0;
+            color: #101216;
+            box-shadow: 0 8px 23px #d2a35b30
         }
 
         .btn-primary:hover {
-            background: #258bd0
+            background: #b98a3e
         }
 
         .btn-danger {
@@ -158,8 +159,8 @@
             display: grid;
             place-items: center;
             border: 1px solid #ffffff1b;
-            background: #192942;
-            color: #a8c6df;
+            background: #1a1a1e;
+            color: #c9c6bf;
             border-radius: 10px;
             width: 38px;
             height: 38px;
@@ -167,69 +168,14 @@
         }
 
         .iconbtn:hover {
-            background: #284365
-        }
-
-        .intro {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 16px;
-            padding: 30px 0 22px
-        }
-
-        .eyebrow {
-            font-size: 11px;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            color: #66cbff;
-            font-weight: 750
-        }
-
-        .intro h1 {
-            font-size: clamp(27px, 4vw, 39px);
-            line-height: 1.13;
-            letter-spacing: -.045em;
-            margin: 9px 0 6px
-        }
-
-        .intro h1 em {
-            font-style: normal;
-            color: #65c7ff
-        }
-
-        .intro p {
-            color: #91a8c2;
-            font-size: 14px;
-            margin: 0
-        }
-
-        .pillstatus {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-            font-size: 11px;
-            color: #a8bed2;
-            background: #13253a;
-            border: 1px solid #ffffff17;
-            padding: 9px 11px;
-            border-radius: 100px
-        }
-
-        .dot {
-            width: 7px;
-            height: 7px;
-            background: #42d6ad;
-            border-radius: 50%;
-            box-shadow: 0 0 11px #42d6ad88
+            background: #28282d
         }
 
         .mainpanel {
             padding: 22px;
             border: 1px solid #ffffff15;
             border-radius: 25px;
-            background: linear-gradient(153deg, #10213a99, #111d3080);
+            background: linear-gradient(153deg, #17171a99, #13131680);
             box-shadow: 0 20px 70px #00000025, inset 0 1px #ffffff0a
         }
 
@@ -251,8 +197,8 @@
             border-radius: 99px;
             padding: 3px 8px;
             margin-left: 6px;
-            background: #203854;
-            color: #a8dfff
+            background: #232327;
+            color: #e8c87e
         }
 
         .searchrow {
@@ -261,18 +207,18 @@
 
         .search {
             width: 235px;
-            background: #0b172b;
-            border: 1px solid #32465f;
+            background: #101216;
+            border: 1px solid #33333a;
             border-radius: 12px;
-            color: #edf8ff;
+            color: #f4f3ef;
             padding: 11px 14px;
             outline: none;
             font-size: 13px
         }
 
         .search:focus {
-            border-color: #5dbfff;
-            box-shadow: 0 0 0 3px #5dbfff17
+            border-color: #d2a35b;
+            box-shadow: 0 0 0 3px #d2a35b17
         }
 
         .chiprow {
@@ -283,8 +229,8 @@
 
         .chip {
             border: 1px solid #ffffff18;
-            color: #95abc5;
-            background: #15263d;
+            color: #a9a49b;
+            background: #18181b;
             border-radius: 100px;
             font-size: 12px;
             padding: 8px 14px;
@@ -292,9 +238,9 @@
         }
 
         .chip.active {
-            background: #22639a70;
-            border-color: #54baff88;
-            color: #ddf4ff;
+            background: #d2a35b26;
+            border-color: #d2a35b88;
+            color: #ece9e2;
             font-weight: 700
         }
 
@@ -316,7 +262,7 @@
             padding: 15px 8px 11px;
             border-radius: 20px;
             border: 1px solid #ffffff19;
-            background: linear-gradient(147deg, #1b2f4a, #101b2e);
+            background: linear-gradient(147deg, #202024, #141416);
             box-shadow: inset 0 1px 0 #ffffff0c, 0 8px 19px #0002;
             transition: transform .18s, border-color .18s, box-shadow .18s;
             cursor: pointer
@@ -335,7 +281,7 @@
         .app:focus-visible,
         .chip:focus-visible,
         .btn:focus-visible {
-            outline: 2px solid #7bd5ff;
+            outline: 2px solid #e8c87e;
             outline-offset: 3px
         }
 
@@ -349,8 +295,8 @@
             place-items: center;
             overflow: hidden;
             border: 1px solid color-mix(in srgb, var(--c) 60%, #ffffff26);
-            background: radial-gradient(circle at 23% 17%, color-mix(in srgb, var(--c) 55%, #fff) 0%, transparent 52%), linear-gradient(145deg, color-mix(in srgb, var(--c) 45%, #14273f), color-mix(in srgb, var(--c) 16%, #0a1528) 78%);
-            color: #f8fcff;
+            background: radial-gradient(circle at 23% 17%, color-mix(in srgb, var(--c) 55%, #fff) 0%, transparent 52%), linear-gradient(145deg, color-mix(in srgb, var(--c) 45%, #18181b), color-mix(in srgb, var(--c) 16%, #101012) 78%);
+            color: #f4f3ef;
             box-shadow: 0 12px 29px #0005, 0 0 25px color-mix(in srgb, var(--c) 15%, transparent), inset 0 1px 0 #ffffff60;
             transition: transform .22s, box-shadow .22s
         }
@@ -386,7 +332,7 @@
             font-weight: 800;
             line-height: 1.25;
             margin-top: 12px;
-            color: #edf5ff;
+            color: #f4f3ef;
             overflow-wrap: anywhere
         }
 
@@ -401,7 +347,7 @@
             border-radius: 9px;
             border: 1px solid transparent;
             background: transparent;
-            color: #728daa;
+            color: #98938a;
             font-size: 17px
         }
 
@@ -422,39 +368,39 @@
         .edit:hover,
         .fav:focus-visible,
         .edit:focus-visible {
-            background: #24415c;
+            background: #242428;
             border-color: #ffffff1d;
             color: #fff
         }
 
         .app.add {
             border-style: dashed;
-            border-color: #44617e;
+            border-color: #44444c;
             background: #10213986;
-            color: #d9edff
+            color: #e8e5de
         }
 
         .app.add .appicon {
-            color: #78cbff;
-            border-color: #3b78a1;
-            background: #163e5c77;
+            color: #e8c87e;
+            border-color: #8a6d2f;
+            background: #d2a35b2e;
             font-size: 33px
         }
 
         .app.add .appname {
-            color: #cde4fc
+            color: #d8d5cf
         }
 
         .empty {
             grid-column: 1/-1;
             text-align: center;
             padding: 30px 10px;
-            color: #93a9c3;
+            color: #a9a49b;
             font-size: 13px
         }
 
         .hint {
-            color: #6f87a5;
+            color: #8f8b82;
             font-size: 11px;
             margin-top: 17px;
             line-height: 1.55
@@ -464,7 +410,7 @@
             display: flex;
             justify-content: space-between;
             gap: 12px;
-            color: #6682a3;
+            color: #8f8b82;
             font-size: 11px;
             margin-top: 23px
         }
@@ -473,7 +419,7 @@
             position: fixed;
             inset: 0;
             z-index: 20;
-            background: #020713dc;
+            background: #000000dc;
             backdrop-filter: blur(10px);
             display: flex;
             align-items: center;
@@ -489,8 +435,8 @@
             width: min(490px, 100%);
             max-height: 94dvh;
             overflow-y: auto;
-            background: linear-gradient(165deg, #1b304a, #101c30);
-            border: 1px solid #4a6e8c75;
+            background: linear-gradient(165deg, #202024, #141416);
+            border: 1px solid #4d4d5575;
             border-radius: 23px;
             box-shadow: 0 25px 80px #0009;
             padding: 24px
@@ -506,14 +452,14 @@
         }
 
         .dialog p {
-            color: #90a9c4;
+            color: #a9a49b;
             font-size: 13px;
             line-height: 1.5
         }
 
         .field {
             display: block;
-            color: #b9cde2;
+            color: #cfccc4;
             font-size: 12px;
             margin-top: 15px
         }
@@ -522,8 +468,8 @@
             display: block;
             margin-top: 7px;
             width: 100%;
-            background: #0c182b;
-            border: 1px solid #39536c;
+            background: #161618;
+            border: 1px solid #3a3a41;
             border-radius: 11px;
             color: white;
             padding: 12px;
@@ -531,7 +477,7 @@
         }
 
         .field input:focus {
-            border-color: #59bdff
+            border-color: #d2a35b
         }
 
         .modalactions {
@@ -553,9 +499,9 @@
         }
 
         .msg {
-            background: #102238;
+            background: #17171a;
             border: 1px solid #ffffff16;
-            color: #b0c4db;
+            color: #c9c6bf;
             padding: 13px;
             border-radius: 13px;
             font-size: 12px;
@@ -568,8 +514,8 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 50;
-            background: #213c58;
-            border: 1px solid #6fb9ed;
+            background: #26262b;
+            border: 1px solid #d2a35b;
             color: white;
             padding: 11px 17px;
             border-radius: 12px;
@@ -635,27 +581,6 @@
                 width: 34px;
                 height: 34px;
                 font-size: 18px
-            }
-
-            .intro {
-                padding: 22px 2px 19px
-            }
-
-            .intro h1 {
-                font-size: 27px;
-                margin: 6px 0
-            }
-
-            .intro p {
-                font-size: 11px
-            }
-
-            .eyebrow {
-                font-size: 9px
-            }
-
-            .pillstatus {
-                display: none
             }
 
             .mainpanel {
@@ -757,10 +682,6 @@
                 padding: 10px 8px
             }
 
-            .intro h1 {
-                font-size: 24px
-            }
-
             .grid {
                 gap: 5px
             }
@@ -791,7 +712,7 @@
             object-fit: contain;
             border: 0;
             background: none;
-            box-shadow: 0 6px 22px #008bdf20
+            box-shadow: 0 6px 22px #d2a35b20
         }
 
         .brand {
@@ -799,11 +720,11 @@
         }
 
         .brand b {
-            color: #16cef0
+            color: #e8c87e
         }
 
         .subtitle {
-            color: #b4c6dd;
+            color: #cfccc4;
             letter-spacing: .12em
         }
 
@@ -875,162 +796,9 @@
             padding-top: 22px
         }
 
-        .intro {
-            padding: 27px 2px 20px
-        }
-
-        .command-panel {
-            padding: 22px;
-            border: 1px solid #ffffff18;
-            border-radius: 24px;
-            background: linear-gradient(135deg, #10253fef, #101b2eec);
-            box-shadow: 0 22px 65px #0004;
-            margin-bottom: 18px;
-            position: relative;
-            overflow: hidden
-        }
-
-        .command-panel:after {
-            content: "";
-            position: absolute;
-            width: 360px;
-            height: 260px;
-            right: -100px;
-            top: -150px;
-            background: radial-gradient(circle, #2378b84a, transparent 70%);
-            pointer-events: none
-        }
-
-        .command-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 14px;
-            position: relative;
-            z-index: 1
-        }
-
-        .command-title {
-            font-size: 23px;
-            font-weight: 850;
-            letter-spacing: -.04em;
-            margin-top: 6px
-        }
-
-        .command-subtitle {
-            color: #91a9c2;
-            font-size: 12px;
-            margin-top: 5px
-        }
-
-        .command-tag {
-            border: 1px solid #55bdf044;
-            background: #0e2c49;
-            color: #7bd4ff;
-            border-radius: 99px;
-            padding: 8px 12px;
-            font-size: 9px;
-            font-weight: 850;
-            letter-spacing: .15em;
-            white-space: nowrap
-        }
-
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 11px;
-            margin-top: 20px;
-            position: relative;
-            z-index: 1
-        }
-
-        .summary-card {
-            background: #0b1729a8;
-            border: 1px solid #ffffff12;
-            border-radius: 15px;
-            padding: 14px;
-            display: grid;
-            grid-template-columns: 28px 1fr;
-            column-gap: 8px;
-            align-items: center
-        }
-
-        .summary-icon {
-            grid-row: span 2;
-            color: #70cfff;
-            font-size: 21px
-        }
-
-        .summary-label {
-            color: #8ea6bf;
-            font-size: 10px
-        }
-
-        .summary-card strong {
-            font-size: 23px;
-            line-height: 1.2;
-            margin-top: 3px
-        }
-
-        .summary-card small {
-            grid-column: 2;
-            color: #627f9d;
-            font-size: 9px;
-            margin-top: 3px
-        }
-
-        .quick-start {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-            border-top: 1px solid #ffffff12;
-            margin-top: 18px;
-            padding-top: 16px;
-            position: relative;
-            z-index: 1
-        }
-
-        .quick-start>div:first-child {
-            display: grid;
-            gap: 4px;
-            min-width: 180px
-        }
-
-        .quick-start b {
-            font-size: 12px
-        }
-
-        .quick-start span {
-            font-size: 10px;
-            color: #829ab4
-        }
-
-        .quick-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: flex-end
-        }
-
-        .quick-link {
-            border: 1px solid #ffffff1c;
-            background: #172d47;
-            color: #d9edff;
-            border-radius: 10px;
-            padding: 9px 12px;
-            font-size: 11px;
-            font-weight: 750
-        }
-
-        .quick-link:hover {
-            border-color: #55bfff88;
-            background: #1c3c5d
-        }
-
         .section-note {
             font-size: 10px;
-            color: #7892ad;
+            color: #98938a;
             margin-top: 5px
         }
 
@@ -1042,7 +810,7 @@
         .area-section {
             border: 1px solid #ffffff12;
             border-radius: 18px;
-            background: #0b172888;
+            background: #10121688;
             padding: 16px
         }
 
@@ -1073,15 +841,15 @@
 
         .area-head p {
             font-size: 10px;
-            color: #8199b2;
+            color: #98938a;
             margin: 4px 0 0
         }
 
         .area-count {
             margin-left: auto;
             font-size: 10px;
-            color: #8da6c0;
-            background: #1b3048;
+            color: #a9a49b;
+            background: #202024;
             padding: 5px 8px;
             border-radius: 99px
         }
@@ -1112,73 +880,11 @@
             .area-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr))
             }
-
-            .summary-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr))
-            }
         }
 
         @media(max-width:600px) {
             .wrap {
                 padding: 12px 12px 22px
-            }
-
-            .intro {
-                padding: 20px 2px 15px
-            }
-
-            .intro h1 {
-                font-size: 27px
-            }
-
-            .command-panel {
-                padding: 15px;
-                border-radius: 19px
-            }
-
-            .command-title {
-                font-size: 19px
-            }
-
-            .command-tag {
-                font-size: 8px;
-                padding: 7px 8px
-            }
-
-            .summary-grid {
-                gap: 7px;
-                margin-top: 15px
-            }
-
-            .summary-card {
-                padding: 10px;
-                grid-template-columns: 23px 1fr
-            }
-
-            .summary-card strong {
-                font-size: 19px
-            }
-
-            .summary-label {
-                font-size: 9px
-            }
-
-            .summary-card small {
-                font-size: 8px
-            }
-
-            .quick-start {
-                align-items: flex-start;
-                flex-direction: column
-            }
-
-            .quick-actions {
-                justify-content: flex-start
-            }
-
-            .quick-link {
-                padding: 8px 10px;
-                font-size: 10px
             }
 
             .mainpanel {
@@ -1252,51 +958,10 @@
             padding-bottom: 9px
         }
 
-        .intro {
-            padding: 10px 2px 8px;
-            align-items: center
-        }
-
-        .intro h1 {
-            font-size: 23px;
-            margin: 3px 0
-        }
-
-        .intro p,
-        .command-head,
-        .quick-start,
-        .summary-card small,
         .section-note,
         .area-head p,
         .hint {
             display: none
-        }
-
-        .command-panel {
-            padding: 7px 10px;
-            margin-bottom: 9px;
-            border-radius: 14px
-        }
-
-        .summary-grid {
-            margin: 0;
-            gap: 7px;
-            grid-template-columns: repeat(4, minmax(0, 1fr))
-        }
-
-        .summary-card {
-            padding: 6px 9px;
-            grid-template-columns: 22px 1fr;
-            border-radius: 9px
-        }
-
-        .summary-card strong {
-            font-size: 17px;
-            margin: 0
-        }
-
-        .summary-icon {
-            font-size: 17px
         }
 
         .mainpanel {
@@ -1412,27 +1077,6 @@
                 gap: 4px
             }
 
-            .intro h1 {
-                font-size: 19px
-            }
-
-            .summary-card {
-                padding: 4px;
-                grid-template-columns: 1fr
-            }
-
-            .summary-icon {
-                display: none
-            }
-
-            .summary-label {
-                font-size: 9px
-            }
-
-            .summary-card strong {
-                font-size: 15px
-            }
-
             .workspace {
                 grid-template-columns: 1fr;
                 gap: 6px
@@ -1477,9 +1121,9 @@
         #aureonCommand {
             margin-top: 12px;
             padding: 12px 16px;
-            border: 1px solid #28445e;
+            border: 1px solid #28282d;
             border-radius: 14px;
-            background: #122135
+            background: #151517
         }
 
         #aureonCommand[hidden] {
@@ -1488,12 +1132,12 @@
 
         #aureonCommand h3 {
             margin: 0 0 10px;
-            color: #72d4ff
+            color: #e8c87e
         }
 
         #aureonCommand h3 small {
             font-weight: 400;
-            color: #a8bfd4
+            color: #c9c6bf
         }
 
         #commandForm {
@@ -1505,9 +1149,9 @@
 
         #commandForm select,
         #commandForm textarea {
-            background: #0b1728;
-            color: #e7f3ff;
-            border: 1px solid #38516c;
+            background: #101216;
+            color: #ece9e2;
+            border: 1px solid #3a3a41;
             border-radius: 8px;
             padding: 8px;
             width: 100%
@@ -1530,7 +1174,7 @@
 
         #commandMessage {
             font-size: 12px;
-            color: #8ed8f5
+            color: #e8c87e
         }
 
         #commandHistory p {
@@ -1551,10 +1195,6 @@
     </style>
 </head>
 <style id="apps-first-v7">
-    .intro,
-    .command-panel {
-        display: none !important
-    }
 
     .wrap {
         padding-top: 8px !important
@@ -1613,7 +1253,7 @@
     <style id="portal-x-v6">
         .offline-notice {
             background: #3a2c10;
-            border: 1px solid #c99a3f66;
+            border: 1px solid #d2a35b66;
             color: #ffd9a0;
             padding: 10px 14px;
             border-radius: 12px;
@@ -1625,7 +1265,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            color: #b9cde2;
+            color: #cfccc4;
             font-size: 12px;
             margin-top: 15px;
             cursor: pointer
@@ -1634,7 +1274,7 @@
         .stay-row input {
             width: 16px;
             height: 16px;
-            accent-color: #2f9be8
+            accent-color: #d2a35b
         }
 
         .login-links {
@@ -1644,20 +1284,20 @@
         .linkbtn {
             background: none;
             border: 0;
-            color: #7cc8ff;
+            color: #e8c87e;
             font-size: 12px;
             padding: 0;
             text-decoration: underline
         }
 
         .linkbtn:hover {
-            color: #a8dcff
+            color: #e8c87e
         }
 
         #resetMessage,
         #resetFormMessage {
             font-size: 12px;
-            color: #8ed8f5;
+            color: #e8c87e;
             line-height: 1.5
         }
 
@@ -1666,7 +1306,7 @@
         }
 
         .launcher-grid .app {
-            background: linear-gradient(160deg, #1a2f47, #121f31) !important;
+            background: linear-gradient(160deg, #1e1e22, #141416) !important;
             border-radius: 16px !important;
             box-shadow: 0 6px 18px #00000059, inset 0 1px 0 #ffffff0d !important;
             transition: transform .18s, border-color .18s, box-shadow .18s, background .18s !important
@@ -1679,16 +1319,16 @@
         }
 
         .launcher-grid .appdesc {
-            color: #9db4cc !important
+            color: #b0aca3 !important
         }
 
         .mainpanel {
-            background: linear-gradient(153deg, #12254099, #121e3180) !important
+            background: linear-gradient(153deg, #15151799, #13131680) !important
         }
 
         .search:focus {
-            border-color: #5dbfff !important;
-            box-shadow: 0 0 0 3px #5dbfff26 !important
+            border-color: #d2a35b !important;
+            box-shadow: 0 0 0 3px #d2a35b26 !important
         }
 
         .chip {
@@ -1696,12 +1336,12 @@
         }
 
         .chip:hover {
-            border-color: #54baff88;
-            color: #ddf4ff
+            border-color: #d2a35b88;
+            color: #ece9e2
         }
 
         .chip.active {
-            box-shadow: 0 4px 14px #1d6fb033
+            box-shadow: 0 4px 14px #d2a35b33
         }
 
         .cmd-filters {
@@ -1712,9 +1352,9 @@
         }
 
         .cmd-filters select {
-            background: #0b1728;
-            color: #e7f3ff;
-            border: 1px solid #38516c;
+            background: #101216;
+            color: #ece9e2;
+            border: 1px solid #3a3a41;
             border-radius: 8px;
             padding: 8px;
             font-size: 12px
@@ -1725,7 +1365,7 @@
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            background: #0b1728;
+            background: #101216;
             border: 1px solid #ffffff14;
             border-radius: 10px;
             padding: 9px 11px;
@@ -1752,7 +1392,7 @@
         .cmd-pendente {
             background: #3a2c10;
             color: #ffd9a0;
-            border: 1px solid #c99a3f66
+            border: 1px solid #d2a35b66
         }
 
         .cmd-aplicado {
@@ -1788,7 +1428,7 @@
 <body>
     <main class="wrap">
         <header class="top">
-            <div class="brandrow"><img class="mark" src="./icon.svg?v=5" width="48" height="48" alt="" aria-hidden="true">
+            <div class="brandrow"><img class="mark" src="./icon.svg?v=6" width="48" height="48" alt="" aria-hidden="true">
                 <div>
                     <div class="brand">PORTAL <b>X</b></div>
                     <div class="subtitle">by AUREON</div>
@@ -1796,34 +1436,6 @@
             </div>
             <div class="topactions"><button id="manageAccess" class="btn" type="button" hidden>Acessos</button><button id="account" class="btn" type="button">Entrar</button><button id="install" class="btn btn-primary" type="button" hidden>Instalar</button><button hidden id="addTop" class="btn" type="button">+ App</button><button hidden id="settings" class="iconbtn" aria-label="Configurações" title="Configurações" type="button">⚙</button></div>
         </header>
-        <section class="intro">
-            <div>
-                <div class="eyebrow" id="accessLabel">Central de comando AUREON</div>
-                <h1 id="welcomeTitle">Sua operação <em>conectada.</em></h1>
-                <p id="welcomeText">Acesse seus sistemas por área de trabalho, com tudo organizado em um só lugar.</p>
-            </div>
-            <div class="pillstatus"><span class="dot"></span><span id="workspaceStatus">Ambiente seguro</span></div>
-        </section>
-        <section class="command-panel" aria-label="Resumo do Portal X">
-            <div class="command-head">
-                <div>
-                    <div class="eyebrow">VISÃO GERAL</div>
-                    <div class="command-title">Central de comando</div>
-                    <div class="command-subtitle">Um ponto de entrada para acompanhar, executar e decidir.</div>
-                </div>
-                <div class="command-tag">AUREON ECOSYSTEM</div>
-            </div>
-            <div class="summary-grid">
-                <div class="summary-card"><span class="summary-icon">▦</span><span class="summary-label">Sistemas disponíveis</span><strong id="statApps">—</strong><small>Conforme seu perfil</small></div>
-                <div class="summary-card"><span class="summary-icon">⌘</span><span class="summary-label">Áreas de trabalho</span><strong id="statAreas">—</strong><small>Operação organizada</small></div>
-                <div class="summary-card"><span class="summary-icon">★</span><span class="summary-label">Seus favoritos</span><strong id="statFavorites">—</strong><small>Acesso rápido</small></div>
-                <div class="summary-card"><span class="summary-icon">◈</span><span class="summary-label">Seu perfil</span><strong id="statProfile">—</strong><small id="statProfileHint">Permissões individuais</small></div>
-            </div>
-            <div class="quick-start">
-                <div><b>Comece por aqui</b><span>Atalhos para os sistemas mais usados na rotina.</span></div>
-                <div class="quick-actions" id="quickActions"></div>
-            </div>
-        </section>
         <section class="mainpanel" aria-label="Aplicativos e áreas de trabalho">
             <div class="section-head">
                 <div>
@@ -1837,7 +1449,7 @@
             <div id="workspace" class="workspace"></div>
             <div class="hint">A disponibilidade dos aplicativos depende do seu perfil de acesso. Use ★ para salvar favoritos. Os acessos administrativos permanecem restritos ao proprietário.</div>
         </section>
-        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v6.0</span></footer>
+        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.0</span></footer>
     </main>
     <div id="backdrop" class="backdrop hidden">
         <form id="editor" class="dialog">
@@ -1849,8 +1461,8 @@
             <label class="field">Descrição<input id="fieldDescription" maxlength="100" placeholder="Para que serve"></label>
             <label class="field">Endereço do aplicativo<input id="fieldUrl" type="url" placeholder="https://..."></label>
             <label class="field">Sigla do ícone (até 3 letras)<input id="fieldSymbol" maxlength="3" placeholder="APP"></label>
-            <label class="field">Cor do ícone<input id="fieldColor" type="color" value="#56bfff" style="height:44px;padding:5px"></label>
-            <label class="field">Área<select id="fieldCategory" style="display:block;margin-top:7px;width:100%;background:#0c182b;border:1px solid #39536c;border-radius:11px;color:white;padding:12px">
+            <label class="field">Cor do ícone<input id="fieldColor" type="color" value="#d2a35b" style="height:44px;padding:5px"></label>
+            <label class="field">Área<select id="fieldCategory" style="display:block;margin-top:7px;width:100%;background:#161618;border:1px solid #3a3a41;border-radius:11px;color:white;padding:12px">
                     <option value="operation">Operação</option>
                     <option value="people">Pessoas</option>
                     <option value="strategy">Estratégia</option>
@@ -1913,7 +1525,7 @@
                 "description": "Resultados, indicadores, metas e rankings",
                 "url": "https://aureon-tech.github.io/RAIO-X/",
                 "symbol": "RX",
-                "color": "#4ae3b6",
+                "color": "#d2a35b",
                 "category": "management"
             }, {
                 "id": "bmw",
@@ -2023,8 +1635,7 @@
             };
             const iconType = a => appIconTypes[a.id] || (/finan|pay|bank|invest|trade/i.test(a.name) ? 'wallet' : /ia|ai|agent|tech|bot/i.test(a.name) ? 'bot' : /relat|analytic|result/i.test(a.name) ? 'chart' : /capta|target/i.test(a.name) ? 'target' : /imob|casa|home/i.test(a.name) ? 'home' : /amor|ela|casamento/i.test(a.name) ? 'heart' : 'layers');
             const svgIcon = a => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">' + (iconPaths[iconType(a)] || iconPaths.layers) + '</svg>';
-            const key = 'portal-apps-v1',
-                el = id => document.getElementById(id);
+            const el = id => document.getElementById(id);
             const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
                 '&': '&amp;',
                 '<': '&lt;',
@@ -2051,7 +1662,7 @@
                 description: String(a.description || '').slice(0, 100),
                 url: valid(resolveLegacyUrl(a.url || '')),
                 symbol: String(a.symbol || 'APP').slice(0, 3).toUpperCase(),
-                color: /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : '#52baff',
+                color: /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : '#d2a35b',
                 category: a.category === 'operation' ? 'operation' : 'management',
                 area: ['operation', 'people', 'strategy', 'control'].includes(a.area) ? a.area : undefined,
                 favorite: !!a.favorite
@@ -2477,29 +2088,29 @@
                     title: 'Operação',
                     desc: 'Acompanhamento diário, produção e execução.',
                     symbol: '◉',
-                    color: '#58c9ff',
-                    bg: '#123b56'
+                    color: '#d2a35b',
+                    bg: '#241d10'
                 },
                 people: {
                     title: 'Pessoas e desenvolvimento',
                     desc: 'Equipe, rotina, treinamento e organização.',
                     symbol: '♙',
-                    color: '#64dfb6',
-                    bg: '#123d39'
+                    color: '#f4f3ef',
+                    bg: '#1c1c1f'
                 },
                 strategy: {
                     title: 'Inteligência e estratégia',
                     desc: 'Planejamento, processos e visão de longo prazo.',
                     symbol: '⌘',
-                    color: '#c1a2ff',
-                    bg: '#30234c'
+                    color: '#e8c87e',
+                    bg: '#2b2413'
                 },
                 control: {
                     title: 'Controle e administração',
                     desc: 'Custos, governança e administração dos sistemas.',
                     symbol: '▤',
-                    color: '#f2c56c',
-                    bg: '#44351d'
+                    color: '#a9a49b',
+                    bg: '#1a1a1d'
                 }
             };
 
@@ -2648,26 +2259,15 @@
                 ['addTop', 'settings'].forEach(id => el(id).hidden = !portalOwner);
                 el('account').textContent = portalSession ? 'Sair' : 'Entrar';
                 if (el('manageAccess')) el('manageAccess').hidden = !portalOwner;
-                el('accessLabel').textContent = portalOwner ? 'AMBIENTE EXECUTIVO • ADMINISTRADOR' : portalSession ? 'AMBIENTE DE TRABALHO • PROFISSIONAL' : 'PORTAL X • ACESSO RESTRITO';
-                el('welcomeTitle').innerHTML = portalOwner ? 'Sua central de <em>comando.</em>' : 'Seu espaço de <em>trabalho.</em>';
-                el('welcomeText').textContent = portalOwner ? 'Visão executiva, operação, pessoas e estratégia em um único ambiente.' : 'Acesse as ferramentas liberadas para sua função e acompanhe sua rotina.';
-                el('workspaceStatus').textContent = portalOwner ? 'Acesso administrativo completo' : portalSession ? 'Acesso individual autorizado' : 'Aguardando autenticação';
                 const q = el('search').value.trim().toLocaleLowerCase('pt-BR');
                 const ordered = portalOwner ? [...apps].sort((a, b) => Number(b.id === 'lx') - Number(a.id === 'lx')) : apps;
                 const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && (a.name + ' ' + a.description).toLocaleLowerCase('pt-BR').includes(q));
                 el('count').textContent = String(found.length);
-                el('statApps').textContent = String(apps.length);
-                el('statAreas').textContent = String(new Set(apps.map(areaFor)).size);
-                el('statFavorites').textContent = String(apps.filter(a => a.favorite).length);
-                el('statProfile').textContent = portalOwner ? 'Gestor' : portalSession ? 'Profissional' : 'Visitante';
-                el('statProfileHint').textContent = portalOwner ? 'Visão completa e permissões' : portalSession ? 'Aplicativos liberados' : 'Entre para acessar';
                 document.querySelectorAll('[data-filter]').forEach(b => {
                     const active = b.dataset.filter === filter;
                     b.classList.toggle('active', active);
                     b.setAttribute('aria-pressed', String(active))
                 });
-                const quickIds = portalOwner ? ['lx', 'raiox', 'diario'] : apps.slice(0, 3).map(a => a.id);
-                el('quickActions').innerHTML = quickIds.map(id => apps.find(a => a.id === id)).filter(Boolean).map(a => '<button class="quick-link" type="button" data-launch="' + esc(a.id) + '">' + esc(portalOwner && a.id === 'lx' ? 'LX STRATEGIC · Abrir central' : a.name) + '</button>').join('') || '<span>Seus atalhos aparecerão aqui.</span>';
                 el('workspace').innerHTML = '<div class="launcher-grid">' + found.map(cardMarkup).join('') + '</div>' + (!found.length ? '<div class="empty">Nenhum aplicativo disponível nesta seleção.</div>' : '');
                 el('workspace').querySelectorAll('[data-fav]').forEach(b => b.onclick = () => {
                     const next = apps.map(a => a.id === b.dataset.fav ? {
@@ -2689,7 +2289,6 @@
                         }
                     })
                 });
-                el('quickActions').querySelectorAll('[data-launch]').forEach(b => b.onclick = () => launchApp(b.dataset.launch));
             }
 
             function openEditor(id) {
@@ -2701,7 +2300,7 @@
                 el('fieldDescription').value = a?.description || '';
                 el('fieldUrl').value = a?.url || '';
                 el('fieldSymbol').value = a?.symbol || '';
-                el('fieldColor').value = a?.color || '#56bfff';
+                el('fieldColor').value = a?.color || '#d2a35b';
                 el('fieldCategory').value = a?.area || areaFor(a || {}) || 'operation';
                 ['delete', 'moveLeft', 'moveRight'].forEach(k => el(k).classList.toggle('hidden', !a));
                 el('backdrop').classList.remove('hidden');
@@ -3005,7 +2604,7 @@
 
         .area-section {
             padding: 12px !important;
-            background: linear-gradient(145deg, #142337, #101a2a) !important
+            background: linear-gradient(145deg, #17171a, #101012) !important
         }
 
         .area-head {
@@ -3028,8 +2627,8 @@
 
         .area-grid .app:hover {
             transform: translateY(-2px);
-            border-color: #59c7ff;
-            background: #203650
+            border-color: #d2a35b;
+            background: #232327
         }
 
         .area-grid .appicon {
@@ -3063,7 +2662,7 @@
         }
 
         .area-grid .app:focus-visible {
-            outline: 2px solid #67d5ff;
+            outline: 2px solid #e8c87e;
             outline-offset: 2px
         }
 
@@ -3127,8 +2726,8 @@
             justify-content: center;
             min-height: 106px;
             padding: 12px 6px;
-            background: #17283a;
-            border: 1px solid #35465c;
+            background: #1a1a1e;
+            border: 1px solid #33333a;
             border-radius: 13px
         }
 
@@ -3153,7 +2752,7 @@
 
         .launcher-grid .appdesc {
             font-size: 11px;
-            color: #b9c7d6;
+            color: #cfccc4;
             text-align: center;
             margin-top: 5px
         }

@@ -5,11 +5,11 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090f1e",
-  "theme_color": "#090f1e",
+  "background_color": "#101216",
+  "theme_color": "#101216",
   "icons": [
     {
-      "src": "icon.svg?v=5",
+      "src": "icon.svg?v=6",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
