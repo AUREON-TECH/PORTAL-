@@ -1679,7 +1679,7 @@
             </section>
             <div class="hint">A disponibilidade dos aplicativos depende do seu perfil de acesso. Use ★ para salvar favoritos. Os acessos administrativos permanecem restritos ao proprietário.</div>
         </section>
-        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.4</span></footer>
+        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.5</span></footer>
     </main>
     <div id="backdrop" class="backdrop hidden">
         <form id="editor" class="dialog">
@@ -2833,7 +2833,13 @@
                 }
             });
 
+            const hadSavedSession = !!loadSavedSession();
             render();
+            if (hadSavedSession) {
+                el('account').textContent = '…';
+                el('count').textContent = '—';
+                el('workspace').innerHTML = '<div class="empty">Carregando seus aplicativos…</div>'
+            }
             checkRecoveryLink();
             restorePortal().then(() => {
                 if (!portalSession) el('loginBackdrop').classList.remove('hidden')
