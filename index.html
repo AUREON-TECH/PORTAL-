@@ -1619,6 +1619,10 @@
             </div>
             <div class="topactions"><button id="manageAccess" class="btn" type="button" hidden>Acessos</button><button id="account" class="btn" type="button">Entrar</button><button id="install" class="btn btn-primary" type="button" hidden>Instalar</button><button hidden id="addTop" class="btn" type="button">+ App</button><button hidden id="settings" class="iconbtn" aria-label="Configurações" title="Configurações" type="button">⚙</button></div>
         </header>
+        <nav class="portal-tabs" aria-label="Áreas do portal">
+            <button type="button" id="tabApps" class="portal-tab active" aria-pressed="true">Aplicativos</button>
+            <button type="button" id="tabAureon" class="portal-tab portal-tab-aureon" aria-pressed="false">✦ aureon</button>
+        </nav>
         <section class="mainpanel" aria-label="Aplicativos e áreas de trabalho">
             <div class="section-head">
                 <div>
@@ -1679,7 +1683,30 @@
             </section>
             <div class="hint">A disponibilidade dos aplicativos depende do seu perfil de acesso. Use ★ para salvar favoritos. Os acessos administrativos permanecem restritos ao proprietário.</div>
         </section>
-        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.5</span></footer>
+        <section id="aureonChat" class="aureon-chat" aria-label="Falar com o aureon" hidden>
+            <div class="aureon-head">
+                <div class="aureon-avatar" aria-hidden="true">✦</div>
+                <div>
+                    <h2>aureon</h2>
+                    <p>Escreva ou dite o que você quer que eu ajuste. Seu pedido fica registrado aqui e eu leio, organizo e executo — o status muda para <b>Feito</b> quando estiver pronto.</p>
+                </div>
+            </div>
+            <div id="aureonList" class="aureon-list" aria-live="polite"></div>
+            <p id="aureonMessage" class="aureon-message" role="status"></p>
+            <form id="aureonForm" class="aureon-composer">
+                <button type="button" id="aureonAttach" class="aureon-round" aria-label="Anexar arquivo CSV ou TXT" title="Anexar CSV ou TXT">+</button>
+                <input id="aureonFile" type="file" accept=".csv,.txt" class="hidden" aria-label="Arquivo CSV ou TXT">
+                <textarea id="aureonInput" rows="1" maxlength="20000" placeholder="Escreva ou dite o que você quer que eu ajuste..." aria-label="Escreva ou dite o que você quer que eu ajuste"></textarea>
+                <button type="button" id="aureonMic" class="aureon-round" aria-label="Ditar por voz" title="Ditar por voz">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                </button>
+                <button type="submit" id="aureonSend" class="aureon-send" aria-label="Enviar pedido" title="Enviar">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                </button>
+            </form>
+            <p id="aureonFileName" class="aureon-filename"></p>
+        </section>
+        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.6</span></footer>
     </main>
     <div id="backdrop" class="backdrop hidden">
         <form id="editor" class="dialog">
@@ -2505,6 +2532,7 @@
 
             function render() {
                 renderCommand();
+                renderAureonState();
                 el('offlineNotice').classList.toggle('hidden', !usingCache);
                 document.body.classList.toggle('portal-logged', !!portalSession);
                 document.body.classList.toggle('portal-owner', portalOwner);
@@ -2833,6 +2861,200 @@
                 }
             });
 
+
+            // ---- Aba aureon: caixa de pedidos estilo chat (v7.6) ----
+            const AUREON_QUEUE_KEY = 'portal-x-aureon-queue-v1';
+            let aureonTabOpen = false;
+            function aureonQueue() {
+                try { return JSON.parse(localStorage.getItem(AUREON_QUEUE_KEY) || '[]') } catch { return [] }
+            }
+            function aureonSaveQueue(q) {
+                try { localStorage.setItem(AUREON_QUEUE_KEY, JSON.stringify(q)) } catch {}
+            }
+            function setPortalTab(aureon) {
+                aureonTabOpen = aureon;
+                el('tabApps').classList.toggle('active', !aureon);
+                el('tabAureon').classList.toggle('active', aureon);
+                el('tabApps').setAttribute('aria-pressed', String(!aureon));
+                el('tabAureon').setAttribute('aria-pressed', String(aureon));
+                document.querySelector('.mainpanel').hidden = aureon;
+                const cmd = el('aureonCommand');
+                if (cmd) cmd.hidden = aureon || !portalOwner;
+                el('aureonChat').hidden = !aureon;
+                if (aureon) { loadAureonRequests(); setTimeout(() => el('aureonInput').focus(), 60) }
+            }
+            function renderAureonState() {
+                const cmd = el('aureonCommand');
+                if (cmd && aureonTabOpen) cmd.hidden = true;
+                if (!portalSession) el('aureonMessage').textContent = 'Entre no portal para enviar pedidos. O que você escrever sem login fica guardado neste aparelho.';
+                else if (!portalOwner) el('aureonMessage').textContent = 'Os pedidos para o aureon são do administrador. O que você escrever fica guardado neste aparelho.';
+            }
+            function aureonItem(body, when, statusLabel, statusClass, onDone) {
+                const d = document.createElement('div');
+                d.className = 'aureon-item';
+                const bubble = document.createElement('div');
+                bubble.className = 'aureon-bubble';
+                bubble.textContent = body;
+                const meta = document.createElement('div');
+                meta.className = 'aureon-meta';
+                const badge = document.createElement('span');
+                badge.className = 'cmd-status ' + statusClass;
+                badge.textContent = statusLabel;
+                meta.append(badge, document.createTextNode(when ? ' · ' + when : ''));
+                if (onDone) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn cmd-toggle';
+                    btn.textContent = statusLabel === 'Feito' ? 'Voltar para pendente' : 'Marcar como feito';
+                    btn.onclick = onDone;
+                    meta.append(btn)
+                }
+                d.append(bubble, meta);
+                return d
+            }
+            async function loadAureonRequests() {
+                const list = el('aureonList');
+                list.replaceChildren();
+                const queue = aureonQueue();
+                let rows = [];
+                if (portalOwner && portalSession) {
+                    try {
+                        rows = await api('/rest/v1/portal_commands?select=id,app_id,action,body,filename,status,created_at&order=created_at.desc&limit=30', {}, portalSession.access_token)
+                    } catch (e) {
+                        el('aureonMessage').textContent = 'Não consegui ler os pedidos do servidor agora (' + e.message + '). Mostrando os guardados neste aparelho.'
+                    }
+                }
+                const seeds = [{
+                    body: 'Felipe — rever parcelamento de desconto (12/12/2026)', key: 'parcelamento de desconto', status: 'pendente'
+                }, {
+                    body: 'Gabriel — enviar o distrato (12/12/2026)', key: 'enviar o distrato', status: 'pendente'
+                }].filter(sd => !rows.some(r => (r.body || '').toLowerCase().includes(sd.key)));
+                const items = [];
+                for (const q of queue) items.push(aureonItem(q.body + (q.filename ? ' 📎 ' + q.filename : ''), new Date(q.at).toLocaleString('pt-BR') + ' · guardado neste aparelho', 'Pendente', 'cmd-pendente', null));
+                for (const r of rows) {
+                    const done = (r.status || 'pendente') === 'aplicado';
+                    items.push(aureonItem((r.body || r.filename || '(sem texto)') + (r.filename && r.body ? ' 📎 ' + r.filename : ''),
+                        r.created_at ? new Date(r.created_at).toLocaleString('pt-BR') : '',
+                        done ? 'Feito' : 'Pendente', done ? 'cmd-aplicado' : 'cmd-pendente',
+                        async ev => {
+                            ev.target.disabled = true;
+                            try {
+                                await api('/rest/v1/portal_commands?id=eq.' + encodeURIComponent(r.id), {
+                                    method: 'PATCH',
+                                    body: JSON.stringify({ status: done ? 'pendente' : 'aplicado' })
+                                }, portalSession.access_token);
+                                await loadAureonRequests();
+                                loadCommands()
+                            } catch (err) {
+                                el('aureonMessage').textContent = err.message;
+                                ev.target.disabled = false
+                            }
+                        }))
+                }
+                for (const sd of seeds) items.push(aureonItem(sd.body, 'anotado em 12/12/2026', 'Pendente', 'cmd-pendente', null));
+                if (!items.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'aureon-empty';
+                    empty.textContent = 'Nenhum pedido ainda. Escreva ou dite aqui embaixo o que você quer que eu ajuste — por exemplo: "atualiza os resultados da sala" ou "organiza as equipes no mapa".';
+                    list.append(empty)
+                } else list.append(...items)
+            }
+            async function flushAureonQueue() {
+                if (!portalOwner || !portalSession) return;
+                const queue = aureonQueue();
+                if (!queue.length) return;
+                const rest = [];
+                for (const q of queue) {
+                    try {
+                        await api('/rest/v1/portal_commands', {
+                            method: 'POST',
+                            headers: { Prefer: 'return=minimal' },
+                            body: JSON.stringify({ app_id: 'aureon', action: 'task', body: q.body, filename: q.filename || null, file_text: q.file_text || null })
+                        }, portalSession.access_token)
+                    } catch { rest.push(q) }
+                }
+                aureonSaveQueue(rest);
+                if (rest.length < queue.length) { loadAureonRequests(); loadCommands() }
+            }
+            el('tabApps').onclick = () => setPortalTab(false);
+            el('tabAureon').onclick = () => setPortalTab(true);
+            el('aureonAttach').onclick = () => el('aureonFile').click();
+            el('aureonFile').onchange = () => {
+                const f = el('aureonFile').files[0];
+                el('aureonFileName').textContent = f ? '📎 ' + f.name : ''
+            };
+            const aureonInput = el('aureonInput');
+            aureonInput.addEventListener('input', () => {
+                aureonInput.style.height = 'auto';
+                aureonInput.style.height = Math.min(aureonInput.scrollHeight, 140) + 'px'
+            });
+            aureonInput.addEventListener('keydown', e => {
+                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); el('aureonForm').requestSubmit() }
+            });
+            (function setupAureonMic() {
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const mic = el('aureonMic');
+                if (!SR) { mic.hidden = true; return }
+                let rec = null, listening = false;
+                mic.onclick = () => {
+                    if (listening && rec) { rec.stop(); return }
+                    rec = new SR();
+                    rec.lang = 'pt-BR';
+                    rec.interimResults = true;
+                    rec.continuous = false;
+                    const base = aureonInput.value ? aureonInput.value.replace(/\s+$/, '') + ' ' : '';
+                    rec.onresult = e => {
+                        let txt = '';
+                        for (const r of e.results) txt += r[0].transcript;
+                        aureonInput.value = base + txt;
+                        aureonInput.dispatchEvent(new Event('input'))
+                    };
+                    rec.onend = () => { listening = false; mic.classList.remove('listening'); aureonInput.focus() };
+                    rec.onerror = e => {
+                        listening = false;
+                        mic.classList.remove('listening');
+                        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') el('aureonMessage').textContent = 'O navegador não liberou o microfone. Libere o microfone para este site ou escreva o pedido.';
+                        else if (e.error !== 'aborted' && e.error !== 'no-speech') el('aureonMessage').textContent = 'Não consegui ouvir agora. Tente de novo ou escreva o pedido.'
+                    };
+                    try { rec.start(); listening = true; mic.classList.add('listening'); el('aureonMessage').textContent = 'Ouvindo… fale o pedido e toque no microfone de novo para parar.' } catch {}
+                }
+            })();
+            el('aureonForm').onsubmit = async e => {
+                e.preventDefault();
+                const body = aureonInput.value.trim();
+                const f = el('aureonFile').files[0];
+                if (!body && !f) { el('aureonMessage').textContent = 'Escreva ou dite o pedido antes de enviar.'; return }
+                if (f && (f.size > 2000000 || !/\.(csv|txt)$/i.test(f.name))) { el('aureonMessage').textContent = 'Use CSV ou TXT de até 2 MB.'; return }
+                const send = el('aureonSend');
+                send.disabled = true;
+                const payload = { body, filename: f?.name || null, file_text: f ? await f.text() : null, at: Date.now() };
+                try {
+                    if (!portalOwner || !portalSession) throw Error('sem-login');
+                    await api('/rest/v1/portal_commands', {
+                        method: 'POST',
+                        headers: { Prefer: 'return=minimal' },
+                        body: JSON.stringify({ app_id: 'aureon', action: 'task', body: payload.body, filename: payload.filename, file_text: payload.file_text })
+                    }, portalSession.access_token);
+                    el('aureonMessage').textContent = 'Pedido registrado ✓ Eu leio e ajusto para você.';
+                    loadCommands()
+                } catch (err) {
+                    const q = aureonQueue();
+                    q.unshift(payload);
+                    aureonSaveQueue(q);
+                    el('aureonMessage').textContent = err.message === 'sem-login'
+                        ? 'Pedido guardado neste aparelho. Entre como administrador que ele é enviado automaticamente.'
+                        : 'Pedido guardado neste aparelho e será enviado quando o servidor aceitar (' + err.message + ').'
+                } finally {
+                    aureonInput.value = '';
+                    aureonInput.style.height = 'auto';
+                    el('aureonFile').value = '';
+                    el('aureonFileName').textContent = '';
+                    send.disabled = false;
+                    loadAureonRequests()
+                }
+            };
+            window.addEventListener('focus', flushAureonQueue);
+
             const hadSavedSession = !!loadSavedSession();
             render();
             if (hadSavedSession) {
@@ -2842,6 +3064,7 @@
             }
             checkRecoveryLink();
             restorePortal().then(() => {
+                flushAureonQueue();
                 if (!portalSession) el('loginBackdrop').classList.remove('hidden')
             });
             if (new URLSearchParams(location.search).get('login') === '1') el('loginBackdrop').classList.remove('hidden');
@@ -3054,6 +3277,67 @@
                 width: 27px;
                 height: 27px
             }
+        }
+    </style>
+
+    <style id="portal-pro-v76">
+        /* v7.6 — acabamento profissional + aba aureon (chat de pedidos) */
+        body { letter-spacing: .01em; }
+        .wrap { max-width: 1280px !important; padding: 20px 24px 28px !important; }
+        .top { padding: 6px 2px 14px; }
+        .brand { font-size: 26px; letter-spacing: .14em; }
+        .subtitle { letter-spacing: .32em; text-transform: uppercase; font-size: 10px; color: #d2a35b; }
+        .btn { border-radius: 12px; padding: 10px 16px; font-weight: 600; }
+        .portal-tabs { display: flex; gap: 8px; margin: 2px 0 16px; }
+        .portal-tab { appearance: none; border: 1px solid #ffffff1f; background: #141416; color: #cfccc4; border-radius: 999px; padding: 10px 22px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+        .portal-tab:hover { border-color: #d2a35b88; color: #fff; }
+        .portal-tab.active { background: linear-gradient(135deg, #e8c87e, #d2a35b); color: #171205; border-color: transparent; }
+        .portal-tab-aureon { color: #e8c87e; }
+        .portal-tab-aureon.active { color: #171205; }
+        .mainpanel { border: 1px solid #ffffff14; border-radius: 22px; padding: 22px !important; background: linear-gradient(180deg, #121214, #0d0d0f); box-shadow: 0 24px 60px #00000066; }
+        .heading { font-size: 22px; font-weight: 800; letter-spacing: .01em; }
+        .count { color: #e8c87e; }
+        .section-note { color: #a49f93; margin-top: 4px; }
+        .search { border-radius: 999px; padding: 12px 18px; background: #17171a; border: 1px solid #ffffff1a; color: #fff; }
+        .search:focus { outline: 2px solid #d2a35b; outline-offset: 1px; }
+        .chip { border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+        .chip.active { background: #e8c87e; color: #171205; border-color: transparent; }
+        .area-section { border-radius: 18px; border: 1px solid #ffffff10; }
+        .area-grid .app { border-radius: 16px; border: 1px solid #ffffff0d; }
+        .room-hours, .meeting-records, #aureonCommand { border-radius: 18px; border: 1px solid #ffffff14; margin-top: 18px; }
+        .footer { padding: 18px 4px 4px; color: #8f8a7d; font-size: 12px; letter-spacing: .08em; }
+        /* aba aureon */
+        .aureon-chat { border: 1px solid #d2a35b33; border-radius: 22px; padding: 22px; background: linear-gradient(180deg, #141311, #0d0d0f); box-shadow: 0 24px 60px #00000066; }
+        .aureon-chat[hidden] { display: none; }
+        .aureon-head { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid #ffffff12; }
+        .aureon-avatar { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; color: #171205; background: radial-gradient(circle at 35% 30%, #f3ddab, #d2a35b 70%); box-shadow: 0 8px 24px #d2a35b44; }
+        .aureon-head h2 { margin: 2px 0 4px; font-size: 24px; letter-spacing: .02em; }
+        .aureon-head p { margin: 0; color: #cfccc4; line-height: 1.55; max-width: 720px; }
+        .aureon-head b { color: #e8c87e; }
+        .aureon-list { display: flex; flex-direction: column; gap: 14px; padding: 18px 0 6px; }
+        .aureon-item { align-self: flex-end; max-width: min(680px, 92%); }
+        .aureon-bubble { background: linear-gradient(135deg, #2a2417, #1d1a12); border: 1px solid #d2a35b44; color: #fff; border-radius: 20px 20px 6px 20px; padding: 13px 17px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+        .aureon-meta { display: flex; align-items: center; gap: 8px; justify-content: flex-end; margin-top: 6px; color: #a49f93; font-size: 12px; }
+        .aureon-empty { align-self: flex-start; max-width: min(680px, 92%); background: #17171a; border: 1px solid #ffffff14; border-radius: 20px 20px 20px 6px; padding: 14px 18px; color: #cfccc4; line-height: 1.6; }
+        .aureon-message { min-height: 20px; color: #e8c87e; font-size: 14px; margin: 8px 2px; }
+        .aureon-composer { display: flex; align-items: flex-end; gap: 6px; background: #1b1b1e; border: 1px solid #ffffff22; border-radius: 999px; padding: 7px 8px 7px 10px; box-shadow: 0 14px 40px #00000055; }
+        .aureon-composer:focus-within { border-color: #d2a35b; }
+        .aureon-composer textarea { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; resize: none; color: #fff; font: inherit; font-size: 16px; line-height: 1.45; padding: 10px 6px; max-height: 140px; }
+        .aureon-composer textarea::placeholder { color: #8f8a7d; }
+        .aureon-round { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 0; background: transparent; color: #cfccc4; font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+        .aureon-round:hover { background: #ffffff14; color: #fff; }
+        .aureon-round.listening { background: #d2a35b; color: #171205; animation: aureonPulse 1.2s ease-in-out infinite; }
+        @keyframes aureonPulse { 50% { box-shadow: 0 0 0 8px #d2a35b33; } }
+        .aureon-send { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: 0; background: linear-gradient(135deg, #e8c87e, #d2a35b); color: #171205; cursor: pointer; display: grid; place-items: center; }
+        .aureon-send:hover { filter: brightness(1.07); }
+        .aureon-send:disabled { opacity: .55; cursor: wait; }
+        .aureon-filename { color: #a49f93; font-size: 13px; margin: 8px 6px 0; }
+        @media(max-width:700px) {
+            .wrap { padding: 12px 10px 20px !important; }
+            .mainpanel, .aureon-chat { padding: 14px !important; border-radius: 18px; }
+            .portal-tab { flex: 1; padding: 11px 10px; }
+            .aureon-head p { font-size: 14px; }
+            .aureon-item, .aureon-empty { max-width: 96%; }
         }
     </style>
 </body>
