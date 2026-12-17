@@ -1706,7 +1706,7 @@
             </form>
             <p id="aureonFileName" class="aureon-filename"></p>
         </section>
-        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.6</span></footer>
+        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.7</span></footer>
     </main>
     <div id="backdrop" class="backdrop hidden">
         <form id="editor" class="dialog">
@@ -1965,11 +1965,25 @@
                 localStorage.removeItem(SESSION_KEY);
                 sessionStorage.removeItem(SESSION_KEY)
             }
-            function loadCatalogCache() {
+            function sessionUserId(session) {
+                if (session?.user?.id) return session.user.id;
+                try {
+                    const part = String(session?.access_token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+                    return JSON.parse(atob(part + '='.repeat((4 - part.length % 4) % 4))).sub || null
+                } catch {
+                    return null
+                }
+            }
+            function loadCatalogCache(userId) {
                 try {
                     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
                     if (!cached || !Array.isArray(cached.apps) || !cached.apps.length) return false;
-                    apps = cached.apps.map(normalized);
+                    if (!userId || cached.userId !== userId) return false;
+                    apps = cached.apps.map(a => ({
+                        ...normalized(a),
+                        public_access: a.public_access
+                    }));
+                    portalOwner = !!cached.owner;
                     usingCache = true;
                     render();
                     return true
@@ -2015,17 +2029,21 @@
                     token = session.access_token;
                 }
                 let isOwner = false;
+                if (session) portalUserId = sessionUserId(session) || portalUserId;
+                const appsRequest = api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,area,public_access&order=sort_order', {}, token).catch(() => api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,public_access&order=sort_order', {}, token));
+                let owners = null,
+                    members = null,
+                    prefs = null;
                 if (session) {
-                    const identity = await api('/auth/v1/user', {}, token);
-                    portalUserId = identity.id;
-                    const owners = await api('/rest/v1/portal_owners?select=user_id', {}, token);
+                    [owners, members, prefs] = await Promise.all([
+                        api('/rest/v1/portal_owners?select=user_id', {}, token),
+                        api('/rest/v1/portal_members?select=id,active', {}, token).catch(() => null),
+                        portalUserId ? api('/rest/v1/portal_user_preferences?select=apps&user_id=eq.' + encodeURIComponent(portalUserId), {}, token).catch(() => null) : Promise.resolve(null)
+                    ]);
                     isOwner = !!owners?.length;
-                    if (!isOwner) {
-                        const members = await api('/rest/v1/portal_members?select=id,active', {}, token);
-                        if (!members?.some(m => m.active)) throw Error('Seu acesso ainda não foi liberado por Raphael.');
-                    }
+                    if (!isOwner && !members?.some(m => m.active)) throw Error('Seu acesso ainda não foi liberado por Raphael.');
                 }
-                const rows = await api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,area,public_access&order=sort_order', {}, token).catch(() => api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,public_access&order=sort_order', {}, token));
+                const rows = await appsRequest;
                 if (!Array.isArray(rows) || !rows.length) throw Error('Catálogo indisponível.');
                 if (request !== catalogRequest) return;
                 portalOwner = isOwner;
@@ -2035,13 +2053,7 @@
                 companyIds.clear();
                 rows.forEach(a => companyIds.add(a.id));
                 defaults.splice(0, defaults.length, ...rows);
-                let saved = [];
-                if (session && portalUserId) {
-                    try {
-                        const prefs = await api('/rest/v1/portal_user_preferences?select=apps&user_id=eq.' + encodeURIComponent(portalUserId), {}, token);
-                        saved = Array.isArray(prefs?.[0]?.apps) ? prefs[0].apps : []
-                    } catch {}
-                }
+                let saved = Array.isArray(prefs?.[0]?.apps) ? prefs[0].apps : [];
                 apps = rows.map(a => {
                     const custom = isOwner ? saved.find(x => x.id === a.id) : null;
                     return {
@@ -2068,6 +2080,8 @@
                 try {
                     localStorage.setItem(CACHE_KEY, JSON.stringify({
                         apps,
+                        userId: portalUserId,
+                        owner: isOwner,
                         savedAt: Date.now()
                     }))
                 } catch {}
@@ -2081,6 +2095,7 @@
                     portalSession = null;
                     portalUserId = null;
                     clearSavedSession();
+                    localStorage.removeItem(CACHE_KEY);
                     localStorage.setItem('portal-x-logout', String(Date.now()));
                     apps = [];
                     filter = 'all';
@@ -2222,12 +2237,15 @@
                     render();
                     return
                 }
+                portalSession = saved;
+                portalUserId = sessionUserId(saved) || portalUserId;
+                const shownFromCache = loadCatalogCache(portalUserId);
                 try {
                     await catalog(saved)
                 } catch {
                     portalSession = saved;
-                    portalUserId = saved.user?.id || portalUserId;
-                    if (loadCatalogCache()) {
+                    portalUserId = sessionUserId(saved) || portalUserId;
+                    if (shownFromCache || loadCatalogCache(portalUserId)) {
                         notify('Sem conexão com o servidor — mostrando a última grade salva.');
                         return
                     }
@@ -3055,9 +3073,13 @@
             };
             window.addEventListener('focus', flushAureonQueue);
 
-            const hadSavedSession = !!loadSavedSession();
+            const bootSession = loadSavedSession();
+            if (bootSession) {
+                portalSession = bootSession;
+                portalUserId = sessionUserId(bootSession)
+            }
             render();
-            if (hadSavedSession) {
+            if (bootSession && !loadCatalogCache(portalUserId)) {
                 el('account').textContent = '…';
                 el('count').textContent = '—';
                 el('workspace').innerHTML = '<div class="empty">Carregando seus aplicativos…</div>'
