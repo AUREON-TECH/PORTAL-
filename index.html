@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="PORTAL X">
     <meta name="description" content="PORTAL X — Sua operação conectada. Todos os aplicativos em um único acesso.">
     <link rel="icon" href="./icon.svg?v=6" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="./icon.svg?v=6">
     <link rel="manifest" href="./manifest.webmanifest">
     <title>PORTAL X | Sua operação conectada</title>
     <style>
@@ -2140,7 +2140,7 @@
                     el('loginMessage').textContent = '';
                     el('loginBackdrop').classList.add('hidden');
                     notify(portalOwner ? 'Bem-vindo, Raphael.' : 'Bem-vindo ao Portal X.');
-                    if (portalOwner && new URLSearchParams(location.search).get('return') === 'lx' && apps.some(a => a.id === 'lx')) launchApp('lx');
+                    const returnApp = new URLSearchParams(location.search).get('return'); if (returnApp && apps.some(a => a.id === returnApp)) launchApp(returnApp);
                 } catch (err) {
                     el('loginMessage').textContent = err.message;
                 } finally {

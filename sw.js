@@ -1,4 +1,4 @@
-const CACHE='portal-v30';
+const CACHE='portal-v31';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg?v=6'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
@@ -14,6 +14,9 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
   event.respondWith(caches.open(CACHE).then(async cache=>{
     const cached=await cache.match(request);
+    if(request.mode==='navigate'||request.url.endsWith('.html')||request.url.endsWith('/PORTAL-/')){
+      try{const fresh=await fetch(request);if(fresh.ok)event.waitUntil(cache.put(request,fresh.clone()));return fresh;}catch(e){if(cached)return cached;throw e;}
+    }
     const network=fetch(request).then(response=>{
       if(response.ok)event.waitUntil(cache.put(request,response.clone()));
       return response;
