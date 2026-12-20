@@ -1706,7 +1706,7 @@
             </form>
             <p id="aureonFileName" class="aureon-filename"></p>
         </section>
-        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.7</span></footer>
+        <footer class="footer"><span>PORTAL X · AUREON ECOSYSTEM</span><span>Central de comando · v7.8</span></footer>
     </main>
     <div id="backdrop" class="backdrop hidden">
         <form id="editor" class="dialog">
@@ -2395,10 +2395,16 @@
 
             function launchApp(id) {
                 const app = apps.find(a => a.id === id);
-                if (!app || !portalSession || !portalUserId) return;
+                if (!app) return;
+                if (!portalSession || !portalUserId) {
+                    el('loginBackdrop').classList.remove('hidden');
+                    el('loginEmail').focus();
+                    return
+                }
                 const href = valid(resolveLegacyUrl(app.url));
                 if (!href) {
                     if (portalOwner) openEditor(app.id);
+                    else notify('Este aplicativo ainda não tem endereço configurado.');
                     return
                 }
                 api('/rest/v1/portal_access_events', {
@@ -2557,16 +2563,19 @@
                 ['addTop', 'settings'].forEach(id => el(id).hidden = !portalOwner);
                 el('account').textContent = portalSession ? 'Sair' : 'Entrar';
                 if (el('manageAccess')) el('manageAccess').hidden = !portalOwner;
-                const q = el('search').value.trim().toLocaleLowerCase('pt-BR');
-                const ordered = portalOwner ? [...apps].sort((a, b) => Number(b.id === 'lx') - Number(a.id === 'lx')) : apps;
-                const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && (a.name + ' ' + a.description).toLocaleLowerCase('pt-BR').includes(q));
-                el('count').textContent = String(found.length);
+                const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+                const q = fold(el('search').value.trim());
+                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA RX', 'TASK', 'BOARD', 'CONTROL', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'CUSTO DE BRINDES', 'PULSADOR', 'ARENA X1', 'NEXUS'];
+                const rank = a => { const i = approvedOrder.findIndex(n => fold(a.name).startsWith(fold(n))); return i === -1 ? approvedOrder.length : i };
+                const ordered = [...apps].sort((a, b) => rank(a) - rank(b));
+                const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && fold(a.name + ' ' + a.description + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(q));
+                el('count').textContent = found.length === apps.length ? String(apps.length) : found.length + ' de ' + apps.length;
                 document.querySelectorAll('[data-filter]').forEach(b => {
                     const active = b.dataset.filter === filter;
                     b.classList.toggle('active', active);
                     b.setAttribute('aria-pressed', String(active))
                 });
-                el('workspace').innerHTML = '<div class="launcher-grid">' + found.map(cardMarkup).join('') + '</div>' + (!found.length ? '<div class="empty">Nenhum aplicativo disponível nesta seleção.</div>' : '');
+                el('workspace').innerHTML = found.length ? '<div class="launcher-grid">' + found.map(cardMarkup).join('') + '</div>' : '<div class="empty">' + (q ? 'Nenhum aplicativo encontrado para “' + esc(el('search').value.trim()) + '”. Limpe a busca para ver todos.' : filter === 'favorite' ? 'Nenhum favorito ainda. Toque na ☆ de um aplicativo para fixar aqui.' : 'Nenhum aplicativo disponível nesta seleção.') + '</div>';
                 el('workspace').querySelectorAll('[data-fav]').forEach(b => b.onclick = () => {
                     const next = apps.map(a => a.id === b.dataset.fav ? {
                         ...a,
@@ -2689,7 +2698,14 @@
             document.addEventListener('keydown', e => {
                 if (e.key === 'Escape') {
                     closeEditor();
-                    closeSettings()
+                    closeSettings();
+                    ['loginBackdrop', 'accessBackdrop', 'resetBackdrop'].forEach(id => el(id)?.classList.add('hidden'))
+                }
+            });
+            el('search').addEventListener('keydown', e => {
+                if (e.key === 'Escape' && el('search').value) {
+                    el('search').value = '';
+                    render()
                 }
             });
             el('export').onclick = async () => {
@@ -3360,6 +3376,50 @@
             .portal-tab { flex: 1; padding: 11px 10px; }
             .aureon-head p { font-size: 14px; }
             .aureon-item, .aureon-empty { max-width: 96%; }
+        }
+    </style>
+
+    <style id="portal-perfect-v78">
+        /* v7.8 — enquadramento final: identidade preto/dourado/branco, grade legível, sem estouro */
+        html, body { overflow-x: hidden; }
+        img { max-width: 100%; }
+        .top { flex-wrap: wrap; }
+        .topactions { flex-wrap: wrap; justify-content: flex-end; }
+        .topactions .btn, .topactions .iconbtn { min-height: 40px; }
+        .section-head { flex-wrap: wrap; }
+        .searchrow { flex: 1 1 220px; max-width: 320px; margin-left: auto; }
+        .search { width: 100% !important; min-height: 44px; }
+        .chip { min-height: 36px; }
+        .launcher-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+        .launcher-grid .app { height: 100%; min-height: 138px; padding: 20px 16px 16px; gap: 2px; }
+        .launcher-grid .appicon { width: 56px; height: 56px; border-radius: 16px !important; background: linear-gradient(145deg, #2b2413, #17171a) !important; border: 1px solid #d2a35b55 !important; box-shadow: inset 0 1px 0 #ffffff14, 0 8px 20px #00000055 !important; }
+        .launcher-grid .appicon svg { width: 30px; height: 30px; color: #e8c87e; }
+        .launcher-grid .appname { font-size: 13.5px !important; letter-spacing: .02em; margin-top: 10px; }
+        .launcher-grid .appdesc { font-size: 11.5px; line-height: 1.45; margin-top: 4px; max-width: 32ch; }
+        .launcher-grid .app:hover { border-color: #d2a35baa !important; }
+        .launcher-grid .app:focus-visible { outline: 2px solid #e8c87e; outline-offset: 2px; }
+        .fav, .edit { top: 7px; width: 32px; height: 32px; font-size: 16px; }
+        .fav { left: 7px; } .edit { right: 7px; }
+        .fav:hover, .edit:hover { background: #ffffff14; }
+        .hint { display: block; }
+        .footer { flex-wrap: wrap; }
+        .modalactions { flex-wrap: wrap; gap: 8px; }
+        @media(max-width:700px) {
+            .searchrow { flex-basis: 100%; max-width: none; margin-left: 0; }
+            .search { font-size: 16px; }
+            .chiprow { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+            .chiprow::-webkit-scrollbar { display: none; }
+            .chip { flex: 0 0 auto; font-size: 12px; padding: 8px 14px; }
+            .launcher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+            .launcher-grid .app { min-height: 128px; padding: 16px 10px 13px; }
+            .launcher-grid .appicon { width: 48px; height: 48px; }
+            .launcher-grid .appicon svg { width: 26px; height: 26px; }
+            .launcher-grid .appname { font-size: 12px !important; }
+            .launcher-grid .appdesc { font-size: 10.5px; }
+            .heading { font-size: 19px; }
+            .dialog { padding: 18px 16px; }
+            .aureon-composer { border-radius: 26px; }
+            .topactions .btn { padding: 9px 11px; font-size: 12.5px; }
         }
     </style>
 </body>
