@@ -2105,6 +2105,7 @@
                     closeEditor();
                     el('accessBackdrop').classList.add('hidden');
                     el('accessMembers').innerHTML = '';
+                    el('aureonInput').value=''; el('aureonList').innerHTML=''; el('aureonMessage').textContent=''; setPortalTab(false);
                     membersForAccess = [];
                     grantsForAccess = [];
                     api('/auth/v1/logout', {
@@ -2353,9 +2354,9 @@
             function areaFor(a) {
                 if (a.area && areaMeta[a.area]) return a.area;
                 const id = a.id || '';
-                if (['lx', 'nexus', 'atlas'].includes(id)) return 'strategy';
+                if (['lx', 'nexus', 'atlas', 'repo-board'].includes(id)) return 'strategy';
                 if (['diario', 'repo-modulo-de-treinamentos', 'repo-aureon-task', 'repo-anota-es-rbs'].includes(id)) return 'people';
-                if (['control', 'repo-aureon-brindes'].includes(id)) return 'control';
+                if (['control', 'repo-aureon-brindes', 'repo-pulsador-'].includes(id)) return 'control';
                 return 'operation';
             }
             const areaMeta = {
@@ -2409,6 +2410,7 @@
                 }
                 api('/rest/v1/portal_access_events', {
                     method: 'POST',
+                    keepalive: true,
                     headers: {
                         Prefer: 'return=minimal'
                     },
@@ -2568,7 +2570,7 @@
                 const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA RX', 'TASK', 'BOARD', 'CONTROL', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'CUSTO DE BRINDES', 'PULSADOR', 'ARENA X1', 'NEXUS'];
                 const rank = a => { const i = approvedOrder.findIndex(n => fold(a.name).startsWith(fold(n))); return i === -1 ? approvedOrder.length : i };
                 const ordered = [...apps].sort((a, b) => rank(a) - rank(b));
-                const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && fold(a.name + ' ' + a.description + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(q));
+                const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
                 el('count').textContent = found.length === apps.length ? String(apps.length) : found.length + ' de ' + apps.length;
                 document.querySelectorAll('[data-filter]').forEach(b => {
                     const active = b.dataset.filter === filter;
@@ -2609,7 +2611,7 @@
                 el('fieldSymbol').value = a?.symbol || '';
                 el('fieldColor').value = a?.color || '#d2a35b';
                 el('fieldCategory').value = a?.area || areaFor(a || {}) || 'operation';
-                ['delete', 'moveLeft', 'moveRight'].forEach(k => el(k).classList.toggle('hidden', !a));
+                el('delete').classList.toggle('hidden', !a);
                 el('backdrop').classList.remove('hidden');
                 el('fieldName').focus()
             }
@@ -2881,7 +2883,7 @@
                 drawAccess();
             };
             window.addEventListener('focus', () => {
-                if (portalSession && !portalOwner) restorePortal();
+                if (portalSession) restorePortal();
             });
             window.addEventListener('storage', e => {
                 if (e.key === 'portal-x-logout' && portalSession) {
@@ -2958,7 +2960,7 @@
                         el('aureonMessage').textContent = 'Não consegui ler os pedidos do servidor agora (' + e.message + '). Mostrando os guardados neste aparelho.'
                     }
                 }
-                const seeds = [{
+                const seeds = !portalOwner ? [] : [{
                     body: 'Felipe — rever parcelamento de desconto (12/12/2026)', key: 'parcelamento de desconto', status: 'pendente'
                 }, {
                     body: 'Gabriel — enviar o distrato (12/12/2026)', key: 'enviar o distrato', status: 'pendente'
@@ -2993,8 +2995,13 @@
                     list.append(empty)
                 } else list.append(...items)
             }
+            let flushingAureon=false;
             async function flushAureonQueue() {
-                if (!portalOwner || !portalSession) return;
+                if (!portalOwner || !portalSession || flushingAureon) return;
+                flushingAureon=true;
+                try{ await flushAureonQueueInner(); } finally { flushingAureon=false; }
+            }
+            async function flushAureonQueueInner() {
                 const queue = aureonQueue();
                 if (!queue.length) return;
                 const rest = [];
@@ -3105,7 +3112,7 @@
                 flushAureonQueue();
                 if (!portalSession) el('loginBackdrop').classList.remove('hidden')
             });
-            if (new URLSearchParams(location.search).get('login') === '1') el('loginBackdrop').classList.remove('hidden');
+            /* login abre apos restore, so sem sessao */
             if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
         })();
     </script>
