@@ -40,7 +40,7 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 #gameScreen{padding:6px;justify-content:flex-start}
 .layout{display:flex;gap:14px;width:100%;max-width:1920px;margin:0 auto;align-items:stretch;justify-content:center}
 .boardwrap{flex:0 1 auto;min-width:0}
-.board{position:relative;width:min(calc(100vw - 380px),calc(100dvh - 92px));min-width:300px;aspect-ratio:1;margin:0 auto;container-type:inline-size;background:#191410;border:6px solid var(--gold);border-radius:10px;display:grid;grid-template-columns:1.55fr repeat(9,1fr) 1.55fr;grid-template-rows:1.55fr repeat(9,1fr) 1.55fr;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.board{position:relative;width:min(calc(100vw - 380px),calc(100dvh - 132px));min-width:300px;aspect-ratio:1;margin:0 auto;container-type:inline-size;background:#191410;border:6px solid var(--gold);border-radius:10px;display:grid;grid-template-columns:1.55fr repeat(9,1fr) 1.55fr;grid-template-rows:1.55fr repeat(9,1fr) 1.55fr;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .tile{position:relative;border:1px solid #4a3d22;background:#241e14;color:#f3ead2;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 1px}
 .tile .band{width:100%;height:17%;min-height:7px;border-bottom:1px solid rgba(0,0,0,.35);flex:none}
 .tile .nm{font-size:1.18cqw;word-break:normal;overflow-wrap:anywhere;font-weight:800;line-height:1.08;padding:2px 1px 0;text-transform:uppercase;max-width:100%;overflow-wrap:break-word;hyphens:auto}
@@ -146,6 +146,64 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 @keyframes tileflash3d{0%{box-shadow:inset 0 0 0 4px #ffe9a8,0 0 40px #d4af37;transform:translateZ(16px) scale(1.04)}100%{box-shadow:none}}
 @media(max-width:900px){.board{transform:rotateX(4deg)}}
 @media(prefers-reduced-motion:reduce){.pawns span,.die.rolling{animation:none}.board{transform:none}}
+
+/* ===== MULTIPROPERTY v44 — espaço bem usado, tabuleiro quadrado grande ===== */
+#gameScreen{padding:8px}
+.layout{--bsize:min(calc(100vw - 336px),calc(100dvh - 132px));gap:12px;align-items:flex-start;justify-content:center}
+.boardwrap{flex:none;width:var(--bsize)}
+.board{width:var(--bsize);height:var(--bsize);min-width:0;aspect-ratio:auto;grid-template-columns:minmax(0,1.55fr) repeat(9,minmax(0,1fr)) minmax(0,1.55fr);grid-template-rows:minmax(0,1.55fr) repeat(9,minmax(0,1fr)) minmax(0,1.55fr)}
+.tile{min-width:0;min-height:0}
+.tile .nm{font-size:1.32cqw}
+.tile .pr{font-size:1.28cqw}
+.tile .ic{font-size:2.9cqw}
+.tile.corner .nm{font-size:1.55cqw}
+.pawns span{font-size:3cqw}
+.center{position:relative;justify-content:space-evenly;gap:1.4cqw;padding:2.2cqw;background:radial-gradient(ellipse at 50% 26%,#57420f,#241a08 62%,#150f05)}
+.center::before{content:"🏨 🌴 🏖️ ⛰️ 🌆";position:absolute;left:0;right:0;bottom:1.2cqw;font-size:4.6cqw;letter-spacing:2.4cqw;opacity:.28;pointer-events:none}
+.center>*{position:relative;z-index:1}
+.center .clogo{font-size:4.4cqw;padding:1cqw 3cqw;border-radius:18px}
+.decks{gap:1.6cqw}
+.deck{width:16.5cqw;font-size:6cqw;border-radius:14px}
+.turninfo{font-size:2.9cqw;background:rgba(0,0,0,.35);border:2px solid rgba(212,175,55,.55);border-radius:999px;padding:.7cqw 2.6cqw}
+.dice{gap:1.2cqw}
+.die{width:10cqw;height:10cqw;border-radius:16px}
+.rollbtn{font-size:3.2cqw;padding:1.7cqw 4.6cqw}
+.endbtn{font-size:2.7cqw;padding:1.6cqw 4cqw}
+.side{width:300px;height:var(--bsize)}
+.histbox{min-height:0}
+.hist{min-height:0}
+.actionbar{max-width:calc(min(calc(100vw - 336px),calc(100dvh - 132px)) + 312px);margin-top:14px}
+.pbox .pn{font-size:16px}.pbox .cash{font-size:17px}.pbox .pw{font-size:26px}
+@media(max-width:900px){
+ .layout{--bsize:calc(100vw - 16px);flex-direction:column;align-items:center}
+ .boardwrap{width:var(--bsize)}
+ .side{width:100%;height:auto}
+ .hist{height:130px;flex:none}
+ .actionbar{max-width:100%}
+}
+
+/* ===== MULTIPROPERTY v45 — cidade turística viva ===== */
+body{background:radial-gradient(900px 500px at 18% -8%,#274b73 0%,transparent 55%),radial-gradient(800px 480px at 88% -6%,#5a3a6e 0%,transparent 55%),linear-gradient(180deg,#0d1b2e,#14100a 58%,#0a0806)}
+.board{background:linear-gradient(180deg,#16283f,#101b2a 55%,#0d1420);border-color:#e8c766}
+.tile{background:
+ radial-gradient(circle at 22% 62%,rgba(255,214,120,.55) 0 2.2%,transparent 3%),
+ radial-gradient(circle at 72% 70%,rgba(255,214,120,.45) 0 2%,transparent 2.8%),
+ radial-gradient(circle at 48% 84%,rgba(160,220,255,.4) 0 1.8%,transparent 2.6%),
+ linear-gradient(165deg,#2c3e57,#1a2739 58%,#121c2b);
+ border-color:#3d5878}
+.tile .band{height:15%;border-bottom:2px solid rgba(255,233,168,.65);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),0 3px 6px rgba(0,0,0,.45)}
+.tile.corner{background:linear-gradient(160deg,#3a2f14,#241b0c)}
+.center{background:
+ linear-gradient(180deg,rgba(10,16,30,0) 62%,rgba(8,10,16,.88) 62.4%,rgba(8,10,16,.95) 100%),
+ repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,220,130,.16) 46px 49px,transparent 49px 96px),
+ radial-gradient(ellipse at 50% 18%,#7fb2e0 0%,#3d6ea5 34%,#274b73 58%,#1a2c47 82%);
+ box-shadow:inset 0 0 70px rgba(0,0,0,.55)}
+.center::before{content:"🏨 🌴 🏖️ ⛰️ 🏙️ 🌴 🏨";bottom:6.2cqw;opacity:.5;font-size:5cqw}
+.center::after{content:"🚕";position:absolute;left:-8%;bottom:.6cqw;font-size:3.4cqw;filter:drop-shadow(0 3px 3px rgba(0,0,0,.7));animation:drive 11s linear infinite;pointer-events:none;z-index:1}
+@keyframes drive{0%{left:-8%;transform:scaleX(1)}48%{left:96%;transform:scaleX(1)}52%{left:96%;transform:scaleX(-1)}98%{left:-8%;transform:scaleX(-1)}100%{left:-8%;transform:scaleX(1)}}
+.center .clogo{background:linear-gradient(180deg,rgba(43,33,16,.94),rgba(23,18,8,.94))}
+.turninfo{background:rgba(8,14,24,.72)}
+@media(prefers-reduced-motion:reduce){.center::after{animation:none}}
 </style>
 </head>
 <body>
@@ -347,7 +405,7 @@ function onlineConnect(room,onJoined){
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
   if(m.event==="phx_reply"&&m.payload&&m.payload.status==="ok"&&m.ref==="1"){onJoined&&onJoined()}
   if(m.event==="broadcast"&&m.payload)onlineRecv(m.payload.event,m.payload.payload)};
- ws.onclose=()=>{clearInterval(ONLINE.hb);if(ONLINE.on){onStatus("🔄 Conexão caiu — reconectando…");setTimeout(()=>{if(ONLINE.on)onlineConnect(ONLINE.room,()=>{onlineSend("sync-request",{from:ONLINE.me})})},2500)}};
+ ws.onclose=()=>{clearInterval(ONLINE.hb);if(ONLINE.on){onStatus("🔄 Conexão caiu — reconectando…<br>Sua sala continua: <b style='font-size:22px;letter-spacing:3px'>"+ONLINE.room+"</b>");setTimeout(()=>{if(ONLINE.on)onlineConnect(ONLINE.room,()=>{onlineSend("sync-request",{from:ONLINE.me})})},2500)}};
 }
 function onlineSend(event,payload){const ws=ONLINE.ws;if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic:"realtime:multiproperty-"+ONLINE.room,event:"broadcast",payload:{type:"broadcast",event,payload},ref:String(Date.now())}))}
 function saveOnlineLocal(){try{localStorage.setItem("multiproperty-online",JSON.stringify({room:ONLINE.room,me:ONLINE.me,host:ONLINE.host,name:$("onName").value,pawn:$("onPawn").textContent,state:state?serializeState():null}))}catch(e){}}
@@ -366,7 +424,7 @@ function onlineJoin(){
  onStatus("Entrando na sala "+code+"…");
  onlineConnect(code,()=>{saveOnlineLocal();onlineSend("hello",myOnlineInfo());
   onStatus("✅ Você entrou na sala <b>"+code+"</b>!<br>⏳ Esperando o anfitrião começar a partida…");
-  setTimeout(()=>{if(!ONLINE.started)onlineSend("hello",myOnlineInfo())},3000)});
+  ONLINE.helloTimer=setInterval(()=>{if(ONLINE.started){clearInterval(ONLINE.helloTimer)}else onlineSend("hello",myOnlineInfo())},3000)});
 }
 function serializeState(){
  return{players:state.players.map(pl=>({id:pl.id,name:pl.name,type:pl.type,diff:pl.diff,pawn:pl.pawn,color:pl.color,cash:pl.cash,pos:pl.pos,jail:pl.jail,jailFree:pl.jailFree,dead:pl.dead})),
