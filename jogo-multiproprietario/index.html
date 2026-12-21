@@ -325,6 +325,176 @@ body{background:#060b16}
 }
 @media(max-width:900px){.side{width:100vw}.actionbar button{font-size:10px;letter-spacing:-.2px}}
 @media(max-width:900px){.actionbar button{font-size:9.5px}}
+
+/* ===== MULTIPROPERTY v49 — melhoria geral: tela cheia real, letras perfeitas, celular protagonista ===== */
+:root{--gold:#e8c766;--gold2:#ffe9a8}
+body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+/* telas iniciais premium */
+.screen{background:linear-gradient(180deg,rgba(3,7,16,.42),rgba(3,7,16,.78) 78%),var(--city) center/cover no-repeat}
+.logo .box{font-size:1.02em;background:linear-gradient(180deg,rgba(30,22,8,.94),rgba(12,9,3,.94));border-color:var(--gold);color:var(--gold2);box-shadow:0 14px 40px rgba(0,0,0,.65),0 0 44px rgba(232,199,102,.35),inset 0 1px 0 rgba(255,233,168,.5)}
+.logo small{color:#fff;text-shadow:0 2px 10px #000;font-weight:800}
+.host{display:none}
+.bigbtn,.redbtn{width:min(560px,92vw);padding:20px 24px;border-radius:18px;font-size:clamp(21px,3.2vw,28px);font-weight:900;letter-spacing:.3px;border:2px solid rgba(255,255,255,.35);box-shadow:0 16px 36px rgba(0,0,0,.6),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.35)}
+.bigbtn{background:linear-gradient(180deg,#2ea36b,#14663f)}
+.redbtn{background:linear-gradient(180deg,#c99327,#8a5f0d);color:#fff8e1}
+.hint{font-size:17px;line-height:1.55;color:#fff;background:rgba(4,8,18,.78);border:1.5px solid rgba(232,199,102,.55)}
+.pcard{background:linear-gradient(180deg,rgba(24,19,10,.96),rgba(12,9,4,.96));border:2px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,233,168,.35)}
+.pcard .pawn{filter:drop-shadow(0 8px 10px rgba(0,0,0,.7))}
+.setupbar button{background:linear-gradient(180deg,#33475f,#1b2a3d);border:1.5px solid rgba(232,199,102,.6);border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.setupbar button.play{background:linear-gradient(180deg,#2ea36b,#14663f);border-color:#7dff9a}
+input,select{background:#fffdf4;color:#171208;border:2px solid var(--gold);border-radius:10px}
+/* ===== jogo desktop: 3 colunas preenchendo a tela ===== */
+#gameScreen{height:100dvh;overflow:hidden;padding:0;background:#04070f}
+.layout{--bsize:min(calc(100dvh - 64px),calc(100vw - 560px));display:grid;grid-template-columns:1fr var(--bsize) 1fr;grid-template-rows:auto auto 1fr;width:100vw;height:calc(100dvh - 64px);gap:0;background:linear-gradient(180deg,rgba(3,7,16,.55),rgba(3,7,16,.72)),var(--city) center/cover no-repeat}
+.boardwrap{grid-column:2;grid-row:1/4;display:flex;align-items:center;justify-content:center;background:none;perspective:none}
+.board{width:var(--bsize);height:var(--bsize);transform:none;border:none;border-radius:6px;box-shadow:0 0 0 3px var(--gold),0 24px 70px rgba(0,0,0,.75),0 0 54px rgba(232,199,102,.30)}
+.side{display:contents}
+#sidePlayers{grid-column:1;grid-row:1;padding:12px 12px 0;overflow-y:auto;min-height:0}
+.bankbox{grid-column:1;grid-row:2;margin:10px 12px 12px}
+.histbox{grid-column:3;grid-row:1/4;margin:12px 12px 12px 0;min-height:0;display:flex;flex-direction:column}
+.hist{flex:1;min-height:0;overflow-y:auto}
+.pbox{background:linear-gradient(180deg,rgba(24,19,10,.96),rgba(12,9,4,.96));border:2px solid rgba(232,199,102,.65);border-radius:16px;margin-bottom:10px}
+.pbox.active{outline:3px solid var(--gold);box-shadow:0 0 26px rgba(232,199,102,.55)}
+.pbox .pn{font-size:20px;color:#fff}
+.pbox .cash{font-size:23px;color:#7dff9a;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.pbox .meta{font-size:15px;color:#e8e2cc}
+.bankbox{background:linear-gradient(180deg,rgba(24,19,10,.96),rgba(12,9,4,.96));border:2px solid var(--gold);border-radius:16px}
+.bankbox .bt{color:var(--gold2);font-size:28px}
+.bankbox .bs{font-size:16px;color:#fff}
+.histbox{background:rgba(5,8,16,.92);border:2px solid rgba(232,199,102,.65);border-radius:16px}
+.histbox .ht{font-size:18px;color:var(--gold2)}
+.hist{font-size:16px;line-height:1.6;color:#f2eedd}
+/* casas: letras grandes, inteiras, contraste alto */
+.tile{background:linear-gradient(165deg,rgba(13,22,38,.94),rgba(8,13,24,.90));border:1px solid rgba(232,199,102,.38);padding:1px}
+.tile .band{height:15%;min-height:6px}
+.tile .nm{font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;font-size:1.72cqw;font-weight:900;line-height:1.05;transform:none;width:100%;margin:0;padding:2px 0 0;color:#fff;text-shadow:0 1px 4px #000;overflow-wrap:normal;word-break:normal;hyphens:none}
+.tile .pr{font-size:1.58cqw;font-weight:900;color:var(--gold2);text-shadow:0 1px 4px #000;transform:none;width:100%;margin-top:auto;padding-bottom:2px;white-space:nowrap}
+.tile .ic{font-size:2.2cqw;line-height:1.05}
+.tile.corner{background:linear-gradient(160deg,rgba(66,50,16,.95),rgba(34,25,7,.92))}
+.tile.corner .nm{font-size:1.95cqw;color:var(--gold2)}
+.pawns span{font-size:3.2cqw}
+/* centro integrado à foto */
+.center{background:linear-gradient(180deg,rgba(3,7,16,.30),rgba(3,7,16,.04) 42%,rgba(3,7,16,.46)),var(--city) center/cover no-repeat;justify-content:space-evenly;padding:1.6cqw}
+.center .clogo{font-size:4.5cqw;color:var(--gold2);background:linear-gradient(180deg,rgba(24,18,7,.94),rgba(10,7,2,.94));border:3px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 36px rgba(232,199,102,.4)}
+.deck{width:15.5cqw;border:3px solid #fff;border-radius:14px;box-shadow:0 18px 34px rgba(0,0,0,.65)}
+.turninfo{font-size:3.2cqw;font-weight:900;color:#fff;background:rgba(4,8,18,.88);border:2.5px solid var(--gold);padding:.8cqw 3cqw}
+.die{width:9.5cqw;height:9.5cqw;border-radius:18%}
+.rollbtn{font-size:3.6cqw;font-weight:900;background:linear-gradient(180deg,#2ea36b,#14663f);border:2.5px solid #7dff9a;box-shadow:0 16px 34px rgba(0,0,0,.65),inset 0 2px 3px rgba(255,255,255,.5)}
+.endbtn{font-size:3cqw;font-weight:900;border:2.5px solid #ffe9a8}
+/* barra de ações */
+.actionbar{height:64px;width:100vw;background:linear-gradient(180deg,#171208,#0a0703);border-top:3px solid var(--gold);display:flex;flex-wrap:nowrap;gap:0;margin:0}
+.actionbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:transparent;color:#fff;border-radius:0;border-right:1px solid rgba(232,199,102,.28);padding:4px 2px;white-space:nowrap}
+.actionbar button .ai{font-size:21px;line-height:1.1}
+.actionbar button .al{font-size:14px;font-weight:900;letter-spacing:.6px}
+.actionbar button:disabled{opacity:.38}
+.actionbar button.brand{flex:1.3 1 0;color:var(--gold2);border-right:none}
+.actionbar button.brand .al{font-size:16px;letter-spacing:1px}
+/* modal premium */
+.overlay{background:rgba(2,5,12,.74);backdrop-filter:blur(3px)}
+.modal{background:linear-gradient(180deg,#241b0d,#120d05);border:3px solid var(--gold);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 44px rgba(232,199,102,.28)}
+.modal h2{font-size:30px;color:#fff}
+.modal p{font-size:19px;color:#f2eedd}
+.modal .btns button{font-size:19px;font-weight:900;border-radius:14px;padding:15px 28px;border:2px solid rgba(255,255,255,.35)}
+.deed{border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.deed .dh{font-size:24px;letter-spacing:.5px}
+.deed table{font-size:18px}
+.listbtn{font-size:18px;font-weight:800;background:rgba(255,255,255,.10);border:1.5px solid rgba(232,199,102,.45);border-radius:12px;padding:13px 16px}
+/* ===== celular: tabuleiro protagonista, painel compacto, sem rolagem ===== */
+@media(max-width:900px){
+ .screen{padding:14px 12px;justify-content:center}
+ .logo{font-size:clamp(28px,9.5vw,44px)}
+ .bigbtn,.redbtn{width:94vw;padding:19px 14px}
+ #gameScreen{padding:0}
+ .layout{--bsize:min(100vw,calc(100dvh - 62px - 252px));display:flex;flex-direction:column;height:calc(100dvh - 62px);align-items:stretch}
+ .boardwrap{flex:none;width:100vw;display:flex;justify-content:center}
+ .board{width:var(--bsize);height:var(--bsize);border-radius:0;box-shadow:0 0 0 2.5px var(--gold)}
+ .side{display:flex;flex-direction:column;flex:1;min-height:0;width:100vw;padding:8px 8px 6px;gap:7px;background:linear-gradient(180deg,rgba(10,8,4,.96),rgba(6,4,2,.98));border-top:2.5px solid var(--gold);overflow:hidden}
+ #sidePlayers{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0;overflow:visible}
+ .pbox{margin:0;padding:7px 10px;border-radius:13px}
+ .pbox .pw{font-size:23px}
+ .pbox .pn{font-size:16.5px}
+ .pbox .cash{font-size:18px}
+ .pbox .meta{display:none}
+ .props{margin-top:4px}
+ .props span{width:17px;height:12px}
+ .bankbox{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;padding:6px 12px;border-radius:13px}
+ .bankbox .bt{font-size:19px;letter-spacing:3px}
+ .bankbox .bs{font-size:14.5px;font-weight:800}
+ .histbox{flex:1;min-height:0;margin:0;padding:8px 12px;border-radius:13px;display:flex;flex-direction:column}
+ .histbox .ht{font-size:15px}
+ .hist{flex:1;min-height:0;overflow-y:auto;font-size:14.5px;line-height:1.5;margin-top:4px}
+ .actionbar{height:62px}
+ .actionbar button .ai{font-size:20px}
+ .actionbar button .al{font-size:10.5px;letter-spacing:.2px}
+ .actionbar button.brand{display:none}
+ .tile .nm{font-size:2.02cqw;line-height:1.02}
+ .tile .pr{font-size:1.92cqw}
+ .tile .ic{font-size:2.5cqw}
+ .tile.corner .nm{font-size:2.25cqw}
+ .pawns span{font-size:3.6cqw}
+ .center .clogo{font-size:5cqw}
+ .deck{width:17cqw}
+ .turninfo{font-size:3.7cqw}
+ .die{width:11cqw;height:11cqw}
+ .rollbtn{font-size:4.2cqw;padding:2.2cqw 5.5cqw}
+ .endbtn{font-size:3.6cqw}
+ .modal{padding:18px 16px;border-radius:20px}
+ .modal h2{font-size:26px}
+ .modal p{font-size:18px}
+ .modal .btns button{font-size:18px;padding:14px 20px;flex:1 1 40%}
+ .deed table{font-size:16.5px}
+ .players{gap:10px}
+ .pcard{width:min(46vw,215px);padding:12px 10px}
+}
+
+/* v49 ajustes finos pós-conferência */
+.tile .nm{font-size:1.80cqw;transform:scaleX(.79);width:127%;margin-left:-13.5%;transform-origin:center}
+.tile .pr{font-size:1.62cqw;transform:scaleX(.85);width:118%;margin-left:-9%;position:relative;z-index:2}
+.pawns{inset:auto 0 21% 0;z-index:4}
+.bankbox{grid-row:3;align-self:end;margin:0 12px 12px}
+.pbox .top{min-width:0}
+.pbox .pn{min-width:0}
+@media(max-width:900px){
+ .logo{font-size:clamp(24px,8.1vw,40px)}
+ .logo .box{padding:8px 14px;letter-spacing:1px}
+ .logo small{letter-spacing:2.5px;font-size:12.5px}
+ .tile .nm{font-size:2.14cqw;transform:scaleX(.76);width:132%;margin-left:-16%}
+ .tile .pr{font-size:1.98cqw;transform:scaleX(.82);width:122%;margin-left:-11%}
+ .tile.corner .nm{font-size:2.2cqw;transform:scaleX(.85);width:118%;margin-left:-9%}
+ #sidePlayers{grid-template-columns:1fr 1fr;min-width:0}
+ .pbox{min-width:0;overflow:hidden}
+ .pbox .top{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:center}
+ .pbox .pw{grid-row:1/3;font-size:24px}
+ .pbox .pn{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pbox .cash{font-size:17px;white-space:nowrap}
+ .bankbox{grid-row:auto;align-self:auto;margin:0}
+}
+
+/* v49 letras celular cabendo inteiras */
+.pbox .pn{font-size:18px}
+@media(max-width:900px){
+ .tile .nm{font-size:1.94cqw;transform:scaleX(.72);width:139%;margin-left:-19.5%}
+ .tile .pr{font-size:1.82cqw;transform:scaleX(.78);width:128%;margin-left:-14%}
+ .tile.corner .nm{font-size:2.05cqw}
+ .pawns{inset:auto 0 24% 0}
+ .pawns span{font-size:3.3cqw}
+}
+
+/* v49 setup celular sem corte nem rolagem */
+@media(max-width:900px){
+ .pbox .pn{font-size:14.5px}
+ #setupScreen,#onlineScreen{justify-content:flex-start;overflow-y:auto;padding-top:16px}
+ .setupwrap{width:100%}
+ .players{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+ .pcard{width:auto;padding:10px 8px}
+ .pcard .pawn{font-size:38px}
+ .pcard input,.pcard select{font-size:14.5px;padding:7px 4px}
+ .pawnrow button{font-size:18px;padding:3px 5px}
+ .setupbar{gap:8px}
+ .setupbar button{flex:1 1 42%;padding:13px 6px;font-size:16px}
+ .setupbar button.play{flex:1 1 100%;font-size:20px;padding:15px}
+ #modeSel{width:100%;margin-top:6px;font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -393,13 +563,13 @@ body{background:#060b16}
     </aside>
   </div>
   <div class="actionbar">
-    <button onclick="openMenu()">MENU</button>
-    <button id="btnBuild" onclick="openBuild()">🔨 CONSTRUIR</button>
-    <button id="btnSell" onclick="openSell()">💸 VENDER</button>
-    <button id="btnMort" onclick="openMortgage(false)">🏦 HIPOTECAR</button>
-    <button id="btnUnmort" onclick="openMortgage(true)">🔓 DESIPOTECAR</button>
-    <button id="btnTrade" onclick="openTrade()">🤝 NEGOCIAR</button>
-    <button class="brand" onclick="toggleFS()" title="Tela cheia">⛶ MULTIPROPERTY</button>
+    <button onclick="openMenu()"><span class="ai">☰</span><span class="al">MENU</span></button>
+    <button id="btnBuild" onclick="openBuild()"><span class="ai">🔨</span><span class="al">CONSTRUIR</span></button>
+    <button id="btnSell" onclick="openSell()"><span class="ai">💸</span><span class="al">VENDER</span></button>
+    <button id="btnMort" onclick="openMortgage(false)"><span class="ai">🏦</span><span class="al">HIPOTECAR</span></button>
+    <button id="btnUnmort" onclick="openMortgage(true)"><span class="ai">🔓</span><span class="al">RESGATAR</span></button>
+    <button id="btnTrade" onclick="openTrade()"><span class="ai">🤝</span><span class="al">NEGOCIAR</span></button>
+    <button class="brand" onclick="toggleFS()" title="Tela cheia"><span class="ai">⛶</span><span class="al">MULTIPROPERTY</span></button>
   </div>
 </section>
 
@@ -409,7 +579,7 @@ body{background:#060b16}
 "use strict";
 const $=id=>document.getElementById(id);
 const fmt=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
-const fmtCurto=v=>v>=1000?"R$ "+Math.round(v/1000)+" mil":fmt(v);
+const fmtCurto=v=>v>=1000?Math.round(v/1000)+" mil":fmt(v);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let AC=null;function sfx(f,d=0.12,type="sine",g=0.05){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,AC.currentTime);gn.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const sfxRoll=()=>{sfx(220,.08,"square",.03);setTimeout(()=>sfx(330,.08,"square",.03),90)};
@@ -470,7 +640,7 @@ const TILES=[
  {t:"prop",n:"Trancoso",g:"azulescuro",p:400000}
 ];
 
-const SHORT={"Campos do Jordão":"Campos<br>do Jordão","Monte Verde":"Monte<br>Verde","Taxa de Condomínio":"Taxa<br>Condom.","Intercâmbio Norte":"Interc.<br>Norte","Intercâmbio Sul":"Interc.<br>Sul","Intercâmbio Leste":"Interc.<br>Leste","Intercâmbio Oeste":"Interc.<br>Oeste","São Paulo":"São<br>Paulo","Clube de Férias":"Clube de<br>Férias","Rio de Janeiro":"Rio de<br>Janeiro","Belo Horizonte":"Belo<br>Horizonte","Porto de Galinhas":"Porto de<br>Galinhas","FÉRIAS LIVRES":"FÉRIAS<br>LIVRES","Florianópolis":"Floripa","Caldas Novas":"Caldas<br>Novas","Parque Aquático":"Parque<br>Aquático","Foz do Iguaçu":"Foz do<br>Iguaçu","VÁ P/ AUDITORIA":"VÁ P/<br>AUDITORIA","Oportunidade":"Oportun.","Petrópolis":"Petrópolis","AUDITORIA":"AUDITORIA","Alter do Chão":"Alter<br>do Chão","Fernando de Noronha":"Fernando<br>Noronha","Taxa Premium":"Taxa<br>Premium"};
+const SHORT={"Campos do Jordão":"Campos<br>do Jordão","Monte Verde":"Monte<br>Verde","Taxa de Condomínio":"Taxa<br>Condom.","Intercâmbio Norte":"Interc.<br>Norte","Intercâmbio Sul":"Interc.<br>Sul","Intercâmbio Leste":"Interc.<br>Leste","Intercâmbio Oeste":"Interc.<br>Oeste","São Paulo":"São<br>Paulo","Clube de Férias":"Clube de<br>Férias","Rio de Janeiro":"Rio de<br>Janeiro","Belo Horizonte":"Belo<br>Horizonte","Porto de Galinhas":"Porto de<br>Galinhas","FÉRIAS LIVRES":"FÉRIAS<br>LIVRES","Florianópolis":"Floripa","Caldas Novas":"Caldas<br>Novas","Parque Aquático":"Parque<br>Aquático","Foz do Iguaçu":"Foz do<br>Iguaçu","VÁ P/ AUDITORIA":"VÁ P/<br>AUDITORIA","Oportunidade":"Oportun.","Petrópolis":"Petró-<br>polis","AUDITORIA":"AUDITORIA","Alter do Chão":"Alter<br>do Chão","Fernando de Noronha":"Fernando<br>de Noronha","Taxa Premium":"Taxa<br>Premium"};
 const HOUSE_COST={marrom:50000,azulclaro:50000,rosa:100000,laranja:100000,vermelho:150000,amarelo:150000,verde:200000,azulescuro:200000};
 const UP_NAMES=["Semana Baixa","Semana Média","Semana Alta","Temporada Cheia","Cota Premium"];
 function rentBase(tile){return Math.max(2,Math.round(tile.p*0.09/2)*2)}
@@ -743,7 +913,7 @@ function renderAll(){
  state.players.forEach((p,i)=>{
   const props=TILES.map((t,idx)=>({t,idx})).filter(x=>state.tiles[x.idx].owner===p);
   const d=document.createElement("div");d.className="pbox"+(i===state.turn&&!state.over?" active":"")+(p.dead?" dead":"");
-  d.innerHTML=`<div class="top"><span class="pw">${p.pawn}</span><span class="pn">${p.name}${p.type==="cpu"?" 🤖":""}</span><span class="cash">${p.dead?"FALIU":fmt(p.cash)}</span></div>
+  d.innerHTML=`<div class="top"><span class="pw">${p.pawn}</span><span class="pn">${p.name}${p.type==="cpu"?" 🤖":""}</span><span class="cash">${p.dead?"FORA":fmt(p.cash)}</span></div>
    <div class="props">${props.map(x=>`<span title="${x.t.n}" class="${state.tiles[x.idx].mort?"mort":""}" style="background:${GROUPS[x.t.g].cor}">${state.tiles[x.idx].up?`<b>${state.tiles[x.idx].up===5?"★":state.tiles[x.idx].up}</b>`:""}</span>`).join("")||'<span style="width:auto;height:auto;border:none;background:none;font-size:12px;color:#cfe8e4">sem cotas ainda</span>'}</div>
    <div class="meta">${nivelInvestidor(p)} · patrimônio ${fmt(netWorth(p))} · portfólio: ${props.length} cota(s)<br>${p.dead?"fora do jogo":(p.jail>0?"🔍 em Auditoria ("+p.jail+"/3)":"em "+TILES[p.pos].n)}${p.jailFree?" · 🎟️ saída grátis":""}</div>`;
   sp.appendChild(d);
@@ -795,7 +965,7 @@ function openRules(){
  <li><b>Hipotecar</b> rende metade do preço (cota hipotecada não cobra taxa). Desipotecar custa a hipoteca +10%.</li>
  <li><b>Negociar</b>: troque cotas e dinheiro com outros jogadores.</li>
  <li>Auditoria: pague R$ 50.000, use carta de saída ou tire dados iguais (máx. 3 tentativas). Três duplos seguidos também levam à auditoria.</li>
- <li>Sem dinheiro e sem o que vender = <b>falência</b>. O último em pé vence!</li></ul>`,[{t:"FECHAR",cls:"ok"}]);
+ <li>Sem dinheiro e sem o que vender, o jogador sai da partida. O maior patrimônio vence!</li></ul>`,[{t:"FECHAR",cls:"ok"}]);
 }
 function openMenu(){
  modal(`<h2>☰ Menu</h2><p>Partida em andamento com ${state.players.length} jogadores.</p>`,[
@@ -832,7 +1002,7 @@ async function bankrupt(p,creditor){
  renderAll();
  const alive=state.players.filter(x=>!x.dead);
  if(alive.length===1){state.over=true;renderAll();
-  await info("🏆 "+alive[0].pawn+" "+alive[0].name+" VENCEU!","Todos os outros faliram. Patrimônio final: <b>"+fmt(netWorth(alive[0]))+"</b>. Parabéns, multiproprietário!");
+  await info("🏆 "+alive[0].pawn+" "+alive[0].name+" VENCEU!","Os outros jogadores saíram da partida. Patrimônio final: <b>"+fmt(netWorth(alive[0]))+"</b>. Parabéns, multiproprietário!");
  }
 }
 async function charge(p,creditor,amount,label){
