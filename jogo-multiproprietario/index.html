@@ -624,6 +624,31 @@ body.cam3d .pawns span{transform:translateZ(20px)}
  .xbtns button{padding:12px 6px;border-radius:12px;background:linear-gradient(180deg,#33475f,#1b2a3d);color:#fff;border:1.5px solid rgba(232,199,102,.6);font-size:14.5px;font-weight:900}
  .xempty{color:#cfe8e4;font-size:14.5px;line-height:1.45}
 }
+
+/* ===== MULTIPROPERTY v54 — dado proporcional, botão inteiro, nada cortado ===== */
+.board{container-type:size}
+.center{justify-content:center;gap:min(1.1cqw,1.4cqh);padding:min(1.4cqw,1.8cqh);overflow:hidden}
+.center>*{flex:none}
+.center .clogo{font-size:min(4cqw,5cqh);padding:min(.7cqw,.9cqh) 2.2cqw}
+.center .deck{width:min(14.5cqw,18cqh)}
+.center .turninfo{font-size:min(3cqw,3.9cqh);padding:min(.7cqw,.9cqh) 2.6cqw;line-height:1.15}
+.center .die,.center .die.big{width:min(11cqw,14.5cqh);height:min(11cqw,14.5cqh);min-width:44px;min-height:44px}
+.center .rollhint{font-size:min(2.2cqw,2.9cqh);line-height:1.15;min-height:0}
+.center .rollbtn,.center .endbtn{font-size:min(3.8cqw,5cqh);padding:min(1.5cqw,2cqh) 4.6cqw;line-height:1.15;max-width:94%}
+body.rollfocus .center .clogo,body.rollfocus .center .decks{display:none}
+body.rollfocus .center .die.big{cursor:pointer;outline:4px solid var(--gold);animation:diepulse54 1s infinite}
+body.rollfocus .center .rollbtn{animation:rollpulse54 1s infinite}
+@keyframes diepulse54{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes rollpulse54{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 0 rgba(125,255,154,.55)}50%{box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 10px rgba(125,255,154,0)}}
+@media(max-width:900px){
+ .center .clogo{font-size:min(5cqw,5.4cqh)}
+ .center .deck{width:min(17cqw,18cqh)}
+ .center .turninfo{font-size:min(4.4cqw,4.2cqh)}
+ .center .die,.center .die.big{width:min(17cqw,16cqh);height:min(17cqw,16cqh)}
+ .center .rollhint{font-size:min(3.4cqw,3.4cqh)}
+ .center .rollbtn,.center .endbtn{font-size:min(5.6cqw,5cqh);padding:min(2.2cqw,2.2cqh) 5.5cqw}
+}
+@media(prefers-reduced-motion:reduce){body.rollfocus .center .die.big,body.rollfocus .center .rollbtn{animation:none}}
 </style>
 </head>
 <body>
@@ -1057,7 +1082,7 @@ function renderAll(){
  $("rollBtn").style.display=humanTurn&&!state.rolled?"":"none";
  const focus=humanTurn&&!state.rolled;
  document.body.classList.toggle("rollfocus",!!focus);
- const rh=$("rollHint");if(rh)rh.textContent=focus?"👆 Toque no dado pra rolar":(p.type==="cpu"&&!state.over?"🤖 Computador jogando…":"");
+ const rh=$("rollHint");if(rh)rh.textContent=focus?"👆 Toque no dado ou no botão pra rolar":(p.type==="cpu"&&!state.over?"🤖 Computador jogando…":"");
  $("endBtn").style.display=humanTurn&&state.rolled?"":"none";
  ["btnBuild","btnSell","btnMort","btnUnmort","btnTrade"].forEach(id=>$(id).disabled=!(humanTurn));
  broadcastState();
