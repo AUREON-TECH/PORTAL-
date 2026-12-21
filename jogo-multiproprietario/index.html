@@ -495,6 +495,71 @@ input,select{background:#fffdf4;color:#171208;border:2px solid var(--gold);borde
  .setupbar button.play{flex:1 1 100%;font-size:20px;padding:15px}
  #modeSel{width:100%;margin-top:6px;font-size:15px}
 }
+
+/* ===== MULTIPROPERTY v50 — 100% da tela: tabuleiro protagonista, histórico em gaveta ===== */
+#ticker{display:none}
+#histToggle{display:none}
+.histbox .hclose{display:none}
+@media(min-width:901px){
+ .layout{grid-template-columns:302px 1fr 302px;--bsize:auto}
+ .boardwrap{padding:6px 8px}
+ .board{width:100%;height:100%}
+ .tile .nm{font-size:1.85cqw}
+ .tile .pr{font-size:1.7cqw}
+ .tile.corner .nm{font-size:2cqw}
+}
+@media(max-width:900px){
+ #gameScreen{height:100dvh;display:none;flex-direction:column;overflow:hidden}
+ #gameScreen.on{display:flex}
+ .layout{flex:1;min-height:0;height:auto;display:flex;flex-direction:column;align-items:stretch;background:#04070f}
+ .side{display:contents}
+ #sidePlayers{order:1;display:flex;gap:6px;padding:6px 6px 5px;background:linear-gradient(180deg,#171208,#0a0703);border-bottom:2.5px solid var(--gold);overflow:visible}
+ #sidePlayers .pbox{flex:1 1 0;min-width:0;margin:0;padding:5px 9px;border-radius:12px}
+ #sidePlayers .pbox .top{display:flex;align-items:center;gap:6px}
+ #sidePlayers .pbox .pw{font-size:21px}
+ #sidePlayers .pbox .pn{font-size:14.5px;flex:0 1 auto}
+ #sidePlayers .pbox .cash{font-size:16.5px;margin-left:auto;white-space:nowrap}
+ #sidePlayers .pbox .meta{display:none}
+ #sidePlayers .props{display:none}
+ .boardwrap{order:2;flex:1;min-height:0;width:100vw;display:flex}
+ .board{width:100vw;height:100%;border-radius:0;box-shadow:0 0 0 2.5px var(--gold)}
+ .bankbox{display:none}
+ #ticker{order:3;display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;background:linear-gradient(180deg,#171208,#0a0703);border-top:2.5px solid var(--gold);color:#f2eedd;font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden}
+ #ticker .tk{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ #ticker .tb{color:var(--gold2);font-weight:900;flex:none}
+ #ticker .th{flex:none;font-size:17px}
+ .histbox{position:fixed;left:0;right:0;bottom:0;height:min(62dvh,520px);z-index:60;margin:0;border-radius:20px 20px 0 0;border:3px solid var(--gold);border-bottom:none;transform:translateY(105%);transition:transform .32s ease;display:flex;flex-direction:column;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(8,6,3,.98);box-shadow:0 -18px 50px rgba(0,0,0,.8)}
+ .histbox.open{transform:translateY(0)}
+ .histbox .ht{font-size:18px;align-items:center}
+ .histbox .hclose{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:19px;font-weight:900}
+ .histbox .bankbox{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 4px;padding:8px 12px}
+ .hist{flex:1;min-height:0;overflow-y:auto;font-size:15.5px}
+ .actionbar{height:60px;flex:none}
+ .actionbar button.brand{display:none}
+ #histToggle{display:flex}
+ .tile .nm{font-size:2.05cqw}
+ .tile .pr{font-size:1.92cqw}
+ .tile.corner .nm{font-size:2.2cqw}
+ .center .clogo{font-size:5.4cqw}
+ .deck{width:18cqw}
+ .turninfo{font-size:4cqw}
+ .die{width:12cqw;height:12cqw}
+ .rollbtn{font-size:4.6cqw;padding:2.6cqw 6.5cqw}
+ .endbtn{font-size:4cqw;padding:2.4cqw 6cqw}
+}
+
+/* v50 ajustes finos */
+.pbox .pn{font-size:17px}.pbox .cash{font-size:20px}
+@media(max-width:900px){
+ .actionbar button{padding:4px 0}
+ .actionbar button .ai{font-size:19px}
+ .actionbar button .al{font-size:9.3px;letter-spacing:0}
+ #sidePlayers .pbox{padding:5px 7px}
+ #sidePlayers .pbox .pw{font-size:18px}
+ #sidePlayers .pbox .pn{font-size:13.5px}
+ #sidePlayers .pbox .cash{font-size:15px}
+ #ticker{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -998,7 +1063,7 @@ async function settleDebt(p,creditor,amount,label){
 async function bankrupt(p,creditor){
  p.dead=true;p.cash=0;
  TILES.forEach((t,i)=>{const st=state.tiles[i];if(st.owner===p){st.up=0;if(creditor){st.owner=creditor}else{st.owner=null;st.mort=false}}});
- log(`💀 <b>${p.name} faliu!</b>${creditor?" Suas cotas foram para "+creditor.name+".":" Suas cotas voltaram ao banco."}`);
+ log(`🏁 <b>${p.name} saiu da partida.</b>${creditor?" Suas cotas foram para "+creditor.name+".":" Suas cotas voltaram ao banco."}`);
  renderAll();
  const alive=state.players.filter(x=>!x.dead);
  if(alive.length===1){state.over=true;renderAll();
@@ -1263,6 +1328,38 @@ endTurn=async function(){
 
 
 
+
+/* ===== v50: ticker + gaveta de histórico + banco dentro da gaveta ===== */
+(function(){
+ const layout=document.querySelector('.layout');
+ const histbox=document.querySelector('.histbox');
+ const bankbox=document.querySelector('.bankbox');
+ const hist=$('hist');
+ if(!layout||!histbox||!hist)return;
+ const ticker=document.createElement('div');
+ ticker.id='ticker';
+ ticker.innerHTML='<span class="tk">🎲 Partida pronta — boa sorte, investidores!</span><span class="tb"></span><span class="th">📜</span>';
+ ticker.title='Abrir histórico';
+ layout.appendChild(ticker);
+ const toggle=()=>histbox.classList.toggle('open');
+ ticker.addEventListener('click',toggle);
+ const ht=histbox.querySelector('.ht');
+ if(ht){const c=document.createElement('button');c.className='hclose';c.textContent='✕';c.setAttribute('aria-label','Fechar histórico');c.addEventListener('click',toggle);ht.appendChild(c)}
+ const side=document.querySelector('.side');
+ const placeBank=()=>{if(!bankbox)return;if(matchMedia('(max-width:900px)').matches)histbox.insertBefore(bankbox,hist);else if(side)side.insertBefore(bankbox,histbox)};
+ placeBank();addEventListener('resize',placeBank);
+ const bar=document.querySelector('.actionbar');
+ if(bar){const b=document.createElement('button');b.id='histToggle';b.innerHTML='<span class="ai">📜</span><span class="al">HISTÓRICO</span>';b.addEventListener('click',toggle);bar.appendChild(b)}
+ const tk=ticker.querySelector('.tk'),tb=ticker.querySelector('.tb');
+ const sync=()=>{
+  const last=hist.lastElementChild;
+  if(last)tk.innerHTML=last.innerHTML.replace(/<span class="t">[^<]*<\/span>/,'');
+  const bi=$('bankInfo');if(bi&&bi.textContent)tb.textContent='🏦 '+bi.textContent.replace(/\s+/g,' ').trim().replace(' à venda no banco','');
+ };
+ new MutationObserver(sync).observe(hist,{childList:true});
+ const bi=$('bankInfo');if(bi)new MutationObserver(sync).observe(bi,{childList:true,characterData:true,subtree:true});
+ sync();
+})();
 </script>
 </body>
 </html>
