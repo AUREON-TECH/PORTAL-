@@ -625,7 +625,7 @@ body.cam3d .pawns span{transform:translateZ(20px)}
  .xempty{color:#cfe8e4;font-size:14.5px;line-height:1.45}
 }
 
-/* ===== MULTIPROPERTY v54 — dado proporcional, botão inteiro, nada cortado ===== */
+/* ===== MULTIPROPERTY v55 — dado proporcional, botão inteiro, nada cortado ===== */
 .board{container-type:size}
 .center{justify-content:center;gap:min(1.1cqw,1.4cqh);padding:min(1.4cqw,1.8cqh);overflow:hidden}
 .center>*{flex:none}
@@ -649,6 +649,12 @@ body.rollfocus .center .rollbtn{animation:rollpulse54 1s infinite}
  .center .rollbtn,.center .endbtn{font-size:min(5.6cqw,5cqh);padding:min(2.2cqw,2.2cqh) 5.5cqw}
 }
 @media(prefers-reduced-motion:reduce){body.rollfocus .center .die.big,body.rollfocus .center .rollbtn{animation:none}}
+/* ===== MULTIPROPERTY v55 — nome inteiro, preço legível ===== */
+.pbox .pn{font-size:13.5px;letter-spacing:-.3px}
+.pbox .cash{font-size:14px;white-space:nowrap}
+.tile .pr{background:rgba(5,8,16,.72);border-radius:4px;padding:0 3px 1px}
+.tile .bldg{bottom:13%}.rankrow{font-size:13.5px}.rankrow .rp{font-size:17px}
+@media(max-width:900px){#sidePlayers .pbox .pn{font-size:11.5px}#sidePlayers .pbox .cash{font-size:12.5px}#sidePlayers .pbox .pw{font-size:14px}}
 </style>
 </head>
 <body>
@@ -894,7 +900,7 @@ function applyState(d){
 function broadcastState(){if(!ONLINE.on||ONLINE.applying||!state)return;onlineSend("state",serializeState());saveOnlineLocal()}
 async function onlineRecv(event,d){
  if(event==="hello"&&ONLINE.host&&!ONLINE.started){
-  ONLINE.guest=d;onStatus("🎉 <b>"+d.pawn+" "+d.name+"</b> entrou na sala!<br>Começando a partida…");
+  if(d.pawn===myOnlineInfo().pawn)d.pawn=["🚗","🐶","⛵","✈️","🏨","🎲","👑","🎩"].find(x=>x!==myOnlineInfo().pawn);ONLINE.guest=d;onStatus("🎉 <b>"+d.pawn+" "+d.name+"</b> entrou na sala!<br>Começando a partida…");
   setup=[{...myOnlineInfo(),type:"human",diff:"medio"},{id:d.id,name:d.name,pawn:d.pawn,type:"human",diff:"medio"}];
   await sleep(600);startGame();ONLINE.started=true;broadcastState();
  }
@@ -924,7 +930,7 @@ async function onlineRecv(event,d){
    onStatus("🔄 Voltando pra sua sala "+sala.toUpperCase()+"…");
    onlineConnect(sala.toUpperCase(),()=>{onlineSend("sync-request",{from:ONLINE.me});
     setTimeout(()=>{if(!ONLINE.started&&saved.state){applyState(saved.state);onStatus("")}},3500)});
-  }else onStatus("Você foi convidado pra sala <b>"+sala.toUpperCase()+"</b>. Escolhe seu nome e peão e toca em ENTRAR NA SALA.");
+  }else{$("onPawn").textContent="🚗";onlinePawnPick();onStatus("Você foi convidado pra sala <b>"+sala.toUpperCase()+"</b>. Escolhe seu nome e peão e toca em ENTRAR NA SALA.")}
  }else if(saved&&saved.room&&saved.state){/* partida salva: botão na home volta */
   const b=document.createElement("button");b.className="bigbtn";b.textContent="🔄 Voltar pra partida online ("+saved.room+")";
   b.onclick=()=>{location.search="?sala="+saved.room};
@@ -1142,7 +1148,7 @@ function pay(from,to,amount){ // amount negativo = banco paga
  renderAll();
 }
 async function settleDebt(p,creditor,amount,label){
- // liquida upgrades e hipoteca até cobrir; se não der, falência
+ // liquida upgrades e hipoteca até cobrir; se não der, sai da partida
  let guard=0;
  while(p.cash<0&&guard++<60){
   const withUp=TILES.map((t,i)=>({t,i})).filter(x=>state.tiles[x.i].owner===p&&state.tiles[x.i].up>0);
