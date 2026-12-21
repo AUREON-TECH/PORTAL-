@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Jogo Multiproprietário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#0a0906; --panel:#171410; --panel2:#201b13; --line:#3a2f1c;
+    --gold:#d4af37; --gold2:#f2d67c; --ink:#f5efe0; --muted:#b8ab8d;
+    --green:#2fbf71; --red:#ff5a5a; --tile:#f7f0dc; --tile-ink:#241d10;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(212,175,55,.18), transparent 60%),
+      radial-gradient(700px 500px at 100% 110%, rgba(14,124,134,.16), transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:Manrope,system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    min-height:100vh;
+  }
+  button{font-family:inherit;cursor:pointer;min-height:40px}
+  button:disabled{cursor:default;opacity:.55}
+  .wrap{max-width:1280px;margin:0 auto;padding:14px 14px 28px}
+
+  /* ---------- setup ---------- */
+  .hero{text-align:center;padding:18px 8px 6px}
+  .hero .kicker{letter-spacing:.35em;font-size:11px;color:var(--gold);font-weight:800}
+  .hero h1{font-family:Cinzel,serif;font-size:clamp(30px,6vw,54px);margin:6px 0 4px;line-height:1.05}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:var(--muted);margin:6px auto 0;max-width:620px;font-size:15px;line-height:1.5}
+  .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0 6px}
+  .slot{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px}
+  .slot.off{opacity:.45}
+  .slot h3{margin:0 0 10px;font-size:14px;letter-spacing:.12em;color:var(--gold2)}
+  .seg{display:flex;gap:6px;margin-bottom:12px}
+  .seg button{flex:1;background:#0f0d09;color:var(--muted);border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:13px;padding:8px 4px}
+  .seg button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+  .slot input{width:100%;background:#0f0d09;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px 12px;font:inherit;font-weight:700;margin-bottom:12px;min-height:44px}
+  .chars{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .char{background:#0f0d09;border:2px solid var(--line);border-radius:12px;color:var(--ink);padding:9px 4px 7px;text-align:center}
+  .char .face{width:36px;height:36px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.75)}
+  .char small{display:block;font-size:10.5px;font-weight:800;line-height:1.15}
+  .char.on{border-color:var(--gold);background:rgba(212,175,55,.14)}
+  .char:disabled{opacity:.3}
+  .adv{margin-top:11px;font-size:12.5px;color:var(--muted);line-height:1.45;min-height:36px}
+  .adv b{color:var(--gold2)}
+  .big-btn{display:block;width:min(480px,100%);margin:18px auto 8px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border:0;border-radius:16px;font-size:19px;font-weight:800;padding:16px;box-shadow:0 10px 30px rgba(212,175,55,.25)}
+  .ghost-btn{background:transparent;color:var(--gold2);border:1px solid var(--line);border-radius:12px;font-weight:800;padding:10px 16px}
+  .setup-actions{text-align:center}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:26px 0 4px}
+  .how div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .how b{color:var(--ink);display:block;margin-bottom:4px;font-size:14px}
+
+  /* ---------- game layout ---------- */
+  #game{display:none}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  .board-box{width:min(100%,calc(100vh - 40px),860px);margin:0 auto}
+  @media(max-width:900px){.board-box{width:100%}}
+  .board{
+    display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+    aspect-ratio:1/1;background:#123332;border:3px solid var(--gold);border-radius:18px;
+    overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .tile{
+    background:var(--tile);color:var(--tile-ink);border:1px solid #cbbd97;position:relative;
+    padding:15% 2px 2px;text-align:center;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+  }
+  .tile .band{position:absolute;top:0;left:0;right:0;height:13%}
+  .tile .tname{font-size:clamp(6.5px,1.25vw,11.5px);font-weight:800;line-height:1.08;overflow-wrap:anywhere}
+  .tile .tprice{font-size:clamp(6.5px,1.2vw,11px);color:#6b5a33;font-weight:700;margin-top:1px}
+  .tile .lvl{font-size:clamp(7px,1.3vw,12px);color:#b8860b;letter-spacing:1px;line-height:1}
+  .tile.corner{background:#efe2ba;justify-content:center;padding-top:3px}
+  .tile.corner .cicon{font-size:clamp(16px,3.4vw,32px);line-height:1}
+  .tile.corner .tname{font-size:clamp(7px,1.35vw,12px);text-transform:uppercase}
+  .tile.special{background:#fdf6e3}
+  .tile.special .cicon{font-size:clamp(14px,3vw,28px);line-height:1.1}
+  .tile .ownerbar{position:absolute;bottom:0;left:0;right:0;height:7%}
+  .pawns{position:absolute;bottom:9%;left:0;right:0;display:flex;justify-content:center;gap:2px;flex-wrap:wrap;padding:0 2px;z-index:2}
+  .pawn{
+    width:clamp(15px,3vw,27px);height:clamp(15px,3vw,27px);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;
+    font-size:clamp(9px,1.7vw,15px);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);
+    transition:transform .18s;
+  }
+  .pawn.active{transform:scale(1.18);outline:2px solid var(--gold)}
+  .center{
+    grid-column:2/8;grid-row:2/8;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:10px;gap:6px;
+    background:
+      radial-gradient(420px 260px at 50% 0%, rgba(212,175,55,.22), transparent 65%),
+      linear-gradient(160deg,#16403d,#0d2b29 70%);
+    color:#f7efda;
+  }
+  .center .logo{font-family:Cinzel,serif;font-weight:800;font-size:clamp(17px,3.6vw,34px);letter-spacing:.04em;line-height:1.05}
+  .center .logo span{color:var(--gold2)}
+  .center .sub{font-size:clamp(9px,1.6vw,13px);color:#cfe3d8;letter-spacing:.22em;font-weight:800}
+  .turn-banner{
+    display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.55);
+    border-radius:999px;padding:5px 14px 5px 6px;font-weight:800;font-size:clamp(12px,2vw,16px);max-width:100%;
+  }
+  .turn-banner .pawn{width:28px;height:28px;font-size:15px;flex:none}
+  .dice-row{display:flex;gap:12px;align-items:center}
+  .die{
+    width:clamp(44px,8vw,68px);height:clamp(44px,8vw,68px);background:#fffdf4;border-radius:14%;
+    display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:13%;
+    box-shadow:0 8px 18px rgba(0,0,0,.4), inset 0 0 0 2px #e4d9bd;
+  }
+  .die i{border-radius:50%;align-self:center;justify-self:center;width:82%;height:82%}
+  .die i.on{background:#1c1710}
+  .die.rolling{animation:shake .12s infinite}
+  @keyframes shake{0%{transform:rotate(-7deg) translateY(-2px)}50%{transform:rotate(6deg) translateY(2px)}100%{transform:rotate(-4deg)}}
+  @media(prefers-reduced-motion:reduce){.die.rolling{animation:none}.pawn{transition:none}}
+  .msg{font-size:clamp(12px,2vw,15.5px);line-height:1.4;min-height:2.6em;max-width:460px;color:#fdf6e0}
+  .msg b{color:var(--gold2)}
+  .center-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .act-btn{
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border:0;border-radius:14px;
+    font-size:clamp(15px,2.4vw,19px);font-weight:800;padding:13px 26px;box-shadow:0 8px 22px rgba(0,0,0,.35);
+  }
+  .act-btn.alt{background:rgba(255,255,255,.1);color:#f7efda;border:1px solid rgba(212,175,55,.6);box-shadow:none;font-size:clamp(13px,2vw,15px);padding:11px 18px}
+  .pot{font-size:clamp(10px,1.7vw,13px);color:#cfe3d8;font-weight:700}
+  .pot b{color:var(--gold2)}
+
+  /* ---------- side panel ---------- */
+  .side{display:flex;flex-direction:column;gap:12px}
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px}
+  .panel h3{margin:0 0 10px;font-size:13px;letter-spacing:.14em;color:var(--gold2)}
+  .pcard{border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:9px;background:rgba(0,0,0,.25)}
+  .pcard.turn{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .pcard.dead{opacity:.45}
+  .pcard .prow{display:flex;align-items:center;gap:9px}
+  .pcard .pawn{width:32px;height:32px;font-size:16px;flex:none}
+  .pcard .pname{font-weight:800;font-size:15px;line-height:1.15}
+  .pcard .pchar{font-size:11.5px;color:var(--muted)}
+  .pcard .pmoney{margin-left:auto;text-align:right}
+  .pcard .pmoney b{font-size:16px;color:var(--green)}
+  .pcard .pmoney b.neg{color:var(--red)}
+  .pcard .pmoney small{display:block;color:var(--muted);font-size:11px}
+  .props{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .prop{
+    border:0;border-radius:8px;color:#fff;font-size:11px;font-weight:800;padding:7px 9px;min-height:32px;
+    text-shadow:0 1px 2px rgba(0,0,0,.5);
+  }
+  .no-props{font-size:12px;color:var(--muted);margin-top:7px}
+  .hint{font-size:12px;color:var(--muted);line-height:1.5}
+  .log{max-height:240px;overflow:auto;font-size:13px;line-height:1.5;color:#e8dfc8}
+  .log div{padding:5px 0;border-bottom:1px dashed rgba(212,175,55,.18)}
+  .log div:last-child{border-bottom:0}
+  .side-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .side-btns button{flex:1}
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(5,4,2,.72);display:none;align-items:center;justify-content:center;
+    padding:16px;z-index:50;
+  }
+  .overlay.open{display:flex}
+  .modal{
+    background:linear-gradient(180deg,#241d12,#17130c);border:1px solid var(--gold);border-radius:20px;
+    width:min(460px,100%);max-height:88vh;overflow:auto;padding:0 0 18px;box-shadow:0 30px 70px rgba(0,0,0,.6);
+  }
+  .modal .mhead{padding:16px 20px 4px;text-align:center}
+  .modal .mhead .band2{height:14px;border-radius:7px;margin:-4px 0 12px}
+  .modal h2{margin:0;font-family:Cinzel,serif;font-size:24px;line-height:1.15}
+  .modal .msub{color:var(--muted);font-size:13px;margin-top:4px}
+  .modal .mbody{padding:12px 20px 4px;font-size:15px;line-height:1.55;color:#efe7d2}
+  .modal .mbody table{width:100%;border-collapse:collapse;font-size:14px}
+  .modal .mbody td{padding:5px 2px;border-bottom:1px dashed rgba(212,175,55,.2)}
+  .modal .mbody td:last-child{text-align:right;font-weight:800;color:var(--gold2)}
+  .modal .mbtns{display:flex;gap:9px;padding:16px 20px 2px;flex-wrap:wrap}
+  .modal .mbtns button{flex:1;border-radius:13px;font-size:16px;font-weight:800;padding:13px 10px;border:0}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405}
+  .btn-dark{background:#0f0d09;color:var(--ink);border:1px solid var(--line)!important}
+  .btn-red{background:#7a1d1d;color:#ffe3e3}
+  .modal select,.modal input[type=number]{
+    width:100%;background:#0f0d09;border:1px solid var(--line);border-radius:10px;color:var(--ink);
+    padding:11px 12px;font:inherit;font-weight:700;margin:6px 0 10px;min-height:44px;
+  }
+  .sell-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed rgba(212,175,55,.2)}
+  .sell-row .grow{flex:1}
+  .sell-row button{border:0;border-radius:10px;background:var(--gold);color:#1a1405;font-weight:800;padding:10px 14px}
+  .rules p{margin:0 0 9px}
+  .rules b{color:var(--gold2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ SETUP ============ -->
+  <section id="setup">
+    <div class="hero">
+      <div class="kicker">✦ COMPRE · VENDA · VIRE DONO DAS FÉRIAS ✦</div>
+      <h1>JOGO <span>MULTIPROPRIETÁRIO</span></h1>
+      <p>As regras do Banco Imobiliário, mas em vez de ruas você compra <b>cotas de resorts</b> pelo Brasil. Complete um destino, faça upgrade da semana e cobre taxa de uso de quem cair nas suas férias.</p>
+    </div>
+    <div class="slots" id="slots"></div>
+    <button class="big-btn" id="startBtn">🎲 Começar a jogar</button>
+    <div class="setup-actions"><button class="ghost-btn" id="rulesBtn1">Como funciona? Ver as regras</button></div>
+    <div class="how">
+      <div><b>🏨 Compre cotas</b>Caia num resort livre e compre a cota. Quem cair no seu resort paga taxa de uso pra você.</div>
+      <div><b>⭐ Faça upgrade</b>Com o destino completo, suba de Semana Baixa → Média → Alta → Cota Premium e multiplique a taxa.</div>
+      <div><b>🤝 Negocie</b>Venda cotas pro banco ou ofereça pra outro jogador pelo preço que você quiser.</div>
+      <div><b>🏆 Vença</b>Quem falir sai do jogo. O último multiproprietário de pé leva tudo!</div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="game">
+    <div class="layout">
+      <div class="board-box">
+        <div class="board" id="board"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>JOGADORES · PATRIMÔNIO</h3>
+          <div id="players"></div>
+          <div class="hint">Na sua vez, toque numa cota sua para fazer <b>upgrade</b>, <b>vender pro banco</b> ou <b>negociar</b> com outro jogador.</div>
+        </div>
+        <div class="panel">
+          <h3>DIÁRIO DA PARTIDA</h3>
+          <div class="log" id="log"></div>
+        </div>
+        <div class="side-btns">
+          <button class="ghost-btn" id="rulesBtn2">Regras</button>
+          <button class="ghost-btn" id="soundBtn">🔊 Som ligado</button>
+          <button class="ghost-btn" id="newGameBtn">Novo jogo</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="mhead" id="mHead"></div>
+    <div class="mbody" id="mBody"></div>
+    <div class="mbtns" id="mBtns"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= dados do jogo ================= */
+var CHARS = [
+  {id:"investidor", name:"O Investidor",   sym:"♞", color:"#2563eb", adv:"<b>10% de desconto</b> em toda compra de cota e upgrade."},
+  {id:"influencer", name:"A Influencer",   sym:"★", color:"#db2777", adv:"Ganha <b>+R$ 400 extras</b> toda vez que passa pelo Início (postou, lucrou)."},
+  {id:"casal",      name:"Casal Viajante", sym:"♥", color:"#e07a2f", adv:"Paga <b>20% a menos</b> de taxa de uso nos resorts dos outros."},
+  {id:"magnata",    name:"O Magnata",      sym:"◆", color:"#7b3fa0", adv:"Começa a partida com <b>+R$ 2.000</b> a mais no bolso."},
+  {id:"aventureira",name:"A Aventureira",  sym:"▲", color:"#0e7c86", adv:"Tirou <b>dados iguais</b>? Ganha <b>R$ 300</b> de bônus de aventura."},
+  {id:"aposentado", name:"O Aposentado",   sym:"●", color:"#2e7d4f", adv:"Paga só <b>metade</b> das taxas de condomínio e manutenção."}
+];
+function charById(id){ for(var i=0;i<CHARS.length;i++) if(CHARS[i].id===id) return CHARS[i]; return CHARS[0]; }
+
+var GROUPS = {
+  serra:{name:"Serra",color:"#8d5a2b"}, termais:{name:"Águas Termais",color:"#0e7c86"},
+  nordeste:{name:"Praias do Nordeste",color:"#e07a2f"}, natureza:{name:"Natureza",color:"#2e7d4f"},
+  paraiso:{name:"Paraísos",color:"#7b3fa0"}, luxo:{name:"Luxo",color:"#b91c3c"}
+};
+/* type: start|prop|company|card|tax|jail|free|gotojail */
+var TILES = [
+  {type:"start",   name:"Início",            short:"INÍCIO", icon:"🏁"},
+  {type:"prop",    name:"Campos do Jordão",  short:"C. do Jordão", group:"serra",    price:1000, rent:80},
+  {type:"card",    name:"Sorte ou Revés",    short:"Sorte/Revés",  icon:"🎴"},
+  {type:"prop",    name:"Gramado",           short:"Gramado",      group:"serra",    price:1100, rent:90},
+  {type:"tax",     name:"Taxa de Condomínio",short:"Condomínio",   icon:"🧾", amount:800},
+  {type:"prop",    name:"Caldas Novas",      short:"Caldas Novas", group:"termais",  price:1400, rent:120},
+  {type:"company", name:"Clube de Intercâmbio",short:"Intercâmbio",icon:"🔄", price:1500},
+  {type:"jail",    name:"Semana Bloqueada",  short:"Bloqueada",    icon:"🔒"},
+  {type:"prop",    name:"Olímpia",           short:"Olímpia",      group:"termais",  price:1500, rent:130},
+  {type:"prop",    name:"Rio Quente",        short:"Rio Quente",   group:"termais",  price:1600, rent:140},
+  {type:"prop",    name:"Porto de Galinhas", short:"P. de Galinhas",group:"nordeste",price:1800, rent:160},
+  {type:"card",    name:"Sorte ou Revés",    short:"Sorte/Revés",  icon:"🎴"},
+  {type:"prop",    name:"Maragogi",          short:"Maragogi",     group:"nordeste", price:1900, rent:170},
+  {type:"prop",    name:"Natal",             short:"Natal",        group:"nordeste", price:2000, rent:180},
+  {type:"free",    name:"Férias Grátis",     short:"FÉRIAS GRÁTIS",icon:"🌴"},
+  {type:"prop",    name:"Foz do Iguaçu",     short:"Foz do Iguaçu",group:"natureza", price:2200, rent:200},
+  {type:"prop",    name:"Bonito",            short:"Bonito",       group:"natureza", price:2300, rent:210},
+  {type:"company", name:"Parque Aquático",   short:"Parque Aquát.",icon:"🌊", price:1500},
+  {type:"prop",    name:"Lençóis Maranhenses",short:"Lençóis",     group:"natureza", price:2400, rent:220},
+  {type:"card",    name:"Sorte ou Revés",    short:"Sorte/Revés",  icon:"🎴"},
+  {type:"prop",    name:"Jericoacoara",      short:"Jeri", group:"paraiso",  price:2600, rent:240},
+  {type:"gotojail",name:"Semana Bloqueada!", short:"BLOQUEIO!",    icon:"🚫"},
+  {type:"prop",    name:"Trancoso",          short:"Trancoso",     group:"paraiso",  price:2700, rent:250},
+  {type:"prop",    name:"Fernando de Noronha",short:"Noronha",     group:"paraiso",  price:3000, rent:280},
+  {type:"tax",     name:"Taxa de Manutenção",short:"Manutenção",   icon:"🛠️", amount:1200},
+  {type:"prop",    name:"Búzios",            short:"Búzios",       group:"luxo",     price:3200, rent:300},
+  {type:"prop",    name:"Balneário Camboriú",short:"B. Camboriú",  group:"luxo",     price:3400, rent:320},
+  {type:"prop",    name:"Rio de Janeiro",    short:"Rio de Janeiro",group:"luxo",    price:4000, rent:400}
+];
+var LEVEL_NAMES = ["Semana Baixa","Semana Média","Semana Alta","Cota Premium"];
+var LEVEL_MULT  = [1,3,6,12];
+var START_MONEY = 15000, PASS_BONUS = 2000, JAIL_FINE = 500;
+
+/* coordenadas no grid 8x8 (coluna, linha) */
+var POS = [];
+(function(){
+  var i;
+  for(i=0;i<8;i++) POS.push([7-i,7]);        /* 0..7  fileira de baixo, direita p/ esquerda */
+  for(i=1;i<8;i++) POS.push([0,7-i]);        /* 8..14 coluna da esquerda, subindo */
+  for(i=1;i<8;i++) POS.push([i,0]);          /* 15..21 fileira de cima */
+  for(i=1;i<7;i++) POS.push([7,i]);          /* 22..27 coluna da direita, descendo */
+})();
+
+var CARDS = [
+  {t:"Férias dos sonhos! Seu vídeo no resort viralizou.", money:1500},
+  {t:"Semana de feriado: você alugou sua cota por um precinho especial.", money:1000},
+  {t:"Upgrade grátis da recepção: ganhou um voucher de R$ 800.", money:800},
+  {t:"Reembolso do clube de intercâmbio.", money:600},
+  {t:"Aniversário! Cada jogador te dá R$ 200 de presente.", collect:200},
+  {t:"Taxa extra de condomínio: pague R$ 150 por cota que você tem.", perProp:-150},
+  {t:"O ar-condicionado da sua semana quebrou. Conserto na sua conta.", money:-700},
+  {t:"Multa por barulho na piscina depois das 22h.", money:-400},
+  {t:"Você perdeu o voo e teve que remarcar tudo.", money:-900},
+  {t:"Avance 3 casas: pegou um atalho pela estrada nova.", advance:3},
+  {t:"Volte para o Início e receba o bônus de temporada.", toStart:true},
+  {t:"Sua semana foi bloqueada por pendência no cadastro!", toJail:true},
+  {t:"Carta de liberação: saia da Semana Bloqueada de graça quando precisar.", freeCard:true},
+  {t:"Você vendeu uma semana avulsa pra um amigo.", money:1200},
+  {t:"Imposto sobre suas cotas: o leão também tira férias.", money:-1000}
+];
+
+/* ================= estado ================= */
+var setupSlots = [
+  {type:"human", name:"Você",    char:"investidor"},
+  {type:"bot",   name:"Magnata", char:"magnata"},
+  {type:"bot",   name:"Influencer", char:"influencer"},
+  {type:"off",   name:"Jogador 4", char:"casal"}
+];
+var G = null; /* estado da partida */
+var soundOn = true, audioCtx = null;
+
+function fmt(n){ return "R$ " + Math.round(n).toLocaleString("pt-BR"); }
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function beep(freq,dur){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=freq; o.type="sine"; g.gain.value=0.08;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+(dur||0.15));
+    o.stop(audioCtx.currentTime+(dur||0.15));
+  }catch(e){}
+}
+
+/* ================= setup ================= */
+function renderSetup(){
+  var box = el("slots"); box.innerHTML = "";
+  setupSlots.forEach(function(slot, idx){
+    var taken = setupSlots.map(function(s,i){ return (i!==idx && s.type!=="off") ? s.char : null; });
+    var card = document.createElement("div");
+    card.className = "slot" + (slot.type==="off" ? " off" : "");
+    var html = "<h3>JOGADOR " + (idx+1) + "</h3><div class='seg'>";
+    [["human","🧑 Humano"],["bot","🤖 Computador"],["off","Fora"]].forEach(function(o){
+      html += "<button data-slot='"+idx+"' data-type='"+o[0]+"' class='"+(slot.type===o[0]?"on":"")+"'>"+o[1]+"</button>";
+    });
+    html += "</div>";
+    if(slot.type!=="off"){
+      html += "<input maxlength='16' value='"+esc(slot.name)+"' data-name='"+idx+"' aria-label='Nome do jogador "+(idx+1)+"'>";
+      html += "<div class='chars'>";
+      CHARS.forEach(function(c){
+        var dis = taken.indexOf(c.id)>=0;
+        html += "<button class='char"+(slot.char===c.id?" on":"")+"' data-slot='"+idx+"' data-char='"+c.id+"'"+(dis?" disabled":"")+">"
+              + "<span class='face' style='background:"+c.color+"'>"+c.sym+"</span><small>"+c.name+"</small></button>";
+      });
+      html += "</div><div class='adv'>"+charById(slot.char).adv+"</div>";
+    } else {
+      html += "<div class='adv'>Este lugar fica vazio. Ative como humano (mesmo aparelho) ou computador.</div>";
+    }
+    card.innerHTML = html;
+    box.appendChild(card);
+  });
+  box.querySelectorAll("[data-type]").forEach(function(b){
+    b.onclick = function(){ setupSlots[+b.dataset.slot].type = b.dataset.type; renderSetup(); };
+  });
+  box.querySelectorAll("[data-char]").forEach(function(b){
+    b.onclick = function(){ setupSlots[+b.dataset.slot].char = b.dataset.char; renderSetup(); };
+  });
+  box.querySelectorAll("[data-name]").forEach(function(inp){
+    inp.oninput = function(){ setupSlots[+inp.dataset.name].name = inp.value; };
+  });
+}
+
+function startGame(){
+  var active = setupSlots.filter(function(s){ return s.type!=="off"; });
+  if(active.length < 2){ alertSetup("Ative pelo menos 2 jogadores pra partida começar."); return; }
+  if(!active.some(function(s){ return s.type==="human"; })){ alertSetup("Ative pelo menos 1 jogador humano — senão é só o computador jogando sozinho!"); return; }
+  G = {
+    players: active.map(function(s,i){
+      return {
+        id:i, name:(s.name||"Jogador "+(i+1)).trim()||"Jogador "+(i+1),
+        char:s.char, type:s.type,
+        money: START_MONEY + (s.char==="magnata" ? 2000 : 0),
+        pos:0, jailed:false, jailTurns:0, freeCards:0, bankrupt:false, doubles:0
+      };
+    }),
+    owners: TILES.map(function(){ return null; }),
+    levels: TILES.map(function(){ return 0; }),
+    current:0, phase:"awaitRoll", dice:[1,1], rolledDoubles:false,
+    pot:0, deck:shuffle(CARDS.slice()), log:[], over:false, busy:false
+  };
+  el("setup").style.display = "none";
+  el("game").style.display = "block";
+  buildBoard();
+  addLog("🏁 A partida começou! Cada jogador recebeu " + fmt(START_MONEY) + ". Boa sorte, multiproprietários!");
+  setMsg("Vez de <b>" + esc(cur().name) + "</b>. Role os dados pra começar a comprar cotas!");
+  renderAll();
+  scheduleBot();
+  window.scrollTo(0,0);
+}
+function alertSetup(text){ showModal({title:"Quase lá!", body:"<p>"+esc(text)+"</p>", buttons:[{label:"Entendi", cls:"btn-gold"}]}); }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function cur(){ return G.players[G.current]; }
+
+/* ================= tabuleiro ================= */
+var tileEls = [];
+function buildBoard(){
+  var board = el("board"); board.innerHTML = ""; tileEls = [];
+  TILES.forEach(function(tile, i){
+    var d = document.createElement("div");
+    var isCorner = (i%7===0);
+    d.className = "tile" + (isCorner ? " corner" : (tile.type==="card"||tile.type==="tax"||tile.type==="company" ? " special" : ""));
+    d.style.gridColumn = (POS[i][0]+1); d.style.gridRow = (POS[i][1]+1);
+    var html = "";
+    if(tile.group) html += "<div class='band' style='background:"+GROUPS[tile.group].color+"'></div>";
+    if(tile.icon) html += "<div class='cicon'>"+tile.icon+"</div>";
+    html += "<div class='tname'>"+esc(tile.short)+"</div>";
+    if(tile.price) html += "<div class='tprice'>"+fmt(tile.price)+"</div>";
+    if(tile.type==="tax") html += "<div class='tprice'>"+fmt(tile.amount)+"</div>";
+    if(tile.type==="start") html += "<div class='tprice'>bônus "+fmt(PASS_BONUS)+"</div>";
+    html += "<div class='lvl'></div><div class='pawns'></div><div class='ownerbar'></div>";
+    d.innerHTML = html;
+    d.title = tile.name;
+    board.appendChild(d);
+    tileEls.push(d);
+  });
+  var center = document.createElement("div");
+  center.className = "center";
+  center.innerHTML =
+    "<div class='sub'>✦ RESORTS DO BRASIL ✦</div>"
+    + "<div class='logo'>MULTI<span>PROPRIETÁRIO</span></div>"
+    + "<div class='turn-banner' id='turnBanner'></div>"
+    + "<div class='dice-row'><div class='die' id='die1'></div><div class='die' id='die2'></div></div>"
+    + "<div class='msg' id='msg'></div>"
+    + "<div class='center-actions' id='centerActions'></div>"
+    + "<div class='pot' id='potInfo'></div>";
+  board.appendChild(center);
+  drawDice();
+}
+var PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function drawDie(elm, val){
+  var html = "";
+  for(var i=0;i<9;i++) html += "<i class='"+(PIPS[val].indexOf(i)>=0?"on":"")+"'></i>";
+  elm.innerHTML = html;
+}
+function drawDice(){ drawDie(el("die1"), G.dice[0]); drawDie(el("die2"), G.dice[1]); }
+
+function renderBoard(){
+  TILES.forEach(function(tile,i){
+    var d = tileEls[i];
+    var owner = G.owners[i];
+    d.querySelector(".ownerbar").style.background = (owner!==null) ? charById(G.players[owner].char).color : "transparent";
+    var lvl = G.levels[i];
+    d.querySelector(".lvl").textContent = lvl>0 ? "★★★★".slice(0,lvl) + (lvl===3?" PREMIUM":"") : "";
+    var pawns = d.querySelector(".pawns"); pawns.innerHTML = "";
+    G.players.forEach(function(p){
+      if(p.bankrupt || p.pos!==i) return;
+      var c = charById(p.char);
+      var s = document.createElement("span");
+      s.className = "pawn" + (p.id===G.current && !G.over ? " active" : "");
+      s.style.background = c.color; s.textContent = c.sym; s.title = p.name;
+      pawns.appendChild(s);
+    });
+  });
+  var p = cur(), c = charById(p.char);
+  el("turnBanner").innerHTML = "<span class='pawn' style='background:"+c.color+"'>"+c.sym+"</span>"
+    + "<span>Vez de "+esc(p.name)+(p.type==="bot"?" 🤖":"")+(p.jailed?" 🔒":"")+"</span>";
+  el("potInfo").innerHTML = "🌴 Pote das Férias Grátis: <b>"+fmt(G.pot)+"</b>";
+}
+function setMsg(html){ var m = el("msg"); if(m) m.innerHTML = html; }
+
+function patrimony(p){
+  var total = p.money;
+  TILES.forEach(function(t,i){ if(G.owners[i]===p.id) total += t.price + G.levels[i]*upgradeCost(t); });
+  return total;
+}
+function playerProps(pid){
+  var out=[]; TILES.forEach(function(t,i){ if(G.owners[i]===pid) out.push(i); }); return out;
+}
+function renderPlayers(){
+  var box = el("players"); box.innerHTML = "";
+  G.players.forEach(function(p){
+    var c = charById(p.char);
+    var card = document.createElement("div");
+    card.className = "pcard" + (p.id===G.current && !G.over ? " turn" : "") + (p.bankrupt ? " dead" : "");
+    var html = "<div class='prow'><span class='pawn' style='background:"+c.color+"'>"+c.sym+"</span>"
+      + "<div><div class='pname'>"+esc(p.name)+(p.type==="bot"?" 🤖":"")+(p.bankrupt?" 💸 FALIU":"")+(p.jailed?" 🔒":"")+"</div>"
+      + "<div class='pchar'>"+c.name+(p.freeCards>0?" · 🎟️ carta de liberação":"")+"</div></div>"
+      + "<div class='pmoney'><b class='"+(p.money<0?"neg":"")+"'>"+fmt(p.money)+"</b>"
+      + "<small>patrimônio "+fmt(patrimony(p))+"</small></div></div>";
+    var props = playerProps(p.id);
+    if(props.length){
+      html += "<div class='props'>";
+      props.forEach(function(i){
+        var t = TILES[i];
+        var col = t.group ? GROUPS[t.group].color : "#555";
+        html += "<button class='prop' data-prop='"+i+"' style='background:"+col+"'>"+esc(t.short)
+              + (G.levels[i]>0 ? " "+"★".repeat(G.levels[i]) : "") + "</button>";
+      });
+      html += "</div>";
+    } else if(!p.bankrupt){
+      html += "<div class='no-props'>Nenhuma cota ainda.</div>";
+    }
+    card.innerHTML = html;
+    box.appendChild(card);
+  });
+  box.querySelectorAll("[data-prop]").forEach(function(b){
+    b.onclick = function(){ openProperty(+b.dataset.prop); };
+  });
+}
+function renderLog(){
+  el("log").innerHTML = G.log.slice(0,40).map(function(l){ return "<div>"+l+"</div>"; }).join("");
+}
+function addLog(html){ G.log.unshift(html); renderLog(); }
+function renderAll(){ renderBoard(); renderPlayers(); renderActions(); }
+
+/* ================= ações centrais ================= */
+function renderActions(){
+  var box = el("centerActions"); if(!box) return;
+  box.innerHTML = "";
+  if(G.over) return;
+  var p = cur();
+  function btn(label, cls, fn){
+    var b=document.createElement("button"); b.className="act-btn "+(cls||""); b.innerHTML=label; b.onclick=fn; box.appendChild(b); return b;
+  }
+  if(p.type==="bot"){
+    btn("🤖 "+esc(p.name)+" está jogando…","alt",null).disabled = true;
+    return;
+  }
+  if(G.phase==="jailChoice"){
+    btn("💸 Pagar "+fmt(JAIL_FINE)+" e rolar","",function(){ payJailAndRoll(); });
+    btn("🎲 Tentar dados iguais","alt",function(){ rollDice("jailTry"); });
+    if(p.freeCards>0) btn("🎟️ Usar carta de liberação","alt",function(){
+      p.freeCards--; p.jailed=false; p.jailTurns=0;
+      addLog("🎟️ <b>"+esc(p.name)+"</b> usou a carta de liberação e saiu da Semana Bloqueada.");
+      G.phase="awaitRoll"; setMsg("Você está livre! Role os dados."); renderAll();
+    });
+  } else if(G.phase==="awaitRoll"){
+    btn("🎲 Rolar os dados","",function(){ rollDice("normal"); });
+  } else if(G.phase==="awaitEnd"){
+    btn(G.rolledDoubles && !p.jailed ? "🎲 Dados iguais! Jogar de novo" : "➡️ Encerrar a vez","",function(){ endTurn(); });
+  } else {
+    btn("⏳ Aguarde…","alt",null).disabled = true;
+  }
+}
+
+/* ================= fluxo do turno ================= */
+function startTurn(){
+  var p = cur();
+  p.doubles = 0; G.rolledDoubles = false;
+  if(p.money < 0){ resolveDebt(function(){ startTurn(); }); return; }
+  if(p.jailed){
+    G.phase = "jailChoice";
+    setMsg("<b>"+esc(p.name)+"</b> está na <b>Semana Bloqueada</b> 🔒 Pague "+fmt(JAIL_FINE)+", tente tirar dados iguais"
+      + (p.freeCards>0 ? " ou use sua carta de liberação." : "."));
+  } else {
+    G.phase = "awaitRoll";
+    setMsg("Vez de <b>"+esc(p.name)+"</b>. Role os dados!");
+  }
+  renderAll();
+  scheduleBot();
+}
+function endTurn(){
+  if(checkWinner()) return;
+  do { G.current = (G.current+1) % G.players.length; } while(cur().bankrupt);
+  startTurn();
+}
+function scheduleBot(){
+  if(!G || G.over) return;
+  var p = cur();
+  if(p.type!=="bot") return;
+  setTimeout(function(){
+    if(!G || G.over || cur()!==p) return;
+    if(G.phase==="jailChoice"){
+      if(p.freeCards>0){
+        p.freeCards--; p.jailed=false; p.jailTurns=0;
+        addLog("🎟️ <b>"+esc(p.name)+"</b> usou a carta de liberação.");
+        G.phase="awaitRoll"; renderAll(); scheduleBot();
+      } else if(p.money > 2500){ payJailAndRoll(); }
+      else { rollDice("jailTry"); }
+    } else if(G.phase==="awaitRoll"){
+      rollDice("normal");
+    } else if(G.phase==="awaitEnd"){
+      botMaybeUpgrade(p);
+      renderAll();
+      setTimeout(function(){ if(G && !G.over && cur()===p && G.phase==="awaitEnd") endTurn(); }, 650);
+    }
+  }, 950);
+}
+
+function payJailAndRoll(){
+  var p = cur();
+  p.money -= JAIL_FINE; G.pot += JAIL_FINE; p.jailed=false; p.jailTurns=0;
+  addLog("💸 <b>"+esc(p.name)+"</b> pagou "+fmt(JAIL_FINE)+" e saiu da Semana Bloqueada.");
+  G.phase = "awaitRoll"; renderAll();
+  if(p.type==="bot") scheduleBot();
+  else setMsg("Você está livre! Role os dados.");
+}
+
+function rollDice(mode){
+  if(G.busy) return;
+  G.busy = true; G.phase = "moving"; renderActions();
+  var d1 = el("die1"), d2 = el("die2");
+  d1.classList.add("rolling"); d2.classList.add("rolling");
+  beep(520,.08);
+  var ticks = 0;
+  var iv = setInterval(function(){
+    drawDie(d1, 1+Math.floor(Math.random()*6));
+    drawDie(d2, 1+Math.floor(Math.random()*6));
+    if(++ticks >= 9){
+      clearInterval(iv);
+      d1.classList.remove("rolling"); d2.classList.remove("rolling");
+      G.dice = [1+Math.floor(Math.random()*6), 1+Math.floor(Math.random()*6)];
+      drawDice();
+      afterRoll(mode);
+    }
+  }, 75);
+}
+function afterRoll(mode){
+  var p = cur(), sum = G.dice[0]+G.dice[1], doubles = G.dice[0]===G.dice[1];
+  G.rolledDoubles = doubles;
+  addLog("🎲 <b>"+esc(p.name)+"</b> tirou <b>"+G.dice[0]+" + "+G.dice[1]+" = "+sum+"</b>"+(doubles?" (dados iguais!)":"")+".");
+  if(doubles && p.char==="aventureira" && !p.jailed){
+    p.money += 300; addLog("▲ Bônus de aventura: <b>"+esc(p.name)+"</b> ganhou "+fmt(300)+".");
+  }
+  if(mode==="jailTry"){
+    if(doubles){
+      p.jailed=false; p.jailTurns=0; G.rolledDoubles=false;
+      setMsg("Dados iguais! <b>"+esc(p.name)+"</b> saiu da Semana Bloqueada e anda "+sum+" casas.");
+      addLog("🔓 <b>"+esc(p.name)+"</b> tirou dados iguais e se libertou!");
+      moveSteps(sum);
+    } else {
+      p.jailTurns++;
+      if(p.jailTurns >= 3){
+        p.money -= JAIL_FINE; G.pot += JAIL_FINE; p.jailed=false; p.jailTurns=0;
+        addLog("💸 <b>"+esc(p.name)+"</b> não conseguiu a dupla: pagou "+fmt(JAIL_FINE)+" e saiu andando "+sum+" casas.");
+        setMsg("Terceira tentativa sem dupla: pagou "+fmt(JAIL_FINE)+" e anda "+sum+" casas.");
+        moveSteps(sum);
+      } else {
+        setMsg("Sem dupla… <b>"+esc(p.name)+"</b> continua na Semana Bloqueada ("+p.jailTurns+"/3 tentativas).");
+        G.busy=false; G.phase="awaitEnd"; G.rolledDoubles=false; renderAll(); scheduleBot();
+      }
+    }
+    return;
+  }
+  if(doubles){
+    p.doubles++;
+    if(p.doubles >= 3){
+      addLog("🚫 Três duplas seguidas! <b>"+esc(p.name)+"</b> foi direto pra Semana Bloqueada.");
+      setMsg("Três duplas seguidas é abuso do sistema 😅 Direto pra <b>Semana Bloqueada</b>!");
+      goToJail(); return;
+    }
+  } else {
+    p.doubles = 0;
+  }
+  setMsg("<b>"+esc(p.name)+"</b> anda <b>"+sum+"</b> casas…");
+  moveSteps(sum);
+}
+function moveSteps(n){
+  var p = cur(), steps = 0;
+  var iv = setInterval(function(){
+    p.pos = (p.pos+1) % TILES.length;
+    if(p.pos === 0){
+      var bonus = PASS_BONUS + (p.char==="influencer" ? 400 : 0);
+      p.money += bonus; beep(880,.15);
+      addLog("🏁 <b>"+esc(p.name)+"</b> passou pelo Início e recebeu o bônus de temporada de <b>"+fmt(bonus)+"</b>.");
+    }
+    beep(340,.05);
+    renderBoard(); renderPlayers();
+    if(++steps >= n){
+      clearInterval(iv);
+      G.busy = false;
+      resolveLanding();
+    }
+  }, 230);
+}
+function goToJail(){
+  var p = cur();
+  p.pos = 7; p.jailed = true; p.jailTurns = 0; p.doubles = 0; G.rolledDoubles = false; G.busy = false;
+  G.phase = "awaitEnd"; renderAll(); scheduleBot();
+}
+
+/* ================= cair numa casa ================= */
+function groupTiles(group){ var o=[]; TILES.forEach(function(t,i){ if(t.group===group) o.push(i); }); return o; }
+function ownsFullGroup(pid, group){ return groupTiles(group).every(function(i){ return G.owners[i]===pid; }); }
+function upgradeCost(t){ return Math.round(t.price*0.5/100)*100; }
+function buyPrice(p, t){ return p.char==="investidor" ? Math.round(t.price*0.9) : t.price; }
+function rentFor(i){
+  var t = TILES[i], owner = G.owners[i], lvl = G.levels[i];
+  if(t.type==="company"){
+    var both = G.owners[6]===owner && G.owners[17]===owner;
+    return (G.dice[0]+G.dice[1]) * (both ? 120 : 60);
+  }
+  var base = t.rent * LEVEL_MULT[lvl];
+  if(lvl===0 && ownsFullGroup(owner, t.group)) base *= 2;
+  return base;
+}
+function sellValue(i){
+  var t = TILES[i];
+  return Math.round(t.price*0.6) + G.levels[i]*Math.round(upgradeCost(t)*0.5);
+}
+
+function resolveLanding(){
+  var p = cur(), i = p.pos, t = TILES[i];
+  G.phase = "action"; renderAll();
+  if(t.type==="prop" || t.type==="company"){
+    var owner = G.owners[i];
+    if(owner===null){ offerBuy(i); }
+    else if(owner===p.id){
+      setMsg("🏖️ <b>"+esc(p.name)+"</b> caiu no próprio resort: <b>"+esc(t.name)+"</b>. Férias em casa!");
+      finishAction();
+    } else {
+      var rent = rentFor(i);
+      if(p.char==="casal") rent = Math.round(rent*0.8);
+      chargeRent(i, owner, rent);
+    }
+  } else if(t.type==="card"){
+    drawCard();
+  } else if(t.type==="tax"){
+    var amount = p.char==="aposentado" ? Math.round(t.amount/2) : t.amount;
+    if(p.type==="human"){
+      showModal({
+        title:t.icon+" "+t.name, sub:"Ninguém escapa do boleto…",
+        body:"<p>Pague <b>"+fmt(amount)+"</b>"+(p.char==="aposentado"?" (metade, vantagem do Aposentado)":"")+". O valor vai pro pote das Férias Grátis 🌴</p>",
+        buttons:[{label:"Pagar "+fmt(amount), cls:"btn-gold", fn:function(){
+          p.money -= amount; G.pot += amount;
+          addLog(t.icon+" <b>"+esc(p.name)+"</b> pagou "+fmt(amount)+" de "+t.name.toLowerCase()+".");
+          finishAction();
+        }}]
+      });
+    } else {
+      p.money -= amount; G.pot += amount;
+      setMsg(t.icon+" <b>"+esc(p.name)+"</b> pagou <b>"+fmt(amount)+"</b> de "+t.name.toLowerCase()+".");
+      addLog(t.icon+" <b>"+esc(p.name)+"</b> pagou "+fmt(amount)+" de "+t.name.toLowerCase()+".");
+      setTimeout(finishAction, 900);
+    }
+  } else if(t.type==="gotojail"){
+    setMsg("🚫 <b>"+esc(p.name)+"</b> caiu no bloqueio! Direto pra <b>Semana Bloqueada</b>, sem bônus.");
+    addLog("🚫 <b>"+esc(p.name)+"</b> foi pra Semana Bloqueada.");
+    beep(180,.25);
+    setTimeout(goToJail, 900);
+  } else if(t.type==="free"){
+    if(G.pot > 0){
+      setMsg("🌴 <b>"+esc(p.name)+"</b> caiu nas <b>Férias Grátis</b> e levou o pote de <b>"+fmt(G.pot)+"</b>!");
+      addLog("🌴 <b>"+esc(p.name)+"</b> levou o pote das Férias Grátis: <b>"+fmt(G.pot)+"</b>.");
+      p.money += G.pot; G.pot = 0; beep(990,.2);
+    } else {
+      setMsg("🌴 <b>"+esc(p.name)+"</b> está de Férias Grátis. O pote está vazio, só descanso mesmo.");
+    }
+    finishAction();
+  } else if(t.type==="jail"){
+    setMsg("🔒 <b>"+esc(p.name)+"</b> só passou pra visitar a Semana Bloqueada. Nada acontece.");
+    finishAction();
+  } else { /* start */
+    setMsg("🏁 <b>"+esc(p.name)+"</b> parou bem no Início.");
+    finishAction();
+  }
+  renderAll();
+}
+
+function offerBuy(i){
+  var p = cur(), t = TILES[i], price = buyPrice(p,t);
+  if(p.type==="bot"){
+    var completes = t.group && groupTiles(t.group).every(function(j){ return j===i || G.owners[j]===p.id; });
+    var wants = p.money >= price && (p.money - price >= 700 || completes);
+    setTimeout(function(){
+      if(wants){
+        p.money -= price; G.owners[i] = p.id; beep(760,.15);
+        setMsg("🏨 <b>"+esc(p.name)+"</b> comprou a cota de <b>"+esc(t.name)+"</b> por "+fmt(price)+"!");
+        addLog("🏨 <b>"+esc(p.name)+"</b> comprou <b>"+esc(t.name)+"</b> por "+fmt(price)+".");
+      } else {
+        setMsg("🤷 <b>"+esc(p.name)+"</b> não quis a cota de <b>"+esc(t.name)+"</b> ("+fmt(price)+").");
+        addLog("🤷 <b>"+esc(p.name)+"</b> recusou <b>"+esc(t.name)+"</b>.");
+      }
+      finishAction();
+    }, 950);
+    setMsg("🤔 <b>"+esc(p.name)+"</b> está avaliando a cota de <b>"+esc(t.name)+"</b>…");
+    return;
+  }
+  var rentRows = "";
+  if(t.type==="company"){
+    rentRows = "<tr><td>Taxa de uso (1 companhia)</td><td>dados × R$ 60</td></tr>"
+             + "<tr><td>Taxa de uso (as 2 companhias)</td><td>dados × R$ 120</td></tr>";
+  } else {
+    rentRows = LEVEL_NAMES.map(function(n,l){
+      return "<tr><td>"+n+(l===G.levels[i]?" ← você compra assim":"")+"</td><td>"+fmt(t.rent*LEVEL_MULT[l])+"</td></tr>";
+    }).join("") + "<tr><td>Destino completo (sem upgrade)</td><td>"+fmt(t.rent*2)+"</td></tr>";
+  }
+  showModal({
+    title:t.name,
+    sub:(t.group ? GROUPS[t.group].name+" · " : "") + "Cota à venda",
+    band: t.group ? GROUPS[t.group].color : "#555",
+    body:"<table>"+rentRows+"</table>"
+       + "<p style='margin:12px 0 0'>Preço da cota: <b>"+fmt(price)+"</b>"
+       + (p.char==="investidor" ? " <span style='color:var(--gold2)'>(10% off do Investidor)</span>" : "")
+       + "<br>Seu saldo: <b>"+fmt(p.money)+"</b></p>"
+       + (p.money < price ? "<p style='color:var(--red)'>Saldo insuficiente pra comprar agora.</p>" : ""),
+    buttons:[
+      {label:"🏨 Comprar por "+fmt(price), cls:"btn-gold", disabled:p.money<price, fn:function(){
+        p.money -= price; G.owners[i] = p.id; beep(760,.18);
+        setMsg("🏨 <b>"+esc(p.name)+"</b> agora é multiproprietário em <b>"+esc(t.name)+"</b>!");
+        addLog("🏨 <b>"+esc(p.name)+"</b> comprou <b>"+esc(t.name)+"</b> por "+fmt(price)+".");
+        finishAction();
+      }},
+      {label:"Não comprar", cls:"btn-dark", fn:function(){
+        setMsg("🤷 <b>"+esc(p.name)+"</b> deixou <b>"+esc(t.name)+"</b> pra próxima.");
+        addLog("🤷 <b>"+esc(p.name)+"</b> recusou <b>"+esc(t.name)+"</b>.");
+        finishAction();
+      }}
+    ]
+  });
+}
+
+function chargeRent(i, ownerId, rent){
+  var p = cur(), t = TILES[i], owner = G.players[ownerId];
+  var doPay = function(){
+    p.money -= rent; owner.money += rent; beep(440,.15);
+    addLog("💸 <b>"+esc(p.name)+"</b> pagou <b>"+fmt(rent)+"</b> de taxa de uso pra <b>"+esc(owner.name)+"</b> ("+esc(t.name)+").");
+    setMsg("💸 <b>"+esc(p.name)+"</b> pagou <b>"+fmt(rent)+"</b> pra <b>"+esc(owner.name)+"</b> pela semana em "+esc(t.name)+".");
+    finishAction();
+  };
+  if(p.type==="human"){
+    showModal({
+      title:"Taxa de uso 💸",
+      sub:t.name + (G.levels[i]>0 ? " · "+LEVEL_NAMES[G.levels[i]] : ""),
+      band: t.group ? GROUPS[t.group].color : "#555",
+      body:"<p>Você caiu no resort de <b>"+esc(owner.name)+"</b>. Pague <b>"+fmt(rent)+"</b> de taxa de uso"
+         + (p.char==="casal" ? " (já com 20% de desconto do Casal Viajante)" : "") + ".</p>"
+         + "<p>Seu saldo: <b>"+fmt(p.money)+"</b>"
+         + (p.money < rent ? "<br><span style='color:var(--red)'>Vai ficar negativo: depois você vende cotas pro banco ou declara falência.</span>" : "")
+         + "</p>",
+      buttons:[{label:"Pagar "+fmt(rent), cls:"btn-gold", fn:doPay}]
+    });
+  } else {
+    setMsg("💸 <b>"+esc(p.name)+"</b> caiu em <b>"+esc(t.name)+"</b>, de <b>"+esc(owner.name)+"</b>…");
+    setTimeout(doPay, 950);
+  }
+}
+
+function drawCard(){
+  var p = cur();
+  if(G.deck.length===0) G.deck = shuffle(CARDS.slice());
+  var card = G.deck.pop();
+  var apply = function(){
+    var extra = "";
+    if(card.money){ p.money += card.money; extra = (card.money>0?" Ganhou ":" Pagou ") + fmt(Math.abs(card.money)) + "."; }
+    if(card.collect){
+      var got = 0;
+      G.players.forEach(function(o){ if(o.id!==p.id && !o.bankrupt){ o.money -= card.collect; got += card.collect; } });
+      p.money += got; extra = " Recebeu "+fmt(got)+" no total.";
+    }
+    if(card.perProp){
+      var n = playerProps(p.id).length, total = Math.abs(card.perProp)*n;
+      p.money -= total; G.pot += total;
+      extra = " Você tem "+n+" cota(s): pagou "+fmt(total)+".";
+    }
+    if(card.freeCard){ p.freeCards++; }
+    addLog("🎴 <b>"+esc(p.name)+"</b>: "+esc(card.t)+esc(extra));
+    if(card.toJail){
+      setMsg("🎴 "+esc(card.t));
+      setTimeout(goToJail, 700); return;
+    }
+    if(card.toStart){
+      p.pos = 0;
+      var bonus = PASS_BONUS + (p.char==="influencer" ? 400 : 0);
+      p.money += bonus;
+      setMsg("🎴 "+esc(card.t)+" Bônus de "+fmt(bonus)+" na conta!");
+      finishAction(); return;
+    }
+    if(card.advance){
+      setMsg("🎴 "+esc(card.t));
+      G.busy = true;
+      setTimeout(function(){ moveSteps(card.advance); }, 500);
+      return;
+    }
+    setMsg("🎴 "+esc(card.t)+esc(extra));
+    finishAction();
+  };
+  if(p.type==="human"){
+    showModal({
+      title:"🎴 Sorte ou Revés", sub:"Carta do destino das férias",
+      body:"<p style='font-size:17px;text-align:center;padding:8px 0'>"+esc(card.t)+"</p>",
+      buttons:[{label:"OK, aceito meu destino", cls:"btn-gold", fn:apply}]
+    });
+  } else {
+    setMsg("🎴 <b>"+esc(p.name)+"</b> tirou uma carta de Sorte ou Revés…");
+    setTimeout(apply, 950);
+  }
+}
+
+function finishAction(){
+  var p = cur();
+  renderAll();
+  if(p.money < 0){
+    resolveDebt(function(){
+      if(checkWinner()) return;
+      G.phase = "awaitEnd"; renderAll(); scheduleBot();
+    });
+    return;
+  }
+  G.phase = "awaitEnd";
+  renderAll();
+  scheduleBot();
+}
+
+/* ================= dívida / falência ================= */
+function resolveDebt(done){
+  var p = cur();
+  if(p.money >= 0){ done(); return; }
+  var props = playerProps(p.id);
+  var canCover = p.money + props.reduce(function(s,i){ return s+sellValue(i); },0) >= 0;
+  if(p.type==="bot"){
+    props.sort(function(a,b){ return sellValue(a)-sellValue(b); });
+    while(p.money < 0 && props.length){
+      var i = props.shift();
+      p.money += sellValue(i);
+      addLog("🏦 <b>"+esc(p.name)+"</b> vendeu <b>"+esc(TILES[i].name)+"</b> pro banco por "+fmt(sellValue(i))+" pra cobrir a dívida.");
+      G.owners[i] = null; G.levels[i] = 0;
+    }
+    if(p.money < 0) declareBankrupt(p);
+    renderAll(); done(); return;
+  }
+  if(!canCover){
+    showModal({
+      title:"💸 Falência!", sub:p.name,
+      body:"<p>Mesmo vendendo todas as suas cotas, você não cobre a dívida de <b>"+fmt(-p.money)+"</b>. Suas cotas voltam pro banco e você sai do jogo.</p>",
+      buttons:[{label:"Declarar falência", cls:"btn-red", fn:function(){ declareBankrupt(p); renderAll(); done(); }}]
+    });
+    return;
+  }
+  var rows = props.map(function(i){
+    return "<div class='sell-row'><div class='grow'><b>"+esc(TILES[i].name)+"</b>"
+      + (G.levels[i]>0 ? " "+"★".repeat(G.levels[i]) : "")
+      + "<br><small style='color:var(--muted)'>banco paga "+fmt(sellValue(i))+"</small></div>"
+      + "<button data-sell='"+i+"'>Vender</button></div>";
+  }).join("");
+  showModal({
+    title:"⚠️ Saldo negativo", sub:"Venda cotas pro banco pra voltar ao azul",
+    body:"<p>Você está devendo <b style='color:var(--red)'>"+fmt(-p.money)+"</b>. Venda cotas até o saldo ficar positivo:</p>"+rows,
+    buttons:[],
+    onOpen:function(modal){
+      modal.querySelectorAll("[data-sell]").forEach(function(b){
+        b.onclick = function(){
+          var i = +b.dataset.sell;
+          p.money += sellValue(i);
+          addLog("🏦 <b>"+esc(p.name)+"</b> vendeu <b>"+esc(TILES[i].name)+"</b> pro banco por "+fmt(sellValue(i))+".");
+          G.owners[i] = null; G.levels[i] = 0;
+          closeModal(); renderAll();
+          resolveDebt(done);
+        };
+      });
+    }
+  });
+}
+function declareBankrupt(p){
+  p.bankrupt = true;
+  playerProps(p.id).forEach(function(i){ G.owners[i]=null; G.levels[i]=0; });
+  addLog("💸 <b>"+esc(p.name)+"</b> faliu e saiu do jogo. As cotas voltaram pro banco.");
+  setMsg("💸 <b>"+esc(p.name)+"</b> faliu!");
+  beep(160,.4);
+}
+function checkWinner(){
+  var alive = G.players.filter(function(p){ return !p.bankrupt; });
+  if(alive.length > 1) return false;
+  G.over = true;
+  var w = alive[0];
+  renderAll();
+  var ranking = G.players.slice().sort(function(a,b){ return patrimony(b)-patrimony(a); })
+    .map(function(p,idx){ return "<tr><td>"+(idx+1)+"º "+esc(p.name)+(p.bankrupt?" (faliu)":"")+"</td><td>"+fmt(patrimony(p))+"</td></tr>"; }).join("");
+  showModal({
+    title:"🏆 "+esc(w.name)+" venceu!",
+    sub:"O grande multiproprietário das férias",
+    body:"<p style='text-align:center'>Sobrou só você de pé, dono dos resorts! Patrimônio final:</p><table>"+ranking+"</table>",
+    buttons:[{label:"🎲 Jogar de novo", cls:"btn-gold", fn:function(){ backToSetup(); }}]
+  });
+  addLog("🏆 <b>"+esc(w.name)+"</b> venceu a partida!");
+  return true;
+}
+
+/* ================= gerenciar cota ================= */
+function openProperty(i){
+  if(!G || G.over) return;
+  var t = TILES[i], ownerId = G.owners[i];
+  if(ownerId===null) return;
+  var owner = G.players[ownerId], p = cur();
+  var mine = ownerId === p.id && p.type==="human" && (G.phase==="awaitRoll" || G.phase==="awaitEnd" || G.phase==="jailChoice");
+  var info = "<table>"
+    + "<tr><td>Dono</td><td>"+esc(owner.name)+"</td></tr>"
+    + (t.type==="company"
+        ? "<tr><td>Taxa de uso</td><td>dados × "+(G.owners[6]===ownerId&&G.owners[17]===ownerId?"R$ 120":"R$ 60")+"</td></tr>"
+        : "<tr><td>Nível atual</td><td>"+LEVEL_NAMES[G.levels[i]]+"</td></tr>"
+          + "<tr><td>Taxa de uso atual</td><td>"+fmt(rentFor(i))+"</td></tr>")
+    + "<tr><td>Valor da cota</td><td>"+fmt(t.price)+"</td></tr>"
+    + "<tr><td>Banco paga na venda</td><td>"+fmt(sellValue(i))+"</td></tr></table>";
+  var buttons = [{label:"Fechar", cls:"btn-dark"}];
+  if(mine){
+    buttons = [];
+    if(t.type==="prop" && G.levels[i] < 3){
+      var full = ownsFullGroup(p.id, t.group);
+      var cost = p.char==="investidor" ? Math.round(upgradeCost(t)*0.9) : upgradeCost(t);
+      buttons.push({
+        label: full ? "⭐ Upgrade p/ "+LEVEL_NAMES[G.levels[i]+1]+" ("+fmt(cost)+")"
+                    : "⭐ Upgrade (complete o destino "+GROUPS[t.group].name+")",
+        cls:"btn-gold", disabled: !full || p.money < cost,
+        fn:function(){
+          p.money -= cost; G.levels[i]++; beep(920,.18);
+          addLog("⭐ <b>"+esc(p.name)+"</b> fez upgrade de <b>"+esc(t.name)+"</b> pra <b>"+LEVEL_NAMES[G.levels[i]]+"</b>. Taxa agora: "+fmt(rentFor(i))+".");
+          setMsg("⭐ <b>"+esc(t.name)+"</b> agora é <b>"+LEVEL_NAMES[G.levels[i]]+"</b>! Taxa de uso: "+fmt(rentFor(i))+".");
+          renderAll();
+        }
+      });
+    }
+    if(G.levels[i]===0){
+      buttons.push({label:"🤝 Negociar com outro jogador", cls:"btn-dark", fn:function(){ openTrade(i); }});
+    }
+    buttons.push({label:"🏦 Vender pro banco ("+fmt(sellValue(i))+")", cls:"btn-dark", fn:function(){
+      p.money += sellValue(i);
+      addLog("🏦 <b>"+esc(p.name)+"</b> vendeu <b>"+esc(t.name)+"</b> pro banco por "+fmt(sellValue(i))+".");
+      G.owners[i]=null; G.levels[i]=0; renderAll();
+    }});
+    buttons.push({label:"Voltar", cls:"btn-dark"});
+  }
+  showModal({
+    title:t.name,
+    sub:(t.group ? GROUPS[t.group].name : "Companhia") + (mine ? " · sua cota" : ""),
+    band: t.group ? GROUPS[t.group].color : "#555",
+    body: info + (mine ? "" : "<p class='hint' style='margin-top:10px'>Pra gerenciar, espere sua vez e toque numa cota sua.</p>"),
+    buttons: buttons
+  });
+}
+
+function openTrade(i){
+  var p = cur(), t = TILES[i];
+  var others = G.players.filter(function(o){ return o.id!==p.id && !o.bankrupt; });
+  if(!others.length) return;
+  showModal({
+    title:"🤝 Negociar cota", sub:t.name+" · valor de tabela "+fmt(t.price),
+    band: t.group ? GROUPS[t.group].color : "#555",
+    body:"<label>Oferecer pra quem?</label>"
+       + "<select id='tradeBuyer'>"+others.map(function(o){ return "<option value='"+o.id+"'>"+esc(o.name)+" ("+fmt(o.money)+")</option>"; }).join("")+"</select>"
+       + "<label>Por quanto?</label>"
+       + "<input type='number' id='tradePrice' value='"+t.price+"' min='100' step='50'>",
+    buttons:[
+      {label:"Enviar oferta", cls:"btn-gold", fn:function(){
+        var buyer = G.players[+el("tradeBuyer").value];
+        var price = Math.max(100, +el("tradePrice").value || t.price);
+        sendTrade(i, buyer, price);
+      }},
+      {label:"Cancelar", cls:"btn-dark"}
+    ]
+  });
+}
+function sendTrade(i, buyer, price){
+  var p = cur(), t = TILES[i];
+  var accept = function(){
+    buyer.money -= price; p.money += price; G.owners[i] = buyer.id;
+    addLog("🤝 Negócio fechado! <b>"+esc(buyer.name)+"</b> comprou <b>"+esc(t.name)+"</b> de <b>"+esc(p.name)+"</b> por "+fmt(price)+".");
+    setMsg("🤝 <b>"+esc(t.name)+"</b> agora é de <b>"+esc(buyer.name)+"</b> ("+fmt(price)+").");
+    beep(820,.18); renderAll();
+  };
+  var refuse = function(){
+    addLog("🤷 <b>"+esc(buyer.name)+"</b> recusou comprar <b>"+esc(t.name)+"</b> por "+fmt(price)+".");
+    setMsg("🤷 <b>"+esc(buyer.name)+"</b> recusou a oferta de "+fmt(price)+" por "+esc(t.name)+".");
+    renderAll();
+  };
+  if(buyer.type==="bot"){
+    var completes = t.group && groupTiles(t.group).every(function(j){ return j===i || G.owners[j]===buyer.id; });
+    var limit = t.price * (completes ? 1.5 : 1.15);
+    setTimeout(function(){
+      if(price <= limit && buyer.money - price >= 400){
+        showModal({title:"🤝 Oferta aceita!", body:"<p><b>"+esc(buyer.name)+"</b> topou pagar <b>"+fmt(price)+"</b> por <b>"+esc(t.name)+"</b>!</p>",
+          buttons:[{label:"Fechar negócio", cls:"btn-gold", fn:accept}]});
+      } else {
+        showModal({title:"🤷 Oferta recusada", body:"<p><b>"+esc(buyer.name)+"</b> achou caro e recusou os <b>"+fmt(price)+"</b> por <b>"+esc(t.name)+"</b>.</p>",
+          buttons:[{label:"Entendi", cls:"btn-gold", fn:refuse}]});
+      }
+    }, 500);
+    setMsg("🤔 <b>"+esc(buyer.name)+"</b> está pensando na sua oferta…");
+  } else {
+    showModal({
+      title:"🤝 Oferta de negócio", sub:"Passe o aparelho pra "+buyer.name,
+      body:"<p><b>"+esc(p.name)+"</b> oferece a cota de <b>"+esc(t.name)+"</b> (tabela "+fmt(t.price)+") por <b>"+fmt(price)+"</b>.</p>"
+         + "<p>Saldo de "+esc(buyer.name)+": <b>"+fmt(buyer.money)+"</b></p>",
+      buttons:[
+        {label:"✅ Aceitar e pagar", cls:"btn-gold", disabled:buyer.money<price, fn:accept},
+        {label:"Recusar", cls:"btn-dark", fn:refuse}
+      ]
+    });
+  }
+}
+
+function botMaybeUpgrade(p){
+  var best = null;
+  playerProps(p.id).forEach(function(i){
+    var t = TILES[i];
+    if(t.type!=="prop" || G.levels[i]>=3 || !ownsFullGroup(p.id,t.group)) return;
+    var cost = p.char==="investidor" ? Math.round(upgradeCost(t)*0.9) : upgradeCost(t);
+    if(p.money - cost >= 1000 && (!best || t.rent > TILES[best.i].rent)) best = {i:i, cost:cost};
+  });
+  if(best){
+    p.money -= best.cost; G.levels[best.i]++;
+    addLog("⭐ <b>"+esc(p.name)+"</b> fez upgrade de <b>"+esc(TILES[best.i].name)+"</b> pra <b>"+LEVEL_NAMES[G.levels[best.i]]+"</b>.");
+  }
+}
+
+/* ================= modal genérico ================= */
+function showModal(opts){
+  el("mHead").innerHTML = (opts.band ? "<div class='band2' style='background:"+opts.band+"'></div>" : "")
+    + "<h2>"+opts.title+"</h2>" + (opts.sub ? "<div class='msub'>"+esc(opts.sub)+"</div>" : "");
+  el("mBody").innerHTML = opts.body || "";
+  var btns = el("mBtns"); btns.innerHTML = "";
+  (opts.buttons||[]).forEach(function(b){
+    var btn = document.createElement("button");
+    btn.className = b.cls || "btn-gold"; btn.innerHTML = b.label; btn.disabled = !!b.disabled;
+    btn.onclick = function(){ closeModal(); if(b.fn) b.fn(); };
+    btns.appendChild(btn);
+  });
+  el("overlay").classList.add("open");
+  if(opts.onOpen) opts.onOpen(el("overlay").querySelector(".modal"));
+}
+function closeModal(){ el("overlay").classList.remove("open"); }
+
+function showRules(){
+  showModal({
+    title:"📜 Regras do jogo",
+    sub:"Banco Imobiliário versão multipropriedade",
+    body:"<div class='rules'>"
+      + "<p>🎲 <b>Role 2 dados</b> e ande pelo tabuleiro. Dados iguais = joga de novo (3 duplas seguidas = Semana Bloqueada!).</p>"
+      + "<p>🏨 <b>Compre cotas</b> dos resorts livres. Quem cair no seu resort paga <b>taxa de uso</b> pra você.</p>"
+      + "<p>⭐ <b>Complete um destino</b> (todas as cotas da mesma cor) e a taxa dobra. Aí você pode fazer <b>upgrade</b>: Semana Baixa → Média → Alta → Cota Premium, multiplicando a taxa.</p>"
+      + "<p>🔄 <b>Companhias</b> (Intercâmbio e Parque Aquático): taxa = soma dos dados × R$ 60, ou × R$ 120 se tiver as duas.</p>"
+      + "<p>🏁 <b>Passou pelo Início:</b> bônus de temporada de "+fmt(PASS_BONUS)+".</p>"
+      + "<p>🔒 <b>Semana Bloqueada:</b> pague "+fmt(JAIL_FINE)+", tire dados iguais ou use a carta de liberação pra sair.</p>"
+      + "<p>🌴 <b>Férias Grátis:</b> leve todo o pote acumulado das taxas.</p>"
+      + "<p>🤝 <b>Negocie:</b> na sua vez, toque numa cota sua pra vender pro banco, fazer upgrade ou oferecer pra outro jogador.</p>"
+      + "<p>💸 <b>Falência:</b> saldo negativo sem cotas pra vender = fora do jogo. O último de pé vence!</p>"
+      + "</div>",
+    buttons:[{label:"Bora jogar!", cls:"btn-gold"}]
+  });
+}
+function backToSetup(){
+  G = null;
+  el("game").style.display = "none";
+  el("setup").style.display = "block";
+  renderSetup();
+  window.scrollTo(0,0);
+}
+
+/* ================= ligações ================= */
+el("startBtn").onclick = startGame;
+el("rulesBtn1").onclick = showRules;
+el("rulesBtn2").onclick = showRules;
+el("newGameBtn").onclick = function(){
+  showModal({title:"Começar um novo jogo?", body:"<p>A partida atual será encerrada.</p>",
+    buttons:[{label:"Sim, novo jogo", cls:"btn-gold", fn:backToSetup},{label:"Continuar jogando", cls:"btn-dark"}]});
+};
+el("soundBtn").onclick = function(){
+  soundOn = !soundOn;
+  el("soundBtn").textContent = soundOn ? "🔊 Som ligado" : "🔇 Som desligado";
+};
+renderSetup();
+</script>
+</body>
+</html>

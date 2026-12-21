@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COMISSÃO X · PORTAL X</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f5f0e6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 40px}
+a{color:#e8c87e;text-decoration:none}.back{font-size:14px}
+h1{margin:10px 0 4px;font-size:34px;letter-spacing:.5px}h1 b{color:#e8c87e}
+.sub{color:#b8ab8d;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#1e1e22,#141416);border:1px solid #2c2c31;border-radius:16px;padding:18px}
+.card h2{margin:0 0 6px;font-size:14px;color:#b8ab8d;text-transform:uppercase;letter-spacing:1px}
+.big{font-size:30px;font-weight:800}.gold{color:#e8c87e}.green{color:#2fbf71}.red{color:#ff6b6b}
+.card p{color:#cfc7b4;line-height:1.5;margin:8px 0 0}
+section{margin-top:26px}h2.sec{font-size:20px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;background:#151517;border:1px solid #2c2c31;border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #232328}th{color:#e8c87e;font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{background:#171410;border:1px solid #3a2f1c;border-radius:14px;padding:16px;line-height:1.6;color:#e6dcc4}
+input[type=file]{display:block;margin:10px 0;color:#f5f0e6}
+button{background:#e8c87e;color:#171410;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.small{font-size:13px;color:#9c927c}
+</style></head><body><div class="wrap">
+<a class="back" href="../">← Voltar ao PORTAL X</a>
+<h1>COMISSÃO <b>X</b></h1>
+<p class="sub">Seu borderô e as comissões da equipe de captação, conferidos mês a mês.</p>
+
+<div class="grid">
+ <div class="card"><h2>Seu borderô · nov/2026</h2><div class="big green">R$ 5.087,84</div>
+ <p>Collina D'Italia — valor <b>liberado</b>, vencimento 20/12/2026. Auditado linha a linha: 252 lançamentos, tudo fecha.</p></div>
+ <div class="card"><h2>Travado no borderô</h2><div class="big red">R$ 27.437,81</div>
+ <p>Não liberado: inadimplentes, pendentes, tags e cancelados. É o que ainda pode pingar nos próximos meses.</p></div>
+ <div class="card"><h2>Equipe · captação nov/2026</h2><div class="big gold">R$ 90.208,33</div>
+ <p>Total geral da planilha final de comissões — <b>46 pessoas</b>, tudo reconcilia.</p></div>
+ <div class="card"><h2>Pra conferir com o financeiro</h2><div class="big">R$ 25,21</div>
+ <p>Dois lançamentos liberados com R$ 0,00 pago no período (R$ 13,42 + R$ 11,79) — provável ajuste residual.</p></div>
+</div>
+
+<section><h2 class="sec">Maiores totais da equipe · novembro/2026</h2>
+<table><tr><th>Profissional</th><th class="num">Total geral</th></tr>
+<tr><td>Jessica Gonçalves Barbosa</td><td class="num">R$ 13.273,57</td></tr>
+<tr><td>Matheus Domingos</td><td class="num">R$ 9.020,40</td></tr>
+<tr><td>Paulo Victor</td><td class="num">R$ 6.932,00</td></tr>
+</table>
+<p class="small">Valores da coluna <b>total geral</b> da Planilha Final Comissões Captação Nov/26, auditada em 14/12/2026.</p></section>
+
+<section><h2 class="sec">Conferência do mês</h2>
+<div class="note">Competência <b>novembro/2026</b> conferida: borderô pessoal e planilha da equipe fecham sem divergência.
+Pontos de atenção já levantados: inativos ainda recebendo comissão residual e mínimos garantidos encerrando em 11/2026.
+Quando fechar dezembro, suba a planilha nova aqui embaixo ou mande no chat que eu audito e atualizo esta tela.</div></section>
+
+<section><h2 class="sec">Subir planilha nova (CSV)</h2>
+<p class="small">CSV com nome e valor por linha (separado por ; ou ,). A soma aparece na hora, neste aparelho.</p>
+<input type="file" id="f" accept=".csv,.txt">
+<div id="out"></div></section>
+</div>
+<script>
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+document.getElementById('f').addEventListener('change',async e=>{
+ const file=e.target.files[0]; if(!file)return;
+ const text=await file.text();
+ const rows=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ let total=0,items=[];
+ for(const line of rows){
+   const parts=line.split(/[;\t]/).length>1?line.split(/[;\t]/):line.split(/,(?=\s*\d)/);
+   const raw=(parts[parts.length-1]||'').replace(/[R$\s.]/g,'').replace(',','.');
+   const val=parseFloat(raw);
+   if(!isNaN(val)&&parts.length>1){total+=val;items.push([parts[0].replace(/^"|"$/g,''),val]);}
+ }
+ const out=document.getElementById('out');
+ if(!items.length){out.innerHTML='<p class="small">Não encontrei valores nesse arquivo. Confira se é CSV com nome e valor.</p>';return;}
+ items.sort((a,b)=>b[1]-a[1]);
+ out.innerHTML='<p><b>'+items.length+' lançamentos · total '+brl(total)+'</b></p><table><tr><th>Nome</th><th class="num">Valor</th></tr>'+
+  items.slice(0,60).map(i=>'<tr><td>'+i[0].replace(/[<>&"]/g,'')+'</td><td class="num">'+brl(i[1])+'</td></tr>').join('')+'</table>';
+});
+</script></body></html>
