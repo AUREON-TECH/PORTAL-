@@ -587,6 +587,36 @@ body.cam3d .pawns span{transform:translateZ(20px)}
 .die.rolling{animation:roll3d .5s ease}
 @media(max-width:900px){#camBtn{top:6px;right:6px;padding:7px 12px;font-size:13.5px}body.cam3d .board{transform:rotateX(26deg) scale(.885)}}
 @media(prefers-reduced-motion:reduce){body.cam3d .board{transform:none;transition:none}.tile .bldg{transition:none}}
+
+/* ===== MULTIPROPERTY v52 — desktop sem buraco: painéis cheios, tabuleiro maior ===== */
+#leftExtra,#rightExtra{display:none}
+@media(min-width:901px){
+ .layout{grid-template-columns:278px 1fr 278px}
+ .boardwrap{padding:2px 4px}
+ body.cam3d .board{transform:translateX(16px) rotateX(32deg) scale(.905)}
+ #sidePlayers{grid-row:1}
+ .bankbox{grid-row:2;align-self:start;margin:10px 12px 0}
+ #leftExtra{display:flex;flex-direction:column;gap:10px;grid-column:1;grid-row:3;margin:10px 12px 12px;min-height:0;overflow:hidden}
+ .histbox{grid-row:1;height:min(330px,38dvh)}
+ #rightExtra{display:flex;flex-direction:column;gap:10px;grid-column:3;grid-row:2/4;margin:10px 12px 12px 0;min-height:0;overflow:hidden}
+ .xpanel{background:linear-gradient(180deg,rgba(24,19,10,.96),rgba(12,9,4,.96));border:2px solid rgba(232,199,102,.65);border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+ .xpanel h3{font-size:16px;letter-spacing:1.5px;color:var(--gold2);margin-bottom:9px}
+ .rankrow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:15.5px;font-weight:800}
+ .rankrow .rp{font-size:21px}.rankrow .rn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .rankrow .rv{color:#7dff9a;white-space:nowrap}
+ .rankbar{height:9px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin:2px 0 8px}
+ .rankbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b8860b,#ffe9a8);transition:width .6s}
+ .portgrid{display:flex;flex-wrap:wrap;gap:6px}
+ .portmini{flex:1 1 44%;min-width:0;border-radius:10px;padding:7px 9px;background:rgba(255,255,255,.08);border-left:6px solid #888;font-size:13.5px;font-weight:800;line-height:1.25}
+ .portmini small{display:block;color:var(--gold2);font-size:12.5px}
+ .aheadrow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14.5px;font-weight:700}
+ .aheadrow .ad{flex:none;width:34px;text-align:center;background:rgba(232,199,102,.2);border:1.5px solid rgba(232,199,102,.6);border-radius:8px;padding:2px 0;font-weight:900;color:var(--gold2)}
+ .aheadrow .an{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .aheadrow .av{flex:none;color:#ffd97a;white-space:nowrap}
+ .xbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .xbtns button{padding:12px 6px;border-radius:12px;background:linear-gradient(180deg,#33475f,#1b2a3d);color:#fff;border:1.5px solid rgba(232,199,102,.6);font-size:14.5px;font-weight:900}
+ .xempty{color:#cfe8e4;font-size:14.5px;line-height:1.45}
+}
 </style>
 </head>
 <body>
@@ -1405,6 +1435,42 @@ endTurn=async function(){
  const bi=$('bankInfo');if(bi)new MutationObserver(sync).observe(bi,{childList:true,characterData:true,subtree:true});
  sync();
 })();
+
+/* ===== v52: painéis laterais desktop cheios (ranking, portfólio, próximas casas, atalhos) ===== */
+(function(){
+ const layout=document.querySelector('.layout');if(!layout)return;
+ const left=document.createElement('div');left.id='leftExtra';
+ const right=document.createElement('div');right.id='rightExtra';
+ layout.appendChild(left);layout.appendChild(right);
+ function render(){
+  if(!window.state&&typeof state==='undefined')return;
+  if(!state){left.innerHTML='';right.innerHTML='';return}
+  const rank=[...state.players].map(p=>({p,w:netWorth(p)})).sort((a,b)=>b.w-a.w);
+  const max=Math.max(1,...rank.map(r=>r.w));
+  const me=state.players.find(p=>p.type==='human')||cur();
+  const mine=TILES.map((t,i)=>({t,i})).filter(x=>state.tiles[x.i].owner===me);
+  left.innerHTML=`<div class="xpanel"><h3>🏆 RANKING DE PATRIMÔNIO</h3>${rank.map((r,k)=>`
+   <div class="rankrow"><span>${k===0?'👑':(k+1)+'º'}</span><span class="rp">${r.p.pawn}</span><span class="rn">${r.p.name}</span><span class="rv">${r.p.dead?'FORA':fmt(r.w)}</span></div>
+   <div class="rankbar"><i style="width:${Math.max(3,Math.round(r.w/max*100))}%"></i></div>`).join('')}</div>
+  <div class="xpanel" style="flex:1;min-height:0;overflow-y:auto"><h3>🏨 PORTFÓLIO DE ${me.pawn} ${me.name.toUpperCase()}</h3>
+   ${mine.length?`<div class="portgrid">${mine.map(x=>`<div class="portmini" style="border-left-color:${GROUPS[x.t.g].cor}">${x.t.n}<small>${state.tiles[x.i].mort?'🏦 hipotecada':state.tiles[x.i].up?UP_NAMES[state.tiles[x.i].up-1]:'cota'} · taxa ${fmt(rentOf(x.i))}</small></div>`).join('')}</div>`
+   :'<div class="xempty">Nenhuma cota ainda. Role os dados, caia num resort livre e compre sua primeira cota — ela aparece aqui com a taxa de uso.</div>'}</div>`;
+  const p=cur();
+  const ahead=[2,3,4,5,6,7,8,9,10,11,12].map(d=>{const i=(p.pos+d)%40,t=TILES[i],st=state.tiles[i];
+   let v='';if(t.p)v=!st.owner?fmt(t.p):st.owner===p?'sua cota':st.mort?'hipotecada':'taxa '+fmt(rentOf(i));
+   else if(t.v)v='-'+fmt(t.v);else v=t.t==='gojail'?'⚠️ auditoria':'';
+   return `<div class="aheadrow"><span class="ad">${d}</span><span class="an">${t.n}</span><span class="av">${v}</span></div>`}).join('');
+  right.innerHTML=`<div class="xpanel" style="flex:1;min-height:0;overflow-y:auto"><h3>🎯 PRÓXIMAS CASAS DE ${p.pawn} ${p.name.toUpperCase()}</h3>
+   <div class="xempty" style="margin-bottom:6px">Agora em <b>${TILES[p.pos].n}</b>. Se rolar o número da esquerda, cai em:</div>${ahead}</div>
+  <div class="xpanel"><h3>⚡ ATALHOS</h3><div class="xbtns">
+   <button onclick="toggleCam()">📷 Visão 3D/Cima</button>
+   <button onclick="toggleFS()">⛶ Tela cheia</button>
+   <button onclick="openRules()">📜 Regras</button>
+   <button onclick="openMenu()">☰ Menu</button></div></div>`;
+ }
+ setInterval(render,900);render();
+})();
 </script>
+
 </body>
 </html>
