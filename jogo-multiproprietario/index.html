@@ -560,6 +560,33 @@ input,select{background:#fffdf4;color:#171208;border:2px solid var(--gold);borde
  #sidePlayers .pbox .cash{font-size:15px}
  #ticker{font-size:14px}
 }
+
+/* ===== MULTIPROPERTY v51 — CIDADE 3D COM CÂMERA ===== */
+.boardwrap{position:relative}
+#camBtn{position:absolute;top:10px;right:10px;z-index:40;background:linear-gradient(180deg,rgba(43,33,16,.95),rgba(18,13,6,.95));color:var(--gold2);border:2px solid var(--gold);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:900;letter-spacing:.5px;box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 22px rgba(232,199,102,.35)}
+#camBtn:active{transform:scale(.96)}
+body.cam3d .boardwrap{perspective:1350px;perspective-origin:50% 42%;overflow:hidden}
+body.cam3d .board{transform:rotateX(32deg) scale(.955);transform-origin:50% 56%;transition:transform .55s cubic-bezier(.22,.9,.3,1);transform-style:preserve-3d;box-shadow:0 60px 90px rgba(0,0,0,.85),0 0 0 3px var(--gold),0 0 70px rgba(232,199,102,.4)}
+body.cam3d .tile{box-shadow:inset 0 1px 0 rgba(255,233,168,.28),inset 0 -10px 14px rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.35)}
+body.cam3d .center{box-shadow:inset 0 0 90px rgba(0,0,0,.45)}
+body.cam3d .clogo{transform:rotate(-2deg) translateZ(30px)}
+body.cam3d .deck{transform:rotateX(22deg) translateZ(18px)}
+body.cam3d .die{transform:rotateX(18deg) rotateY(-12deg) translateZ(22px);box-shadow:10px 18px 28px rgba(0,0,0,.65),inset -5px -7px 12px rgba(0,0,0,.2),inset 3px 4px 9px #fff}
+body.cam3d .rollbtn,body.cam3d .endbtn{transform:translateZ(26px)}
+.tile.camfocus{outline:4px solid #ffe9a8;outline-offset:-4px;z-index:6;box-shadow:inset 0 0 0 3px #fff,0 0 46px rgba(255,217,122,.95)!important}
+/* prédios que sobem ao comprar / upgrade */
+.tile .bldg{position:absolute;left:16%;right:16%;bottom:0;height:12%;z-index:0;opacity:.22;border-radius:4px 4px 0 0;pointer-events:none;transition:height .75s cubic-bezier(.2,1.4,.4,1),opacity .5s;background:repeating-linear-gradient(0deg,rgba(255,217,122,.95) 0 3px,transparent 3px 8px),repeating-linear-gradient(90deg,rgba(255,217,122,.75) 0 3px,transparent 3px 9px),linear-gradient(180deg,var(--bc,#31567a),#0d1626);box-shadow:4px 0 10px rgba(0,0,0,.55),inset 0 3px 0 rgba(255,255,255,.35)}
+.tile .bldg::before{content:"";position:absolute;top:-5px;left:-3px;right:-3px;height:6px;border-radius:3px;background:var(--bc,#31567a);box-shadow:0 2px 6px rgba(0,0,0,.6),0 0 12px rgba(255,217,122,.55)}
+.tile .nm,.tile .pr,.tile .ic,.tile .band{position:relative;z-index:2}
+.tile .bldg.rise{animation:bldgrise .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bldgrise{0%{transform:scaleY(.15)}60%{transform:scaleY(1.12)}100%{transform:scaleY(1)}}
+.tile .bldg{transform-origin:bottom}
+/* peões com volume e sombra */
+.pawns span{filter:drop-shadow(0 5px 4px rgba(0,0,0,.75)) drop-shadow(0 0 7px rgba(255,233,168,.45))}
+body.cam3d .pawns span{transform:translateZ(20px)}
+.die.rolling{animation:roll3d .5s ease}
+@media(max-width:900px){#camBtn{top:6px;right:6px;padding:7px 12px;font-size:13.5px}body.cam3d .board{transform:rotateX(26deg) scale(.885)}}
+@media(prefers-reduced-motion:reduce){body.cam3d .board{transform:none;transition:none}.tile .bldg{transition:none}}
 </style>
 </head>
 <body>
@@ -620,7 +647,7 @@ input,select{background:#fffdf4;color:#171208;border:2px solid var(--gold);borde
 <!-- JOGO -->
 <section class="screen" id="gameScreen">
   <div class="layout">
-    <div class="boardwrap"><div class="board" id="board"></div></div>
+    <div class="boardwrap"><div class="board" id="board"></div><button id="camBtn" onclick="toggleCam()" title="Alternar visão 3D / de cima">📷 3D</button></div>
     <aside class="side">
       <div id="sidePlayers"></div>
       <div class="bankbox"><div class="bt">🏦 BANCO</div><div class="bs" id="bankInfo"></div></div>
@@ -882,7 +909,7 @@ function startGame(){
  state.players.sort(()=>Math.random()-0.5); // ordem sorteada
  if(ONLINE.on)ONLINE.myIdx=state.players.findIndex(pl=>pl.id===ONLINE.me);
  if(state.mode==='treinamento')state.players.forEach(pl=>{if(pl.type==='cpu')pl.diff='facil'});
- buildBoard();show("gameScreen");renderAll();
+ buildBoard();show("gameScreen");applyCam();camReset();renderAll();
  log("🏁 Partida iniciada ("+state.mode+")! Ordem sorteada: "+state.players.map(pl=>pl.name).join(" → ")+".");
  if(state.mode==="treinamento")log("🎓 Treinamento: compre cotas do mesmo grupo de cor pra dobrar a taxa e liberar upgrades. Meta: R$ 900.000 de patrimônio.");
  if(state.mode==="rapida")log("⚡ Partida rápida: vence quem chegar a R$ 1.200.000 de patrimônio ou tiver mais aos 20 minutos.");
@@ -898,7 +925,7 @@ async function endByGoal(motivo){if(state.over)return;state.over=true;const rank
 function checkGoal(){if(!state||state.over)return;const meta=state.mode==="rapida"?1200000:state.mode==="treinamento"?900000:0;if(!meta)return;
  const w=state.players.find(pl=>!pl.dead&&netWorth(pl)>=meta);if(w)endByGoal("🎯 Meta de patrimônio atingida!")}
 function cur(){return state.players[state.turn]}
-function flashTile(i){const el=$("tile"+i);if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+function flashTile(i){const el=$("tile"+i);if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");const bg=$("bldg"+i);if(bg){bg.classList.remove("rise");void bg.offsetWidth;bg.classList.add("rise")}}
 function log(msg){const h=$("hist");const s=Math.floor((Date.now()-state.start)/1000);const t=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");h.innerHTML+=`<div><span class="t">${t}</span>${msg}</div>`;h.scrollTop=h.scrollHeight}
 
 /* ================= TABULEIRO ================= */
@@ -916,6 +943,7 @@ function buildBoard(){
   inner+=`<div class="nm">${SHORT[tile.n]||tile.n}</div>`;
   if(tile.p)inner+=`<div class="pr">${fmtCurto(tile.p)}</div>`;
   if(tile.v)inner+=`<div class="pr">-${fmtCurto(tile.v)}</div>`;
+  if(tile.p)inner+=`<div class="bldg" id="bldg${i}" style="--bc:${GROUPS[tile.g]?GROUPS[tile.g].cor:'#31567a'}"></div>`;
   inner+=`<div class="ups" id="ups${i}"></div><div class="owner" id="own${i}"></div><div class="pawns" id="pawns${i}"></div>`;
   d.innerHTML=inner;d.title=tile.n;d.onclick=()=>showDeed(i);
   b.appendChild(d);
@@ -971,6 +999,7 @@ function renderAll(){
   const st=state.tiles[i],own=$("own"+i),ups=$("ups"+i),el=$("tile"+i);
   if(st.owner){own.style.display="block";own.style.background=st.owner.color}else own.style.display="none";
   ups.textContent=st.up===5?"⭐":"🏠".repeat(Math.min(st.up,4));
+  const bg=$("bldg"+i);if(bg){bg.style.height=st.owner?(30+st.up*13)+"%":"12%";bg.style.opacity=st.owner?(st.mort?".45":".96"):".22"}
   el.classList.toggle("mort",!!st.mort);
   $("pawns"+i).innerHTML=state.players.filter(p=>!p.dead&&p.pos===i).map(p=>`<span>${p.pawn}</span>`).join("");
  });
@@ -1077,14 +1106,30 @@ async function charge(p,creditor,amount,label){
  renderAll();
 }
 
+
+/* ================= CÂMERA 3D ================= */
+let CAM3D=true;try{CAM3D=localStorage.getItem("multiproperty-cam3d")!=="0"}catch(e){}
+function applyCam(){document.body.classList.toggle("cam3d",CAM3D);const b=$("camBtn");if(b)b.textContent=CAM3D?"📷 3D":"⬆ CIMA";if(!CAM3D)camReset()}
+function toggleCam(){CAM3D=!CAM3D;try{localStorage.setItem("multiproperty-cam3d",CAM3D?"1":"0")}catch(e){}applyCam()}
+function tileCenterFrac(i){const w=[1.55,1,1,1,1,1,1,1,1,1,1.55],tot=12.1,[r,c]=tilePos(i);
+ const cx=(w.slice(0,c-1).reduce((a,b)=>a+b,0)+w[c-1]/2)/tot;
+ const cy=(w.slice(0,r-1).reduce((a,b)=>a+b,0)+w[r-1]/2)/tot;return[cx,cy]}
+function camFollow(i){if(!CAM3D)return;const b=$("board");if(!b)return;
+ document.querySelectorAll(".tile.camfocus").forEach(e=>e.classList.remove("camfocus"));
+ const el=$("tile"+i);if(el)el.classList.add("camfocus");
+ const[cx,cy]=tileCenterFrac(i),zoom=window.innerWidth<=900?1.38:1.5;
+ const dx=((.5-cx)*100/zoom).toFixed(2),dy=((.52-cy)*100/zoom).toFixed(2);
+ b.style.transform=`rotateX(29deg) scale(${zoom}) translate(${dx}%,${dy}%)`}
+function camReset(){const b=$("board");if(b)b.style.transform="";document.querySelectorAll(".tile.camfocus").forEach(e=>e.classList.remove("camfocus"))}
+
 /* ================= MOVIMENTO ================= */
 async function moveBy(p,steps,bonus=true){
  const dir=steps>=0?1:-1;
  for(let s=0;s<Math.abs(steps);s++){
-  p.pos=(p.pos+dir+40)%40;renderAll();await sleep(190);
+  p.pos=(p.pos+dir+40)%40;renderAll();camFollow(p.pos);await sleep(250);
   if(dir>0&&p.pos===0&&bonus){pay(null,p,25000);log(`🏁 ${p.name} completou a volta e recebeu ${fmt(25000)}.`)}
  }
- renderAll();
+ renderAll();await sleep(420);camReset();
 }
 async function moveTo(p,target,bonus=true){
  let steps=(target-p.pos+40)%40;if(steps===0)steps=40;
@@ -1174,7 +1219,7 @@ async function resolveTile(p){
  if(tile.p){
   if(!st.owner){
    const wants=await decideBuy(p,i);
-   if(wants){pay(p,null,tile.p);st.owner=p;sfxBuy();flashTile(i);log(`🏨 ${p.name} comprou a cota de <b>${tile.n}</b> por ${fmt(tile.p)}.`);if(p.cash<0)await settleDebt(p,null,tile.p,"compra")}
+   if(wants){pay(p,null,tile.p);st.owner=p;sfxBuy();renderAll();flashTile(i);log(`🏨 ${p.name} comprou a cota de <b>${tile.n}</b> por ${fmt(tile.p)}.`);if(p.cash<0)await settleDebt(p,null,tile.p,"compra")}
    else await auction(i);
   }else if(st.owner===p){
    log(`🏠 ${p.name} está na própria cota de ${tile.n}.`);
@@ -1241,7 +1286,7 @@ async function openBuild(){
  const v=await modal(`<h2>🔨 Construir upgrade</h2><p>Saldo: <b>${fmt(p.cash)}</b></p>`+
   elig.map(x=>`<button class="listbtn" ${p.cash<HOUSE_COST[x.t.g]?"disabled":""} onclick="closeModal(${x.i})"><span style="background:${GROUPS[x.t.g].cor};padding:2px 9px;border-radius:4px">&nbsp;</span> ${x.t.n} — ${state.tiles[x.i].up<4?"upgrade p/ "+UP_NAMES[state.tiles[x.i].up]:"⭐ Cota Premium"} · ${fmt(HOUSE_COST[x.t.g])}</button>`).join(""),
   [{t:"FECHAR",cls:"no"}]);
- if(typeof v==="number"&&v>=0&&TILES[v]){const cost=HOUSE_COST[TILES[v].g];if(p.cash>=cost){pay(p,null,cost);state.tiles[v].up++;log(`🔨 ${p.name} construiu upgrade em <b>${TILES[v].n}</b> (${UP_NAMES[state.tiles[v].up-1]}) por ${fmt(cost)}.`);renderAll()}}
+ if(typeof v==="number"&&v>=0&&TILES[v]){const cost=HOUSE_COST[TILES[v].g];if(p.cash>=cost){pay(p,null,cost);state.tiles[v].up++;log(`🔨 ${p.name} construiu upgrade em <b>${TILES[v].n}</b> (${UP_NAMES[state.tiles[v].up-1]}) por ${fmt(cost)}.`);renderAll();flashTile(v)}}
 }
 async function openSell(){
  const p=cur();if(p.type!=="human"||state.busy)return;
@@ -1316,7 +1361,7 @@ async function aiBuild(p){
   const cost=HOUSE_COST[x.t.g],reserva=p.diff==="facil"?400:p.diff==="medio"?220:100;
   if(p.cash-cost<reserva)break;
   pay(p,null,cost);state.tiles[x.i].up++;
-  log(`🔨 ${p.name} construiu upgrade em <b>${x.t.n}</b> (${UP_NAMES[state.tiles[x.i].up-1]}).`);
+  log(`🔨 ${p.name} construiu upgrade em <b>${x.t.n}</b> (${UP_NAMES[state.tiles[x.i].up-1]}).`);renderAll();flashTile(x.i);
   renderAll();await sleep(450);
  }
 }
