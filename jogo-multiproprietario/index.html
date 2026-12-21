@@ -6,8 +6,8 @@
 <title>Jogo Multiproprietário</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#d4af37;--gold2:#f3d97b;--teal:#0d5c63;--teal2:#0a444a;--panel:#0e3a3f;--cream:#f7f3df;--ink:#17323a}
-body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#2a7f86,#0a2e33 60%,#062026);color:#fff;min-height:100vh;overflow-x:hidden}
+:root{--gold:#d4af37;--gold2:#f3d97b;--teal:#241c0e;--teal2:#171208;--panel:#1d170c;--cream:#f7f3df;--ink:#17323a}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#3a2f10,#14100a 55%,#0a0806);color:#fff;min-height:100vh;overflow-x:hidden}
 button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:700}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padding:8px;font-size:15px}
@@ -15,7 +15,7 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 .screen{display:none;min-height:100vh;padding:18px}
 .screen.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .logo{font-size:clamp(30px,6vw,58px);font-weight:900;letter-spacing:1px;text-align:center;line-height:1.05}
-.logo .box{display:inline-block;background:linear-gradient(180deg,#e33,#b00);color:#fff;padding:6px 22px;border:3px solid #fff;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.logo .box{display:inline-block;background:linear-gradient(180deg,#2b2110,#171208);color:var(--gold2);padding:8px 24px;border:3px solid var(--gold);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 34px rgba(212,175,55,.35);letter-spacing:2px}
 .logo small{display:block;font-size:clamp(13px,2.4vw,19px);color:var(--gold2);letter-spacing:4px;margin-top:10px;font-weight:700}
 .host{font-size:clamp(70px,14vw,130px);margin:8px 0;text-shadow:0 10px 30px rgba(0,0,0,.5)}
 .bigbtn{background:linear-gradient(180deg,#3f9be0,#1668b4);color:#fff;font-size:clamp(20px,3.4vw,28px);padding:16px 54px;border-radius:40px;box-shadow:0 10px 26px rgba(0,0,0,.45);margin-top:14px}
@@ -25,7 +25,7 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 /* setup */
 .setupwrap{width:min(980px,100%)}
 .players{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0}
-.pcard{background:linear-gradient(180deg,var(--teal),var(--teal2));border:2px solid #2e8b92;border-radius:18px;padding:16px;width:215px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.pcard{background:linear-gradient(180deg,var(--teal),var(--teal2));border:2px solid var(--gold);border-radius:18px;padding:16px;width:215px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .pcard .pawn{font-size:52px;line-height:1.1}
 .pcard input{width:100%;text-align:center;font-weight:800;margin:8px 0}
 .pcard select{width:100%;margin:4px 0}
@@ -40,25 +40,25 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 #gameScreen{padding:10px;justify-content:flex-start}
 .layout{display:flex;gap:12px;width:100%;max-width:1460px;margin:0 auto;align-items:flex-start}
 .boardwrap{flex:1 1 auto;min-width:0}
-.board{position:relative;width:min(100%,calc(100vh - 120px));aspect-ratio:1;margin:0 auto;background:#d9ecd2;border:6px solid #274d3d;border-radius:10px;display:grid;grid-template-columns:1.55fr repeat(9,1fr) 1.55fr;grid-template-rows:1.55fr repeat(9,1fr) 1.55fr;box-shadow:0 18px 50px rgba(0,0,0,.55)}
-.tile{position:relative;border:1px solid #7fa383;background:#f4f8e9;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 1px}
+.board{position:relative;width:min(100%,calc(100vh - 120px));aspect-ratio:1;margin:0 auto;background:#191410;border:6px solid var(--gold);border-radius:10px;display:grid;grid-template-columns:1.55fr repeat(9,1fr) 1.55fr;grid-template-rows:1.55fr repeat(9,1fr) 1.55fr;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.tile{position:relative;border:1px solid #4a3d22;background:#241e14;color:#f3ead2;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 1px}
 .tile .band{width:100%;height:24%;min-height:10px;border-bottom:1px solid rgba(0,0,0,.35);flex:none}
 .tile .nm{font-size:clamp(7px,1.05vw,12px);font-weight:800;line-height:1.12;padding:2px 1px 0;text-transform:uppercase}
 .tile .pr{font-size:clamp(7px,1vw,12px);font-weight:700;margin-top:auto;padding-bottom:2px}
 .tile .ic{font-size:clamp(14px,2.4vw,30px);line-height:1.15}
-.tile.corner{background:#eef6da}
+.tile.corner{background:#2e2513}
 .tile.corner .nm{font-size:clamp(8px,1.2vw,14px)}
 .tile .owner{position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);display:none}
 .tile .ups{position:absolute;top:1px;left:2px;font-size:clamp(8px,1.1vw,13px);letter-spacing:-2px}
 .tile.mort{filter:grayscale(.9);opacity:.65}
 .pawns{position:absolute;inset:auto 0 14% 0;display:flex;justify-content:center;gap:1px;pointer-events:none;z-index:3}
 .pawns span{font-size:clamp(13px,2.1vw,26px);filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));transition:all .25s}
-.center{grid-column:2/11;grid-row:2/11;background:radial-gradient(circle at 50% 38%,#eef7df,#cfe6c4 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;color:var(--ink);text-align:center}
-.center .clogo{background:linear-gradient(180deg,#e33,#b00);color:#fff;font-weight:900;font-size:clamp(17px,3.2vw,38px);padding:4px 20px;border:3px solid #fff;border-radius:6px;transform:rotate(-4deg);box-shadow:0 8px 22px rgba(0,0,0,.35);letter-spacing:1px}
+.center{grid-column:2/11;grid-row:2/11;background:radial-gradient(circle at 50% 38%,#33270f,#1b1509 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;color:#f3ead2;text-align:center}
+.center .clogo{background:linear-gradient(180deg,#2b2110,#171208);color:var(--gold2);font-weight:900;font-size:clamp(17px,3.2vw,38px);padding:6px 22px;border:3px solid var(--gold);border-radius:14px;transform:rotate(-3deg);box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 26px rgba(212,175,55,.4);letter-spacing:2px}
 .decks{display:flex;gap:14px}
 .deck{width:clamp(64px,10vw,120px);aspect-ratio:1.5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,4vw,44px);box-shadow:0 6px 16px rgba(0,0,0,.3);border:2px solid #fff}
-.deck.sorte{background:linear-gradient(135deg,#f6c453,#e08a00)}
-.deck.reves{background:linear-gradient(135deg,#5aa7e8,#2456a8)}
+.deck.sorte{background:linear-gradient(135deg,#f3d97b,#b8860b)}
+.deck.reves{background:linear-gradient(135deg,#7b5ea7,#3d2b63)}
 .turninfo{font-weight:800;font-size:clamp(13px,1.8vw,19px)}
 .dice{display:flex;gap:12px;align-items:center}
 .die{width:clamp(42px,6vw,64px);height:clamp(42px,6vw,64px);background:#fff;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:9%}
@@ -69,7 +69,7 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 .endbtn{background:linear-gradient(180deg,#e8a33d,#b96f00);color:#fff;font-size:clamp(15px,2vw,20px);padding:12px 28px;border-radius:30px}
 /* painel lateral */
 .side{width:330px;flex:none;display:flex;flex-direction:column;gap:10px}
-.pbox{background:linear-gradient(180deg,var(--teal),var(--teal2));border:2px solid #2e8b92;border-radius:14px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.pbox{background:linear-gradient(180deg,var(--teal),var(--teal2));border:2px solid #6b571f;border-radius:14px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .pbox.active{outline:3px solid var(--gold)}
 .pbox.dead{opacity:.45;filter:grayscale(.8)}
 .pbox .top{display:flex;align-items:center;gap:8px}
@@ -81,10 +81,10 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 .props span.mort{opacity:.35}
 .props span b{position:absolute;inset:0;font-size:10px;color:#fff;text-shadow:0 1px 2px #000;display:flex;align-items:center;justify-content:center}
 .pbox .meta{font-size:12.5px;color:#cfe8e4;margin-top:5px}
-.bankbox{background:linear-gradient(180deg,#3d5a4a,#274536);border:2px solid #5b8268;border-radius:14px;padding:9px 12px;text-align:center}
-.bankbox .bt{font-size:24px;font-weight:900;letter-spacing:5px;color:#cfe6c4}
+.bankbox{background:linear-gradient(180deg,#2e2513,#1d170c);border:2px solid var(--gold);border-radius:14px;padding:9px 12px;text-align:center}
+.bankbox .bt{font-size:24px;font-weight:900;letter-spacing:5px;color:var(--gold2)}
 .bankbox .bs{font-size:13px;color:#dff0da}
-.histbox{background:rgba(4,32,36,.85);border:2px solid #2e8b92;border-radius:14px;padding:10px 12px}
+.histbox{background:rgba(16,12,6,.9);border:2px solid #6b571f;border-radius:14px;padding:10px 12px}
 .histbox .ht{display:flex;justify-content:space-between;font-weight:900;letter-spacing:2px;font-size:15px}
 .hist{height:168px;overflow-y:auto;margin-top:7px;font-size:13.5px;line-height:1.45;color:#e6f2ee}
 .hist div{border-bottom:1px solid rgba(255,255,255,.08);padding:2px 0}
@@ -92,11 +92,11 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 /* barra de ações */
 .actionbar{display:flex;gap:8px;max-width:1460px;margin:10px auto 0;width:100%;flex-wrap:wrap}
 .actionbar button{flex:1 1 120px;padding:13px 6px;font-size:15px;background:linear-gradient(180deg,#8fa8c8,#5b7aa8);color:#fff;letter-spacing:.5px}
-.actionbar button.brand{flex:1.4 1 170px;background:linear-gradient(180deg,#e33,#b00);font-size:19px;font-weight:900;letter-spacing:1px}
+.actionbar button.brand{flex:1.4 1 170px;background:linear-gradient(180deg,#3a2c10,#1d170c);color:var(--gold2);border:2px solid var(--gold);font-size:19px;font-weight:900;letter-spacing:1px}
 /* modal */
 .overlay{position:fixed;inset:0;background:rgba(2,18,20,.68);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
 .overlay.on{display:flex}
-.modal{background:linear-gradient(180deg,#116068,#0a444a);border:3px solid #2e8b92;border-radius:20px;padding:22px;width:min(520px,100%);max-height:92vh;overflow-y:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.modal{background:linear-gradient(180deg,#2b2110,#171208);border:3px solid var(--gold);border-radius:20px;padding:22px;width:min(520px,100%);max-height:92vh;overflow-y:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .modal h2{font-size:24px;margin-bottom:8px}
 .modal p{font-size:16px;line-height:1.5;color:#eaf6f2}
 .modal .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
@@ -126,9 +126,9 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 <!-- TELA INICIAL -->
 <section class="screen on" id="homeScreen">
   <div class="logo"><span class="box">MULTIPROPRIETÁRIO</span><small>O JOGO DAS COTAS E RESORTS</small></div>
-  <div class="host">🎩</div>
+  <div class="host">🏨</div>
   <button class="bigbtn" onclick="show('setupScreen')">🎮 Jogar agora</button>
-  <p class="hint">Igual ao jogo imobiliário clássico: rode os dados, compre cotas nos resorts do Brasil, construa upgrades, cobre taxa de uso e leve os adversários à falência.</p>
+  <p class="hint">No modelo do jogo imobiliário clássico, mas de multipropriedade: rode os dados, compre cotas nos resorts do Brasil, construa upgrades, cobre taxa de uso e leve os adversários à falência.</p>
 </section>
 
 <!-- SETUP -->
