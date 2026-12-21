@@ -2526,7 +2526,7 @@ const brandKey=a=>(a.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').t
                 if (el('manageAccess')) el('manageAccess').hidden = !portalOwner;
                 const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
                 const q = fold(el('search').value.trim());
-                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA RX', 'TASK', 'BOARD', 'CONTROL', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'CUSTO DE BRINDES', 'PULSADOR', 'ARENA X1', 'NEXUS'];
+                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA RX', 'TASK', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'CUSTO DE BRINDES', 'PULSADOR', 'ARENA X1', 'NEXUS', 'CONTROL'];
                 const rank = a => { const i = approvedOrder.findIndex(n => fold(a.name).startsWith(fold(n))); return i === -1 ? approvedOrder.length : i };
                 const ordered = [...apps].sort((a, b) => rank(a) - rank(b));
                 const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
