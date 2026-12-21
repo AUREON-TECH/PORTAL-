@@ -62,7 +62,14 @@ input,select{font-family:inherit;border-radius:8px;border:1px solid #b9a86a;padd
 .deck.sorte{background:linear-gradient(135deg,#f3d97b,#b8860b)}
 .deck.reves{background:linear-gradient(135deg,#7b5ea7,#3d2b63)}
 .turninfo{font-weight:800;font-size:2cqw;max-width:96%}
-.dice{display:flex;gap:.4cqw;align-items:center}
+.dice{display:flex;gap:.4cqw;align-items:center;justify-content:center}
+.die.big{width:11cqw;height:11cqw;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 -6px 0 rgba(0,0,0,.12)}
+.rollhint{font-weight:900;font-size:1.9cqw;color:#ffe9a8;text-shadow:0 2px 8px #000;min-height:1.2em}
+body.rollfocus .decks,body.rollfocus .center .clogo{opacity:.22;transform:scale(.82);filter:saturate(.6)}
+body.rollfocus .side,body.rollfocus #leftExtra,body.rollfocus #rightExtra{opacity:.45}
+body.rollfocus .die.big{cursor:pointer;animation:diepulse 1s infinite;outline:5px solid var(--gold)}
+@keyframes diepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.decks,.center .clogo,.side,#leftExtra,#rightExtra{transition:opacity .35s,transform .35s}
 .die{width:7cqw;height:7cqw;min-width:30px;min-height:30px;background:#fff;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:9%}
 .die i{border-radius:50%;background:#222;align-self:center;justify-self:center;width:78%;height:78%;visibility:hidden}
 .die.rolling{animation:shake .45s}
@@ -770,7 +777,7 @@ function rentOf(idx){
  const tile=TILES[idx],st=state.tiles[idx];
  if(!st.owner||st.mort)return 0;
  if(tile.t==="inter"){const c=TILES.filter((x,i)=>x.t==="inter"&&state.tiles[i].owner===st.owner).length;return 25000*Math.pow(2,c-1)}
- if(tile.t==="util"){const c=TILES.filter((x,i)=>x.t==="util"&&state.tiles[i].owner===st.owner).length;return (c===2?10:4)*state.lastRoll}
+ if(tile.t==="util"){const c=TILES.filter((x,i)=>x.t==="util"&&state.tiles[i].owner===st.owner).length;return (c===2?10000:4000)*state.lastRoll}
  const base=rentBase(tile);
  if(st.up>0)return Math.round(base*[0,5,15,40,60,90][st.up]);
  const full=TILES.every((x,i)=>x.g!==tile.g||state.tiles[i].owner===st.owner);
@@ -844,7 +851,7 @@ function serializeState(){
  return{players:state.players.map(pl=>({id:pl.id,name:pl.name,type:pl.type,diff:pl.diff,pawn:pl.pawn,color:pl.color,cash:pl.cash,pos:pl.pos,jail:pl.jail,jailFree:pl.jailFree,dead:pl.dead})),
   tiles:state.tiles.map(t=>({owner:t.owner?state.players.indexOf(t.owner):null,up:t.up,mort:t.mort})),
   turn:state.turn,doubles:state.doubles,lastRoll:state.lastRoll,rolled:state.rolled,over:state.over,mode:state.mode,
-  dice:[$("die1").dataset.v||6,$("die2").dataset.v||6],hist:$("hist").innerHTML,elapsed:Date.now()-state.start};
+  dice:[$("die1").dataset.v||6],hist:$("hist").innerHTML,elapsed:Date.now()-state.start};
 }
 function applyState(d){
  ONLINE.applying=true;
@@ -854,7 +861,7 @@ function applyState(d){
  d.tiles.forEach((t,i)=>{state.tiles[i].owner=t.owner==null?null:state.players[t.owner]});
  ONLINE.myIdx=state.players.findIndex(pl=>pl.id===ONLINE.me);
  if(!$("board").children.length)buildBoard();
- show("gameScreen");drawDie($("die1"),+d.dice[0]);drawDie($("die2"),+d.dice[1]);
+ show("gameScreen");drawDie($("die1"),+d.dice[0]);
  $("hist").innerHTML=d.hist||"";$("hist").scrollTop=$("hist").scrollHeight;
  clearInterval(state.timer);state.timer=setInterval(tickClock,1000);tickClock();
  renderAll();ONLINE.applying=false;ONLINE.started=true;saveOnlineLocal();
@@ -943,9 +950,8 @@ function startGame(){
  log("🏁 Partida iniciada ("+state.mode+")! Ordem sorteada: "+state.players.map(pl=>pl.name).join(" → ")+".");
  if(state.mode==="treinamento")log("🎓 Treinamento: compre cotas do mesmo grupo de cor pra dobrar a taxa e liberar upgrades. Meta: R$ 900.000 de patrimônio.");
  if(state.mode==="rapida")log("⚡ Partida rápida: vence quem chegar a R$ 1.200.000 de patrimônio ou tiver mais aos 20 minutos.");
- modal(`<h2>${state.players[0].pawn} ${state.players[0].name} começa primeiro!</h2><p>Ordem sorteada: ${state.players.map(pl=>pl.pawn+" "+pl.name).join(" → ")}.<br>Todos com <b>R$ 500.000</b> na conta. Boa sorte, grandes investidores!</p>`,[{t:"FECHAR",cls:"ok"}]);
  clearInterval(state.timer);state.timer=setInterval(tickClock,1000);tickClock();
- maybeAI();
+ modal(`<h2>${state.players[0].pawn} ${state.players[0].name} começa primeiro!</h2><p>Ordem sorteada: ${state.players.map(pl=>pl.pawn+" "+pl.name).join(" → ")}.<br>Todos com <b>R$ 500.000</b> na conta. Na sua vez, toque no dado pra rolar. Boa sorte, grandes investidores!</p>`,[{t:"▶ COMEÇAR",cls:"ok"}]).then(()=>maybeAI());
 }
 function tickClock(){if(!state)return;const s=Math.floor((Date.now()-state.start)/1000);$("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
  if(!state.over&&state.mode==="rapida"&&s>=1200)endByGoal("⏰ 20 minutos! Vence o maior patrimônio.");}
@@ -982,12 +988,13 @@ function buildBoard(){
  c.innerHTML=cityScene()+`<div class="clogo">MULTIPROPERTY</div>
   <div class="decks"><div class="deck sorte">❓</div><div class="deck reves">🧳</div></div>
   <div class="turninfo" id="turnInfo"></div>
-  <div class="dice"><div class="die" id="die1"></div><div class="die" id="die2"></div></div>
+  <div class="dice"><div class="die big" id="die1" title="Toque no dado pra rolar" onclick="humanRoll()"></div></div>
+  <div class="rollhint" id="rollHint"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-    <button class="rollbtn" id="rollBtn" onclick="humanRoll()">🎲 ROLAR DADOS</button>
+    <button class="rollbtn" id="rollBtn" onclick="humanRoll()">🎲 ROLAR O DADO</button>
     <button class="endbtn" id="endBtn" onclick="endTurn()" style="display:none">✔ ENCERRAR VEZ</button>
   </div>`;
- b.appendChild(c);drawDie($("die1"),6);drawDie($("die2"),6);
+ b.appendChild(c);drawDie($("die1"),6);
 }
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 
@@ -1048,6 +1055,9 @@ function renderAll(){
  $("turnInfo").innerHTML=state.over?"🏆 Fim de jogo":`Vez de ${p.pawn} <b>${p.name}</b>${p.type==="cpu"?" (computador)":""}`;
  const humanTurn=p.type==="human"&&!state.over&&!state.busy&&(!ONLINE.on||state.turn===ONLINE.myIdx);
  $("rollBtn").style.display=humanTurn&&!state.rolled?"":"none";
+ const focus=humanTurn&&!state.rolled;
+ document.body.classList.toggle("rollfocus",!!focus);
+ const rh=$("rollHint");if(rh)rh.textContent=focus?"👆 Toque no dado pra rolar":(p.type==="cpu"&&!state.over?"🤖 Computador jogando…":"");
  $("endBtn").style.display=humanTurn&&state.rolled?"":"none";
  ["btnBuild","btnSell","btnMort","btnUnmort","btnTrade"].forEach(id=>$(id).disabled=!(humanTurn));
  broadcastState();
@@ -1061,7 +1071,7 @@ function deedHTML(i){
    ...UP_NAMES.map((n,k)=>[n,fmt(Math.round(b*[5,15,40,60,90][k]))]),
    ["Custo de cada upgrade",fmt(HOUSE_COST[tile.g])]);
  }else if(tile.t==="inter"){rows.push(["1 intercâmbio",fmt(25000)],["2 intercâmbios",fmt(50000)],["3 intercâmbios",fmt(100000)],["4 intercâmbios",fmt(200000)])}
- else{rows.push(["1 serviço","4× o dado"],["2 serviços","10× o dado"])}
+ else{rows.push(["1 serviço","R$ 4.000 × o dado"],["2 serviços","R$ 10.000 × o dado"])}
  rows.push(["Hipoteca",fmt(tile.p/2)]);
  return `<div class="deed"><div class="dh" style="background:${GROUPS[tile.g].cor}">${tile.n}</div>
   <table><tr><td>Preço da cota</td><td>${fmt(tile.p)}</td></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>
@@ -1081,14 +1091,14 @@ function closeModal(v){$("overlay").classList.remove("on");if(modalResolve){cons
 async function info(title,body){await modal(`<h2>${title}</h2><p>${body}</p>`,[{t:"FECHAR",cls:"ok"}])}
 function openRules(){
  modal(`<h2>📜 Regras</h2><ul class="rules">
- <li>Todos começam com <b>R$ 500.000</b>, conta bancária virtual e portfólio vazio. A ordem de jogo é sorteada. Role <b>2 dados</b> e ande o total.</li>
- <li><b>Dados iguais</b> joga de novo. Três vezes seguidas = Auditoria.</li>
+ <li>Todos começam com <b>R$ 500.000</b>, conta bancária virtual e portfólio vazio. A ordem de jogo é sorteada. Role <b>1 dado</b> e ande o número que sair (1 a 6). Toque no dado pra rolar.</li>
+ <li>Tirou <b>6</b>? Rola de novo. Três 6 seguidos = Auditoria.</li>
  <li>Volta completa no tabuleiro recebe <b>R$ 25.000</b>.</li>
  <li>Caiu em cota livre: <b>compre</b> ou vai a <b>leilão</b> entre todos.</li>
  <li>Caiu na cota de outro: pague a <b>taxa de uso</b>. Grupo de cor completo dobra a taxa e libera <b>construir upgrades</b> (Semana Baixa → Média → Alta → Temporada Cheia → Cota Premium).</li>
  <li><b>Hipotecar</b> rende metade do preço (cota hipotecada não cobra taxa). Desipotecar custa a hipoteca +10%.</li>
  <li><b>Negociar</b>: troque cotas e dinheiro com outros jogadores.</li>
- <li>Auditoria: pague R$ 50.000, use carta de saída ou tire dados iguais (máx. 3 tentativas). Três duplos seguidos também levam à auditoria.</li>
+ <li>Auditoria: pague R$ 50.000, use carta de saída ou tire 6 no dado (máx. 3 tentativas). Três 6 seguidos também levam à auditoria.</li>
  <li>Sem dinheiro e sem o que vender, o jogador sai da partida. O maior patrimônio vence!</li></ul>`,[{t:"FECHAR",cls:"ok"}]);
 }
 function openMenu(){
@@ -1174,7 +1184,7 @@ async function aiTurn(p){
  while(!state.over&&cur()===p&&!p.dead){
   await doRoll(p);
   if(state.over||cur()!==p)break;
-  if(!state.rolled)continue; // dados iguais: rola de novo
+  if(!state.rolled)continue; // tirou 6: rola de novo
   break;
  }
  if(!state.over&&cur()===p)await endTurn();
@@ -1186,18 +1196,18 @@ async function doRoll(p){
   const saiu=await jailAttempt(p);
   if(!saiu){state.rolled=true;state.busy=false;renderAll();return}
  }
- const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6);
- drawDie($("die1"),d1);drawDie($("die2"),d2);
- $("die1").classList.add("rolling");sfxRoll();$("die2").classList.add("rolling");
- await sleep(480);$("die1").classList.remove("rolling");$("die2").classList.remove("rolling");
- state.lastRoll=d1+d2;
- log(`🎲 ${p.name} rolou ${d1} + ${d2} = ${d1+d2}${d1===d2?" (dados iguais!)":""}.`);
- if(d1===d2){state.doubles++;
-  if(state.doubles>=3){log(`🚨 Três dados iguais seguidos! ${p.name} vai para a Auditoria.`);sendJail(p);state.rolled=true;state.busy=false;renderAll();return}
+ const d1=1+Math.floor(Math.random()*6);
+ drawDie($("die1"),d1);
+ $("die1").classList.add("rolling");sfxRoll();
+ await sleep(480);$("die1").classList.remove("rolling");
+ state.lastRoll=d1;
+ log(`🎲 ${p.name} rolou <b>${d1}</b>${d1===6?" — tirou 6, rola de novo!":""}.`);
+ if(d1===6){state.doubles++;
+  if(state.doubles>=3){log(`🚨 Três 6 seguidos! ${p.name} vai para a Auditoria.`);sendJail(p);state.rolled=true;state.busy=false;renderAll();return}
  }else state.doubles=0;
- await moveBy(p,d1+d2);
+ await moveBy(p,d1);
  await resolveTile(p);
- state.rolled=!(d1===d2&&!p.dead&&p.jail===0);
+ state.rolled=!(d1===6&&!p.dead&&p.jail===0);
  state.busy=false;renderAll();
  if(p.type==="cpu"&&!state.rolled&&!state.over){await sleep(600);await doRoll(p)}
 }
@@ -1208,13 +1218,13 @@ async function jailAttempt(p){
   if(p.type==="human")use=(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, você tem uma carta de saída grátis. Usar?</p>`,[{t:"🎟️ USAR CARTA",cls:"ok"},{t:"TENTAR DADOS"}]))===0;
   if(use){p.jailFree--;p.jail=0;log(`🎟️ ${p.name} usou a carta e saiu da Auditoria.`);renderAll();return true}
  }
- if(p.cash>=50000&&(p.type==="cpu"?p.cash>250000:(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, pagar ${fmt(50000)} pra sair e rolar os dados, ou tentar tirar dados iguais? (tentativa ${p.jail}/3)</p>`,[{t:"💰 PAGAR R$ 50.000",cls:"ok"},{t:"🎲 TENTAR DADOS"}]))===0)){
+ if(p.cash>=50000&&(p.type==="cpu"?p.cash>250000:(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, pagar ${fmt(50000)} pra sair e rolar os dados, ou tentar tirar 6 no dado? (tentativa ${p.jail}/3)</p>`,[{t:"💰 PAGAR R$ 50.000",cls:"ok"},{t:"🎲 TENTAR O DADO"}]))===0)){
   await charge(p,null,50000,"saída da Auditoria");p.jail=0;renderAll();return true;
  }
- const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6);
- drawDie($("die1"),d1);drawDie($("die2"),d2);sfxRoll();await sleep(450);
- log(`🎲 ${p.name} tentou sair da Auditoria: ${d1} + ${d2}.`);
- if(d1===d2){p.jail=0;log(`🔓 Dados iguais! ${p.name} saiu.`);state.lastRoll=d1+d2;await moveBy(p,d1+d2);await resolveTile(p);state.rolled=true;return false}
+ const d1=1+Math.floor(Math.random()*6);
+ drawDie($("die1"),d1);sfxRoll();await sleep(450);
+ log(`🎲 ${p.name} tentou sair da Auditoria: tirou ${d1}.`);
+ if(d1===6){p.jail=0;log(`🔓 Tirou 6! ${p.name} saiu.`);state.lastRoll=d1;await moveBy(p,d1);await resolveTile(p);state.rolled=true;return false}
  p.jail++;
  if(p.jail>3){await charge(p,null,50000,"saída obrigatória");p.jail=0;log(`🔓 ${p.name} pagou e saiu da Auditoria.`);return true}
  log(`🔍 ${p.name} continua bloqueado (${p.jail-1}/3 tentativas).`);
@@ -1273,6 +1283,7 @@ async function decideBuy(p,i){
   log(ok?`🤖 ${p.name} decidiu comprar ${tile.n}.`:`🤖 ${p.name} não quis ${tile.n} — vai a leilão!`);
   return ok;
  }
+ if(p.cash<tile.p){await info("🏨 "+tile.n,`Seu saldo é <b>${fmt(p.cash)}</b> e a cota custa <b>${fmt(tile.p)}</b> — não dá pra comprar agora. Ela vai a <b>leilão</b>, onde você pode dar um lance menor.`);return false}
  const v=await modal(`<h2>🏨 ${tile.n}</h2>${deedHTML(i)}<p>Seu saldo: <b>${fmt(p.cash)}</b>. Comprar a cota por <b>${fmt(tile.p)}</b>? Se recusar, vai a leilão.</p>`,
   [{t:"✅ COMPRAR "+fmt(tile.p),cls:"ok"},{t:"🔨 LEILÃO",cls:"no"}]);
  return v===0;
@@ -1388,7 +1399,7 @@ async function aiBuild(p){
   const elig=myProps(p).filter(x=>x.t.t==="prop"&&fullGroup(p,x.t.g)&&state.tiles[x.i].up<5&&!state.tiles[x.i].mort);
   if(!elig.length)break;
   const x=elig.sort((a,b)=>state.tiles[a.i].up-state.tiles[b.i].up)[0];
-  const cost=HOUSE_COST[x.t.g],reserva=p.diff==="facil"?400:p.diff==="medio"?220:100;
+  const cost=HOUSE_COST[x.t.g],reserva=p.diff==="facil"?400000:p.diff==="medio"?220000:100000;
   if(p.cash-cost<reserva)break;
   pay(p,null,cost);state.tiles[x.i].up++;
   log(`🔨 ${p.name} construiu upgrade em <b>${x.t.n}</b> (${UP_NAMES[state.tiles[x.i].up-1]}).`);renderAll();flashTile(x.i);
@@ -1454,9 +1465,9 @@ endTurn=async function(){
    <div class="rankbar"><i style="width:${Math.max(3,Math.round(r.w/max*100))}%"></i></div>`).join('')}</div>
   <div class="xpanel" style="flex:1;min-height:0;overflow-y:auto"><h3>🏨 PORTFÓLIO DE ${me.pawn} ${me.name.toUpperCase()}</h3>
    ${mine.length?`<div class="portgrid">${mine.map(x=>`<div class="portmini" style="border-left-color:${GROUPS[x.t.g].cor}">${x.t.n}<small>${state.tiles[x.i].mort?'🏦 hipotecada':state.tiles[x.i].up?UP_NAMES[state.tiles[x.i].up-1]:'cota'} · taxa ${fmt(rentOf(x.i))}</small></div>`).join('')}</div>`
-   :'<div class="xempty">Nenhuma cota ainda. Role os dados, caia num resort livre e compre sua primeira cota — ela aparece aqui com a taxa de uso.</div>'}</div>`;
+   :'<div class="xempty">Nenhuma cota ainda. Role o dado, caia num resort livre e compre sua primeira cota — ela aparece aqui com a taxa de uso.</div>'}</div>`;
   const p=cur();
-  const ahead=[2,3,4,5,6,7,8,9,10,11,12].map(d=>{const i=(p.pos+d)%40,t=TILES[i],st=state.tiles[i];
+  const ahead=[1,2,3,4,5,6].map(d=>{const i=(p.pos+d)%40,t=TILES[i],st=state.tiles[i];
    let v='';if(t.p)v=!st.owner?fmt(t.p):st.owner===p?'sua cota':st.mort?'hipotecada':'taxa '+fmt(rentOf(i));
    else if(t.v)v='-'+fmt(t.v);else v=t.t==='gojail'?'⚠️ auditoria':'';
    return `<div class="aheadrow"><span class="ad">${d}</span><span class="an">${t.n}</span><span class="av">${v}</span></div>`}).join('');
