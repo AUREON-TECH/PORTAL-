@@ -229,6 +229,26 @@ body{background:radial-gradient(900px 500px at 18% -8%,#274b73 0%,transparent 55
 .screen::after{content:"🏙️ 🏨 🌴 🏖️ ⛰️ 🏨 🌆 🌴 🏙️";position:absolute;left:0;right:0;bottom:2vh;font-size:min(11vw,110px);letter-spacing:1vw;opacity:.35;pointer-events:none;text-align:center;white-space:nowrap}
 .screen>*{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.carA,.carB,.carC,.tw,.wave,.litwin{animation:none}}
+
+/* ===== MULTIPROPERTY v47 — letras grandes, grossas, sem quebra feia ===== */
+.tile .nm{font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;font-size:1.58cqw;transform:scaleX(.8);width:124%;margin-left:-12%;font-weight:900;line-height:1.04;letter-spacing:-.01em;hyphens:none;overflow-wrap:normal;word-break:normal;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.tile .pr{font-size:1.5cqw;font-weight:900;color:#ffe9a8;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.tile .ic{font-size:2.1cqw}
+.tile.corner .nm{font-size:1.9cqw;transform:none;width:auto;margin-left:0}
+.pbox .pn{font-size:19px}.pbox .cash{font-size:21px}.pbox .meta{font-size:14.5px;line-height:1.45}
+.bankbox .bt{font-size:27px}.bankbox .bs{font-size:15px;font-weight:700}
+.histbox .ht{font-size:17px}.hist{font-size:15.5px;line-height:1.55}
+.actionbar button{font-size:17px;font-weight:900;padding:15px 6px}
+.actionbar button.brand{font-size:21px}
+.modal h2{font-size:28px}.modal p{font-size:18px}
+.modal .btns button{font-size:18px;font-weight:900;padding:14px 28px}
+.deed .dh{font-size:22px}.deed table{font-size:17px}
+.listbtn{font-size:17px;font-weight:700}
+.hint{font-size:17px;font-weight:600}
+.setupbar button{font-size:19px;font-weight:900}.setupbar button.play{font-size:22px}
+input,select{font-size:17px;font-weight:700}
+.turninfo{font-size:3.1cqw}
+.rollbtn{font-size:3.5cqw}
 </style>
 </head>
 <body>
@@ -373,7 +393,7 @@ const TILES=[
  {t:"prop",n:"Trancoso",g:"azulescuro",p:400000}
 ];
 
-const SHORT={"Campos do Jordão":"Campos<br>do Jordão","Monte Verde":"Monte<br>Verde","Taxa de Condomínio":"Taxa de<br>Condomínio","Intercâmbio Norte":"Interc.<br>Norte","Intercâmbio Sul":"Interc.<br>Sul","Intercâmbio Leste":"Interc.<br>Leste","Intercâmbio Oeste":"Interc.<br>Oeste","São Paulo":"São<br>Paulo","Clube de Férias":"Clube de<br>Férias","Rio de Janeiro":"Rio de<br>Janeiro","Belo Horizonte":"Belo<br>Horizonte","Porto de Galinhas":"Porto de<br>Galinhas","FÉRIAS LIVRES":"FÉRIAS<br>LIVRES","Florianópolis":"Florianó-<br>polis","Caldas Novas":"Caldas<br>Novas","Parque Aquático":"Parque<br>Aquático","Foz do Iguaçu":"Foz do<br>Iguaçu","VÁ P/ AUDITORIA":"VÁ P/ AUDITORIA","AUDITORIA":"AUDITORIA","Alter do Chão":"Alter<br>do Chão","Fernando de Noronha":"Fernando<br>de Noronha","Taxa Premium":"Taxa<br>Premium"};
+const SHORT={"Campos do Jordão":"Campos<br>do Jordão","Monte Verde":"Monte<br>Verde","Taxa de Condomínio":"Taxa<br>Condom.","Intercâmbio Norte":"Interc.<br>Norte","Intercâmbio Sul":"Interc.<br>Sul","Intercâmbio Leste":"Interc.<br>Leste","Intercâmbio Oeste":"Interc.<br>Oeste","São Paulo":"São<br>Paulo","Clube de Férias":"Clube de<br>Férias","Rio de Janeiro":"Rio de<br>Janeiro","Belo Horizonte":"Belo<br>Horizonte","Porto de Galinhas":"Porto de<br>Galinhas","FÉRIAS LIVRES":"FÉRIAS<br>LIVRES","Florianópolis":"Floripa","Caldas Novas":"Caldas<br>Novas","Parque Aquático":"Parque<br>Aquático","Foz do Iguaçu":"Foz do<br>Iguaçu","VÁ P/ AUDITORIA":"VÁ P/<br>AUDITORIA","Oportunidade":"Oportun.","Petrópolis":"Petrópolis","AUDITORIA":"AUDITORIA","Alter do Chão":"Alter<br>do Chão","Fernando de Noronha":"Fernando<br>Noronha","Taxa Premium":"Taxa<br>Premium"};
 const HOUSE_COST={marrom:50000,azulclaro:50000,rosa:100000,laranja:100000,vermelho:150000,amarelo:150000,verde:200000,azulescuro:200000};
 const UP_NAMES=["Semana Baixa","Semana Média","Semana Alta","Temporada Cheia","Cota Premium"];
 function rentBase(tile){return Math.max(2,Math.round(tile.p*0.09/2)*2)}
