@@ -1633,7 +1633,7 @@
                 <div class="searchrow"><input id="search" class="search" type="search" placeholder="⌕ Buscar aplicativo..." aria-label="Buscar aplicativo" autocomplete="off"></div>
             </div>
             <div id="filters" class="chiprow" role="group" aria-label="Filtros de aplicativos"><button type="button" data-filter="all" class="chip active">Visão geral</button><button type="button" data-filter="favorite" class="chip">★ Favoritos</button><button type="button" data-filter="operation" class="chip">Operação</button><button type="button" data-filter="people" class="chip">Pessoas</button><button type="button" data-filter="strategy" class="chip">Estratégia</button><button type="button" data-filter="control" class="chip">Controle</button></div>
-            <div id="offlineNotice" class="offline-notice hidden" role="status">⚠ Sem conexão com o servidor — mostrando a última grade salva.</div>
+            <div id="offlineNotice" class="offline-notice hidden" role="status"><span id="offlineText">⚠ Não consegui atualizar a grade agora — mostrando a última grade salva.</span> <button type="button" id="offlineRetry" class="btn" style="margin-left:8px;padding:4px 12px">Tentar de novo</button></div>
             <div id="workspace" class="workspace"></div>
         </section>
         <section id="aureonChat" class="aureon-chat" aria-label="Falar com o aureon" hidden>
@@ -1955,8 +1955,13 @@ brandIcons['COMISSAO X']='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27h
                 portalUserId = null,
                 catalogRequest = 0;
             async function api(path, options = {}, token) {
-                const r = await fetch(API + path, {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 12000);
+                let r;
+                try {
+                    r = await fetch(API + path, {
                     ...options,
+                    signal: ctrl.signal,
                     cache: 'no-store',
                     headers: {
                         apikey: APIKEY,
@@ -1966,7 +1971,10 @@ brandIcons['COMISSAO X']='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27h
                         } : {}),
                         ...options.headers
                     }
-                });
+                    });
+                } finally {
+                    clearTimeout(timer)
+                }
                 const d = await r.json().catch(() => null);
                 if (!r.ok) throw Error(path.startsWith('/functions/') ? (d?.message || 'Não foi possível salvar.') : (r.status === 400 || r.status === 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível conectar. Tente novamente.'));
                 return d;
@@ -1989,7 +1997,7 @@ brandIcons['COMISSAO X']='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27h
                 }
                 let isOwner = false;
                 if (session) portalUserId = sessionUserId(session) || portalUserId;
-                const appsRequest = api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,area,public_access&order=sort_order', {}, token).catch(() => api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,public_access&order=sort_order', {}, token));
+                const appsRequest = api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,public_access&order=sort_order', {}, token);
                 let owners = null,
                     members = null,
                     prefs = null;
@@ -2188,26 +2196,40 @@ brandIcons['COMISSAO X']='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27h
                     el('resetSubmit').disabled = false
                 }
             };
-            async function restorePortal() {
-                const saved = loadSavedSession();
-                if (!saved) {
-                    portalOwner = false;
-                    portalSession = null;
-                    portalUserId = null;
-                    apps = [];
-                    render();
-                    return
-                }
-                portalSession = saved;
-                portalUserId = sessionUserId(saved) || portalUserId;
-                const shownFromCache = loadCatalogCache(portalUserId);
-                try {
-                    await catalog(saved)
-                } catch {
+            let restoreInFlight = null;
+            function restorePortal() {
+                if (restoreInFlight) return restoreInFlight;
+                restoreInFlight = (async () => {
+                    const saved = loadSavedSession();
+                    if (!saved) {
+                        portalOwner = false;
+                        portalSession = null;
+                        portalUserId = null;
+                        apps = [];
+                        usingCache = false;
+                        render();
+                        return
+                    }
                     portalSession = saved;
                     portalUserId = sessionUserId(saved) || portalUserId;
+                    const shownFromCache = loadCatalogCache(portalUserId);
+                    let lastErr = null;
+                    for (let attempt = 0; attempt < 3; attempt++) {
+                        try {
+                            // relê a sessão salva: outra aba pode ter renovado o token
+                            await catalog(loadSavedSession() || saved);
+                            return
+                        } catch (err) {
+                            lastErr = err;
+                            if (attempt < 2) await new Promise(r => setTimeout(r, 900 * (attempt + 1)))
+                        }
+                    }
+                    portalSession = loadSavedSession() || saved;
+                    portalUserId = sessionUserId(portalSession) || portalUserId;
                     if (shownFromCache || loadCatalogCache(portalUserId)) {
-                        notify('Sem conexão com o servidor — mostrando a última grade salva.');
+                        const t = el('offlineText');
+                        if (t) t.textContent = navigator.onLine === false ? '⚠ Você está sem internet — mostrando a última grade salva.' : '⚠ Não consegui atualizar a grade agora — mostrando a última grade salva.';
+                        render();
                         return
                     }
                     clearSavedSession();
@@ -2215,11 +2237,19 @@ brandIcons['COMISSAO X']='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27h
                     portalSession = null;
                     portalUserId = null;
                     apps = [];
+                    usingCache = false;
                     render();
                     notify('Sua sessão expirou. Entre novamente.');
-                }
+                })().finally(() => {
+                    restoreInFlight = null
+                });
+                return restoreInFlight
             }
 
+            el('offlineRetry').onclick = () => restorePortal();
+            window.addEventListener('online', () => {
+                if (portalSession) restorePortal()
+            });
             window.addEventListener('pageshow', e => {
                 if (e.persisted) restorePortal()
             });
@@ -2855,8 +2885,12 @@ brandIcons['COMISSAO X']='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27h
                 });
                 drawAccess();
             };
+            let lastFocusRestore = 0;
             window.addEventListener('focus', () => {
-                if (portalSession) restorePortal();
+                if (portalSession && !usingCache && Date.now() - lastFocusRestore > 60000) {
+                    lastFocusRestore = Date.now();
+                    restorePortal()
+                } else if (portalSession && usingCache) restorePortal();
             });
             window.addEventListener('storage', e => {
                 if (e.key === 'portal-x-logout' && portalSession) {
