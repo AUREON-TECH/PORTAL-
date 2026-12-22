@@ -1194,6 +1194,21 @@
             }
         }
     </style>
+<style id="acesso-aprovacao">
+        .pw-wrap{position:relative;display:block;margin-top:7px}
+        .pw-wrap input{margin-top:0!important;padding-right:48px!important}
+        .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:9px;background:transparent;color:#e8c87e;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+        .pw-eye:hover,.pw-eye:focus-visible{background:#d2a35b22;outline:1px solid #d2a35b66}
+        .field select{display:block;margin-top:7px;width:100%;background:#161618;border:1px solid #3a3a41;border-radius:11px;color:white;padding:12px;outline:none}
+        .field select:focus{border-color:#d2a35b}
+        .login-links{display:flex;gap:18px;flex-wrap:wrap}
+        .access-request{border:1px solid #d2a35b55;background:#d2a35b12;border-radius:14px;padding:14px;margin:12px 0}
+        .access-request h3{margin:0 0 4px;font-size:15px}
+        .access-request .meta{color:#cfccc4;font-size:12px;line-height:1.6}
+        .access-request .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;font-size:12px}
+        .access-request .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+        #signupMessage{font-size:12px;color:#e8c87e;line-height:1.5}
+</style>
 </head>
 <style id="apps-first-v7">
 
@@ -2052,10 +2067,27 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             </div>
             <p>Entre para acessar seus aplicativos pessoais.</p><label class="field">E-mail<input id="loginEmail" type="email" autocomplete="username" required></label><label class="field">Senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
             <label class="stay-row"><input id="loginStay" type="checkbox" checked> Manter conectado neste aparelho</label>
-            <div class="login-links"><button type="button" id="forgotPassword" class="linkbtn">Esqueci a senha</button></div>
+            <div class="login-links"><button type="button" id="forgotPassword" class="linkbtn">Esqueci a senha</button><button type="button" id="openSignup" class="linkbtn">Criar meu acesso</button></div>
             <p id="resetMessage" role="status"></p>
             <p id="loginMessage" role="status"></p>
             <div class="modalactions"><button class="btn btn-primary" id="loginSubmit" type="submit">Entrar</button></div>
+        </form>
+    </div>
+
+    <div id="signupBackdrop" class="backdrop hidden">
+        <form id="signupForm" class="dialog" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+            <div class="modalhead">
+                <h2 id="signupTitle">Criar meu acesso</h2><button type="button" id="signupClose" class="iconbtn" aria-label="Fechar">×</button>
+            </div>
+            <p>Preencha seus dados e crie sua senha. Seu pedido fica <b>pendente</b> até Raphael aprovar — ninguém entra sem aprovação.</p>
+            <label class="field">Nome completo<input id="signupName" autocomplete="name" required maxlength="100" placeholder="Seu nome"></label>
+            <label class="field">E-mail<input id="signupEmail" type="email" autocomplete="username" required placeholder="seu@email.com"></label>
+            <label class="field">Sala<select id="signupRoom" required><option value="">Escolha sua sala</option><option>DREAMS HOUSE</option><option>ROMANTIC</option><option>SALA CAPITAL</option><option>SALA SAN SOSSI</option><option>Outra / gestão</option></select></label>
+            <label class="field">Função<select id="signupRole" required><option value="">Escolha sua função</option><option>Captador</option><option>Consultor</option><option>Closer</option><option>Líder</option><option>Outro</option></select></label>
+            <label class="field">Criar senha<input id="signupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Pelo menos 8 caracteres"></label>
+            <label class="field">Confirmar senha<input id="signupPasswordConfirm" type="password" autocomplete="new-password" required minlength="8"></label>
+            <p id="signupMessage" role="status"></p>
+            <div class="modalactions"><button type="button" id="signupBack" class="btn">Já tenho acesso</button><button class="btn btn-primary" id="signupSubmit" type="submit">Enviar pedido de acesso</button></div>
         </form>
     </div>
     <div id="resetBackdrop" class="backdrop hidden">
@@ -2074,7 +2106,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                 <h2 id="accessTitle">Gerenciar acessos</h2><button id="accessClose" class="iconbtn" type="button" aria-label="Fechar acessos">×</button>
             </div>
             <p>Escolha os aplicativos de cada pessoa. RAIO X, ARENA X1 e CAPTA EVOLVE são liberados por padrão para profissionais ativos. Todos precisam entrar com login individual.</p>
-            <div id="accessMembers"></div>
+            <div id="accessRequests"></div><h3 style="margin:20px 0 4px">Pessoas com acesso</h3><div id="accessMembers"></div>
             <p id="accessMessage" role="status"></p><button id="newMember" class="btn" type="button">+ Pessoa</button>
         </section>
     </div>
@@ -2354,6 +2386,58 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 if (!r.ok) throw Error(path.startsWith('/functions/') ? (d?.message || 'Não foi possível salvar.') : (r.status === 400 || r.status === 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível conectar. Tente novamente.'));
                 return d;
             }
+
+            function enhancePasswordFields(root=document){
+                root.querySelectorAll('input[type="password"]').forEach(input=>{
+                    if(input.dataset.eyeDone) return; input.dataset.eyeDone='1';
+                    const wrap=document.createElement('span'); wrap.className='pw-wrap';
+                    input.parentNode.insertBefore(wrap,input); wrap.appendChild(input);
+                    const btn=document.createElement('button');
+                    btn.type='button'; btn.className='pw-eye'; btn.textContent='👁';
+                    btn.setAttribute('aria-label','Mostrar senha'); btn.setAttribute('aria-pressed','false'); btn.title='Mostrar senha';
+                    btn.onclick=()=>{
+                        const show=input.type==='password';
+                        input.type=show?'text':'password';
+                        btn.textContent=show?'🙈':'👁';
+                        btn.setAttribute('aria-label',show?'Esconder senha':'Mostrar senha');
+                        btn.setAttribute('aria-pressed',String(show)); btn.title=show?'Esconder senha':'Mostrar senha';
+                        input.focus();
+                    };
+                    wrap.appendChild(btn);
+                });
+            }
+            const ACCESS_REQUEST_SQL = `-- PORTAL X: pedidos de acesso dos profissionais (rodar 1x no Supabase > SQL Editor)
+create table if not exists public.portal_access_requests (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  display_name text not null,
+  email text not null,
+  sala text not null,
+  funcao text not null,
+  status text not null default 'pendente' check (status in ('pendente','aprovado','recusado')),
+  created_at timestamptz not null default now(),
+  decided_at timestamptz
+);
+create unique index if not exists portal_access_requests_one_pending
+  on public.portal_access_requests(user_id) where status='pendente';
+alter table public.portal_access_requests enable row level security;
+grant select, insert, update on public.portal_access_requests to authenticated;
+drop policy if exists "pedir acesso proprio" on public.portal_access_requests;
+create policy "pedir acesso proprio" on public.portal_access_requests
+  for insert to authenticated with check (auth.uid()=user_id and status='pendente');
+drop policy if exists "ver pedido proprio ou dono" on public.portal_access_requests;
+create policy "ver pedido proprio ou dono" on public.portal_access_requests
+  for select to authenticated using (auth.uid()=user_id or exists(select 1 from public.portal_owners o where o.user_id=auth.uid()));
+drop policy if exists "dono decide pedido" on public.portal_access_requests;
+create policy "dono decide pedido" on public.portal_access_requests
+  for update to authenticated using (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()))
+  with check (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()));`;
+            async function myAccessRequest(token){
+                try{
+                    const rows=await api('/rest/v1/portal_access_requests?select=status,sala,funcao,created_at&order=created_at.desc&limit=1',{},token);
+                    return rows?.[0]||null;
+                }catch{ return null; }
+            }
             async function catalog(session) {
                 const request = ++catalogRequest;
                 const previousSignature = apps.length ? gridSignature(apps, portalOwner) : null;
@@ -2468,6 +2552,48 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 el('loginEmail').focus();
             };
             el('loginClose').onclick = () => el('loginBackdrop').classList.add('hidden');
+            enhancePasswordFields();
+            el('openSignup').onclick = () => { el('loginBackdrop').classList.add('hidden'); el('signupBackdrop').classList.remove('hidden'); el('signupName').focus(); };
+            el('signupClose').onclick = () => el('signupBackdrop').classList.add('hidden');
+            el('signupBack').onclick = () => { el('signupBackdrop').classList.add('hidden'); el('loginBackdrop').classList.remove('hidden'); };
+            el('signupBackdrop').onclick = e => { if (e.target === el('signupBackdrop')) el('signupBackdrop').classList.add('hidden'); };
+            el('signupForm').onsubmit = async e => {
+                e.preventDefault();
+                const name=el('signupName').value.trim(), email=el('signupEmail').value.trim().toLowerCase(),
+                      sala=el('signupRoom').value, funcao=el('signupRole').value,
+                      pw=el('signupPassword').value, pw2=el('signupPasswordConfirm').value;
+                const msg=el('signupMessage');
+                if (pw.length<8){ msg.textContent='A senha precisa ter pelo menos 8 caracteres.'; return; }
+                if (pw!==pw2){ msg.textContent='As senhas não coincidem.'; return; }
+                el('signupSubmit').disabled=true; msg.textContent='Criando seu acesso e enviando o pedido…';
+                try{
+                    let session=null;
+                    try{
+                        session=await api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password:pw,data:{display_name:name,sala,funcao}})});
+                    }catch(err){
+                        // conta já existe: tenta entrar com a senha informada e registra o pedido
+                        session=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})}).catch(()=>{ throw Error('Este e-mail já tem conta e a senha não confere. Use "Esqueci a senha" na tela de entrada.'); });
+                    }
+                    let token=session?.access_token;
+                    if(!token){
+                        const login=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})});
+                        token=login.access_token; session=login;
+                    }
+                    const uid=sessionUserId(session);
+                    let registered=true;
+                    try{
+                        await api('/rest/v1/portal_access_requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:uid,display_name:name,email,sala,funcao,status:'pendente'})},token);
+                    }catch(err){
+                        if(!/duplicate|unique/i.test(err.message)) registered=false;
+                    }
+                    el('signupPassword').value=''; el('signupPasswordConfirm').value='';
+                    msg.textContent = registered
+                        ? '✅ Pedido enviado! Seu acesso está PENDENTE de aprovação do Raphael. Quando ele aprovar, entre com este e-mail e a senha que você criou.'
+                        : 'Sua conta foi criada, mas o registro do pedido ainda não está ativo no servidor. Avise o Raphael que você criou o acesso com este e-mail para ele liberar.';
+                }catch(err){ msg.textContent=err.message; }
+                finally{ el('signupSubmit').disabled=false; }
+            };
+
             el('loginBackdrop').onclick = e => {
                 if (e.target === el('loginBackdrop')) el('loginBackdrop').classList.add('hidden');
             };
@@ -2484,6 +2610,9 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                             password: el('loginPassword').value
                         })
                     });
+                    const req = await myAccessRequest(result.access_token);
+                    if (req?.status === 'pendente') throw Error('⏳ Seu pedido de acesso está pendente de aprovação do Raphael. Assim que ele aprovar, entre de novo com este e-mail e senha.');
+                    if (req?.status === 'recusado') throw Error('Seu pedido de acesso não foi aprovado. Fale com o Raphael.');
                     await catalog({
                         ...result,
                         expires_at: Date.now() / 1000 + result.expires_in
@@ -2494,7 +2623,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                     notify(portalOwner ? 'Bem-vindo, Raphael.' : 'Bem-vindo ao Portal X.');
                     const returnApp = new URLSearchParams(location.search).get('return'); if (returnApp && apps.some(a => a.id === returnApp)) launchApp(returnApp);
                 } catch (err) {
-                    el('loginMessage').textContent = err.message;
+                    el('loginMessage').textContent = /ainda não foi liberado/.test(err.message) ? '⏳ Seu acesso ainda não foi liberado pelo Raphael. Se você acabou de criar o acesso, aguarde a aprovação e entre de novo.' : err.message;
                 } finally {
                     el('loginSubmit').disabled = false;
                 }
@@ -3196,7 +3325,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
 
             function drawAccess() {
                 el('accessMembers').innerHTML = membersForAccess.map(m => '<form data-member="' + esc(m.id || 'new') + '" class="msg" style="margin:12px 0"><label class="field">Nome<input name="name" value="' + esc(m.display_name) + '" required maxlength="100"></label><label class="field">E-mail<input name="email" type="email" value="' + esc(m.email || '') + '" autocomplete="off"></label><label class="field">Senha inicial (somente para uma conta nova)<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Deixe vazio se a conta já existe"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" ' + (m.active ? 'checked' : '') + '> Acesso ativo</label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + defaults.filter(a => !['raiox', 'bmw', 'repo-modulo-de-treinamentos'].includes(a.id)).map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + (grantsForAccess.some(g => g.member_id === m.id && g.app_id === a.id) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div><button type="submit" class="btn btn-primary" style="margin-top:16px">Salvar acesso</button><span data-save-message role="status" style="display:block;margin-top:8px"></span></form>').join('');
-                el('accessMembers').querySelectorAll('form').forEach(form => form.onsubmit = async e => {
+                enhancePasswordFields(el('accessMembers')); el('accessMembers').querySelectorAll('form').forEach(form => form.onsubmit = async e => {
                     e.preventDefault();
                     if (!portalOwner) return;
                     const fields = new FormData(form),
@@ -3227,6 +3356,56 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                     }
                 });
             }
+
+            const CAPTADOR_PACKAGE = ['pulso-x'];
+            function grantableApps(){
+                const list = defaults.filter(a => !['raiox','bmw','repo-modulo-de-treinamentos'].includes(a.id));
+                if(!list.some(a=>a.id==='pulso-x')) list.push({id:'pulso-x',name:'PULSO X'});
+                return list;
+            }
+            async function loadAccessRequests(){
+                const box=el('accessRequests'); if(!box||!portalOwner) return;
+                box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes</h3><p>Carregando pedidos…</p>';
+                let rows;
+                try{
+                    rows=await api('/rest/v1/portal_access_requests?select=id,user_id,display_name,email,sala,funcao,status,created_at&status=eq.pendente&order=created_at.asc',{},portalSession.access_token);
+                }catch(err){
+                    box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes</h3><div class="access-request"><p style="margin:0">Falta ativar o registro de pedidos no servidor (uma vez só): Supabase → SQL Editor → cole o SQL e rode. Depois recarregue o portal.</p><div class="row"><button type="button" class="btn" id="copyAccessSql">Copiar SQL de ativação</button></div></div>';
+                    const b=el('copyAccessSql'); if(b) b.onclick=async()=>{ try{ await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); b.textContent='SQL copiado ✓'; }catch{ b.textContent='Não consegui copiar'; } };
+                    return;
+                }
+                el('manageAccess').textContent = rows.length ? 'Acessos ('+rows.length+')' : 'Acessos';
+                if(!rows.length){ box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes</h3><p>Nenhum pedido pendente. Quando um profissional criar o acesso, ele aparece aqui pra você aprovar.</p>'; return; }
+                box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X + RAIO X, ARENA X1 e CAPTA EVOLVE, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
+                    '<form data-request="'+esc(r.id)+'" class="access-request"><h3>'+esc(r.display_name)+'</h3>'+
+                    '<div class="meta">'+esc(r.email)+' · '+esc(r.sala)+' · '+esc(r.funcao)+'<br>Pedido em '+esc(new Date(r.created_at).toLocaleString('pt-BR'))+'</div>'+
+                    '<div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(CAPTADOR_PACKAGE.includes(a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div>'+
+                    '<div class="row"><button type="submit" class="btn btn-primary">✅ Aprovar acesso</button><button type="button" class="btn btn-danger" data-reject>Recusar</button><span data-req-message role="status"></span></div></form>'
+                ).join('');
+                box.querySelectorAll('form[data-request]').forEach(form=>{
+                    const row=rows.find(r=>r.id===form.dataset.request);
+                    const message=form.querySelector('[data-req-message]');
+                    form.onsubmit=async e=>{
+                        e.preventDefault(); if(!portalOwner) return;
+                        const fields=new FormData(form); message.textContent='Aprovando…';
+                        try{
+                            await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({id:null,name:row.display_name,email:row.email,password:'',active:true,apps:fields.getAll('app')})},portalSession.access_token);
+                            await api('/rest/v1/portal_access_requests?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'aprovado',decided_at:new Date().toISOString()})},portalSession.access_token);
+                            el('accessMessage').textContent='✅ '+row.display_name+' aprovado. Ele já pode entrar com o e-mail e a senha que criou.';
+                            await loadAccess(); await loadAccessRequests();
+                        }catch(err){ message.textContent=err.message; }
+                    };
+                    form.querySelector('[data-reject]').onclick=async()=>{
+                        if(!confirm('Recusar o pedido de '+row.display_name+'?')) return;
+                        message.textContent='Recusando…';
+                        try{
+                            await api('/rest/v1/portal_access_requests?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'recusado',decided_at:new Date().toISOString()})},portalSession.access_token);
+                            el('accessMessage').textContent='Pedido de '+row.display_name+' recusado.';
+                            await loadAccessRequests();
+                        }catch(err){ message.textContent=err.message; }
+                    };
+                });
+            }
             async function loadAccess(draw = true) {
                 if (!portalOwner) return;
                 [membersForAccess, grantsForAccess] = await Promise.all([api('/rest/v1/portal_members?select=id,display_name,email,active,user_id&order=created_at', {}, portalSession.access_token), api('/rest/v1/portal_app_grants?select=member_id,app_id', {}, portalSession.access_token)]);
@@ -3238,6 +3417,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 el('accessMessage').textContent = 'Carregando pessoas…';
                 try {
                     await loadAccess();
+                    await loadAccessRequests();
                     el('accessMessage').textContent = 'Somente o administrador pode alterar estas permissões.';
                     await loadAccessHistory();
                 } catch (err) {
