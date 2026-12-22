@@ -77,6 +77,17 @@ dialog{background:#111;color:#fff;border:1px solid #d2a35b66;border-radius:18px;
 dialog label{display:block;margin:14px 0 6px;font-weight:700}
 dialog input,dialog select,dialog textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;border-radius:12px;padding:12px;font-size:16px;font-family:inherit}
 dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.exploreBtn{width:calc(100% - 24px);margin:12px;background:#1d1508;color:#f0cd8a;border:1px solid #d2a35b88;border-radius:14px;padding:13px;font-weight:800}
+.secTitle{padding:12px 14px 4px;color:#d2a35b;font-size:12px;font-weight:800;letter-spacing:.12em}
+.exploreCard{display:flex;gap:12px;align-items:center;border:1px solid #2a2a2a;border-radius:16px;padding:12px;margin:10px 0;background:#141414}
+.exploreCard .info{flex:1;min-width:0}.exploreCard .desc{color:#aaa;font-size:13px;line-height:1.4}
+.joinBtn{background:#d2a35b;color:#111;border:0;border-radius:999px;padding:9px 16px;font-weight:800}
+.leaveBtn{background:#1a1a1a;color:#ff9c9c;border:1px solid #553;border-radius:999px;padding:9px 14px}
+dialog{max-height:92dvh;overflow-y:auto}
+.colorRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.colorDot{width:38px;height:38px;border-radius:50%;border:2px solid transparent}
+.colorDot.sel{border-color:#fff}
+.danger{background:#2a1111;color:#ff9c9c;border:1px solid #633;border-radius:999px;padding:9px 14px}
 @media(max-width:760px){
   header h1{font-size:16px;white-space:nowrap}
   header .ghost{padding:8px 11px;font-size:14px}
@@ -131,9 +142,26 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   </div>
 </div>
 
+<dialog id="exploreDlg">
+  <h2 style="margin:0">🔎 Explorar grupos</h2>
+  <p style="color:#bbb;line-height:1.5">Grupos criados pelo Raphael. Entra se quiser, sai quando quiser — quem não entrou não vê as mensagens.</p>
+  <div id="exploreList"></div>
+  <div class="row"><button class="ghost" id="exploreClose" type="button">Fechar</button></div>
+</dialog>
+
 <dialog id="adminDlg">
   <h2 style="margin:0">⚙️ Grupos</h2>
-  <label for="avisoInput">📌 Aviso fixado no topo (todos veem)</label>
+  <label for="newName">➕ Criar grupo novo</label>
+  <input id="newName" maxlength="60" placeholder="Nome do grupo. Ex.: META DO MÊS">
+  <label for="newDesc">Descrição (a equipe vê antes de entrar)</label>
+  <input id="newDesc" maxlength="160" placeholder="Ex.: Acompanhar a meta todo dia">
+  <label for="newIcon">Emoji do grupo</label>
+  <input id="newIcon" maxlength="4" value="🔥" style="width:90px;text-align:center;font-size:22px">
+  <label>Cor do grupo</label>
+  <div class="colorRow" id="newColors"></div>
+  <div class="row" style="justify-content:flex-start"><button class="gold" id="createGroup" type="button">➕ Criar grupo</button></div>
+  <hr style="border-color:#2a2a2a;margin:22px 0 4px">
+  <label for="avisoInput">📌 Aviso fixado no grupo escolhido abaixo</label>
   <textarea id="avisoInput" rows="2" maxlength="300" placeholder="Ex.: Hoje meta é 23 casais. Bora!"></textarea>
   <label for="cfgGroup">Grupo</label>
   <select id="cfgGroup"></select>
@@ -144,6 +172,18 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
     <option value="raphael">Só Raphael (avisos)</option>
   </select>
   <label style="font-weight:400"><input type="checkbox" id="cfgMute" style="width:auto"> 🔕 Silenciar este grupo (ninguém posta, só lê)</label>
+  <div id="dynAdmin" style="display:none">
+    <label for="editName">Editar grupo criado</label>
+    <input id="editName" maxlength="60">
+    <label for="editDesc">Descrição</label>
+    <input id="editDesc" maxlength="160">
+    <label for="editIcon">Emoji</label>
+    <input id="editIcon" maxlength="4" style="width:90px;text-align:center;font-size:22px">
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
+      <button class="ghost" id="archiveGroup" type="button">🗄️ Arquivar</button>
+      <button class="danger" id="deleteGroup" type="button">🗑️ Apagar grupo</button>
+    </div>
+  </div>
   <div class="row">
     <button class="ghost" id="adminCancel" type="button">Cancelar</button>
     <button class="gold" id="adminSave" type="button">Salvar</button>
@@ -169,6 +209,8 @@ var GROUPS=[
 var EMOJIS=['😀','😂','😍','🙏','👏','🔥','💪','🎯','🏆','❤️','👍','✅','🚀','💰','📞','🤝','😅','😴','☕','⭐'];
 var me=null, session=null, isOwner=false, isLeader=false, online=false;
 var messages=[], settings={}, current='geral', searchTerm='';
+var dynGroups=[], memberships=[], groupsOnline=false, newColor='linear-gradient(135deg,#ffb08a,#b5522e)';
+var COLORS=['linear-gradient(135deg,#f0cd8a,#b9822e)','linear-gradient(135deg,#ffb08a,#b5522e)','linear-gradient(135deg,#7ee2c0,#1d7a5f)','linear-gradient(135deg,#9ec9ff,#3a5f9e)','linear-gradient(135deg,#e6c8ff,#7a3aa0)','linear-gradient(135deg,#ff9ec4,#a03a5f)'];
 var lastRead={}; try{lastRead=JSON.parse(localStorage.getItem('chat-equipe-lido')||'{}')}catch(e){}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -189,9 +231,19 @@ function block(title,text){
   if(text)$('blockedText').textContent=text;
   $('blocked').style.display='flex';
 }
-function visibleGroups(){return GROUPS.filter(function(g){return !g.leadersOnly||isLeader||isOwner})}
+function allGroups(){return GROUPS.concat(dynGroups)}
+function findGroup(id){return allGroups().filter(function(g){return g.id===id})[0]}
+function isDyn(id){return dynGroups.some(function(g){return g.id===id})}
+function joined(id){return isOwner||memberships.some(function(m){return m.group_id===id&&m.user_id===me.id})}
+function memberCount(id){return memberships.filter(function(m){return m.group_id===id}).length}
+function visibleGroups(){
+  var fixed=GROUPS.filter(function(g){return !g.leadersOnly||isLeader||isOwner});
+  var dyn=dynGroups.filter(function(g){return isOwner||(!g.archived&&joined(g.id))});
+  return fixed.concat(dyn);
+}
 function groupCfg(id){return settings[id]||{aviso:null,silenciado:false,quem_posta:'todos'}}
 function canPost(id){
+  if(isDyn(id)&&!joined(id))return false;
   if(isOwner)return true;
   var c=groupCfg(id);
   if(c.silenciado)return false;
@@ -210,13 +262,16 @@ function unread(gid){
   return messages.filter(function(m){return m.group_id===gid&&m.user_id!==me.id&&m.created_at>since}).length;
 }
 function renderAviso(){
-  var aviso=(settings.geral&&settings.geral.aviso)||'';
+  var aviso=(settings[current]&&settings[current].aviso)||(settings.geral&&settings.geral.aviso)||'';
   var el=$('aviso');
   if(aviso){el.innerHTML='📌 <b>Aviso do Raphael:</b> '+esc(aviso);el.style.display='block'}
   else el.style.display='none';
 }
 function renderGroups(){
   var nav=$('groups');nav.innerHTML='';
+  var ex=document.createElement('button');ex.className='exploreBtn';ex.textContent='🔎 Explorar grupos — entrar se quiser';
+  ex.onclick=openExplore;nav.appendChild(ex);
+  var sec=document.createElement('div');sec.className='secTitle';sec.textContent='MEUS GRUPOS';nav.appendChild(sec);
   visibleGroups().forEach(function(g){
     if(searchTerm&&fold(g.name).indexOf(searchTerm)===-1&&
        !messages.some(function(m){return m.group_id===g.id&&fold(m.body).indexOf(searchTerm)>-1}))return;
@@ -226,13 +281,13 @@ function renderGroups(){
     b.className='group'+(g.id===current?' active':'');
     b.innerHTML='<span class="avatar" style="background:'+g.color+'">'+g.icon+'</span><span style="flex:1;min-width:0">'+
       '<span class="gname">'+esc(g.name)+(cfg.silenciado?' <span class="mutedIcon">🔕</span>':'')+'</span>'+
-      '<span class="gprev" style="display:block">'+(last?esc((last.user_id===me.id?'Você: ':last.author_name.split(' ')[0]+': ')+last.body):'Nenhuma mensagem ainda')+'</span></span>'+
+      '<span class="gprev" style="display:block">'+(last?esc((last.user_id===me.id?'Você: ':last.author_name.split(' ')[0]+': ')+last.body):esc(g.description||'Nenhuma mensagem ainda'))+(isDyn(g.id)?' · 👥 '+memberCount(g.id):'')+(g.archived?' · 🗄️ arquivado':'')+'</span></span>'+
       '<span class="meta">'+(last?'<span class="gtime'+(n?' hot':'')+'">'+(fmtDay(last.created_at)==='Hoje'?fmtTime(last.created_at):fmtDay(last.created_at))+'</span>':'')+
       (n?'<span class="badge">'+n+'</span>':'')+'</span>';
     b.onclick=function(){openGroup(g.id)};
     nav.appendChild(b);
   });
-  if(!nav.children.length)nav.innerHTML='<div class="empty">Nada encontrado na busca.</div>';
+  if(nav.querySelectorAll('.group').length===0)nav.innerHTML+='<div class="empty">Nada encontrado na busca.</div>';
 }
 function renderMessages(){
   var box=$('messages');box.innerHTML='<div class="notice">🔒 Conversa só da equipe aprovada no PORTAL X. Quem sai da equipe perde o acesso.</div>';
@@ -262,8 +317,9 @@ function renderMessages(){
 }
 function render(){renderAviso();renderGroups();renderMessages()}
 function openGroup(id){
+  if(isDyn(id)&&!joined(id)){openExplore();return}
   current=id;
-  var g=GROUPS.filter(function(x){return x.id===id})[0];
+  var g=findGroup(id);if(!g)return;
   $('title').textContent=g.name;
   var ha=$('headAvatar');ha.innerHTML=g.icon;ha.style.background=g.color;
   document.body.classList.add('inThread');
@@ -277,6 +333,14 @@ function markRead(){
 function localLoad(){
   try{messages=JSON.parse(localStorage.getItem('chat-equipe-msgs')||'[]')}catch(e){messages=[]}
   try{settings=JSON.parse(localStorage.getItem('chat-equipe-cfg')||'{}')}catch(e){settings={}}
+}
+function localGroupsLoad(){
+  try{dynGroups=JSON.parse(localStorage.getItem('zapou-grupos')||'[]')}catch(e){dynGroups=[]}
+  try{memberships=JSON.parse(localStorage.getItem('zapou-membros')||'[]')}catch(e){memberships=[]}
+}
+function localGroupsSave(){
+  try{localStorage.setItem('zapou-grupos',JSON.stringify(dynGroups))}catch(e){}
+  try{localStorage.setItem('zapou-membros',JSON.stringify(memberships))}catch(e){}
 }
 function localSave(){
   try{localStorage.setItem('chat-equipe-msgs',JSON.stringify(messages.slice(-500)))}catch(e){}
@@ -298,13 +362,28 @@ function showLocalBanner(){
 function loadRemote(){
   return Promise.all([
     api('/rest/v1/portal_chat_messages?select=*&order=created_at.asc&limit=1000'),
-    api('/rest/v1/portal_chat_settings?select=*').catch(function(){return[]})
+    api('/rest/v1/portal_chat_settings?select=*').catch(function(){return[]}),
+    api('/rest/v1/portal_chat_groups?select=*&order=created_at.asc').then(function(r){groupsOnline=true;return r}).catch(function(){groupsOnline=false;return null}),
+    api('/rest/v1/portal_chat_members?select=*').catch(function(){return null})
   ]).then(function(res){
     messages=res[0]||[];settings={};
     (res[1]||[]).forEach(function(s){settings[s.group_id]=s});
-    online=true;$('localBanner').style.display='none';
+    if(res[2]){dynGroups=res[2];memberships=res[3]||[]}
+    else{localGroupsLoad();showGroupsBanner()}
+    online=true;if(groupsOnline)$('localBanner').style.display='none';
+    if(isDyn(current)&&!joined(current))current='geral';
     markRead();render();
   });
+}
+function showGroupsBanner(){
+  if(!isOwner)return;
+  var el=$('localBanner');
+  el.innerHTML='⚠️ <b>Grupos novos em modo neste aparelho:</b> pra equipe ver e entrar, rode o SQL de grupos uma vez no Supabase. <button class="gold" id="copyGroupsSql" type="button">Copiar SQL de grupos</button>';
+  el.style.display='block';
+  $('copyGroupsSql').onclick=function(){
+    fetch('portal_chat_grupos.sql').then(function(r){return r.text()}).then(function(sql){return navigator.clipboard.writeText(sql)})
+    .then(function(){$('copyGroupsSql').textContent='SQL copiado ✓'}).catch(function(){$('copyGroupsSql').textContent='Não consegui copiar'});
+  };
 }
 function startRealtime(){
   try{
@@ -313,6 +392,8 @@ function startRealtime(){
     sb.channel('chat-equipe')
       .on('postgres_changes',{event:'*',schema:'public',table:'portal_chat_messages'},function(){loadRemote().catch(function(){})})
       .on('postgres_changes',{event:'*',schema:'public',table:'portal_chat_settings'},function(){loadRemote().catch(function(){})})
+      .on('postgres_changes',{event:'*',schema:'public',table:'portal_chat_groups'},function(){loadRemote().catch(function(){})})
+      .on('postgres_changes',{event:'*',schema:'public',table:'portal_chat_members'},function(){loadRemote().catch(function(){})})
       .subscribe();
   }catch(e){}
   setInterval(function(){if(online&&!document.hidden)loadRemote().catch(function(){})},15000);
@@ -333,6 +414,63 @@ function sendMessage(body){
   return api('/rest/v1/portal_chat_messages',{method:'POST',headers:{Prefer:'return=representation'},
     body:JSON.stringify({group_id:msg.group_id,user_id:me.id,author_name:msg.author_name,sala:msg.sala,funcao:msg.funcao,body:body})})
     .then(function(rows){if(rows&&rows[0])messages.push(rows[0]);markRead();render()});
+}
+function openExplore(){
+  var box=$('exploreList');box.innerHTML='';
+  var list=dynGroups.filter(function(g){return isOwner||!g.archived});
+  if(searchTerm)list=list.filter(function(g){return fold(g.name+' '+(g.description||'')).indexOf(searchTerm)>-1});
+  if(!list.length)box.innerHTML='<div class="empty">Nenhum grupo novo ainda.'+(isOwner?'<br>Toque em ⚙️ Grupos pra criar o primeiro.':'')+'</div>';
+  list.forEach(function(g){
+    var d=document.createElement('div');d.className='exploreCard';
+    var inside=joined(g.id);
+    d.innerHTML='<span class="avatar" style="background:'+esc(g.color)+'">'+esc(g.icon)+'</span>'+
+      '<span class="info"><b>'+esc(g.name)+'</b>'+(g.archived?' 🗄️':'')+'<div class="desc">'+esc(g.description||'Grupo da equipe')+'<br>👥 '+memberCount(g.id)+' pessoa(s) dentro</div></span>'+
+      (isOwner?'<button class="joinBtn" type="button">Abrir</button>':inside?'<button class="leaveBtn" type="button">Sair</button>':'<button class="joinBtn" type="button">Entrar</button>');
+    d.querySelector('button').onclick=function(){if(isOwner){$('exploreDlg').close();openGroup(g.id)}else if(inside)leaveGroup(g);else joinGroup(g)};
+    box.appendChild(d);
+  });
+  if(!$('exploreDlg').open)$('exploreDlg').showModal();
+}
+function joinGroup(g){
+  memberships.push({group_id:g.id,user_id:me.id});
+  render();openExplore();
+  if(groupsOnline)api('/rest/v1/portal_chat_members',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({group_id:g.id,user_id:me.id})})
+    .then(function(){loadRemote()}).catch(function(){alert('Não consegui entrar no servidor. Tenta de novo.');loadRemote()});
+  else localGroupsSave();
+}
+function leaveGroup(g){
+  if(!confirm('Sair do grupo '+g.name+'? Você para de ver as mensagens dele.'))return;
+  memberships=memberships.filter(function(m){return !(m.group_id===g.id&&m.user_id===me.id)});
+  if(current===g.id&&!isOwner)current='geral';
+  render();openExplore();
+  if(groupsOnline)api('/rest/v1/portal_chat_members?group_id=eq.'+encodeURIComponent(g.id)+'&user_id=eq.'+me.id,{method:'DELETE',headers:{Prefer:'return=minimal'}})
+    .then(function(){loadRemote()}).catch(function(){alert('Não consegui sair no servidor. Tenta de novo.');loadRemote()});
+  else localGroupsSave();
+}
+function slugGroup(name){
+  var base='g-'+fold(name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,32);
+  return base+'-'+Date.now().toString(36);
+}
+function createGroup(){
+  var name=$('newName').value.trim();
+  if(name.length<2){alert('Dá um nome pro grupo primeiro.');return}
+  var g={id:slugGroup(name),name:name.toUpperCase(),icon:$('newIcon').value.trim()||'💬',color:newColor,
+    description:$('newDesc').value.trim()||null,archived:false,created_by:me.id};
+  dynGroups.push(g);memberships.push({group_id:g.id,user_id:me.id});
+  $('newName').value='';$('newDesc').value='';
+  $('adminDlg').close();render();openGroup(g.id);
+  if(groupsOnline){
+    api('/rest/v1/portal_chat_groups',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(g)})
+    .then(function(){return api('/rest/v1/portal_chat_members',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({group_id:g.id,user_id:me.id})})})
+    .then(function(){loadRemote()})
+    .catch(function(){alert('Grupo criado neste aparelho, mas o servidor recusou. Rode o SQL de grupos no Supabase.')});
+  }else localGroupsSave();
+}
+function saveDynGroup(g){
+  if(groupsOnline)api('/rest/v1/portal_chat_groups?id=eq.'+encodeURIComponent(g.id),{method:'PATCH',headers:{Prefer:'return=minimal'},
+    body:JSON.stringify({name:g.name,icon:g.icon,color:g.color,description:g.description,archived:!!g.archived,updated_at:new Date().toISOString()})})
+    .catch(function(){alert('Não consegui salvar no servidor.')});
+  else localGroupsSave();
 }
 function boot(){
   session=savedSession();
@@ -391,26 +529,64 @@ $('text').addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('composer').requestSubmit()}
 });
 function fillAdmin(){
-  $('avisoInput').value=(settings.geral&&settings.geral.aviso)||'';
   var sel=$('cfgGroup');sel.innerHTML='';
-  GROUPS.forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.icon+' '+g.name;sel.appendChild(o)});
-  sel.value=current;syncAdminGroup();
+  allGroups().forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.icon+' '+g.name+(g.archived?' (arquivado)':'');sel.appendChild(o)});
+  sel.value=findGroup(current)?current:'geral';syncAdminGroup();
+  var box=$('newColors');box.innerHTML='';
+  COLORS.forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='colorDot'+(c===newColor?' sel':'');b.style.background=c;
+    b.onclick=function(){newColor=c;fillAdminColors()};box.appendChild(b);
+  });
+}
+function fillAdminColors(){
+  var dots=$('newColors').children;
+  for(var i=0;i<dots.length;i++)dots[i].className='colorDot'+(COLORS[i]===newColor?' sel':'');
 }
 function syncAdminGroup(){
-  var c=groupCfg($('cfgGroup').value);
+  var gid=$('cfgGroup').value,c=groupCfg(gid),g=findGroup(gid);
+  $('avisoInput').value=c.aviso||'';
   $('cfgQuem').value=c.quem_posta||'todos';
   $('cfgMute').checked=!!c.silenciado;
+  $('dynAdmin').style.display=isDyn(gid)?'block':'none';
+  if(g&&isDyn(gid)){$('editName').value=g.name;$('editDesc').value=g.description||'';$('editIcon').value=g.icon;
+    $('archiveGroup').textContent=g.archived?'📂 Desarquivar':'🗄️ Arquivar'}
 }
 $('cfgGroup').addEventListener('change',syncAdminGroup);
 $('adminBtn').onclick=function(){fillAdmin();$('adminDlg').showModal()};
 $('adminCancel').onclick=function(){$('adminDlg').close()};
+$('createGroup').onclick=createGroup;
+$('exploreClose').onclick=function(){$('exploreDlg').close()};
+$('archiveGroup').onclick=function(){
+  var g=findGroup($('cfgGroup').value);if(!g)return;
+  g.archived=!g.archived;saveDynGroup(g);fillAdmin();render();
+};
+$('deleteGroup').onclick=function(){
+  var g=findGroup($('cfgGroup').value);if(!g)return;
+  if(!confirm('Apagar o grupo '+g.name+' pra todo mundo? As mensagens dele somem.'))return;
+  dynGroups=dynGroups.filter(function(x){return x.id!==g.id});
+  memberships=memberships.filter(function(m){return m.group_id!==g.id});
+  messages=messages.filter(function(m){return m.group_id!==g.id});
+  if(current===g.id)current='geral';
+  $('adminDlg').close();render();
+  if(groupsOnline){
+    api('/rest/v1/portal_chat_messages?group_id=eq.'+encodeURIComponent(g.id),{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(function(){})
+    .then(function(){return api('/rest/v1/portal_chat_groups?id=eq.'+encodeURIComponent(g.id),{method:'DELETE',headers:{Prefer:'return=minimal'}})})
+    .then(function(){loadRemote()}).catch(function(){alert('Não consegui apagar no servidor.')});
+  }else localGroupsSave();
+};
 $('adminSave').onclick=function(){
   var gid=$('cfgGroup').value;
-  settings.geral=Object.assign({},groupCfg('geral'),{group_id:'geral',aviso:$('avisoInput').value.trim()||null});
-  settings[gid]=Object.assign({},groupCfg(gid),{group_id:gid,quem_posta:$('cfgQuem').value,silenciado:$('cfgMute').checked});
+  settings[gid]=Object.assign({},groupCfg(gid),{group_id:gid,aviso:$('avisoInput').value.trim()||null,quem_posta:$('cfgQuem').value,silenciado:$('cfgMute').checked});
+  var g=findGroup(gid);
+  if(g&&isDyn(gid)){
+    g.name=($('editName').value.trim()||g.name).toUpperCase();
+    g.description=$('editDesc').value.trim()||null;
+    g.icon=$('editIcon').value.trim()||g.icon;
+    saveDynGroup(g);
+  }
   $('adminDlg').close();render();
   if(!online){localSave();return}
-  var rows=[settings.geral];if(gid!=='geral')rows.push(settings[gid]);
+  var rows=[settings[gid]];
   api('/rest/v1/portal_chat_settings',{method:'POST',
     headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
     body:JSON.stringify(rows.map(function(r){return{group_id:r.group_id,aviso:r.aviso||null,silenciado:!!r.silenciado,quem_posta:r.quem_posta||'todos',updated_at:new Date().toISOString()}}))})
