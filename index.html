@@ -1208,6 +1208,9 @@
         .access-request .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;font-size:12px}
         .access-request .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
         #signupMessage{font-size:12px;color:#e8c87e;line-height:1.5}
+        .aureonmail-field{display:flex;align-items:stretch}.aureonmail-field input{border-radius:11px 0 0 11px!important;min-width:0}.aureonmail-suffix{display:flex;align-items:center;padding:0 13px;border:1px solid #3a3a41;border-left:0;border-radius:0 11px 11px 0;background:#211a0d;color:#e8c87e;font-weight:800;white-space:nowrap}
+        .identity-note{border:1px solid #d2a35b55;background:#1c160b;border-radius:14px;padding:13px 15px;line-height:1.55;color:#f2e7cf}.identity-note b{color:#e8c87e}
+        .base-status{border:1px solid #d2a35b44;background:#14120e;border-radius:14px;padding:14px 16px;margin:14px 0;line-height:1.55}.base-status h3{margin:0 0 6px;color:#e8c87e}.base-status p{margin:5px 0;color:#d8d2c4}.base-status .row{display:flex;flex-wrap:wrap;gap:8px}.base-status .btn{white-space:normal;text-align:center}
 </style>
 </head>
 <style id="apps-first-v7">
@@ -1987,7 +1990,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                     <div class="subtitle">by AUREON</div>
                 </div>
             </div>
-            <div class="topactions"><button id="manageAccess" class="btn" type="button" hidden>Acessos</button><button id="account" class="btn" type="button">Entrar</button><button id="install" class="btn btn-primary" type="button" hidden>Instalar</button><button hidden id="addTop" class="btn" type="button">+ App</button><button hidden id="settings" class="iconbtn" aria-label="Configurações" title="Configurações" type="button">⚙</button></div>
+            <div class="topactions"><button id="manageAccess" class="btn" type="button" hidden>CONTROL</button><button id="account" class="btn" type="button">Entrar</button><button id="install" class="btn btn-primary" type="button" hidden>Instalar</button><button hidden id="addTop" class="btn" type="button">+ App</button><button hidden id="settings" class="iconbtn" aria-label="Configurações" title="Configurações" type="button">⚙</button></div>
         </header>
         <nav class="portal-tabs" aria-label="Áreas do portal">
             <button type="button" id="tabApps" class="portal-tab active" aria-pressed="true">Aplicativos</button>
@@ -2067,9 +2070,9 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             <div class="modalhead">
                 <h2 id="loginTitle">Seu Portal X</h2><button type="button" id="loginClose" class="iconbtn" aria-label="Fechar">×</button>
             </div>
-            <p>Entre para acessar seus aplicativos pessoais.</p><label class="field">E-mail<input id="loginEmail" type="email" autocomplete="username" required></label><label class="field">Senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+            <p>Equipe entra com o <b>AUREONMAIL</b> aprovado pelo Raphael. Raphael pode entrar com o e-mail dele.</p><label class="field">AUREONMAIL ou e-mail do Raphael<input id="loginEmail" type="text" autocomplete="username" required placeholder="seunome@aureonmail"></label><label class="field">Senha<input id="loginPassword" type="password" autocomplete="current-password" required></label>
             <label class="stay-row"><input id="loginStay" type="checkbox" checked> Manter conectado neste aparelho</label>
-            <div class="login-links"><button type="button" id="forgotPassword" class="linkbtn">Esqueci a senha</button><button type="button" id="openSignup" class="linkbtn">Criar meu acesso</button></div>
+            <div class="login-links"><button type="button" id="forgotPassword" class="linkbtn">Esqueci a senha</button><button type="button" id="openSignup" class="linkbtn">Criar meu AUREONMAIL</button></div>
             <p id="resetMessage" role="status"></p>
             <p id="loginMessage" role="status"></p>
             <div class="modalactions"><button class="btn btn-primary" id="loginSubmit" type="submit">Entrar</button></div>
@@ -2079,17 +2082,17 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
     <div id="signupBackdrop" class="backdrop hidden">
         <form id="signupForm" class="dialog" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
             <div class="modalhead">
-                <h2 id="signupTitle">Criar meu acesso</h2><button type="button" id="signupClose" class="iconbtn" aria-label="Fechar">×</button>
+                <h2 id="signupTitle">Criar meu AUREONMAIL</h2><button type="button" id="signupClose" class="iconbtn" aria-label="Fechar">×</button>
             </div>
-            <p>Preencha seus dados e crie sua senha. Seu pedido fica <b>pendente</b> até Raphael aprovar — ninguém entra sem aprovação.</p>
+            <div class="identity-note"><b>Primeiro você cria seu AUREONMAIL.</b><br>Ele será seu login único no PORTAL X, ZAPOU, PULSO X, CAPTA EVOLVE, RAIO X e ARENA X1. Não use seu e-mail pessoal. O pedido fica <b>pendente</b> até Raphael aprovar no CONTROL.</div>
             <label class="field">Nome completo<input id="signupName" autocomplete="name" required maxlength="100" placeholder="Seu nome"></label>
-            <label class="field">E-mail<input id="signupEmail" type="email" autocomplete="username" required placeholder="seu@email.com"></label>
+            <label class="field">Seu AUREONMAIL<span class="aureonmail-field"><input id="signupEmail" type="text" autocomplete="username" required maxlength="30" pattern="[a-z0-9][a-z0-9._-]{2,29}" placeholder="seunome" aria-describedby="aureonmailHelp"><span class="aureonmail-suffix">@aureonmail</span></span><small id="aureonmailHelp">3 a 30 caracteres: letras minúsculas, números, ponto, hífen ou underline. Ex.: renan.marques@aureonmail</small></label>
             <label class="field">Sala<select id="signupRoom" required><option value="">Escolha sua sala</option><option>DREAMS HOUSE</option><option>ROMANTIC</option><option>SALA CAPITAL</option><option>SALA SAN SOSSI</option><option>Outra / gestão</option></select></label>
             <label class="field">Função<select id="signupRole" required><option value="">Escolha sua função</option><option>Captador</option><option>Consultor</option><option>Closer</option><option>Líder</option><option>Outro</option></select></label>
             <label class="field">Criar senha<input id="signupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Pelo menos 8 caracteres"></label>
             <label class="field">Confirmar senha<input id="signupPasswordConfirm" type="password" autocomplete="new-password" required minlength="8"></label>
             <p id="signupMessage" role="status"></p>
-            <div class="modalactions"><button type="button" id="signupBack" class="btn">Já tenho acesso</button><button class="btn btn-primary" id="signupSubmit" type="submit">Enviar pedido de acesso</button></div>
+            <div class="modalactions"><button type="button" id="signupBack" class="btn">Já tenho acesso</button><button class="btn btn-primary" id="signupSubmit" type="submit">Criar AUREONMAIL e pedir aprovação</button></div>
         </form>
     </div>
     <div id="resetBackdrop" class="backdrop hidden">
@@ -2105,9 +2108,10 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
     <div id="accessBackdrop" class="backdrop hidden">
         <section class="dialog" style="width:min(760px,100%)" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
             <div class="modalhead">
-                <h2 id="accessTitle">Gerenciar acessos</h2><button id="accessClose" class="iconbtn" type="button" aria-label="Fechar acessos">×</button>
+                <h2 id="accessTitle">CONTROL · AUREONMAIL</h2><button id="accessClose" class="iconbtn" type="button" aria-label="Fechar acessos">×</button>
             </div>
-            <p>Escolha os aplicativos de cada pessoa. RAIO X, ARENA X1 e CAPTA EVOLVE são liberados por padrão para profissionais ativos. Todos precisam entrar com login individual.</p>
+            <p>Você aprova aqui o <b>AUREONMAIL</b> de cada profissional e escolhe os aplicativos dele. RAIO X, ARENA X1 e CAPTA EVOLVE são padrão para ativos. Desativar corta o acesso; preencher uma nova senha redefine a senha dele.</p>
+            <section class="base-status" aria-label="Aureon Base"><h3>✦ AUREON BASE</h3><p id="aureonBaseStatus">Identidade preparada para a Aureon Base. Hoje o login aprovado roda no servidor atual do PORTAL X; a conta da equipe será ligada ao projeto da Aureon Base quando Raphael ativar o projeto e o CORS dela.</p><div class="row"><button type="button" class="btn" id="copyAureonmailSql">Copiar SQL AUREONMAIL</button><a class="btn" href="https://aureonbase.vercel.app/health" target="_blank" rel="noopener">Ver Aureon Base no ar</a></div></section>
             <div id="accessRequests"></div><h3 style="margin:20px 0 4px">Pessoas com acesso</h3><div id="accessMembers"></div>
             <p id="accessMessage" role="status"></p><button id="newMember" class="btn" type="button">+ Pessoa</button>
         </section>
@@ -2353,6 +2357,33 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 } catch { return null }
             }
             function isOwnerSession(session) { return OWNER_EMAILS.includes(sessionEmail(session)) }
+            // AUREONMAIL: identidade interna da equipe. A pessoa vê nome@aureonmail;
+            // o servidor de autenticação guarda um alias interno equivalente.
+            const AUREONMAIL_AUTH_DOMAIN = 'aureonmail.invalid';
+            const AUREON_BASE_URL = 'https://aureonbase.vercel.app';
+            const AUREON_BASE_PROJECT = 'portal-x';
+            const AUREONMAIL_RESERVED = new Set(['admin','administrador','aureon','aureonmail','control','raphael','raphaelbueno','suporte','sistema','portal','portalx','ceo','dono','equipe','lider','gestao']);
+            function aureonmailUsername(value) {
+                let v = String(value || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                v = v.replace(/@aureonmail(?:\.invalid)?$/, '');
+                return v;
+            }
+            function validAureonmail(value) {
+                const u = aureonmailUsername(value);
+                return /^[a-z0-9][a-z0-9._-]{2,29}$/.test(u) && !u.includes('..') && !AUREONMAIL_RESERVED.has(u) ? u : null;
+            }
+            function aureonmailDisplay(value) {
+                const v = String(value || '').trim().toLowerCase();
+                if (v.endsWith('@' + AUREONMAIL_AUTH_DOMAIN)) return v.slice(0, -AUREONMAIL_AUTH_DOMAIN.length) + 'aureonmail';
+                return v;
+            }
+            function loginIdentity(value) {
+                const v = String(value || '').trim().toLowerCase();
+                if (!v) return '';
+                if (OWNER_EMAILS.includes(v) || (v.includes('@') && !v.endsWith('@aureonmail') && !v.endsWith('@' + AUREONMAIL_AUTH_DOMAIN))) return v;
+                const u = validAureonmail(v);
+                return u ? u + '@' + AUREONMAIL_AUTH_DOMAIN : v;
+            }
             // Ordem do Raphael (22/12/2026): estes 7 apps são só dele.
             // Equipe aprovada (inclusive líder) não vê na grade/busca/favoritos,
             // não recebe na aprovação e o link direto exige login de administrador.
@@ -2434,20 +2465,37 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                     wrap.appendChild(btn);
                 });
             }
-            const ACCESS_REQUEST_SQL = `-- PORTAL X: pedidos de acesso dos profissionais (rodar 1x no Supabase > SQL Editor)
+            const ACCESS_REQUEST_SQL = `-- AUREONMAIL + CONTROL + ligação preparada com a Aureon Base
+-- Rodar 1x no Supabase do PORTAL X > SQL Editor.
 create table if not exists public.portal_access_requests (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   display_name text not null,
   email text not null,
+  aureonmail text,
+  auth_email text,
   sala text not null,
   funcao text not null,
   status text not null default 'pendente' check (status in ('pendente','aprovado','recusado')),
+  aureon_base_project text not null default 'portal-x',
+  aureon_base_user_id uuid,
+  aureon_base_status text not null default 'aguardando_projeto' check (aureon_base_status in ('aguardando_projeto','vinculado','desativado')),
   created_at timestamptz not null default now(),
   decided_at timestamptz
 );
+alter table public.portal_access_requests add column if not exists aureonmail text;
+alter table public.portal_access_requests add column if not exists auth_email text;
+alter table public.portal_access_requests add column if not exists aureon_base_project text not null default 'portal-x';
+alter table public.portal_access_requests add column if not exists aureon_base_user_id uuid;
+alter table public.portal_access_requests add column if not exists aureon_base_status text not null default 'aguardando_projeto';
+update public.portal_access_requests
+set aureonmail = lower(split_part(email,'@',1)) || '@aureonmail',
+    auth_email = lower(email)
+where aureonmail is null and lower(email) like '%@aureonmail.invalid';
 create unique index if not exists portal_access_requests_one_pending
   on public.portal_access_requests(user_id) where status='pendente';
+create unique index if not exists portal_access_requests_aureonmail_unique
+  on public.portal_access_requests(lower(aureonmail)) where aureonmail is not null and status in ('pendente','aprovado');
 alter table public.portal_access_requests enable row level security;
 grant select, insert, update on public.portal_access_requests to authenticated;
 drop policy if exists "pedir acesso proprio" on public.portal_access_requests;
@@ -2460,7 +2508,6 @@ drop policy if exists "dono decide pedido" on public.portal_access_requests;
 create policy "dono decide pedido" on public.portal_access_requests
   for update to authenticated using (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()))
   with check (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()));
--- Dono/admin principal nunca pendente: garante Raphael em portal_owners
 insert into public.portal_owners(user_id)
 select id from auth.users where lower(email) in ('raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com')
 on conflict do nothing;`;
@@ -2629,20 +2676,21 @@ on conflict do nothing;`;
             el('signupBackdrop').onclick = e => { if (e.target === el('signupBackdrop')) el('signupBackdrop').classList.add('hidden'); };
             el('signupForm').onsubmit = async e => {
                 e.preventDefault();
-                const name=el('signupName').value.trim(), email=el('signupEmail').value.trim().toLowerCase(),
+                const name=el('signupName').value.trim(), username=validAureonmail(el('signupEmail').value), aureonmail=username?username+'@aureonmail':'', email=username?username+'@'+AUREONMAIL_AUTH_DOMAIN:'',
                       sala=el('signupRoom').value, funcao=el('signupRole').value,
                       pw=el('signupPassword').value, pw2=el('signupPasswordConfirm').value;
                 const msg=el('signupMessage');
+                if (!username){ msg.textContent='Escolha um AUREONMAIL válido: 3 a 30 caracteres, letras minúsculas, números, ponto, hífen ou underline. Nomes como admin e raphael são reservados.'; return; }
                 if (pw.length<8){ msg.textContent='A senha precisa ter pelo menos 8 caracteres.'; return; }
                 if (pw!==pw2){ msg.textContent='As senhas não coincidem.'; return; }
-                el('signupSubmit').disabled=true; msg.textContent='Criando seu acesso e enviando o pedido…';
+                el('signupSubmit').disabled=true; msg.textContent='Criando '+aureonmail+' e enviando pra aprovação no CONTROL…';
                 try{
                     let session=null;
                     try{
-                        session=await api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password:pw,data:{display_name:name,sala,funcao}})});
+                        session=await api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password:pw,data:{display_name:name,aureonmail,sala,funcao,aureon_base_project:AUREON_BASE_PROJECT}})});
                     }catch(err){
                         // conta já existe: tenta entrar com a senha informada e registra o pedido
-                        session=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})}).catch(()=>{ throw Error('Este e-mail já tem conta e a senha não confere. Use "Esqueci a senha" na tela de entrada.'); });
+                        session=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})}).catch(()=>{ throw Error('Este AUREONMAIL já existe e a senha não confere. Escolha outro nome ou peça pro Raphael redefinir sua senha no CONTROL.'); });
                     }
                     let token=session?.access_token;
                     if(!token){
@@ -2652,14 +2700,14 @@ on conflict do nothing;`;
                     const uid=sessionUserId(session);
                     let registered=true;
                     try{
-                        await api('/rest/v1/portal_access_requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:uid,display_name:name,email,sala,funcao,status:'pendente'})},token);
+                        await api('/rest/v1/portal_access_requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:uid,display_name:name,email,aureonmail,auth_email:email,sala,funcao,status:'pendente',aureon_base_project:AUREON_BASE_PROJECT,aureon_base_status:'aguardando_projeto'})},token);
                     }catch(err){
                         if(!/duplicate|unique/i.test(err.message)) registered=false;
                     }
                     el('signupPassword').value=''; el('signupPasswordConfirm').value='';
                     msg.textContent = registered
-                        ? '✅ Pedido enviado! Seu acesso está PENDENTE de aprovação do Raphael. Quando ele aprovar, entre com este e-mail e a senha que você criou.'
-                        : 'Sua conta foi criada, mas o registro do pedido ainda não está ativo no servidor. Avise o Raphael que você criou o acesso com este e-mail para ele liberar.';
+                        ? '✅ '+aureonmail+' criado! Seu acesso está PENDENTE de aprovação do Raphael no CONTROL. Quando ele aprovar, entre com '+aureonmail+' e a senha que você criou.'
+                        : '✅ '+aureonmail+' criado, mas o registro do pedido ainda não está ativo no servidor. Avise o Raphael: "criei '+aureonmail+'" para ele rodar a ativação e aprovar no CONTROL.';
                 }catch(err){ msg.textContent=err.message; }
                 finally{ el('signupSubmit').disabled=false; }
             };
@@ -2676,12 +2724,12 @@ on conflict do nothing;`;
                     const result = await api('/auth/v1/token?grant_type=password', {
                         method: 'POST',
                         body: JSON.stringify({
-                            email: el('loginEmail').value.trim(),
+                            email: loginIdentity(el('loginEmail').value),
                             password: el('loginPassword').value
                         })
                     });
                     const req = await myAccessRequest(result.access_token);
-                    if (req?.status === 'pendente') throw Error('⏳ Seu pedido de acesso está pendente de aprovação do Raphael. Assim que ele aprovar, entre de novo com este e-mail e senha.');
+                    if (req?.status === 'pendente') throw Error('⏳ Seu AUREONMAIL está pendente de aprovação do Raphael no CONTROL. Assim que ele aprovar, entre de novo.');
                     if (req?.status === 'recusado') throw Error('Seu pedido de acesso não foi aprovado. Fale com o Raphael.');
                     await catalog({
                         ...result,
@@ -2693,18 +2741,19 @@ on conflict do nothing;`;
                     notify(portalOwner ? 'Bem-vindo, Raphael.' : 'Bem-vindo ao Portal X.');
                     const returnApp = new URLSearchParams(location.search).get('return'); if (returnApp && apps.some(a => a.id === returnApp)) launchApp(returnApp);
                 } catch (err) {
-                    el('loginMessage').textContent = /ainda não foi liberado/.test(err.message) ? '⏳ Seu acesso ainda não foi liberado pelo Raphael. Se você acabou de criar o acesso, aguarde a aprovação e entre de novo.' : err.message;
+                    el('loginMessage').textContent = /ainda não foi liberado/.test(err.message) ? '⏳ Seu AUREONMAIL ainda não foi liberado pelo Raphael no CONTROL. Se você acabou de criar, aguarde a aprovação e entre de novo.' : err.message;
                 } finally {
                     el('loginSubmit').disabled = false;
                 }
             };
             el('forgotPassword').onclick = async () => {
-                const email = el('loginEmail').value.trim();
+                const typed = el('loginEmail').value.trim().toLowerCase(); const email = loginIdentity(typed);
                 if (!email) {
-                    el('resetMessage').textContent = 'Digite seu e-mail acima e toque em "Esqueci a senha".';
+                    el('resetMessage').textContent = 'Digite seu AUREONMAIL acima. Quem redefine a senha da equipe é o Raphael, no CONTROL.';
                     el('loginEmail').focus();
                     return
                 }
+                if (!OWNER_EMAILS.includes(typed)) { el('resetMessage').textContent = 'AUREONMAIL não recebe link por e-mail. Peça pro Raphael redefinir sua senha no CONTROL.'; return; }
                 el('resetMessage').textContent = 'Enviando o link de recuperação…';
                 try {
                     const r = await fetch(API + '/auth/v1/recover', {
@@ -3006,10 +3055,11 @@ on conflict do nothing;`;
                     document.querySelector('.mainpanel').after(bar);
                 }
                 const controlApp = apps.find(a => (a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase() === 'CONTROL');
-                bar.hidden = !portalOwner || !portalSession || !controlApp;
-                if (controlApp) {
-                    bar.innerHTML = '<div style="flex:1;min-width:200px"><b style="color:#e8c87e;letter-spacing:.5px">CONTROL</b><div style="color:#b8ab8d;font-size:13px;margin-top:2px">' + esc(controlApp.description || 'Painel técnico e administrativo AUREON TECH') + '</div></div><button type="button" class="btn btn-primary" id="controlOpen">Abrir CONTROL</button>';
-                    el('controlOpen').onclick = () => launchApp(controlApp.id);
+                bar.hidden = !portalOwner || !portalSession;
+                if (portalOwner && portalSession) {
+                    bar.innerHTML = '<div style="flex:1;min-width:220px"><b style="color:#e8c87e;letter-spacing:.5px">CONTROL · AUREONMAIL</b><div style="color:#b8ab8d;font-size:13px;margin-top:2px">Aprove o AUREONMAIL da equipe, escolha os apps, redefina senha e desative quem sair.</div></div><button type="button" class="btn btn-primary" id="controlApprovals">Aprovar AUREONMAIL</button>' + (controlApp ? '<button type="button" class="btn" id="controlOpen">Abrir CONTROL</button>' : '');
+                    el('controlApprovals').onclick = () => el('manageAccess').click();
+                    if (controlApp) el('controlOpen').onclick = () => launchApp(controlApp.id);
                 }
                 let p = el('aureonCommand');
                 if (!p) {
@@ -3396,7 +3446,7 @@ on conflict do nothing;`;
                 grantsForAccess = [];
 
             function drawAccess() {
-                el('accessMembers').innerHTML = membersForAccess.map(m => '<form data-member="' + esc(m.id || 'new') + '" class="msg" style="margin:12px 0"><label class="field">Nome<input name="name" value="' + esc(m.display_name) + '" required maxlength="100"></label><label class="field">E-mail<input name="email" type="email" value="' + esc(m.email || '') + '" autocomplete="off"></label><label class="field">Senha inicial (somente para uma conta nova)<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Deixe vazio se a conta já existe"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" ' + (m.active ? 'checked' : '') + '> Acesso ativo</label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + defaults.filter(a => !['raiox', 'bmw', 'repo-modulo-de-treinamentos'].includes(a.id) && !isAdminOnlyApp(a)).map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + (grantsForAccess.some(g => g.member_id === m.id && g.app_id === a.id) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div><button type="submit" class="btn btn-primary" style="margin-top:16px">Salvar acesso</button><span data-save-message role="status" style="display:block;margin-top:8px"></span></form>').join('');
+                el('accessMembers').innerHTML = membersForAccess.map(m => '<form data-member="' + esc(m.id || 'new') + '" class="msg" style="margin:12px 0"><label class="field">Nome<input name="name" value="' + esc(m.display_name) + '" required maxlength="100"></label><label class="field">AUREONMAIL<input name="email" type="text" value="' + esc(aureonmailDisplay(m.email || '')) + '" autocomplete="off" placeholder="nome@aureonmail"></label><label class="field">Redefinir senha no CONTROL<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Preencha só para trocar a senha"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" ' + (m.active ? 'checked' : '') + '> AUREONMAIL ativo (desmarcar corta tudo)</label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + defaults.filter(a => !['raiox', 'bmw', 'repo-modulo-de-treinamentos', 'control'].includes(a.id) && String(a.name||'').trim().toUpperCase() !== 'CONTROL' && !isAdminOnlyApp(a)).map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + (grantsForAccess.some(g => g.member_id === m.id && g.app_id === a.id) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div><button type="submit" class="btn btn-primary" style="margin-top:16px">Salvar acesso</button><span data-save-message role="status" style="display:block;margin-top:8px"></span></form>').join('');
                 enhancePasswordFields(el('accessMembers')); el('accessMembers').querySelectorAll('form').forEach(form => form.onsubmit = async e => {
                     e.preventDefault();
                     if (!portalOwner) return;
@@ -3411,14 +3461,14 @@ on conflict do nothing;`;
                             body: JSON.stringify({
                                 id: form.dataset.member === 'new' ? null : form.dataset.member,
                                 name: fields.get('name'),
-                                email: fields.get('email'),
+                                email: loginIdentity(fields.get('email')),
                                 password: fields.get('password'),
                                 active: fields.has('active'),
                                 apps: fields.getAll('app').filter(id => !ADMIN_ONLY_IDS.includes(id))
                             })
                         }, portalSession.access_token);
                         form.querySelector('[name="password"]').value = '';
-                        message.textContent = 'Acesso salvo.';
+                        message.textContent = fields.get('password') ? 'Senha redefinida e acesso salvo.' : 'Acesso salvo.';
                         await loadAccess();
                         el('accessMessage').textContent = 'Acesso salvo.';
                     } catch (err) {
@@ -3431,26 +3481,26 @@ on conflict do nothing;`;
 
             const CAPTADOR_PACKAGE = ['pulso-x','chat-equipe'];
             function grantableApps(){
-                const list = defaults.filter(a => !['raiox','bmw','repo-modulo-de-treinamentos'].includes(a.id) && !isAdminOnlyApp(a));
+                const list = defaults.filter(a => !['raiox','bmw','repo-modulo-de-treinamentos','control'].includes(a.id) && String(a.name||'').trim().toUpperCase() !== 'CONTROL' && !isAdminOnlyApp(a));
                 if(!list.some(a=>a.id==='pulso-x')) list.push({id:'pulso-x',name:'PULSO X'}); if(!list.some(a=>a.id==='chat-equipe')) list.push({id:'chat-equipe',name:'ZAPOU'});
                 return list;
             }
             async function loadAccessRequests(){
                 const box=el('accessRequests'); if(!box||!portalOwner) return;
-                box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes</h3><p>Carregando pedidos…</p>';
+                box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><p>Carregando pedidos…</p>';
                 let rows;
                 try{
-                    rows=await api('/rest/v1/portal_access_requests?select=id,user_id,display_name,email,sala,funcao,status,created_at&status=eq.pendente&order=created_at.asc',{},portalSession.access_token);
+                    rows=await api('/rest/v1/portal_access_requests?select=id,user_id,display_name,email,aureonmail,auth_email,sala,funcao,status,aureon_base_project,aureon_base_status,created_at&status=eq.pendente&order=created_at.asc',{},portalSession.access_token);
                 }catch(err){
-                    box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes</h3><div class="access-request"><p style="margin:0">Falta ativar o registro de pedidos no servidor (uma vez só): Supabase → SQL Editor → cole o SQL e rode. Depois recarregue o portal.</p><div class="row"><button type="button" class="btn" id="copyAccessSql">Copiar SQL de ativação</button></div></div>';
+                    box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><div class="access-request"><p style="margin:0">Falta ativar o registro AUREONMAIL no servidor (uma vez só): Supabase → SQL Editor → cole o SQL e rode. Depois recarregue o portal e os pedidos caem aqui no CONTROL.</p><div class="row"><button type="button" class="btn" id="copyAccessSql">Copiar SQL AUREONMAIL</button></div></div>';
                     const b=el('copyAccessSql'); if(b) b.onclick=async()=>{ try{ await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); b.textContent='SQL copiado ✓'; }catch{ b.textContent='Não consegui copiar'; } };
                     return;
                 }
-                el('manageAccess').textContent = rows.length ? 'Acessos ('+rows.length+')' : 'Acessos';
-                if(!rows.length){ box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes</h3><p>Nenhum pedido pendente. Quando um profissional criar o acesso, ele aparece aqui pra você aprovar.</p>'; return; }
-                box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X, ZAPOU + RAIO X, ARENA X1 e CAPTA EVOLVE, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
+                el('manageAccess').textContent = rows.length ? 'CONTROL ('+rows.length+')' : 'CONTROL';
+                if(!rows.length){ box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><p>Nenhum AUREONMAIL pendente. Quando um profissional criar o dele, ele aparece aqui no CONTROL pra você aprovar.</p>'; return; }
+                box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X, ZAPOU + RAIO X, ARENA X1 e CAPTA EVOLVE, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
                     '<form data-request="'+esc(r.id)+'" class="access-request"><h3>'+esc(r.display_name)+'</h3>'+
-                    '<div class="meta">'+esc(r.email)+' · '+esc(r.sala)+' · '+esc(r.funcao)+'<br>Pedido em '+esc(new Date(r.created_at).toLocaleString('pt-BR'))+'</div>'+
+                    '<div class="meta"><b>'+esc(r.aureonmail || aureonmailDisplay(r.email))+'</b> · '+esc(r.sala)+' · '+esc(r.funcao)+'<br>Pedido em '+esc(new Date(r.created_at).toLocaleString('pt-BR'))+' · Aureon Base: '+esc(r.aureon_base_status || 'aguardando_projeto')+'</div>'+
                     '<div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(CAPTADOR_PACKAGE.includes(a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div>'+
                     '<div class="row"><button type="submit" class="btn btn-primary">✅ Aprovar acesso</button><button type="button" class="btn btn-danger" data-reject>Recusar</button><span data-req-message role="status"></span></div></form>'
                 ).join('');
@@ -3461,9 +3511,9 @@ on conflict do nothing;`;
                         e.preventDefault(); if(!portalOwner) return;
                         const fields=new FormData(form); message.textContent='Aprovando…';
                         try{
-                            await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({id:null,name:row.display_name,email:row.email,password:'',active:true,apps:fields.getAll('app').filter(id => !ADMIN_ONLY_IDS.includes(id))})},portalSession.access_token);
+                            await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({id:null,name:row.display_name,email:row.auth_email || row.email,password:'',active:true,apps:fields.getAll('app').filter(id => !ADMIN_ONLY_IDS.includes(id))})},portalSession.access_token);
                             await api('/rest/v1/portal_access_requests?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'aprovado',decided_at:new Date().toISOString()})},portalSession.access_token);
-                            el('accessMessage').textContent='✅ '+row.display_name+' aprovado. Ele já pode entrar com o e-mail e a senha que criou.';
+                            el('accessMessage').textContent='✅ '+(row.aureonmail || aureonmailDisplay(row.email))+' aprovado no CONTROL. Ele já pode entrar em tudo que você liberou.';
                             await loadAccess(); await loadAccessRequests();
                         }catch(err){ message.textContent=err.message; }
                     };
@@ -3483,6 +3533,8 @@ on conflict do nothing;`;
                 [membersForAccess, grantsForAccess] = await Promise.all([api('/rest/v1/portal_members?select=id,display_name,email,active,user_id&order=created_at', {}, portalSession.access_token), api('/rest/v1/portal_app_grants?select=member_id,app_id', {}, portalSession.access_token)]);
                 if (draw) drawAccess();
             }
+            const copyBaseSql = el('copyAureonmailSql');
+            if (copyBaseSql) copyBaseSql.onclick = async () => { try { await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); copyBaseSql.textContent = 'SQL copiado ✓'; } catch { copyBaseSql.textContent = 'Não consegui copiar'; } };
             el('manageAccess').onclick = async () => {
                 if (!portalOwner) return;
                 el('accessBackdrop').classList.remove('hidden');

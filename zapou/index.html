@@ -314,7 +314,7 @@ function boot(){
   api('/auth/v1/user').then(function(user){
     var email=String(user.email||'').toLowerCase();
     isOwner=OWNER_EMAILS.indexOf(email)>-1;
-    me={id:user.id,email:email,name:(user.user_metadata&&(user.user_metadata.display_name||user.user_metadata.name))||email.split('@')[0],sala:null,funcao:null};
+    me={id:user.id,email:email.replace('@aureonmail.invalid','@aureonmail'),name:(user.user_metadata&&(user.user_metadata.display_name||user.user_metadata.name))||email.split('@')[0],sala:null,funcao:null};
     return Promise.all([
       api('/rest/v1/portal_members?select=display_name,active').catch(function(){return[]}),
       api('/rest/v1/portal_access_requests?select=display_name,sala,funcao,status&order=created_at.desc&limit=1').catch(function(){return[]})
@@ -328,7 +328,7 @@ function boot(){
         block('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar, o ZAPOU abre aqui.');
         return;
       }
-      $('subtitle').textContent=me.name+(me.sala?' · '+me.sala:'')+(isOwner?' · administrador':'');
+      $('subtitle').textContent=me.name+' · '+me.email+(me.sala?' · '+me.sala:'')+(isOwner?' · administrador':'');
       if(isOwner)$('adminBtn').style.display='';
       $('loading').style.display='none';
       $('chatUI').style.display='flex';
