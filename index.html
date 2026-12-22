@@ -2148,7 +2148,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                 <h2 id="accessTitle">CONTROL · AUREONMAIL</h2><button id="accessClose" class="iconbtn" type="button" aria-label="Fechar acessos">×</button>
             </div>
             <p>Você aprova aqui o <b>AUREONMAIL</b> de cada profissional e escolhe os aplicativos dele. RAIO X, ARENA X1 e CAPTA EVOLVE são padrão para ativos. Desativar corta o acesso; preencher uma nova senha redefine a senha dele.</p>
-            <section class="base-status" aria-label="Aureon Base"><h3>✦ AUREON BASE</h3><p id="aureonBaseStatus">Identidade preparada para a Aureon Base. Hoje o login aprovado roda no servidor atual do PORTAL X; a conta da equipe será ligada ao projeto da Aureon Base quando Raphael ativar o projeto e o CORS dela.</p><div class="row"><button type="button" class="btn" id="copyAureonmailSql">Copiar SQL AUREONMAIL</button><a class="btn" href="https://aureonbase.vercel.app/health" target="_blank" rel="noopener">Ver Aureon Base no ar</a></div></section>
+            <section class="base-status" aria-label="Aureon Base"><h3>✦ AUREON BASE</h3><p id="aureonBaseStatus">Identidade preparada para a Aureon Base. Hoje o login aprovado roda no servidor atual do PORTAL X; a conta da equipe será ligada ao projeto da Aureon Base quando Raphael ativar o projeto e o CORS dela.</p><p id="privateDataStatus">🔒 Proteção dos dados: aguardando conferência do administrador.</p><div class="row"><button type="button" class="btn" id="protectPrivateData">Proteger dados agora</button><button type="button" class="btn" id="copyAureonmailSql">Copiar SQL AUREONMAIL</button><a class="btn" href="https://aureonbase.vercel.app/health" target="_blank" rel="noopener">Ver Aureon Base no ar</a></div></section>
             <div id="accessRequests"></div><h3 style="margin:20px 0 4px">Pessoas com acesso</h3><div id="accessMembers"></div>
             <p id="accessMessage" role="status"></p><button id="newMember" class="btn" type="button">+ Pessoa</button>
         </section>
@@ -2545,8 +2545,8 @@ drop policy if exists "dono decide pedido" on public.portal_access_requests;
 create policy "dono decide pedido" on public.portal_access_requests
   for update to authenticated using (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()))
   with check (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()));
-insert into public.portal_owners(user_id)
-select id from auth.users where lower(email) in ('raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com')
+insert into public.portal_owners(user_id, display_name)
+select id, 'Raphael Bueno' from auth.users where lower(email) in ('raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com')
 on conflict do nothing;`;
             async function myAccessRequest(token){
                 try{
@@ -2574,6 +2574,64 @@ on conflict do nothing;`;
                 {id:'nexus',name:'NEXUS',description:'Tudo da operação num lugar só, de forma diferente',url:'https://aureon-tech.github.io/PORTAL-/nexus/',symbol:'NX',color:'#d2a35b',category:'management'},
                 {id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management'}
             ];
+
+            // Fechamento definitivo (22/12/2026): copia as páginas só do Raphael
+            // para portal_pages (RLS só dono). Depois da confirmação nesta tela,
+            // o HTML público vira só uma casca que busca o conteúdo no servidor.
+            const PRIVATE_PAGES = [
+                ['comissao-x-private','COMISSÃO X','https://aureon-tech.github.io/PORTAL-/comissao-x/'],
+                ['termometro-equipe-private','TERMÔMETRO DA EQUIPE','https://aureon-tech.github.io/PORTAL-/termometro-equipe/'],
+                ['perfil-x-private','PERFIL X','https://aureon-tech.github.io/PORTAL-/perfil-x/'],
+                ['atlas-private','ATLAS','https://aureon-tech.github.io/ATLAS/'],
+                ['nexus-private','NEXUS','https://aureon-tech.github.io/PORTAL-/nexus/']
+            ];
+            let privateSeedRunning = false;
+            function setPrivateStatus(text){ const n=el('privateDataStatus'); if(n) n.textContent=text; }
+            async function seedPrivatePages(force=false){
+                if(privateSeedRunning || !portalOwner || !portalSession?.access_token) return false;
+                if(!force && localStorage.getItem('portal-private-seed-v72')==='ok'){ setPrivateStatus('🔒 Dados protegidos no servidor. Próxima etapa: casca pública sem valores.'); return true; }
+                privateSeedRunning = true;
+                setPrivateStatus('🔒 Protegendo seus dados no servidor…');
+                try{
+                    for(const [appId,name,url] of PRIVATE_PAGES){
+                        const r = await fetch(url+'?seed=v72',{cache:'no-store'});
+                        if(!r.ok) throw Error(name);
+                        const html = await r.text();
+                        if(html.length < 1000 || html.includes('private-loader.js')) throw Error(name);
+                        let saved = null;
+                        try{
+                            saved = await api('/rest/v1/portal_pages?on_conflict=app_id',{
+                                method:'POST',
+                                headers:{Prefer:'resolution=merge-duplicates,return=representation'},
+                                body:JSON.stringify({app_id:appId,html})
+                            },portalSession.access_token);
+                        }catch(e){
+                            saved = await api('/rest/v1/portal_pages?app_id=eq.'+encodeURIComponent(appId),{
+                                method:'PATCH',
+                                headers:{Prefer:'return=representation'},
+                                body:JSON.stringify({html})
+                            },portalSession.access_token);
+                            if(!Array.isArray(saved) || !saved.length){
+                                saved = await api('/rest/v1/portal_pages',{
+                                    method:'POST',
+                                    headers:{Prefer:'return=representation'},
+                                    body:JSON.stringify({app_id:appId,html})
+                                },portalSession.access_token);
+                            }
+                        }
+                        const check = await api('/rest/v1/portal_pages?select=app_id&app_id=eq.'+encodeURIComponent(appId),{},portalSession.access_token);
+                        if(!Array.isArray(check) || !check.length) throw Error(name);
+                        setPrivateStatus('🔒 '+name+' protegido no servidor…');
+                    }
+                    localStorage.setItem('portal-private-seed-v72','ok');
+                    setPrivateStatus('✅ Dados protegidos no servidor: COMISSÃO X, TERMÔMETRO, PERFIL X, ATLAS e NEXUS. Avise o aureon para remover os valores do HTML público.');
+                    notify('Dados dos apps só seus protegidos no servidor.');
+                    return true;
+                }catch(e){
+                    setPrivateStatus('⚠️ Não consegui proteger tudo ainda. Toque em “Proteger dados agora” de novo; nada foi removido das telas.');
+                    return false;
+                }finally{ privateSeedRunning=false; }
+            }
             async function catalog(session) {
                 const request = ++catalogRequest;
                 const previousSignature = apps.length ? gridSignature(apps, portalOwner) : null;
@@ -2669,6 +2727,7 @@ on conflict do nothing;`;
                     }))
                 } catch {}
                 if (!previousSignature || previousSignature !== gridSignature(apps, portalOwner)) render();
+                if (isOwner) setTimeout(()=>seedPrivatePages(false),800);
                 else {
                     el('offlineNotice').classList.add('hidden');
                     document.body.classList.toggle('portal-logged', !!portalSession);
@@ -3570,6 +3629,7 @@ on conflict do nothing;`;
                 [membersForAccess, grantsForAccess] = await Promise.all([api('/rest/v1/portal_members?select=id,display_name,email,active,user_id&order=created_at', {}, portalSession.access_token), api('/rest/v1/portal_app_grants?select=member_id,app_id', {}, portalSession.access_token)]);
                 if (draw) drawAccess();
             }
+            const protectBtn = el('protectPrivateData'); if(protectBtn) protectBtn.onclick=()=>seedPrivatePages(true);
             const copyBaseSql = el('copyAureonmailSql');
             if (copyBaseSql) copyBaseSql.onclick = async () => { try { await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); copyBaseSql.textContent = 'SQL copiado ✓'; } catch { copyBaseSql.textContent = 'Não consegui copiar'; } };
             el('manageAccess').onclick = async () => {
