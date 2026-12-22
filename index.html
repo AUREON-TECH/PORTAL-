@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="PORTAL X">
     <meta name="description" content="PORTAL X — Sua operação conectada. Todos os aplicativos em um único acesso.">
-    <link rel="icon" href="./icon.svg?v=6" type="image/svg+xml">
+    <link rel="icon" href="./icon.svg?v=7" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <link rel="manifest" href="./manifest.webmanifest">
     <title>PORTAL X | Sua operação conectada</title>
@@ -1626,7 +1626,8 @@
 
 <style id="portal-boot">
 .portal-boot{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(720px 420px at 50% 38%,rgba(210,163,91,.16),transparent 65%),#0b0b0d;color:#f4f3ef;font-family:inherit;text-align:center;transition:opacity .12s ease}
-.portal-boot .boot-mark{font-size:44px;line-height:1;color:#e8c87e;text-shadow:0 0 34px rgba(232,200,126,.55)}
+.portal-boot .boot-mark{width:84px;height:84px;border-radius:22px;filter:drop-shadow(0 0 26px rgba(232,200,126,.45))}
+.login-logo{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 10px;filter:drop-shadow(0 6px 20px rgba(210,163,91,.35))}
 .portal-boot .boot-brand{font-size:26px;font-weight:800;letter-spacing:.14em}
 .portal-boot .boot-brand b{color:#e8c87e}
 .portal-boot .boot-sub{font-size:13px;color:#b9b4aa;letter-spacing:.04em}
@@ -1977,10 +1978,10 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
 }
 </style>
 <body class="portal-booting">
-    <div id="portalBoot" class="portal-boot" role="status" aria-label="Carregando o Portal X"><div class="boot-mark" aria-hidden="true">✦</div><div class="boot-brand">PORTAL <b>X</b></div><div class="boot-bar" aria-hidden="true"><i></i></div><div class="boot-sub">Carregando seu ambiente de trabalho…</div></div>
+    <div id="portalBoot" class="portal-boot" role="status" aria-label="Carregando o Portal X"><img class="boot-mark" src="./icon.svg?v=7" width="84" height="84" alt="" aria-hidden="true"><div class="boot-brand">PORTAL <b>X</b></div><div class="boot-bar" aria-hidden="true"><i></i></div><div class="boot-sub">Carregando seu ambiente de trabalho…</div></div>
     <main class="wrap">
         <header class="top">
-            <div class="brandrow"><img class="mark" src="./icon.svg?v=6" width="48" height="48" alt="" aria-hidden="true">
+            <div class="brandrow"><img class="mark" src="./icon.svg?v=7" width="48" height="48" alt="" aria-hidden="true">
                 <div>
                     <div class="brand">PORTAL <b>X</b></div>
                     <div class="subtitle">by AUREON</div>
@@ -2062,6 +2063,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
     </div>
     <div id="loginBackdrop" class="backdrop hidden">
         <form id="loginForm" class="dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <img class="login-logo" src="./icon.svg?v=7" width="64" height="64" alt="PORTAL X">
             <div class="modalhead">
                 <h2 id="loginTitle">Seu Portal X</h2><button type="button" id="loginClose" class="iconbtn" aria-label="Fechar">×</button>
             </div>
