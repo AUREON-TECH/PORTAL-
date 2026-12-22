@@ -34,6 +34,7 @@ button.ghost{background:#171713;color:#e8c47c;border:1px solid #8a6d35}
 .note{color:#cfc7b8;font-size:13px;line-height:1.55}.warn{border-color:#8a6d35}
 #gate{max-width:520px;margin:12vh auto;text-align:center}
 .file{display:none}
+details{margin-top:12px}summary{cursor:pointer;color:#e8c47c;font-weight:800;padding:8px 0}.rule{background:#101010;border:1px solid #262219;border-radius:10px;padding:10px;margin-top:8px}
 </style></head><body>
 <div id="gate" class="card hidden"><div style="font-size:44px">🌡️</div><h1>TERMÔMETRO DA EQUIPE</h1>
 <p class="sub">Ferramenta de gestão do Raphael. Entre pelo PORTAL X para abrir.</p>
@@ -46,10 +47,15 @@ button.ghost{background:#171713;color:#e8c47c;border:1px solid #8a6d35}
 
 <section class="grid kpis" id="kpis"></section>
 
-<section class="card warn"><b>Como ler</b>
-<p class="note"><span class="green"><b>Verde / quente</b></span> = comissão estimada cobre o custo de referência com folga (cobertura ≥ 1,5×).
-<span class="yellow"><b>Amarelo</b></span> = no limite (0,8× a 1,5×). <span class="red"><b>Vermelho / frio</b></span> = abaixo de 0,8×, precisa de plano de desenvolvimento.
-<span class="gray"><b>Cinza</b></span> = custo a preencher. Comissão estimada = % editável × VGV ativo de dezembro. Custo de referência = fixo + mínimo pago + benefícios/ajuda do mês importado. Brindes de dezembro aparecem separados no custo por casal.</p>
+<section class="card warn"><b>Como ler — regras reais de custo (ditadas em 22/12/2026)</b>
+<p class="note"><span class="green"><b>Verde / quente</b></span> = comissão gerada cobre o custo fixo da empresa com folga (cobertura ≥ 1,5×).
+<span class="yellow"><b>Amarelo</b></span> = no limite (0,8× a 1,5×). <span class="red"><b>Vermelho / frio</b></span> = abaixo de 0,8×, precisa de plano de desenvolvimento.</p>
+<div class="rule note"><b>Benefícios de todo profissional:</b> ajuda de custo <b>R$ 500</b> + fixo pela faixa de casais no mês —
+<b>22 casais = R$ 2.000</b>, <b>35 casais = R$ 2.500</b>, <b>50 casais = R$ 3.000</b> — ou <b>R$ 1.500 garantido nos 3 primeiros meses</b> (preencha “meses de casa” na pessoa).
+Mais <b>1% de comissão proporcional ao que o cliente pagou da entrada</b>: cota de R$ 85.000 com entrada de 2% paga = <b>R$ 850</b> à vista;
+se o cliente pagou só 1% da cota (metade da entrada), a comissão é metade = <b>R$ 425</b>.
+Carro que leva e busca em casa (transporte), pousada de parceria e adiantamento de R$ 1.500 descontado entram por pessoa, só para quem tem — começa zerado, o Raphael marca quem tem.
+<br><b>Custo total real</b> = fixo + ajuda + comissão paga + transporte + pousada − desconto do adiantamento. A temperatura compara a comissão gerada com o custo fixo sem a comissão, para não contar a comissão duas vezes. Brindes de dezembro entram no custo por casal.</div>
 <p class="note" id="sourceNote"></p></section>
 
 <div class="controls">
@@ -57,6 +63,8 @@ button.ghost{background:#171713;color:#e8c47c;border:1px solid #8a6d35}
 <label>Buscar<input id="busca" placeholder="Nome do profissional"></label>
 <label>Comissão estimada %<input id="pct" type="number" step="0.1" min="0" value="1"></label>
 <label>Ticket de referência R$<input id="ticket" type="number" step="1000" min="0" value="85000"></label>
+<label>Ajuda de custo padrão R$<input id="ajudaPadrao" type="number" step="50" min="0" value="500"></label>
+<label>Entrada paga padrão (% da cota)<input id="entradaPadrao" type="number" step="0.5" min="0" max="2" value="2"></label>
 <button id="upSalasBtn" class="ghost">Atualizar planilhas das salas</button>
 <button id="upComBtn">Importar comissões / custos</button>
 <input class="file" id="upSalas" type="file" accept=".csv" multiple>
@@ -66,7 +74,7 @@ button.ghost{background:#171713;color:#e8c47c;border:1px solid #8a6d35}
 <section class="people" id="people"></section>
 
 <section class="card" style="margin-top:16px"><b>Fontes e régua</b>
-<p class="note">Produção: planilhas TSExplorer das 3 salas emitidas em 22/12/2026, atendimentos de 01 a 21/12/2026 — 474 registros nos arquivos (DREAMS HOUSE 377, ROMANTIC 89, SALA CAPITAL 8), 69 cotas ativas e R$ 5.994.837 de VGV ativo. O RAIO X publica 472 casais porque remove 6 duplicados da origem da Capital e soma 4 casais ditados que não estão no arquivo; por profissional, esta tela usa os registros dos arquivos, sem inventar os 4. Vendas = cotas com contrato ATIVO. Custos nominais não ficam gravados nesta página pública: importe a planilha de comissões (ex.: novembro/2026) ou preencha por pessoa; fica salvo só neste aparelho.</p></section>
+<p class="note">Produção: planilhas TSExplorer das 3 salas emitidas em 22/12/2026, atendimentos de 01 a 21/12/2026 — 474 registros nos arquivos (DREAMS HOUSE 377, ROMANTIC 89, SALA CAPITAL 8), 69 cotas ativas e R$ 5.994.837 de VGV ativo. O RAIO X publica 472 casais porque remove 6 duplicados da origem da Capital e soma 4 casais ditados que não estão no arquivo; por profissional, esta tela usa os registros dos arquivos, sem inventar os 4. Vendas = cotas com contrato ATIVO. Custo calculado pelas regras ditadas pelo Raphael em 22/12/2026 sobre a produção de dezembro até 21/12. Transporte, pousada e adiantamento começam zerados — só entram para quem o Raphael marcar. Valores nominais editados/importados ficam salvos só neste aparelho, atrás do login do portal; nada nominal novo vai para a página pública. A planilha de comissões importada entra como referência de comparação, sem trocar o motor de regras.</p></section>
 </main>
 <script>
 (function(){'use strict';
@@ -80,57 +88,104 @@ var brl=function(v){return v==null||isNaN(v)?'—':v.toLocaleString('pt-BR',{sty
 var num=function(v){return (v||0).toLocaleString('pt-BR')};
 function save(){try{localStorage.setItem('termometro-equipe-v1',JSON.stringify(edits))}catch(e){}}
 function prod(p,sala){if(!sala)return p;var x=p.salas[sala];return x?{casais:x.casais,vendas:x.vendas,vgv:x.vgv,brindes:p.brindes*(p.casais?x.casais/p.casais:0)}:{casais:0,vendas:0,vgv:0,brindes:0}}
+function fixoAuto(casais,meses){
+ if(casais>=50)return {valor:3000,rotulo:'faixa 50 casais'};
+ if(casais>=35)return {valor:2500,rotulo:'faixa 35 casais'};
+ if(casais>=22)return {valor:2000,rotulo:'faixa 22 casais'};
+ if(meses!==null&&meses!==''&&!isNaN(meses)&&meses<=3)return {valor:1500,rotulo:'garantido — 3 primeiros meses'};
+ return {valor:0,rotulo:'sem faixa e fora da garantia'};
+}
 function calc(p){
  var sala=$('sala').value, pr=prod(p,sala), pct=parseFloat($('pct').value||'1')/100, ticket=parseFloat($('ticket').value||'85000');
- var e=edits[p.nome]||{}, custo=(e.custo===''||e.custo==null)?null:parseFloat(e.custo);
- var comissao=pr.vgv*pct, cobertura=(custo&&custo>0)?comissao/custo:null;
+ var e=edits[p.nome]||{};
+ var meses=(e.meses===''||e.meses==null)?null:parseFloat(e.meses);
+ var auto=fixoAuto(pr.casais,meses);
+ var fixo=(e.fixoManual===''||e.fixoManual==null)?auto.valor:parseFloat(e.fixoManual)||0;
+ var fixoRotulo=(e.fixoManual===''||e.fixoManual==null)?auto.rotulo:'fixo manual';
+ var ajuda=(e.ajuda===''||e.ajuda==null)?(parseFloat($('ajudaPadrao').value||'500')||0):parseFloat(e.ajuda)||0;
+ var entrada=(e.entrada===''||e.entrada==null)?(parseFloat($('entradaPadrao').value||'2')||0):parseFloat(e.entrada)||0;
+ entrada=Math.max(0,Math.min(2,entrada));
+ var transporte=parseFloat(e.transporte)||0, pousada=parseFloat(e.pousada)||0;
+ var adiantamento=parseFloat(e.adiantamento)||0, desconto=parseFloat(e.descontoAdiantamento)||0;
+ var comissao=pr.vgv*pct*(entrada/2);
+ var custoSemComissao=Math.max(0,fixo+ajuda+transporte+pousada-desconto);
+ var custoTotal=custoSemComissao+comissao;
+ var cobertura=custoSemComissao>0?comissao/custoSemComissao:(comissao>0?99:0);
  var conv=pr.casais?pr.vendas/pr.casais:0, convRef=conv>0?conv:0.146;
- var eq=(custo&&ticket>0&&pct>0)?Math.ceil(custo/(ticket*pct*convRef)):null;
- var cls=cobertura==null?'gray':cobertura>=1.5?'green':cobertura>=0.8?'yellow':'red';
- var label=cobertura==null?'⚪ Custo a preencher':cobertura>=1.5?'🔥 Quente — se paga com folga':cobertura>=0.8?'🌤️ No limite — acompanhar':'❄️ Frio — plano de desenvolvimento';
- var temp=cobertura==null?8:Math.max(6,Math.min(100,cobertura/2*100));
- return {pr:pr,custo:custo,comissao:comissao,cobertura:cobertura,eq:eq,cls:cls,label:label,temp:temp,conv:conv};
+ var eq=null;
+ for(var n=0;n<=300;n++){
+  var comN=n*convRef*ticket*pct*(entrada/2);
+  var custoN=Math.max(0,fixoAuto(n,meses).valor+ajuda+transporte+pousada-desconto);
+  if(comN>=custoN&&comN>0){eq=n;break}
+ }
+ var cls=cobertura>=1.5?'green':cobertura>=0.8?'yellow':'red';
+ var label=cobertura>=1.5?'🔥 Quente — se paga com folga':cobertura>=0.8?'🌤️ No limite — acompanhar':'❄️ Frio — plano de desenvolvimento';
+ var temp=Math.max(6,Math.min(100,cobertura/2*100));
+ var importado=(e.importado!=null?e.importado:e.custo);
+ importado=(importado===''||importado==null)?null:parseFloat(importado);
+ return {pr:pr,meses:meses,fixo:fixo,fixoRotulo:fixoRotulo,ajuda:ajuda,entrada:entrada,transporte:transporte,pousada:pousada,
+  adiantamento:adiantamento,desconto:desconto,comissao:comissao,custoSemComissao:custoSemComissao,custoTotal:custoTotal,
+  cobertura:cobertura,eq:eq,cls:cls,label:label,temp:temp,conv:conv,importado:importado};
 }
 function render(){
  var sala=$('sala').value,q=$('busca').value.toLowerCase();
  var tot={casais:0,vendas:0,vgv:0};
  Object.keys(salas).forEach(function(k){if(!sala||sala===k){tot.casais+=salas[k].casais;tot.vendas+=salas[k].vendas;tot.vgv+=salas[k].vgv}});
- $('kpis').innerHTML=[['Casais (dez até 21/12)',num(tot.casais)],['Vendas / cotas ativas',num(tot.vendas)],['VGV ativo',brl(tot.vgv)],['Profissionais na tela',num(people.filter(function(p){return !sala||p.salas[sala]}).length)]]
+ var custoEquipe=people.filter(function(p){return !sala||p.salas[sala]}).reduce(function(a,p){return a+calc(p).custoTotal},0);
+ $('kpis').innerHTML=[['Casais (dez até 21/12)',num(tot.casais)],['Vendas / cotas ativas',num(tot.vendas)],['VGV ativo',brl(tot.vgv)],['Custo total estimado da equipe no mês',brl(custoEquipe)],['Profissionais na tela',num(people.filter(function(p){return !sala||p.salas[sala]}).length)]]
   .map(function(x){return '<div class="card kpi"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('');
  var list=people.filter(function(p){return (!sala||p.salas[sala])&&p.nome.toLowerCase().includes(q)})
   .map(function(p){return {p:p,c:calc(p)}})
-  .sort(function(a,b){return (b.c.cobertura==null?-1:b.c.cobertura)-(a.c.cobertura==null?-1:a.c.cobertura)||b.c.pr.casais-a.c.pr.casais});
+  .sort(function(a,b){return b.c.cobertura-a.c.cobertura||b.c.pr.casais-a.c.pr.casais});
  $('people').innerHTML=list.map(function(x){
   var p=x.p,c=x.c,e=edits[p.nome]||{};
   var salaTxt=Object.keys(p.salas).map(function(k){return k+' '+p.salas[k].casais}).join(' · ');
+  var nomeEsc=p.nome.replace(/"/g,'&quot;');
+  var campo=function(rotulo,chave,valor,ph,step){
+   return '<label>'+rotulo+'<input type="number" min="0" step="'+(step||'50')+'" data-campo="'+chave+'" data-nome="'+nomeEsc+'" value="'+(valor==null?'':valor)+'" placeholder="'+ph+'"></label>'};
   return '<article class="card person"><h3>'+p.nome+'</h3><div class="meta">'+salaTxt+' · Q '+p.q+' de '+p.casais+'</div>'+
   '<div class="thermo"><div class="fill bg-'+c.cls+'" style="width:'+c.temp+'%"></div></div>'+
-  '<div class="verdict '+c.cls+'">'+c.label+(c.cobertura!=null?' · cobertura '+c.cobertura.toFixed(2).replace('.',',')+'×':'')+'</div>'+
+  '<div class="verdict '+c.cls+'">'+c.label+' · cobertura '+(c.cobertura>=99?'sem custo fixo':c.cobertura.toFixed(2).replace('.',',')+'×')+'</div>'+
   '<div class="nums">'+
   '<div class="num"><span>Casais dez</span><b>'+num(c.pr.casais)+'</b></div>'+
   '<div class="num"><span>Vendas / cotas ativas</span><b>'+num(c.pr.vendas)+'</b></div>'+
   '<div class="num"><span>VGV ativo dez</span><b>'+brl(c.pr.vgv)+'</b></div>'+
-  '<div class="num"><span>Comissão estimada dez</span><b>'+brl(c.comissao)+'</b></div>'+
-  '<div class="num"><span>Custo de referência / mês</span><b>'+(c.custo==null?'a preencher':brl(c.custo))+'</b></div>'+
-  '<div class="num"><span>Custo por casal (custo+brindes)</span><b>'+(c.custo==null||!c.pr.casais?'—':brl((c.custo+c.pr.brindes)/c.pr.casais))+'</b></div>'+
-  '<div class="num"><span>Custo por venda</span><b>'+(c.custo==null||!c.pr.vendas?'—':brl(c.custo/c.pr.vendas))+'</b></div>'+
+  '<div class="num"><span>Comissão paga (entrada '+String(c.entrada).replace('.',',')+'% da cota)</span><b>'+brl(c.comissao)+'</b></div>'+
+  '<div class="num"><span>Fixo ('+c.fixoRotulo+')</span><b>'+brl(c.fixo)+'</b></div>'+
+  '<div class="num"><span>Ajuda de custo</span><b>'+brl(c.ajuda)+'</b></div>'+
+  '<div class="num"><span>Transporte (carro leva/busca)</span><b>'+(c.transporte?brl(c.transporte):'—')+'</b></div>'+
+  '<div class="num"><span>Pousada (parceria)</span><b>'+(c.pousada?brl(c.pousada):'—')+'</b></div>'+
+  '<div class="num"><span>Desconto adiantamento</span><b>'+(c.desconto?'− '+brl(c.desconto):'—')+'</b></div>'+
+  '<div class="num"><span>Custo total real / mês</span><b>'+brl(c.custoTotal)+'</b></div>'+
+  '<div class="num"><span>Custo por casal (total+brindes)</span><b>'+(!c.pr.casais?'—':brl((c.custoTotal+c.pr.brindes)/c.pr.casais))+'</b></div>'+
+  '<div class="num"><span>Custo por venda</span><b>'+(!c.pr.vendas?'—':brl(c.custoTotal/c.pr.vendas))+'</b></div>'+
   '<div class="num"><span>Equilíbrio: casais p/ se pagar</span><b>'+(c.eq==null?'—':num(c.eq))+'</b></div>'+
   '<div class="num"><span>Brindes gerados dez</span><b>'+brl(c.pr.brindes)+'</b></div>'+
+  (c.importado!=null?'<div class="num"><span>Custo importado p/ comparar'+(e.origem?' ('+String(e.origem).replace(/</g,'&lt;')+')':'')+'</span><b>'+brl(c.importado)+'</b></div>':'')+
   '<div class="num"><span>Conversão dez</span><b>'+(c.conv*100).toFixed(1).replace('.',',')+'%</b></div></div>'+
-  '<div class="edit"><label>Custo ref. R$ (editável)<input type="number" min="0" step="50" data-custo="'+p.nome.replace(/"/g,'&quot;')+'" value="'+(e.custo==null?'':e.custo)+'" placeholder="a preencher"></label>'+
-  '<label>Origem do custo<input data-origem="'+p.nome.replace(/"/g,'&quot;')+'" value="'+(e.origem||'').replace(/"/g,'&quot;')+'" placeholder="ex.: nov/2026"></label></div></article>';
+  '<details><summary>✏️ Benefícios e custo desta pessoa</summary><div class="edit">'+
+  campo('Meses de casa (≤3 = R$ 1.500 garantido)','meses',e.meses,'ex.: 2','1')+
+  campo('Entrada paga pelo cliente (% da cota, 0 a 2)','entrada',e.entrada,'padrão da tela','0.5')+
+  campo('Ajuda de custo R$','ajuda',e.ajuda,'500')+
+  campo('Transporte R$/mês (carro)','transporte',e.transporte,'0 = não tem')+
+  campo('Pousada R$/mês','pousada',e.pousada,'0 = não tem')+
+  campo('Adiantamento recebido R$','adiantamento',e.adiantamento,'ex.: 1500')+
+  campo('Desconto do adiantamento neste mês R$','descontoAdiantamento',e.descontoAdiantamento,'0')+
+  campo('Fixo manual R$ (vazio = regra automática)','fixoManual',e.fixoManual,'automático')+
+  '</div><p class="note">Adiantamento: marque o valor recebido e quanto desconta neste mês. Transporte e pousada só para quem tem. Fica salvo só neste aparelho.</p></details></article>';
  }).join('')||'<p class="note">Nenhum profissional neste filtro.</p>';
- document.querySelectorAll('[data-custo]').forEach(function(inp){inp.onchange=function(){var n=inp.getAttribute('data-custo');edits[n]=edits[n]||{};edits[n].custo=inp.value;save();render()}});
- document.querySelectorAll('[data-origem]').forEach(function(inp){inp.onchange=function(){var n=inp.getAttribute('data-origem');edits[n]=edits[n]||{};edits[n].origem=inp.value;save()}});
+ document.querySelectorAll('[data-campo]').forEach(function(inp){inp.onchange=function(){
+  var n=inp.getAttribute('data-nome'),k=inp.getAttribute('data-campo');
+  edits[n]=edits[n]||{};edits[n][k]=inp.value;save();render()}});
 }
-['sala','busca','pct','ticket'].forEach(function(id){$(id).addEventListener('input',render)});
+['sala','busca','pct','ticket','ajudaPadrao','entradaPadrao'].forEach(function(id){$(id).addEventListener('input',render)});
 function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z ]/g,' ').split(/\s+/).filter(function(t){return t&&['DE','DA','DO','DOS','DAS'].indexOf(t)<0})}
 function matchPerson(nome){var nt=norm(nome),best=null,bs=0;people.forEach(function(p){var pt=norm(p.nome),sc=pt.filter(function(t){return nt.indexOf(t)>=0}).length+(pt[0]===nt[0]&&pt[1]===nt[1]?2:0);if(sc>bs){bs=sc;best=p}});return bs>=3?best:null}
 function money(v){if(typeof v==='number')return v;var s=String(v||'').replace(/[^\d,.-]/g,'');if(!s)return 0;return parseFloat(s.indexOf(',')>=0?s.replace(/\./g,'').replace(',','.'):s)||0}
 function applyCosts(rows,origem){
  var ok=0;rows.forEach(function(r){var p=matchPerson(r.nome);if(!p)return;var custo=(r.fixo||0)+(r.minimo_pago||0)+(r.beneficios||0);
-  if(custo>0){edits[p.nome]={custo:Math.round(custo*100)/100,origem:origem};ok++}});
- save();render();$('status').textContent='Custos importados para '+ok+' profissionais ('+origem+'). Ficam salvos só neste aparelho.';
+  if(custo>0){edits[p.nome]=edits[p.nome]||{};edits[p.nome].importado=Math.round(custo*100)/100;edits[p.nome].origem=origem;ok++}});
+ save();render();$('status').textContent='Custo de referência importado para '+ok+' profissionais ('+origem+'), para comparar com o motor de regras. Fica salvo só neste aparelho.';
 }
 function parseCSV(text){var lines=text.split(/\r?\n/).filter(function(l){return l.trim()});var sep=lines[0].includes(';')?';':',';
  return lines.map(function(l){return l.split(sep).map(function(c){return c.replace(/^"|"$/g,'').trim()})})}
