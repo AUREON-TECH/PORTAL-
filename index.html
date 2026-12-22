@@ -3943,7 +3943,7 @@ on conflict do nothing;`;
                 finishBoot()
             });
             /* login abre apos restore, so sem sessao */
-            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v75')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v75','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=75', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
+            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v76')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v76','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=76', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
         })();
     </script>
 </body>
