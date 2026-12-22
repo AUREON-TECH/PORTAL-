@@ -34,7 +34,29 @@ main{flex:1;display:flex;min-height:0}
 .badge{background:#d2a35b;color:#111;font-weight:800;border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px;font-size:13px}
 .mutedIcon{color:#888;font-size:14px}
 #thread{flex:1;display:flex;flex-direction:column;min-width:0;background:#0a0a0a}
-#messages{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px}
+#messages{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px;background:#070605 radial-gradient(circle at 18% 22%,#d2a35b14 0 2px,transparent 3px),radial-gradient(circle at 82% 64%,#d2a35b10 0 2px,transparent 3px),radial-gradient(circle at 55% 88%,#ffffff08 0 2px,transparent 3px);background-size:120px 120px,160px 160px,200px 200px}
+#headAvatar{flex:0 0 46px;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid #d2a35b88;display:flex;align-items:center;justify-content:center;font-size:22px;background:#1d1d1d}
+#headAvatar img{width:100%;height:100%;object-fit:cover;display:block}
+.group .meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+.group .gtime{color:#8f8f8f;font-size:12px;white-space:nowrap}
+.group .gtime.hot{color:#e8c37a;font-weight:700}
+.avatar{border:0;color:#111}
+.notice{align-self:center;background:#241b08;border:1px solid #d2a35b44;color:#f0d9a8;border-radius:12px;padding:8px 14px;font-size:12.5px;text-align:center;max-width:92%;line-height:1.45}
+.msg{border-radius:12px;box-shadow:0 1px 2px #0009;position:relative}
+.msg:not(.mine){border-top-left-radius:2px}
+.msg.mine{border-top-right-radius:2px;background:#4a3510}
+.msg .when{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.ticks{color:#e8c37a;font-size:12px;letter-spacing:-3px;font-weight:700}
+#composerWrap{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0d0d0d}
+#composer{flex:1;display:flex;gap:2px;align-items:flex-end;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:26px;padding:4px 6px;border-top:0}
+#text{background:transparent;border:0;padding:11px 8px}
+#text:focus{outline:none}
+#emojiBtn{background:transparent;border:0;width:44px;height:44px}
+#micBtn{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#d2a35b;color:#111;border:0;font-size:22px}
+#send{display:none}
+body.typing #send{display:block}
+body.typing #micBtn{display:none}
+@media(max-width:760px){body.inThread #searchRow{display:none}body.inThread #portalLink{display:none}header h1{overflow:hidden;text-overflow:ellipsis}}
 .day{align-self:center;background:#1a1a1a;color:#d8d8d8;border-radius:999px;padding:4px 14px;font-size:13px;margin:8px 0}
 .msg{max-width:78%;padding:9px 12px 6px;border-radius:14px;background:#1c1c1c;align-self:flex-start;line-height:1.45;word-wrap:break-word}
 .msg.mine{align-self:flex-end;background:#3a2c10;border:1px solid #d2a35b55}
@@ -43,8 +65,7 @@ main{flex:1;display:flex;min-height:0}
 .msg .when{font-size:11px;color:#9a9a9a;text-align:right;margin-top:2px}
 .msg .del{background:none;border:0;color:#ff9c9c;font-size:13px;padding:0 0 0 8px}
 .empty{color:#a8a8a8;text-align:center;padding:40px 20px;line-height:1.6}
-#composer{display:flex;gap:8px;align-items:flex-end;padding:10px;background:#0d0d0d;border-top:1px solid #222}
-#text{flex:1;background:#161616;border:1px solid #333;color:#fff;border-radius:22px;padding:13px 16px;font-size:16px;resize:none;max-height:120px;font-family:inherit}
+#text{flex:1;color:#fff;font-size:16px;resize:none;max-height:120px;font-family:inherit}
 #send{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#d2a35b;color:#111;border:0;font-size:22px;font-weight:800}
 #emojiBtn{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:#161616;color:#fff;border:1px solid #333;font-size:22px}
 #emojis{display:none;padding:8px 12px;background:#0d0d0d;gap:4px;flex-wrap:wrap}
@@ -72,13 +93,14 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 <div id="app">
   <header>
     <button class="back" id="backBtn" aria-label="Voltar">←</button>
+    <span id="headAvatar"><img src="data:image/webp;base64,UklGRjYHAABXRUJQVlA4ICoHAABQKQCdASqgAKAAPpFGn0qlpCMrptSZUXASCUDRe517leMO762i1oIcGjcVc8rpvShobkKburq7zNHaq2wS0SbaiDwuERZ3eeIY8wdf12HOrzzJP033IKfaZiTlKzy/GHyebl+GsdW99PytEgNZ9YX/O7g0yKIvmDKqbgEQHPze+afn9W0I6VWKxC4vME8dShuXWd5gfNH0Z3j4HAGxMXwIzTCCS9DGr/sKvySiJDgclbk9vnfcDOVb3jad0zcF5HWtZ8FPXFALgpTgSRY0WckdzLO9NTDBPyY8u8617Jx4AtxJzqVfEjz10VeSBMGspCGWqJ3Vv82In0EOtQJsXZ4at+Bx6wqH7fHSxNa2lbhhB55DR+7kn2s3Kq4wTVLo8yTBJAdb5MwqM/IBHuWQ0YyJfzEzQ2nucQKc3/fTFKKAyJybRhZZQMfHCfVoWbzfFqMQZsAA/vz4QOhTFubszwtTUrRVtfIHkNmtU1c4DT6kMIcOSwgOoW8VeWZola9QSwG3zdBOul1l09sSWrleQgkCKDMHazYHRMJID+w/0pM7YNLlP2WvO5mLLdaFOSH2uQlGRqQO7XTq7rEFsumBp7iZAzu92uX3E0OLF9LIbWhqF+As/eg/GUWdNIa4D5D8J/bgLLyiaNkerjZ8Updd7WE1d9wnSNOdot+2p9OsmmF/AHbK3k5a/LxleFB0iTqUh1SPGVUIU8zGLN1+UzQ/HqsTgypdtUGt/bWW6ET8roouPdDQgDAOFUauwCS3tapTGRGGgBshZ2Vd8kO5uPqaRwzOmU/++y2HlN4/fP8wNP3Z4GNM28LNhurW4Q/MbWMCiCcoo385/8KovsFCV7RFvlteRkIz+FNR6J8gAYrs9uq2WorlzPpffJwMmNsBdwqnMnin5xPBCKB7wPUYwdo70ENMfav4ibOgOWHB0PeKPK6PWOgTDlVZ3jbkp4Sy65QrY1VRAkp8YVhRL028pSshxRSwVSVOyvUmZ0wbixGai/HPoR6iBJMXpyaISVa7m8qd021RPh9KQ1d5yqMORQjLB8gsFimBgmM5fFu2QKHY8qI4zkBKavbHswwflnmbbYLbTHCBKrYbil0MP2YPJ6Fqy1VQ/Id2upA6NWr41WFA/EY96REMaRtTr/85HA8aWYKMDL3yt5rn0m9LrCbOy8suADspY0LmkSYW085MSC7qD1GDuHYIv5XclVZ7QwPI8PdQ6PKO26Ac8pWVwVGLM6DRCjUhLlshzQ4HU9eSZokdyTxoUTMqp82QFkOtVdknTQa8+/B9sWqA4TiqJLWaVt/8JYoB2J+Ps/D27BkkgLryMT20KhHZvlArzVXoArG76pOyqNJ+7seC7a6sQc6Rc4uYEZQgpZEq9pV1LicUNVccCswFAMykIwApm5n2ww6ZuHsi9EdiPpQR2RFxy/5teQxHoY3l4At6LliF4jRWEXw6+ppGRQxK4EPDDkDsMWcWtOT7vT6pHbvvUsWqhAnok64A9WXDnzmALP+K6y/AG7hhFnud+KQyRTJpECQR6WPleztgWO/H5lX+S4OeBFhiEOxZpnuYf1hmVBzCu07j1zwsYg2BKbzsd53fK2YMfsvCk5l0bZZKTATKAlGMhKgA+JeBejXm7yc8OrjdftftqB+kAWt9MUYsV8gsYRps/YAKT0WFnyxgDRf7m/rSqfl0H7TPGSOe2xTSrazYPrZ407XFUAeZcUhrqK6IfVpxkq8nH+2BtVaxybm3PdPoEgjLeeG/poxHiJi4O0twp2+0ikLHPaEiaGYqLb3wvfrYlLmVxfv6kemPKjGf/gGkVsLn1aeQdl8La7kNtz98WIzGrEgtA/wCjDoolp8sCEXhyHQlNnZiTM78N3j04CWszXdwxgi4zNklbP3tyjkZmlIPtI+/pap4+bSId9xwnQz2Wd860q34IgLlWZS4dehch1tnxeibwIctUiIeLL4UKL1ZuBsL7Qdc9qffWMabKLk3Et0f8zNfF2ekhxCmjOcZK3wGD7HfyV5O90olhq3UFA5zQqPoCOCooG3VvmekUFn0273Z/mHnYPegnbpboUuCbceDXTsDgH5cRhGjPK50iL6E4f0cKdFccxl44erP5TI3jP0WDdR/q6J3B1z7uE6TGFcn28xhi2XCSza+MAg03yRBAt2IGlN+p68CCAFPiXcqNStEKcsMtceZpSb0rdSGW59EPnfox0lw+gDFfDr3PlO9Wf3IeLt55R7GZJeVpJ/Pn2JeCfkyt8/+EwkuWTuO+P+nYxzPw+0WatiIDPLIsImY8hYtU/E1TVyQcUSvJ3TWqo8LXl0K34rDotKB1PPCwVZ+7idlHqDK1XeRXoH32N0o1EXmdACFc6IM+FVZ9CA21oGi0ER41ySsZZ8ShqfefMF6PhmESnvMK9zRDA53CJnp+PCpPbBq+a5oVWIsgbEAA01KFFEWZdMhncMyQAAAAAAA" alt="ZAPOU"></span>
     <div>
-      <h1 id="title">💬 ZAPOU</h1>
+      <h1 id="title">ZAPOU</h1>
       <div class="sub" id="subtitle">Só a equipe aprovada entra</div>
     </div>
     <div class="spacer"></div>
     <button class="ghost" id="adminBtn" style="display:none">⚙️ Grupos</button>
-    <a class="ghost" href="../" style="text-decoration:none">PORTAL X</a>
+    <a class="ghost" id="portalLink" href="../" style="text-decoration:none">PORTAL X</a>
   </header>
   <div id="aviso"></div>
   <div id="localBanner"></div>
@@ -96,11 +118,14 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
       <section id="thread">
         <div id="messages"></div>
         <div id="emojis"></div>
-        <form id="composer">
-          <button type="button" id="emojiBtn" aria-label="Emojis">😊</button>
-          <textarea id="text" rows="1" maxlength="2000" placeholder="Mensagem"></textarea>
-          <button id="send" type="submit" aria-label="Enviar">➤</button>
-        </form>
+        <div id="composerWrap">
+          <form id="composer">
+            <button type="button" id="emojiBtn" aria-label="Emojis">😊</button>
+            <textarea id="text" rows="1" maxlength="2000" placeholder="Mensagem"></textarea>
+          </form>
+          <button id="micBtn" type="button" aria-label="Falar mensagem">🎤</button>
+          <button id="send" type="submit" form="composer" aria-label="Enviar">➤</button>
+        </div>
       </section>
     </main>
   </div>
@@ -134,12 +159,12 @@ var APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB';
 var SESSION_KEY='portal-x-session-v1';
 var OWNER_EMAILS=['raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com'];
 var GROUPS=[
- {id:'geral',name:'GERAL DA EQUIPE',icon:'💬'},
- {id:'dreams-house',name:'DREAMS HOUSE',icon:'🏠'},
- {id:'romantic',name:'ROMANTIC',icon:'💛'},
- {id:'capital',name:'CAPITAL',icon:'🏙️'},
- {id:'san-sossi',name:'SAN SOSSI',icon:'🌄'},
- {id:'lideres',name:'LÍDERES',icon:'👑',leadersOnly:true}
+ {id:'geral',name:'GERAL DA EQUIPE',icon:'💬',color:'linear-gradient(135deg,#f0cd8a,#b9822e)'},
+ {id:'dreams-house',name:'DREAMS HOUSE',icon:'🏠',color:'linear-gradient(135deg,#7ee2c0,#1d7a5f)'},
+ {id:'romantic',name:'ROMANTIC',icon:'💛',color:'linear-gradient(135deg,#ffd98a,#d98a2e)'},
+ {id:'capital',name:'CAPITAL',icon:'🏙️',color:'linear-gradient(135deg,#9ec9ff,#3a5f9e)'},
+ {id:'san-sossi',name:'SAN SOSSI',icon:'🌄',color:'linear-gradient(135deg,#ffb08a,#b5522e)'},
+ {id:'lideres',name:'LÍDERES',icon:'👑',color:'linear-gradient(135deg,#e6c8ff,#7a3aa0)',leadersOnly:true}
 ];
 var EMOJIS=['😀','😂','😍','🙏','👏','🔥','💪','🎯','🏆','❤️','👍','✅','🚀','💰','📞','🤝','😅','😴','☕','⭐'];
 var me=null, session=null, isOwner=false, isLeader=false, online=false;
@@ -199,21 +224,21 @@ function renderGroups(){
     var n=unread(g.id),cfg=groupCfg(g.id);
     var b=document.createElement('button');
     b.className='group'+(g.id===current?' active':'');
-    b.innerHTML='<span class="avatar">'+g.icon+'</span><span style="flex:1;min-width:0">'+
+    b.innerHTML='<span class="avatar" style="background:'+g.color+'">'+g.icon+'</span><span style="flex:1;min-width:0">'+
       '<span class="gname">'+esc(g.name)+(cfg.silenciado?' <span class="mutedIcon">🔕</span>':'')+'</span>'+
-      '<span class="gprev" style="display:block">'+(last?esc(last.author_name.split(' ')[0]+': '+last.body):'Nenhuma mensagem ainda')+'</span></span>'+
-      (n?'<span class="badge">'+n+'</span>':'')+
-      (last?'<span style="color:#888;font-size:12px">'+fmtTime(last.created_at)+'</span>':'');
+      '<span class="gprev" style="display:block">'+(last?esc((last.user_id===me.id?'Você: ':last.author_name.split(' ')[0]+': ')+last.body):'Nenhuma mensagem ainda')+'</span></span>'+
+      '<span class="meta">'+(last?'<span class="gtime'+(n?' hot':'')+'">'+(fmtDay(last.created_at)==='Hoje'?fmtTime(last.created_at):fmtDay(last.created_at))+'</span>':'')+
+      (n?'<span class="badge">'+n+'</span>':'')+'</span>';
     b.onclick=function(){openGroup(g.id)};
     nav.appendChild(b);
   });
   if(!nav.children.length)nav.innerHTML='<div class="empty">Nada encontrado na busca.</div>';
 }
 function renderMessages(){
-  var box=$('messages');box.innerHTML='';
+  var box=$('messages');box.innerHTML='<div class="notice">🔒 Conversa só da equipe aprovada no PORTAL X. Quem sai da equipe perde o acesso.</div>';
   var list=messages.filter(function(m){return m.group_id===current});
   if(searchTerm)list=list.filter(function(m){return fold(m.body).indexOf(searchTerm)>-1||fold(m.author_name).indexOf(searchTerm)>-1});
-  if(!list.length){box.innerHTML='<div class="empty">💬<br>Nenhuma mensagem aqui ainda.<br>Seja o primeiro a falar com a equipe!</div>'}
+  if(!list.length){box.innerHTML+='<div class="empty">💬<br>Nenhuma mensagem aqui ainda.<br>Seja o primeiro a falar com a equipe!</div>'}
   var lastDay='';
   list.forEach(function(m){
     var day=fmtDay(m.created_at);
@@ -223,7 +248,7 @@ function renderMessages(){
     el.innerHTML=(mine?'':'<div class="who"><span class="ini">'+esc(initials(m.author_name))+'</span>'+esc(m.author_name)+
         (m.sala?' <span style="color:#999;font-weight:400">· '+esc(m.sala)+'</span>':'')+'</div>')+
       '<div>'+esc(m.body).replace(/\n/g,'<br>')+'</div>'+
-      '<div class="when">'+fmtTime(m.created_at)+
+      '<div class="when">'+fmtTime(m.created_at)+(mine?' <span class="ticks" title="'+(online?'Entregue':'Neste aparelho')+'">'+(online?'✓✓':'✓')+'</span>':'')+
       ((isOwner||mine)?'<button class="del" data-del="'+esc(m.id)+'" title="Apagar mensagem">🗑 apagar</button>':'')+'</div>';
     box.appendChild(el);
   });
@@ -239,7 +264,8 @@ function render(){renderAviso();renderGroups();renderMessages()}
 function openGroup(id){
   current=id;
   var g=GROUPS.filter(function(x){return x.id===id})[0];
-  $('title').textContent=g.icon+' '+g.name;
+  $('title').textContent=g.name;
+  var ha=$('headAvatar');ha.innerHTML=g.icon;ha.style.background=g.color;
   document.body.classList.add('inThread');
   markRead();render();
 }
@@ -338,7 +364,7 @@ function boot(){
     });
   }).catch(function(){block('Sessão expirada','Entre de novo no PORTAL X pra abrir o ZAPOU.')});
 }
-$('backBtn').onclick=function(){document.body.classList.remove('inThread');$('title').textContent='💬 ZAPOU';renderGroups()};
+$('backBtn').onclick=function(){document.body.classList.remove('inThread');$('title').textContent='ZAPOU';var ha=$('headAvatar');ha.innerHTML='<img src="data:image/webp;base64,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" alt="ZAPOU">';ha.style.background='#1d1d1d';renderGroups()};
 $('search').addEventListener('input',function(e){searchTerm=fold(e.target.value.trim());render()});
 var emojiBox=$('emojis');
 EMOJIS.forEach(function(em){var b=document.createElement('button');b.type='button';b.textContent=em;
@@ -347,9 +373,20 @@ $('emojiBtn').onclick=function(){emojiBox.style.display=emojiBox.style.display==
 $('composer').addEventListener('submit',function(e){
   e.preventDefault();
   var body=$('text').value.trim();if(!body||!canPost(current))return;
-  $('text').value='';emojiBox.style.display='none';
+  $('text').value='';document.body.classList.remove('typing');emojiBox.style.display='none';
   sendMessage(body).catch(function(){alert('Não consegui enviar. Confere a internet e tenta de novo.');$('text').value=body});
 });
+$('text').addEventListener('input',function(e){document.body.classList.toggle('typing',!!e.target.value.trim())});
+$('micBtn').onclick=function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Seu aparelho não tem ditado por voz aqui. Toca no campo e escreve a mensagem.');$('text').focus();return}
+  var rec=new SR();rec.lang='pt-BR';rec.interimResults=false;
+  $('micBtn').textContent='🔴';
+  rec.onresult=function(ev){var t=ev.results[0][0].transcript;$('text').value=($('text').value+' '+t).trim();document.body.classList.add('typing');$('text').focus()};
+  rec.onend=function(){$('micBtn').textContent='🎤'};
+  rec.onerror=function(){$('micBtn').textContent='🎤'};
+  rec.start();
+};
 $('text').addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('composer').requestSubmit()}
 });
