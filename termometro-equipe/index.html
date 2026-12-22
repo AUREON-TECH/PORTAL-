@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TERMÔMETRO DA EQUIPE — PORTAL X</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070707;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#e8c47c}.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 48px}
+.hidden{display:none!important}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(24px,4vw,38px);margin:4px 0;letter-spacing:.02em}
+.sub{color:#cfc7b8;max-width:760px;line-height:1.45}
+.badge{display:inline-block;border:1px solid #8a6d35;color:#e8c47c;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.card{background:linear-gradient(180deg,#141310,#0d0d0c);border:1px solid #2b271e;border-radius:16px;padding:16px}
+.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:16px 0}
+.kpi b{font-size:26px;display:block}.kpi span{color:#bdb4a2;font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+label{font-size:12px;color:#cfc7b8;display:grid;gap:5px;font-weight:700}
+input,select{background:#111;border:1px solid #3a3427;color:#fff;border-radius:10px;padding:10px 11px;font-size:15px;min-height:42px}
+button{background:#d2a35b;color:#111;border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;min-height:42px}
+button.ghost{background:#171713;color:#e8c47c;border:1px solid #8a6d35}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+@media(max-width:420px){.people{grid-template-columns:1fr}}
+.person h3{margin:0;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.meta{color:#bdb4a2;font-size:13px;margin:4px 0 10px}
+.thermo{height:18px;background:#222;border-radius:999px;overflow:hidden;border:1px solid #383226}
+.fill{height:100%;border-radius:999px;transition:width .3s}
+.verdict{font-weight:900;margin:8px 0}
+.green{color:#39d98a}.yellow{color:#ffd166}.red{color:#ff6b6b}.gray{color:#aaa}
+.bg-green{background:linear-gradient(90deg,#0f9d63,#39d98a)}.bg-yellow{background:linear-gradient(90deg,#d99a16,#ffd166)}
+.bg-red{background:linear-gradient(90deg,#7fb3d5,#ff6b6b)}.bg-gray{background:#555}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.num{background:#101010;border:1px solid #262219;border-radius:10px;padding:8px}.num b{display:block;font-size:16px}.num span{font-size:11px;color:#bdb4a2}
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.note{color:#cfc7b8;font-size:13px;line-height:1.55}.warn{border-color:#8a6d35}
+#gate{max-width:520px;margin:12vh auto;text-align:center}
+.file{display:none}
+</style></head><body>
+<div id="gate" class="card hidden"><div style="font-size:44px">🌡️</div><h1>TERMÔMETRO DA EQUIPE</h1>
+<p class="sub">Ferramenta de gestão do Raphael. Entre pelo PORTAL X para abrir.</p>
+<p><a href="../">Abrir o PORTAL X</a></p></div>
+
+<main id="app" class="wrap hidden">
+<div class="top"><div><span class="badge">PORTAL X · GESTÃO</span><h1>🌡️ TERMÔMETRO DA EQUIPE</h1>
+<p class="sub">Quem se paga, quem está no limite e quem precisa de desenvolvimento. Temperatura é leitura para cuidar e desenvolver — não é exposição.</p></div>
+<a href="../"><button class="ghost">← Portal</button></a></div>
+
+<section class="grid kpis" id="kpis"></section>
+
+<section class="card warn"><b>Como ler</b>
+<p class="note"><span class="green"><b>Verde / quente</b></span> = comissão estimada cobre o custo de referência com folga (cobertura ≥ 1,5×).
+<span class="yellow"><b>Amarelo</b></span> = no limite (0,8× a 1,5×). <span class="red"><b>Vermelho / frio</b></span> = abaixo de 0,8×, precisa de plano de desenvolvimento.
+<span class="gray"><b>Cinza</b></span> = custo a preencher. Comissão estimada = % editável × VGV ativo de dezembro. Custo de referência = fixo + mínimo pago + benefícios/ajuda do mês importado. Brindes de dezembro aparecem separados no custo por casal.</p>
+<p class="note" id="sourceNote"></p></section>
+
+<div class="controls">
+<label>Sala<select id="sala"><option value="">Todas as salas</option><option>DREAMS HOUSE</option><option>ROMANTIC</option><option>SALA CAPITAL</option></select></label>
+<label>Buscar<input id="busca" placeholder="Nome do profissional"></label>
+<label>Comissão estimada %<input id="pct" type="number" step="0.1" min="0" value="1"></label>
+<label>Ticket de referência R$<input id="ticket" type="number" step="1000" min="0" value="85000"></label>
+<button id="upSalasBtn" class="ghost">Atualizar planilhas das salas</button>
+<button id="upComBtn">Importar comissões / custos</button>
+<input class="file" id="upSalas" type="file" accept=".csv" multiple>
+<input class="file" id="upCom" type="file" accept=".csv,.xlsx">
+</div>
+<p class="note" id="status"></p>
+<section class="people" id="people"></section>
+
+<section class="card" style="margin-top:16px"><b>Fontes e régua</b>
+<p class="note">Produção: planilhas TSExplorer das 3 salas emitidas em 22/12/2026, atendimentos de 01 a 21/12/2026 — 474 registros nos arquivos (DREAMS HOUSE 377, ROMANTIC 89, SALA CAPITAL 8), 69 cotas ativas e R$ 5.994.837 de VGV ativo. O RAIO X publica 472 casais porque remove 6 duplicados da origem da Capital e soma 4 casais ditados que não estão no arquivo; por profissional, esta tela usa os registros dos arquivos, sem inventar os 4. Vendas = cotas com contrato ATIVO. Custos nominais não ficam gravados nesta página pública: importe a planilha de comissões (ex.: novembro/2026) ou preencha por pessoa; fica salvo só neste aparelho.</p></section>
+</main>
+<script>
+(function(){'use strict';
+var s=null;try{for(var i=0;i<2;i++){var st=i?sessionStorage:localStorage;var v=JSON.parse(st.getItem('portal-x-session-v1')||'null');if(v&&v.access_token){s=v;break;}}}catch(e){}
+document.getElementById(s?'app':'gate').classList.remove('hidden');if(!s)return;
+var DATA={"people": [{"nome": "Renan Marques De Assis Santos", "salas": {"DREAMS HOUSE": {"casais": 50, "vendas": 9, "vgv": 771837.16}}, "casais": 50, "vendas": 9, "vgv": 771837.16, "brindes": 9209.1, "q": 30}, {"nome": "Tamara Gomes Sobrinho", "salas": {"DREAMS HOUSE": {"casais": 38, "vendas": 5, "vgv": 440000.0}, "ROMANTIC": {"casais": 2, "vendas": 0, "vgv": 0}}, "casais": 40, "vendas": 5, "vgv": 440000.0, "brindes": 6147.73, "q": 26}, {"nome": "Vinicius Henrique Ferreira", "salas": {"DREAMS HOUSE": {"casais": 36, "vendas": 7, "vgv": 620000.0}, "ROMANTIC": {"casais": 2, "vendas": 1, "vgv": 92000.0}, "SALA CAPITAL": {"casais": 1, "vendas": 0, "vgv": 0}}, "casais": 39, "vendas": 8, "vgv": 712000.0, "brindes": 8789.15, "q": 24}, {"nome": "Renan Marcondes Johas", "salas": {"DREAMS HOUSE": {"casais": 18, "vendas": 2, "vgv": 169200.0}, "ROMANTIC": {"casais": 20, "vendas": 0, "vgv": 0}}, "casais": 38, "vendas": 2, "vgv": 169200.0, "brindes": 5271.62, "q": 24}, {"nome": "Sheila Nascimento Guedes", "salas": {"DREAMS HOUSE": {"casais": 22, "vendas": 1, "vgv": 79900.0}, "ROMANTIC": {"casais": 16, "vendas": 2, "vgv": 183900.0}}, "casais": 38, "vendas": 3, "vgv": 263800.0, "brindes": 3815.81, "q": 17}, {"nome": "Pedro Henrique Gomes Santos", "salas": {"DREAMS HOUSE": {"casais": 29, "vendas": 7, "vgv": 566000.0}}, "casais": 29, "vendas": 7, "vgv": 566000.0, "brindes": 6317.28, "q": 21}, {"nome": "Matheus Domingos Santos", "salas": {"DREAMS HOUSE": {"casais": 25, "vendas": 2, "vgv": 157100.0}, "ROMANTIC": {"casais": 2, "vendas": 2, "vgv": 184000.0}, "SALA CAPITAL": {"casais": 2, "vendas": 0, "vgv": 0}}, "casais": 29, "vendas": 4, "vgv": 341100.0, "brindes": 5471.42, "q": 23}, {"nome": "Ana Caroline", "salas": {"DREAMS HOUSE": {"casais": 24, "vendas": 4, "vgv": 329200.0}, "ROMANTIC": {"casais": 1, "vendas": 0, "vgv": 0}}, "casais": 25, "vendas": 4, "vgv": 329200.0, "brindes": 4505.61, "q": 18}, {"nome": "Paulo Victor Ortiz", "salas": {"DREAMS HOUSE": {"casais": 13, "vendas": 2, "vgv": 176900.0}, "ROMANTIC": {"casais": 11, "vendas": 0, "vgv": 0}, "SALA CAPITAL": {"casais": 1, "vendas": 0, "vgv": 0}}, "casais": 25, "vendas": 2, "vgv": 176900.0, "brindes": 3997.58, "q": 13}, {"nome": "Ricardo Maltchik", "salas": {"DREAMS HOUSE": {"casais": 9, "vendas": 2, "vgv": 184000.0}, "ROMANTIC": {"casais": 16, "vendas": 0, "vgv": 0}}, "casais": 25, "vendas": 2, "vgv": 184000.0, "brindes": 2933.74, "q": 12}, {"nome": "Marlon Cruz Goncalves", "salas": {"DREAMS HOUSE": {"casais": 19, "vendas": 8, "vgv": 708700.0}, "SALA CAPITAL": {"casais": 1, "vendas": 0, "vgv": 0}}, "casais": 20, "vendas": 8, "vgv": 708700.0, "brindes": 4645.51, "q": 11}, {"nome": "Larissa Ribeiro", "salas": {"DREAMS HOUSE": {"casais": 19, "vendas": 5, "vgv": 446000.0}}, "casais": 19, "vendas": 5, "vgv": 446000.0, "brindes": 3043.74, "q": 12}, {"nome": "Andre Carriço", "salas": {"DREAMS HOUSE": {"casais": 7, "vendas": 1, "vgv": 92000.0}, "ROMANTIC": {"casais": 8, "vendas": 2, "vgv": 184000.0}, "SALA CAPITAL": {"casais": 3, "vendas": 1, "vgv": 92000.0}}, "casais": 18, "vendas": 4, "vgv": 368000.0, "brindes": 2785.71, "q": 7}, {"nome": "Otavio Jose De Oliveira Martin", "salas": {"DREAMS HOUSE": {"casais": 16, "vendas": 0, "vgv": 0}, "ROMANTIC": {"casais": 1, "vendas": 0, "vgv": 0}}, "casais": 17, "vendas": 0, "vgv": 0, "brindes": 3815.56, "q": 10}, {"nome": "Suene Cintia Da Silva", "salas": {"DREAMS HOUSE": {"casais": 15, "vendas": 0, "vgv": 0}}, "casais": 15, "vendas": 0, "vgv": 0, "brindes": 3419.65, "q": 10}, {"nome": "Leticia Leandra De Toledo", "salas": {"DREAMS HOUSE": {"casais": 3, "vendas": 0, "vgv": 0}, "ROMANTIC": {"casais": 10, "vendas": 1, "vgv": 92000.0}}, "casais": 13, "vendas": 1, "vgv": 92000.0, "brindes": 2363.84, "q": 9}, {"nome": "Josyene Freitas", "salas": {"DREAMS HOUSE": {"casais": 11, "vendas": 2, "vgv": 160100.0}}, "casais": 11, "vendas": 2, "vgv": 160100.0, "brindes": 1580.0, "q": 8}, {"nome": "Adriano Moreira", "salas": {"DREAMS HOUSE": {"casais": 10, "vendas": 2, "vgv": 186000.0}}, "casais": 10, "vendas": 2, "vgv": 186000.0, "brindes": 2251.77, "q": 6}, {"nome": "Marcio Alfaia", "salas": {"DREAMS HOUSE": {"casais": 6, "vendas": 1, "vgv": 80000.0}}, "casais": 6, "vendas": 1, "vgv": 80000.0, "brindes": 569.95, "q": 5}, {"nome": "Jessica Barbosa", "salas": {"DREAMS HOUSE": {"casais": 5, "vendas": 0, "vgv": 0}}, "casais": 5, "vendas": 0, "vgv": 0, "brindes": 1295.86, "q": 4}, {"nome": "Matheus Esley Silva", "salas": {"DREAMS HOUSE": {"casais": 1, "vendas": 0, "vgv": 0}}, "casais": 1, "vendas": 0, "vgv": 0, "brindes": 335.96, "q": 1}, {"nome": "Gabriel Lourenco Bicalho Aless", "salas": {"DREAMS HOUSE": {"casais": 1, "vendas": 0, "vgv": 0}}, "casais": 1, "vendas": 0, "vgv": 0, "brindes": 150.0, "q": 1}], "salas": {"DREAMS HOUSE": {"casais": 377, "vendas": 60, "vgv": 5166937.16}, "ROMANTIC": {"casais": 89, "vendas": 8, "vgv": 735900.0}, "SALA CAPITAL": {"casais": 8, "vendas": 1, "vgv": 92000.0}}};
+var people=DATA.people, salas=DATA.salas;
+var edits={};try{edits=JSON.parse(localStorage.getItem('termometro-equipe-v1')||'{}')}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var brl=function(v){return v==null||isNaN(v)?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})};
+var num=function(v){return (v||0).toLocaleString('pt-BR')};
+function save(){try{localStorage.setItem('termometro-equipe-v1',JSON.stringify(edits))}catch(e){}}
+function prod(p,sala){if(!sala)return p;var x=p.salas[sala];return x?{casais:x.casais,vendas:x.vendas,vgv:x.vgv,brindes:p.brindes*(p.casais?x.casais/p.casais:0)}:{casais:0,vendas:0,vgv:0,brindes:0}}
+function calc(p){
+ var sala=$('sala').value, pr=prod(p,sala), pct=parseFloat($('pct').value||'1')/100, ticket=parseFloat($('ticket').value||'85000');
+ var e=edits[p.nome]||{}, custo=(e.custo===''||e.custo==null)?null:parseFloat(e.custo);
+ var comissao=pr.vgv*pct, cobertura=(custo&&custo>0)?comissao/custo:null;
+ var conv=pr.casais?pr.vendas/pr.casais:0, convRef=conv>0?conv:0.146;
+ var eq=(custo&&ticket>0&&pct>0)?Math.ceil(custo/(ticket*pct*convRef)):null;
+ var cls=cobertura==null?'gray':cobertura>=1.5?'green':cobertura>=0.8?'yellow':'red';
+ var label=cobertura==null?'⚪ Custo a preencher':cobertura>=1.5?'🔥 Quente — se paga com folga':cobertura>=0.8?'🌤️ No limite — acompanhar':'❄️ Frio — plano de desenvolvimento';
+ var temp=cobertura==null?8:Math.max(6,Math.min(100,cobertura/2*100));
+ return {pr:pr,custo:custo,comissao:comissao,cobertura:cobertura,eq:eq,cls:cls,label:label,temp:temp,conv:conv};
+}
+function render(){
+ var sala=$('sala').value,q=$('busca').value.toLowerCase();
+ var tot={casais:0,vendas:0,vgv:0};
+ Object.keys(salas).forEach(function(k){if(!sala||sala===k){tot.casais+=salas[k].casais;tot.vendas+=salas[k].vendas;tot.vgv+=salas[k].vgv}});
+ $('kpis').innerHTML=[['Casais (dez até 21/12)',num(tot.casais)],['Vendas / cotas ativas',num(tot.vendas)],['VGV ativo',brl(tot.vgv)],['Profissionais na tela',num(people.filter(function(p){return !sala||p.salas[sala]}).length)]]
+  .map(function(x){return '<div class="card kpi"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('');
+ var list=people.filter(function(p){return (!sala||p.salas[sala])&&p.nome.toLowerCase().includes(q)})
+  .map(function(p){return {p:p,c:calc(p)}})
+  .sort(function(a,b){return (b.c.cobertura==null?-1:b.c.cobertura)-(a.c.cobertura==null?-1:a.c.cobertura)||b.c.pr.casais-a.c.pr.casais});
+ $('people').innerHTML=list.map(function(x){
+  var p=x.p,c=x.c,e=edits[p.nome]||{};
+  var salaTxt=Object.keys(p.salas).map(function(k){return k+' '+p.salas[k].casais}).join(' · ');
+  return '<article class="card person"><h3>'+p.nome+'</h3><div class="meta">'+salaTxt+' · Q '+p.q+' de '+p.casais+'</div>'+
+  '<div class="thermo"><div class="fill bg-'+c.cls+'" style="width:'+c.temp+'%"></div></div>'+
+  '<div class="verdict '+c.cls+'">'+c.label+(c.cobertura!=null?' · cobertura '+c.cobertura.toFixed(2).replace('.',',')+'×':'')+'</div>'+
+  '<div class="nums">'+
+  '<div class="num"><span>Casais dez</span><b>'+num(c.pr.casais)+'</b></div>'+
+  '<div class="num"><span>Vendas / cotas ativas</span><b>'+num(c.pr.vendas)+'</b></div>'+
+  '<div class="num"><span>VGV ativo dez</span><b>'+brl(c.pr.vgv)+'</b></div>'+
+  '<div class="num"><span>Comissão estimada dez</span><b>'+brl(c.comissao)+'</b></div>'+
+  '<div class="num"><span>Custo de referência / mês</span><b>'+(c.custo==null?'a preencher':brl(c.custo))+'</b></div>'+
+  '<div class="num"><span>Custo por casal (custo+brindes)</span><b>'+(c.custo==null||!c.pr.casais?'—':brl((c.custo+c.pr.brindes)/c.pr.casais))+'</b></div>'+
+  '<div class="num"><span>Custo por venda</span><b>'+(c.custo==null||!c.pr.vendas?'—':brl(c.custo/c.pr.vendas))+'</b></div>'+
+  '<div class="num"><span>Equilíbrio: casais p/ se pagar</span><b>'+(c.eq==null?'—':num(c.eq))+'</b></div>'+
+  '<div class="num"><span>Brindes gerados dez</span><b>'+brl(c.pr.brindes)+'</b></div>'+
+  '<div class="num"><span>Conversão dez</span><b>'+(c.conv*100).toFixed(1).replace('.',',')+'%</b></div></div>'+
+  '<div class="edit"><label>Custo ref. R$ (editável)<input type="number" min="0" step="50" data-custo="'+p.nome.replace(/"/g,'&quot;')+'" value="'+(e.custo==null?'':e.custo)+'" placeholder="a preencher"></label>'+
+  '<label>Origem do custo<input data-origem="'+p.nome.replace(/"/g,'&quot;')+'" value="'+(e.origem||'').replace(/"/g,'&quot;')+'" placeholder="ex.: nov/2026"></label></div></article>';
+ }).join('')||'<p class="note">Nenhum profissional neste filtro.</p>';
+ document.querySelectorAll('[data-custo]').forEach(function(inp){inp.onchange=function(){var n=inp.getAttribute('data-custo');edits[n]=edits[n]||{};edits[n].custo=inp.value;save();render()}});
+ document.querySelectorAll('[data-origem]').forEach(function(inp){inp.onchange=function(){var n=inp.getAttribute('data-origem');edits[n]=edits[n]||{};edits[n].origem=inp.value;save()}});
+}
+['sala','busca','pct','ticket'].forEach(function(id){$(id).addEventListener('input',render)});
+function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z ]/g,' ').split(/\s+/).filter(function(t){return t&&['DE','DA','DO','DOS','DAS'].indexOf(t)<0})}
+function matchPerson(nome){var nt=norm(nome),best=null,bs=0;people.forEach(function(p){var pt=norm(p.nome),sc=pt.filter(function(t){return nt.indexOf(t)>=0}).length+(pt[0]===nt[0]&&pt[1]===nt[1]?2:0);if(sc>bs){bs=sc;best=p}});return bs>=3?best:null}
+function money(v){if(typeof v==='number')return v;var s=String(v||'').replace(/[^\d,.-]/g,'');if(!s)return 0;return parseFloat(s.indexOf(',')>=0?s.replace(/\./g,'').replace(',','.'):s)||0}
+function applyCosts(rows,origem){
+ var ok=0;rows.forEach(function(r){var p=matchPerson(r.nome);if(!p)return;var custo=(r.fixo||0)+(r.minimo_pago||0)+(r.beneficios||0);
+  if(custo>0){edits[p.nome]={custo:Math.round(custo*100)/100,origem:origem};ok++}});
+ save();render();$('status').textContent='Custos importados para '+ok+' profissionais ('+origem+'). Ficam salvos só neste aparelho.';
+}
+function parseCSV(text){var lines=text.split(/\r?\n/).filter(function(l){return l.trim()});var sep=lines[0].includes(';')?';':',';
+ return lines.map(function(l){return l.split(sep).map(function(c){return c.replace(/^"|"$/g,'').trim()})})}
+$('upComBtn').onclick=function(){$('upCom').click()};
+$('upCom').onchange=async function(){
+ var f=this.files[0];if(!f)return;
+ try{
+  var rows=[];
+  if(/\.xlsx$/i.test(f.name)){rows=await parseXLSX(f)}
+  else{var grid=parseCSV(await f.text());var hi=grid.findIndex(function(r){return r.some(function(c){return /nome/i.test(c)})});
+   var h=grid[hi].map(function(c){return c.toLowerCase()});
+   var ix=function(re){return h.findIndex(function(c){return re.test(c)})};
+   rows=grid.slice(hi+1).map(function(r){return {nome:r[ix(/nome/)],fixo:money(r[ix(/^fixo/)]),minimo_pago:money(r[ix(/m[ií]nimo pago/)]),beneficios:money(r[ix(/benef/)])}}).filter(function(r){return r.nome})}
+  applyCosts(rows,f.name);
+ }catch(err){$('status').textContent='Não consegui ler essa planilha. Tente o arquivo de comissões em .xlsx ou .csv com colunas Nome, Fixo, Mínimo Pago e Benefícios.'}
+};
+async function unzip(buf){
+ var dv=new DataView(buf),files={},off=0;
+ while(off<buf.byteLength-4&&dv.getUint32(off,true)===0x04034b50){
+  var method=dv.getUint16(off+8,true),csize=dv.getUint32(off+18,true),nlen=dv.getUint16(off+26,true),elen=dv.getUint16(off+28,true);
+  var name=new TextDecoder().decode(new Uint8Array(buf,off+30,nlen));
+  var start=off+30+nlen+elen,data=new Uint8Array(buf,start,csize);
+  if(method===0)files[name]=data;
+  else{var ds=new DecompressionStream('deflate-raw');var out=await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();files[name]=new Uint8Array(out)}
+  off=start+csize;
+ }
+ return files;
+}
+async function parseXLSX(f){
+ var files=await unzip(await f.arrayBuffer());
+ var dec=function(b){return new TextDecoder().decode(b)};
+ var shared=[];if(files['xl/sharedStrings.xml']){var doc=new DOMParser().parseFromString(dec(files['xl/sharedStrings.xml']),'text/xml');
+  shared=Array.from(doc.getElementsByTagName('si')).map(function(si){return Array.from(si.getElementsByTagName('t')).map(function(t){return t.textContent}).join('')})}
+ var sheetName=Object.keys(files).find(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k)});
+ var doc2=new DOMParser().parseFromString(dec(files[sheetName]),'text/xml');
+ var grid=Array.from(doc2.getElementsByTagName('row')).map(function(row){
+  var cells={};Array.from(row.getElementsByTagName('c')).forEach(function(c){
+   var ref=c.getAttribute('r'),col=ref.replace(/\d+/g,''),idx=0;
+   for(var i=0;i<col.length;i++)idx=idx*26+(col.charCodeAt(i)-64);
+   var v=c.getElementsByTagName('v')[0],is=c.getElementsByTagName('is')[0];
+   cells[idx-1]=c.getAttribute('t')==='s'&&v?shared[parseInt(v.textContent)]:(is?is.textContent:(v?v.textContent:''));});
+  var arr=[];Object.keys(cells).forEach(function(k){arr[k]=cells[k]});return arr;});
+ var hi=grid.findIndex(function(r){return r&&r.some(function(c){return /^nome$/i.test(String(c||'').trim())})});
+ if(hi<0)throw Error('sem cabecalho');
+ var h=grid[hi].map(function(c){return String(c||'').toLowerCase()});
+ var ix=function(re){return h.findIndex(function(c){return re.test(c)})};
+ return grid.slice(hi+1).map(function(r){return {nome:r[ix(/^nome/)],fixo:money(r[ix(/^fixo/)]),minimo_pago:money(r[ix(/m[ií]nimo pago/)]),beneficios:money(r[ix(/benef/)])}}).filter(function(r){return r.nome});
+}
+$('upSalasBtn').onclick=function(){$('upSalas').click()};
+$('upSalas').onchange=async function(){
+ var fs=Array.from(this.files);if(!fs.length)return;
+ var map={};people=[];salas={};
+ for(var fi=0;fi<fs.length;fi++){
+  var f=fs[fi],text=await f.text();
+  var sala=/capital/i.test(f.name)?'SALA CAPITAL':/romant/i.test(f.name)?'ROMANTIC':'DREAMS HOUSE';
+  var lines=text.split(/\r?\n/);var hdr=(lines[2]||'').split(';');
+  var ix=function(n){return hdr.indexOf(n)};
+  salas[sala]={casais:0,vendas:0,vgv:0};
+  lines.slice(3).forEach(function(line){
+   if(!line.trim())return;var p=line.split(';');
+   if(!/^\d\d\/12\/2026/.test((p[ix('Data de atendimento')]||'').trim()))return;
+   var nome=(p[ix('Promotor de marketing')]||'').trim();if(!nome)return;
+   var ativo=/ATIVO/i.test(p[ix('Status do contrato')]||'');
+   var cotas=ativo?((p[ix('Status do contrato')].toUpperCase().match(/ATIVO/g)||[]).length):0;
+   var vgv=ativo?money(p[ix('Valor vendido')]):0;if(vgv>2000000){vgv=0;cotas=0}
+   var brind=0,m;var re=/VALOR:\s*([\d.]+)/g,bs=p[ix('Brindes efetivos')]||'';
+   while((m=re.exec(bs)))brind+=parseFloat(m[1]);
+   var key=nome.toUpperCase();
+   if(!map[key]){map[key]={nome:nome.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase()}),salas:{},casais:0,vendas:0,vgv:0,brindes:0,q:0};people.push(map[key])}
+   var person=map[key];person.salas[sala]=person.salas[sala]||{casais:0,vendas:0,vgv:0};
+   [person,person.salas[sala]].forEach(function(d){d.casais++;d.vendas+=cotas;d.vgv+=vgv});
+   person.brindes+=brind;if((p[ix('Qualificação')]||'').trim()==='Q')person.q++;
+   salas[sala].casais++;salas[sala].vendas+=cotas;salas[sala].vgv+=vgv;
+  });
+ }
+ people.sort(function(a,b){return b.casais-a.casais});
+ $('status').textContent='Planilhas das salas atualizadas nesta tela ('+fs.length+' arquivo(s), dezembro). Custos importados foram mantidos.';
+ render();
+};
+render();
+})();
+</script></body></html>

@@ -1784,6 +1784,7 @@
                 "money": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5c-2-2-7-1-7 2s7 1 7 4-5 4-7 1.5M12 5v14\"/>",
                 "link": "<path d=\"M10 14a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2\"/>",
                 "users": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6m0 4a6 6 0 0 1 4 6\"/>",
+                "thermo": "<path d=\"M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z\"/><circle cx=\"12\" cy=\"17.5\" r=\"1.8\"/><path d=\"M12 15.7V7\"/>",
                 "layers": "<path d=\"m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5\"/>"
             };
             const appIconTypes = {
@@ -1796,7 +1797,7 @@
                 "nexus": "network",
                 "diario": "clipboard",
                 "bmw": "trophy",
-                "repo-pulsador-": "pulse",
+                "repo-pulsador-": "thermo",
                 "repo-aureon-brindes": "gift",
                 "repo-ascend": "ascend",
                 "repo-aureon-base": "shield",
@@ -1873,7 +1874,10 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 if (/^https:\/\/(?:raphaelbuenocaptacao-creator|aureon-tech)\.github\.io\/NEXUS\/?(?:[?#].*)?$/i.test(raw)) return 'https://aureon-tech.github.io/PORTAL-/nexus/';
                 return raw.replace(/^https:\/\/raphaelbuenocaptacao-creator\.github\.io\/LX-Strategic\/?(?:[?#].*)?$/i, 'https://aureon-tech.github.io/LX-Strategic/')
             };
-            const normalized = a => ({
+            const normalized = a => {
+                const isTermo = a.id === 'repo-pulsador-' || String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase() === 'PULSADOR';
+                if (isTermo) a = {...a, name: 'TERMÔMETRO DA EQUIPE', description: 'Quem se paga: custo x retorno de cada profissional', url: 'https://aureon-tech.github.io/PORTAL-/termometro-equipe/'};
+                return ({
                 id: String(a.id || ('app-' + Date.now())),
                 name: String(a.name || 'Aplicativo').slice(0, 45),
                 description: String(a.description || '').slice(0, 100),
@@ -1883,7 +1887,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 category: a.category === 'operation' ? 'operation' : 'management',
                 area: ['operation', 'people', 'strategy', 'control'].includes(a.area) ? a.area : undefined,
                 favorite: !!a.favorite
-            });
+                })};
 
             const API = 'https://veznreiamwstlulkpocz.supabase.co',
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
@@ -2572,7 +2576,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 if (el('manageAccess')) el('manageAccess').hidden = !portalOwner;
                 const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
                 const q = fold(el('search').value.trim());
-                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA TASK', 'PULSO X', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'COMISSAO X', 'CUSTO DE BRINDES', 'PULSADOR', 'ARENA X1', 'NEXUS', 'MULTIPROPERTY'];
+                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA TASK', 'PULSO X', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'COMISSAO X', 'CUSTO DE BRINDES', 'TERMOMETRO DA EQUIPE', 'ARENA X1', 'NEXUS', 'MULTIPROPERTY'];
                 const rank = a => { const i = approvedOrder.findIndex(n => fold(a.name).startsWith(fold(n))); return i === -1 ? approvedOrder.length : i };
                 const mergedApps = (() => { const isOld = a => ['agenda rx','task'].includes(fold(a.name)); const olds = apps.filter(isOld); if (!olds.length || apps.some(a => fold(a.name) === 'agenda task')) return apps; const fav = olds.some(a => a.favorite); return [...apps.filter(a => !isOld(a)), { id: 'agenda-task', name: 'AGENDA TASK', description: 'Agenda, tarefas, registros e organização num lugar só', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/', symbol: 'AT', color: '#d2a35b', category: 'management', area: 'people', favorite: fav }]; })();
                 const gridApps = mergedApps.filter(a => fold(a.name) !== 'control'); const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
