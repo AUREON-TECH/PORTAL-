@@ -2328,7 +2328,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
                 SESSION_KEY = 'portal-x-session-v1',
                 CACHE_KEY = 'portal-x-catalog-cache-v2',
-                CATALOG_VERSION = 74,
+                CATALOG_VERSION = 75,
                 CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario'],
                 SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
             let stayConnected = false,
@@ -3318,7 +3318,30 @@ on conflict do nothing;`;
                 const q = fold(el('search').value.trim());
                 const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA TASK', 'PULSO X', 'ZAPOU', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'COMISSAO X', 'CUSTO DE BRINDES', 'TERMOMETRO DA EQUIPE', 'ARENA X1', 'NEXUS', 'MULTIPROPERTY'];
                 const rank = a => { const i = approvedOrder.findIndex(n => fold(a.name).startsWith(fold(n))); return i === -1 ? approvedOrder.length : i };
-                const mergedApps = (() => { const isOld = a => ['agenda rx','task'].includes(fold(a.name)); const olds = apps.filter(isOld); if (!olds.length || apps.some(a => fold(a.name) === 'agenda task')) return apps; const fav = olds.some(a => a.favorite); return [...apps.filter(a => !isOld(a)), { id: 'agenda-task', name: 'AGENDA TASK', description: 'Agenda, tarefas, registros e organização num lugar só', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/', symbol: 'AT', color: '#d2a35b', category: 'management', area: 'people', favorite: fav }]; })();
+                const mergedApps = (() => {
+                    // Grade canônica: servidor + embutida sem duplicar. Aliases antigos
+                    // (TASK/AGENDA RX, PULSADOR, CHAT DA EQUIPE) nunca aparecem soltos.
+                    const canon = {'pulsador':['TERMÔMETRO DA EQUIPE','termometro-equipe'],'chat da equipe':['ZAPOU','chat-equipe'],'falazap':['ZAPOU','chat-equipe'],'arena x1 · bmw':['ARENA X1 · BMW','bmw']};
+                    const canonId = {'raio x':'raiox','lx strategic':'lx-strategic','agenda task':'agenda-task','pulso x':'pulso-x','zapou':'chat-equipe','board':'board','diario de bordo':'diario-de-bordo','capta evolve':'repo-modulo-de-treinamentos','atlas':'atlas','perfil x':'perfil-x','comissao x':'comissao-x','custo de brindes':'custo-de-brindes','termometro da equipe':'termometro-equipe','arena x1 · bmw':'bmw','nexus':'nexus','multiproperty':'jogo-multiproprietario'};
+                    const olds = apps.filter(a => ['agenda rx','task'].includes(fold(a.name)));
+                    let list = apps.filter(a => !['agenda rx','task'].includes(fold(a.name))).map(a => {
+                        const c = canon[fold(a.name)];
+                        return c ? {...a, name: c[0], id: c[1]} : a;
+                    });
+                    if (olds.length && !list.some(a => fold(a.name) === 'agenda task')) {
+                        list.push({id:'agenda-task', name:'AGENDA TASK', description:'Agenda, tarefas, registros e organização num lugar só', url:'https://aureon-tech.github.io/PORTAL-/agenda-task/', symbol:'AT', color:'#d2a35b', category:'management', area:'people', favorite: olds.some(a => a.favorite)});
+                    }
+                    const byKey = new Map();
+                    for (const a of list) {
+                        const key = fold(a.name);
+                        const prev = byKey.get(key);
+                        if (!prev) { byKey.set(key, a); continue; }
+                        // duplicado: fica o de id canônico (e favorito se algum era)
+                        const keep = (canonId[key] && a.id === canonId[key] && prev.id !== canonId[key]) ? a : prev;
+                        byKey.set(key, {...keep, favorite: !!(prev.favorite || a.favorite)});
+                    }
+                    return [...byKey.values()];
+                })();
                 const gridApps = mergedApps.filter(a => fold(a.name) !== 'control' && (portalOwner || !isAdminOnlyApp(a))); const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
                 const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
                 el('count').textContent = found.length === gridApps.length ? String(gridApps.length) : found.length + ' de ' + gridApps.length;
@@ -3920,7 +3943,7 @@ on conflict do nothing;`;
                 finishBoot()
             });
             /* login abre apos restore, so sem sessao */
-            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v74')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v74','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=74', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
+            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v75')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v75','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=75', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
         })();
     </script>
 </body>
