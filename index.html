@@ -2453,6 +2453,25 @@ on conflict do nothing;`;
                     return rows?.[0]||null;
                 }catch{ return null; }
             }
+
+            // Reserva do dono: se o catálogo do banco falhar/voltar vazio (RLS), o admin entra com a grade completa.
+            const OWNER_FALLBACK_APPS = [
+                {id:'raiox',name:'RAIO X',description:'Resultados, indicadores, metas e rankings',url:'https://aureon-tech.github.io/RAIO-X/',symbol:'RX',color:'#d2a35b',category:'management',public_access:true},
+                {id:'lx-strategic',name:'LX STRATEGIC',description:'Planejamento, líderes, metas e reuniões',url:'https://aureon-tech.github.io/LX-Strategic/',symbol:'LX',color:'#d2a35b',category:'management'},
+                {id:'agenda-task',name:'AGENDA TASK',description:'Agenda, tarefas, registros e organização num lugar só',url:'https://aureon-tech.github.io/PORTAL-/agenda-task/',symbol:'AT',color:'#d2a35b',category:'management'},
+                {id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',public_access:true},
+                {id:'board',name:'BOARD',description:'Quadro de gestão da captação',url:'https://aureon-tech.github.io/BOARD/',symbol:'BD',color:'#d2a35b',category:'management'},
+                {id:'diario-de-bordo',name:'DIÁRIO DE BORDO',description:'Rotina, reuniões e ocorrências do dia',url:'https://aureon-tech.github.io/LOGBOOK/',symbol:'DB',color:'#d2a35b',category:'management'},
+                {id:'repo-modulo-de-treinamentos',name:'CAPTA EVOLVE',description:'Educação, aprendizado e evolução em captação e vendas',url:'https://aureon-tech.github.io/modulo-de-treinamentos/',symbol:'CE',color:'#f9c16a',category:'operation',public_access:true},
+                {id:'atlas',name:'ATLAS',description:'Inteligência do ano inteiro da operação',url:'https://aureon-tech.github.io/ATLAS/',symbol:'AT',color:'#d2a35b',category:'management'},
+                {id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management'},
+                {id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management'},
+                {id:'custo-de-brindes',name:'CUSTO DE BRINDES',description:'Custo de brindes por sala e por casal',url:'https://aureon-tech.github.io/CUSTO-DE-BRINDES/',symbol:'CB',color:'#d2a35b',category:'management'},
+                {id:'termometro-equipe',name:'TERMÔMETRO DA EQUIPE',description:'Quem se paga: custo x retorno de cada profissional',url:'https://aureon-tech.github.io/PORTAL-/termometro-equipe/',symbol:'🌡️',color:'#eb5757',category:'management'},
+                {id:'bmw',name:'ARENA X1 · BMW',description:'Campanha BMW X1, pontuação e ranking',url:'https://aureon-tech.github.io/ARENA-X1/',symbol:'X1',color:'#f7d680',category:'management',public_access:true},
+                {id:'nexus',name:'NEXUS',description:'Tudo da operação num lugar só, de forma diferente',url:'https://aureon-tech.github.io/PORTAL-/nexus/',symbol:'NX',color:'#d2a35b',category:'management'},
+                {id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management'}
+            ];
             async function catalog(session) {
                 const request = ++catalogRequest;
                 const previousSignature = apps.length ? gridSignature(apps, portalOwner) : null;
@@ -2478,15 +2497,21 @@ on conflict do nothing;`;
                     prefs = null;
                 if (session) {
                     [owners, members, prefs] = await Promise.all([
-                        api('/rest/v1/portal_owners?select=user_id', {}, token),
+                        api('/rest/v1/portal_owners?select=user_id', {}, token).catch(() => null),
                         api('/rest/v1/portal_members?select=id,active', {}, token).catch(() => null),
                         portalUserId ? api('/rest/v1/portal_user_preferences?select=apps&user_id=eq.' + encodeURIComponent(portalUserId), {}, token).catch(() => null) : Promise.resolve(null)
                     ]);
                     isOwner = !!owners?.length || isOwnerSession(session);
                     if (!isOwner && !members?.some(m => m.active)) throw Error('Seu acesso ainda não foi liberado por Raphael.');
                 }
-                const rows = await appsRequest;
-                if (!Array.isArray(rows) || !rows.length) throw Error('Catálogo indisponível.');
+                let rows = await appsRequest.catch(() => null);
+                if (!Array.isArray(rows) || !rows.length) {
+                    // Banco/RLS não pode barrar o dono: grade completa embutida.
+                    // Membro ativo aprovado recebe só os apps padrão da equipe.
+                    if (isOwner) rows = OWNER_FALLBACK_APPS;
+                    else if (session && members?.some(m => m.active)) rows = OWNER_FALLBACK_APPS.filter(a => a.public_access);
+                    else throw Error('Catálogo indisponível.');
+                }
                 if (request !== catalogRequest) return;
                 portalOwner = isOwner;
                 portalSession = session;

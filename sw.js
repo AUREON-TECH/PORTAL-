@@ -1,4 +1,4 @@
-const CACHE='portal-v63';
+const CACHE='portal-v64';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg?v=6','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
