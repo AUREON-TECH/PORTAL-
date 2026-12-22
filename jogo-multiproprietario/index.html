@@ -83,7 +83,7 @@ body.rollfocus .die.big{cursor:pointer;animation:diepulse 1s infinite;outline:5p
 .pbox.dead{opacity:.45;filter:grayscale(.8)}
 .pbox .top{display:flex;align-items:center;gap:8px}
 .pbox .pw{font-size:30px}
-.pbox .pn{font-weight:900;font-size:17px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbox .pn{font-weight:900;font-size:16px;flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.15}
 .pbox .cash{color:#7dff9a;font-weight:900;font-size:19px}
 .props{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}
 .props span{width:20px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.7);position:relative}
@@ -472,7 +472,7 @@ input,select{background:#fffdf4;color:#171208;border:2px solid var(--gold);borde
  .pbox{min-width:0;overflow:hidden}
  .pbox .top{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:center}
  .pbox .pw{grid-row:1/3;font-size:24px}
- .pbox .pn{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pbox .pn{font-size:14.5px;overflow-wrap:anywhere;line-height:1.15}
  .pbox .cash{font-size:17px;white-space:nowrap}
  .bankbox{grid-row:auto;align-self:auto;margin:0}
 }
@@ -609,7 +609,7 @@ body.cam3d .pawns span{transform:translateZ(20px)}
  .xpanel{background:linear-gradient(180deg,rgba(24,19,10,.96),rgba(12,9,4,.96));border:2px solid rgba(232,199,102,.65);border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
  .xpanel h3{font-size:16px;letter-spacing:1.5px;color:var(--gold2);margin-bottom:9px}
  .rankrow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:15.5px;font-weight:800}
- .rankrow .rp{font-size:21px}.rankrow .rn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .rankrow .rp{font-size:21px}.rankrow .rn{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.15}
  .rankrow .rv{color:#7dff9a;white-space:nowrap}
  .rankbar{height:9px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin:2px 0 8px}
  .rankbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b8860b,#ffe9a8);transition:width .6s}
@@ -618,7 +618,7 @@ body.cam3d .pawns span{transform:translateZ(20px)}
  .portmini small{display:block;color:var(--gold2);font-size:12.5px}
  .aheadrow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14.5px;font-weight:700}
  .aheadrow .ad{flex:none;width:34px;text-align:center;background:rgba(232,199,102,.2);border:1.5px solid rgba(232,199,102,.6);border-radius:8px;padding:2px 0;font-weight:900;color:var(--gold2)}
- .aheadrow .an{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .aheadrow .an{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.15}
  .aheadrow .av{flex:none;color:#ffd97a;white-space:nowrap}
  .xbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .xbtns button{padding:12px 6px;border-radius:12px;background:linear-gradient(180deg,#33475f,#1b2a3d);color:#fff;border:1.5px solid rgba(232,199,102,.6);font-size:14.5px;font-weight:900}
@@ -1139,7 +1139,7 @@ function openMenu(){
  });
 }
 
-/* ================= DINHEIRO / FALÊNCIA ================= */
+/* ================= DINHEIRO / SAÍDA DA PARTIDA ================= */
 function netWorth(p){return p.cash+TILES.reduce((s,t,i)=>s+(state.tiles[i].owner===p?(state.tiles[i].mort?t.p/2:t.p)+state.tiles[i].up*(HOUSE_COST[t.g]||0)/2:0),0)}
 function pay(from,to,amount){ // amount negativo = banco paga
  if(amount===0)return;
@@ -1246,10 +1246,10 @@ async function jailAttempt(p){
  // retorna true se saiu e deve rolar normalmente
  if(p.jailFree>0){
   let use=true;
-  if(p.type==="human")use=(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, você tem uma carta de saída grátis. Usar?</p>`,[{t:"🎟️ USAR CARTA",cls:"ok"},{t:"TENTAR DADOS"}]))===0;
+  if(p.type==="human")use=(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, você tem uma carta de saída grátis. Usar?</p>`,[{t:"🎟️ USAR CARTA",cls:"ok"},{t:"🎲 TENTAR O DADO"}]))===0;
   if(use){p.jailFree--;p.jail=0;log(`🎟️ ${p.name} usou a carta e saiu da Auditoria.`);renderAll();return true}
  }
- if(p.cash>=50000&&(p.type==="cpu"?p.cash>250000:(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, pagar ${fmt(50000)} pra sair e rolar os dados, ou tentar tirar 6 no dado? (tentativa ${p.jail}/3)</p>`,[{t:"💰 PAGAR R$ 50.000",cls:"ok"},{t:"🎲 TENTAR O DADO"}]))===0)){
+ if(p.cash>=50000&&(p.type==="cpu"?p.cash>250000:(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, pagar ${fmt(50000)} pra sair e rolar o dado, ou tentar tirar 6 no dado? (tentativa ${p.jail}/3)</p>`,[{t:"💰 PAGAR R$ 50.000",cls:"ok"},{t:"🎲 TENTAR O DADO"}]))===0)){
   await charge(p,null,50000,"saída da Auditoria");p.jail=0;renderAll();return true;
  }
  const d1=1+Math.floor(Math.random()*6);
