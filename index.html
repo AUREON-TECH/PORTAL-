@@ -2305,7 +2305,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
             };
             const normalized = a => {
                 const isTermo = a.id === 'repo-pulsador-' || String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase() === 'PULSADOR';
-                if (isTermo) a = {...a, name: 'TERMÔMETRO DA EQUIPE', description: 'Quem se paga: custo x retorno de cada profissional', url: 'https://aureon-tech.github.io/PORTAL-/termometro-equipe/'};
+                if (isTermo) a = {...a, id: 'termometro-equipe', name: 'TERMÔMETRO DA EQUIPE', description: 'Quem se paga: custo x retorno de cada profissional', url: 'https://aureon-tech.github.io/PORTAL-/termometro-equipe/'};
                 const isZapou = a.id === 'chat-equipe' || ['CHAT DA EQUIPE','FALAZAP'].includes(String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase());
                 if (isZapou) a = {...a, id: 'chat-equipe', name: 'ZAPOU', description: 'Zapou, falou! Conversa da equipe: grupos por sala, avisos e líderes', url: 'https://aureon-tech.github.io/PORTAL-/zapou/', symbol: '💬', color: '#d2a35b'};
                 const coreByName = {'RAIO X':'raiox','LX STRATEGIC':'lx-strategic','AGENDA TASK':'agenda-task','PULSO X':'pulso-x','ZAPOU':'chat-equipe','BOARD':'board','DIARIO DE BORDO':'diario-de-bordo','CAPTA EVOLVE':'repo-modulo-de-treinamentos','ATLAS':'atlas','PERFIL X':'perfil-x','COMISSAO X':'comissao-x','CUSTO DE BRINDES':'custo-de-brindes','TERMOMETRO DA EQUIPE':'termometro-equipe','ARENA X1':'bmw','NEXUS':'nexus','MULTIPROPERTY':'jogo-multiproprietario'};
@@ -2328,22 +2328,49 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
                 SESSION_KEY = 'portal-x-session-v1',
                 CACHE_KEY = 'portal-x-catalog-cache-v2',
-                CATALOG_VERSION = 77,
+                CATALOG_VERSION = 78,
                 CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario'],
                 SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
             let stayConnected = false,
                 usingCache = false,
                 showOfflineNotice = false,
                 bootDone = false,
+                gridReady = false,
                 cacheShownFor = null;
+            // Primeira pintura (v78): a tela AUREON segura até a grade
+            // canônica estar pronta. Nunca aparece grade suja/intermediária.
+            function markGridReady() {
+                gridReady = true;
+                finishBoot();
+            }
             function finishBoot() {
-                if (bootDone) return;
+                if (bootDone || !gridReady) return;
                 bootDone = true;
                 document.body.classList.remove('portal-booting');
                 document.body.classList.add('portal-boot-done');
                 setTimeout(() => document.getElementById('portalBoot')?.remove(), 160)
             }
-            setTimeout(finishBoot, 8000);
+            setTimeout(() => { gridReady = true; finishBoot(); }, 12000); // segurança: nunca prender na tela de carga
+            const foldName = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
+            // Canoniza ANTES de exibir/salvar: aliases antigos somem e
+            // duplicados (ex.: PULSADOR do servidor + TERMÔMETRO embutido)
+            // viram um card só, preferindo o id canônico.
+            function canonicalApps(list) {
+                const alias = {'PULSADOR':['TERMÔMETRO DA EQUIPE','termometro-equipe'],'CHAT DA EQUIPE':['ZAPOU','chat-equipe'],'FALAZAP':['ZAPOU','chat-equipe']};
+                const byKey = new Map();
+                for (const raw of (Array.isArray(list) ? list : [])) {
+                    if (!raw || !raw.name) continue;
+                    const key0 = foldName(raw.name);
+                    if (['TASK','AGENDA RX','CONTROL'].includes(key0)) continue;
+                    const a = alias[key0] ? {...raw, name: alias[key0][0], id: alias[key0][1]} : raw;
+                    const key = foldName(a.name);
+                    const prev = byKey.get(key);
+                    if (!prev) { byKey.set(key, a); continue; }
+                    const keep = (CORE_APP_IDS.includes(a.id) && !CORE_APP_IDS.includes(prev.id)) ? a : prev;
+                    byKey.set(key, {...keep, favorite: !!(prev.favorite || a.favorite), public_access: keep.public_access ?? prev.public_access ?? a.public_access});
+                }
+                return [...byKey.values()];
+            }
             function gridSignature(list, owner) {
                 return (owner ? 'owner|' : 'member|') + [...list].sort((a, b) => String(a.id).localeCompare(String(b.id))).map(a => [a.id, a.name, a.description, a.url, a.favorite ? 1 : 0, a.public_access ? 1 : 0].join('~')).join('|')
             }
@@ -2453,9 +2480,12 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                     if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'ZAPOU',description:'Zapou, falou! Conversa da equipe: grupos por sala, avisos e líderes',url:'https://aureon-tech.github.io/PORTAL-/zapou/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                     portalOwner = !!cached.owner || isOwnerSession(loadSavedSession());
                     if (!portalOwner) apps = apps.filter(a => ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe'].includes(a.id) || a.public_access);
+                    apps = canonicalApps(apps);
+                    if (portalOwner && !CORE_APP_IDS.every(id => apps.some(a => a.id === id))) { localStorage.removeItem(CACHE_KEY); apps = []; return false; }
                     usingCache = true;
                     cacheShownFor = userId;
                     render();
+                    markGridReady();
                     return true
                 } catch {
                     return false
@@ -2731,6 +2761,7 @@ on conflict do nothing;`;
                     const positions = new Map(saved.map((a, i) => [a.id, i]));
                     apps.sort((a, b) => (positions.get(a.id) ?? 999) - (positions.get(b.id) ?? 999));
                 }
+                apps = canonicalApps(apps);
                 usingCache = false;
                 showOfflineNotice = false;
                 try {
@@ -2743,6 +2774,7 @@ on conflict do nothing;`;
                     })); else localStorage.removeItem(CACHE_KEY);
                 } catch {}
                 if (!previousSignature || previousSignature !== gridSignature(apps, portalOwner)) render();
+                markGridReady();
                 if (isOwner) setTimeout(()=>seedPrivatePages(false),800);
                 else {
                     el('offlineNotice').classList.add('hidden');
@@ -2951,6 +2983,7 @@ on conflict do nothing;`;
                         apps = [];
                         usingCache = false;
                         render();
+                        markGridReady();
                         return
                     }
                     portalSession = saved;
@@ -2983,6 +3016,7 @@ on conflict do nothing;`;
                     apps = [];
                     usingCache = false;
                     render();
+                    markGridReady();
                     notify('Sua sessão expirou. Entre novamente.');
                 })().finally(() => {
                     restoreInFlight = null
@@ -3055,6 +3089,7 @@ on conflict do nothing;`;
                     notify('Entre na sua conta para personalizar.');
                     return false
                 }
+                next = canonicalApps(next);
                 apps = next;
                 const safe = portalOwner ? next : next.map(({
                     id,
@@ -4000,7 +4035,7 @@ on conflict do nothing;`;
                 finishBoot()
             });
             /* login abre apos restore, so sem sessao */
-            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v77')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v77','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=77', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
+            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v78')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v78','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=78', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
         })();
     </script>
 </body>
