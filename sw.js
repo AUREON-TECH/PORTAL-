@@ -1,7 +1,7 @@
-const CACHE='portal-v72';
+const CACHE='portal-v73';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg?v=7','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache=>Promise.all(ASSETS.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(r.ok)return cache.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',event=>{
   event.waitUntil(Promise.all([
@@ -15,7 +15,7 @@ self.addEventListener('fetch',event=>{
   event.respondWith(caches.open(CACHE).then(async cache=>{
     const cached=await cache.match(request,{ignoreSearch:true});
     if(request.mode==='navigate'||request.url.endsWith('.html')||request.url.endsWith('/PORTAL-/')){
-      try{const fresh=await fetch(request);if(fresh.ok)event.waitUntil(cache.put(request,fresh.clone()));return fresh;}catch(e){if(cached)return cached;throw e;}
+      try{const fresh=await fetch(request,{cache:'no-store'});if(fresh.ok)event.waitUntil(cache.put(request,fresh.clone()));return fresh;}catch(e){if(cached)return cached;throw e;}
     }
     const network=fetch(request).then(response=>{
       if(response.ok)event.waitUntil(cache.put(request,response.clone()));

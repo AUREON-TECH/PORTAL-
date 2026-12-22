@@ -2308,6 +2308,10 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 if (isTermo) a = {...a, name: 'TERMÔMETRO DA EQUIPE', description: 'Quem se paga: custo x retorno de cada profissional', url: 'https://aureon-tech.github.io/PORTAL-/termometro-equipe/'};
                 const isZapou = a.id === 'chat-equipe' || ['CHAT DA EQUIPE','FALAZAP'].includes(String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase());
                 if (isZapou) a = {...a, id: 'chat-equipe', name: 'ZAPOU', description: 'Zapou, falou! Conversa da equipe: grupos por sala, avisos e líderes', url: 'https://aureon-tech.github.io/PORTAL-/zapou/', symbol: '💬', color: '#d2a35b'};
+                const coreByName = {'RAIO X':'raiox','LX STRATEGIC':'lx-strategic','AGENDA TASK':'agenda-task','PULSO X':'pulso-x','ZAPOU':'chat-equipe','BOARD':'board','DIARIO DE BORDO':'diario-de-bordo','CAPTA EVOLVE':'repo-modulo-de-treinamentos','ATLAS':'atlas','PERFIL X':'perfil-x','COMISSAO X':'comissao-x','CUSTO DE BRINDES':'custo-de-brindes','TERMOMETRO DA EQUIPE':'termometro-equipe','ARENA X1':'bmw','NEXUS':'nexus','MULTIPROPERTY':'jogo-multiproprietario'};
+                const coreName = String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
+                const coreId = coreByName[coreName] || (coreName.startsWith('ARENA X1') ? 'bmw' : null);
+                if (coreId) a = {...a, id: coreId};
                 return ({
                 id: String(a.id || ('app-' + Date.now())),
                 name: String(a.name || 'Aplicativo').slice(0, 45),
@@ -2323,7 +2327,9 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
             const API = 'https://veznreiamwstlulkpocz.supabase.co',
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
                 SESSION_KEY = 'portal-x-session-v1',
-                CACHE_KEY = 'portal-x-catalog-cache-v1',
+                CACHE_KEY = 'portal-x-catalog-cache-v2',
+                CATALOG_VERSION = 73,
+                CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario'],
                 SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
             let stayConnected = false,
                 usingCache = false,
@@ -2435,9 +2441,11 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
             function loadCatalogCache(userId) {
                 if (userId && cacheShownFor === userId && apps.length) return true;
                 try {
+                    localStorage.removeItem('portal-x-catalog-cache-v1');
                     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-                    if (!cached || !Array.isArray(cached.apps) || !cached.apps.length) return false;
+                    if (!cached || cached.version !== CATALOG_VERSION || !Array.isArray(cached.apps) || !cached.apps.length) { localStorage.removeItem(CACHE_KEY); return false; }
                     if (!userId || cached.userId !== userId) return false;
+                    if (cached.owner && !CORE_APP_IDS.every(id => cached.apps.some(a => a.id === id))) { localStorage.removeItem(CACHE_KEY); return false; }
                     apps = cached.apps.map(a => ({
                         ...normalized(a),
                         public_access: a.public_access
@@ -2675,6 +2683,13 @@ on conflict do nothing;`;
                     else throw Error('Catálogo indisponível.');
                 }
                 if (request !== catalogRequest) return;
+                if (isOwner) {
+                    const byId = new Map(); const seenNames = new Set();
+                    const nameKey = a => String(a?.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
+                    for (const a of rows) if (a && a.id && !byId.has(a.id) && !seenNames.has(nameKey(a))) { byId.set(a.id, a); seenNames.add(nameKey(a)); }
+                    for (const a of OWNER_FALLBACK_APPS) if (!byId.has(a.id) && !seenNames.has(nameKey(a))) { byId.set(a.id, a); seenNames.add(nameKey(a)); }
+                    rows = [...byId.values()];
+                }
                 if (!isOwner) {
                     const publicIds = ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe'];
                     const activeMemberIds = new Set((members || []).filter(m => m.active).map(m => m.id));
@@ -2705,7 +2720,7 @@ on conflict do nothing;`;
                         public_access: a.public_access
                     }
                 });
-                if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
+                if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'ZAPOU',description:'Zapou, falou! Conversa da equipe: grupos por sala, avisos e líderes',url:'https://aureon-tech.github.io/PORTAL-/zapou/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                 if (isOwner) {
                     for (const custom of saved) {
                         if (!rows.some(a => a.id === custom.id) && custom.id && valid(custom.url)) apps.push(normalized(custom));
@@ -2719,12 +2734,13 @@ on conflict do nothing;`;
                 usingCache = false;
                 showOfflineNotice = false;
                 try {
-                    localStorage.setItem(CACHE_KEY, JSON.stringify({
+                    if (!isOwner || CORE_APP_IDS.every(id => apps.some(a => a.id === id))) localStorage.setItem(CACHE_KEY, JSON.stringify({
+                        version: CATALOG_VERSION,
                         apps,
                         userId: portalUserId,
                         owner: isOwner,
                         savedAt: Date.now()
-                    }))
+                    })); else localStorage.removeItem(CACHE_KEY);
                 } catch {}
                 if (!previousSignature || previousSignature !== gridSignature(apps, portalOwner)) render();
                 if (isOwner) setTimeout(()=>seedPrivatePages(false),800);
@@ -3904,7 +3920,7 @@ on conflict do nothing;`;
                 finishBoot()
             });
             /* login abre apos restore, so sem sessao */
-            if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v73')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v73','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=73', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
         })();
     </script>
 </body>
