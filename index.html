@@ -1980,6 +1980,43 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
  .launcher-grid .appdesc{font-size:11px!important;line-height:1.3!important;margin-top:2px!important}
 }
 </style>
+<style id="grade-equilibrada-v71">
+/* v71 — grade equilibrada, sem buraco na última linha (16 apps = 4x4 no desktop) */
+@media(min-width:901px){
+ .launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .launcher-grid:has(>.app:nth-child(5):last-child),
+ .launcher-grid:has(>.app:nth-child(10):last-child),
+ .launcher-grid:has(>.app:nth-child(15):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .launcher-grid:has(>.app:nth-child(6):last-child),
+ .launcher-grid:has(>.app:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .launcher-grid:has(>.app:nth-child(7):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(11):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(13):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(14):last-child)>.app:nth-child(13){grid-column:1/span 2}
+ .launcher-grid:has(>.app:nth-child(14):last-child)>.app:last-child{grid-column:3/span 2}
+ .launcher-grid:has(>.app:nth-child(17):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(18):last-child)>.app:nth-child(17){grid-column:1/span 2}
+ .launcher-grid:has(>.app:nth-child(18):last-child)>.app:last-child{grid-column:3/span 2}
+}
+@media(min-width:601px) and (max-width:900px){
+ .launcher-grid:has(>.app:nth-child(5):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .launcher-grid:has(>.app:nth-child(7):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .launcher-grid:has(>.app:nth-child(10):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .launcher-grid:has(>.app:nth-child(11):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(13):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(14):last-child)>.app:nth-child(13){grid-column:1/span 2}
+ .launcher-grid:has(>.app:nth-child(14):last-child)>.app:last-child{grid-column:3/span 2}
+ .launcher-grid:has(>.app:nth-child(15):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .launcher-grid:has(>.app:nth-child(17):last-child)>.app:last-child{grid-column:2/span 2}
+ .launcher-grid:has(>.app:nth-child(18):last-child)>.app:nth-child(17){grid-column:1/span 2}
+ .launcher-grid:has(>.app:nth-child(18):last-child)>.app:last-child{grid-column:3/span 2}
+}
+@media(max-width:600px){
+ .launcher-grid>.app:last-child:nth-child(odd){grid-column:1/-1}
+}
+</style>
 <body class="portal-booting">
     <div id="portalBoot" class="portal-boot" role="status" aria-label="Carregando o Portal X"><img class="boot-mark" src="./icon.svg?v=7" width="84" height="84" alt="" aria-hidden="true"><div class="boot-brand">PORTAL <b>X</b></div><div class="boot-bar" aria-hidden="true"><i></i></div><div class="boot-sub">Carregando seu ambiente de trabalho…</div></div>
     <main class="wrap">
