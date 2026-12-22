@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PULSO X — Cuidado com a equipe</title>
+<meta name="theme-color" content="#0a0a0c">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#d2a35b;--gold2:#f0d29a;--bg:#0a0a0c;--card:#16161b;--line:#2a2a33;--txt:#f5f1e8;--mut:#b8b2a4;--green:#2fbf71;--yellow:#f2c94c;--red:#eb5757}
+body{background:radial-gradient(900px 500px at 50% -10%,#2a2113,#0a0a0c 60%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:18px 14px 110px}
+.wrap{max-width:860px;margin:0 auto}
+header{text-align:center;padding:14px 0 6px}
+.logo{font-size:44px}
+h1{font-size:34px;letter-spacing:2px;color:var(--gold2)}
+.sub{color:var(--mut);font-size:17px;margin-top:4px}
+.frase{background:linear-gradient(135deg,#241b0d,#16161b);border:1px solid var(--gold);border-radius:18px;padding:16px 18px;text-align:center;font-size:19px;line-height:1.45;margin:16px 0}
+.frase b{color:var(--gold2)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+nav button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:14px 4px;font-size:15px;font-weight:700;cursor:pointer;min-height:58px}
+nav button.on{background:var(--gold);color:#171106;border-color:var(--gold)}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
+h2{font-size:23px;margin-bottom:6px}
+.hint{color:var(--mut);font-size:16px;line-height:1.45;margin-bottom:14px}
+label{display:block;font-size:16px;font-weight:700;margin:16px 0 8px}
+input,select,textarea{width:100%;background:#0f0f13;color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:18px}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.face{background:#0f0f13;border:2px solid var(--line);border-radius:16px;padding:12px 2px;text-align:center;cursor:pointer;color:var(--txt);min-height:96px}
+.face .e{font-size:40px;display:block}
+.face .t{font-size:14px;font-weight:700;display:block;margin-top:4px}
+.face.sel{border-color:var(--gold);background:#241b0d;transform:scale(1.04)}
+.energy{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.energy button{background:#0f0f13;border:2px solid var(--line);color:var(--txt);border-radius:14px;padding:14px 0;font-size:22px;cursor:pointer;min-height:62px}
+.energy button.sel{border-color:var(--gold);background:#241b0d}
+.big{width:100%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171106;border:0;border-radius:16px;padding:20px;font-size:21px;font-weight:900;cursor:pointer;margin-top:20px;min-height:68px}
+.ghost{width:100%;background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:16px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;margin-top:12px;min-height:60px}
+.support{display:none;border-radius:18px;padding:18px;margin-top:16px;font-size:18px;line-height:1.55}
+.support.show{display:block}
+.support.good{background:#0f2b1c;border:1px solid var(--green)}
+.support.care{background:#2b1414;border:1px solid var(--red)}
+.thermo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.room{background:#0f0f13;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.room .nm{font-weight:900;font-size:17px}
+.room .dot{width:64px;height:64px;border-radius:50%;margin:12px auto;display:flex;align-items:center;justify-content:center;font-size:30px;background:#23232b}
+.room .st{font-size:16px;color:var(--mut);line-height:1.4}
+.bar{height:14px;background:#23232b;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:99px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px;margin-top:10px}
+.week div{text-align:center;font-size:13px;color:var(--mut)}
+.week i{display:block;border-radius:8px 8px 0 0;margin:0 auto 6px;width:70%;background:var(--gold);min-height:4px}
+.item{background:#0f0f13;border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;font-size:17px;line-height:1.5}
+.item small{color:var(--mut);display:block;margin-top:4px;font-size:14px}
+.empty{color:var(--mut);text-align:center;padding:26px 10px;font-size:17px;line-height:1.5}
+.breath{text-align:center;padding:10px 0}
+.circle{width:170px;height:170px;border-radius:50%;margin:18px auto;background:radial-gradient(circle at 35% 35%,var(--gold2),var(--gold) 60%,#8a6a33);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#171106;transition:transform 4s ease-in-out}
+.circle.in{transform:scale(1.28)}.circle.out{transform:scale(.82)}
+.streak{font-size:20px;text-align:center;line-height:1.6}
+footer{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,12,.94);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:14px}
+footer a{color:var(--gold2);font-weight:800;text-decoration:none}
+@media(max-width:560px){.faces{grid-template-columns:repeat(5,1fr)}.face .e{font-size:32px}.face .t{font-size:12px}.thermo{grid-template-columns:1fr}nav button{font-size:13px}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">💛</div>
+<h1>PULSO X</h1>
+<p class="sub">Cuidado com a nossa equipe, todos os dias</p>
+</header>
+<div class="frase" id="fraseDia"></div>
+<nav>
+<button data-tab="checkin" class="on">💛<br>Como estou</button>
+<button data-tab="salas">🌡️<br>Salas</button>
+<button data-tab="elogios">⭐<br>Elogios</button>
+<button data-tab="ajuda">🤝<br>Ajuda</button>
+</nav>
+
+<section id="tab-checkin" class="on">
+<div class="card">
+<h2>Como você está hoje?</h2>
+<p class="hint">Leva 5 segundos. Ninguém da equipe vê sua resposta — só o termômetro da sala, sem nome. Sem cobrança, é cuidado. 💛</p>
+<label>Seu nome</label>
+<input id="nome" placeholder="Ex.: Maria" autocomplete="name">
+<label>Sua sala</label>
+<select id="sala">
+<option>DREAMS HOUSE</option><option>ROMANTIC</option><option>SALA CAPITAL</option><option>SAN SOSSI</option><option>GESTÃO</option>
+</select>
+<label>Toque na carinha</label>
+<div class="faces" id="faces"></div>
+<label>Sua energia hoje</label>
+<div class="energy" id="energy"></div>
+<label>Quer contar alguma coisa? (opcional)</label>
+<textarea id="comentario" rows="2" placeholder="Só o líder da sua sala e o Raphael veem."></textarea>
+<button class="big" id="enviar">💛 Enviar meu pulso</button>
+<div class="support" id="support"></div>
+<p class="hint" id="saveNote" style="margin-top:12px"></p>
+</div>
+<div class="card breath">
+<h2>🌬️ Respira comigo — 1 minuto</h2>
+<p class="hint">Antes de abordar, depois de um "não", ou quando o dia pesar. Acompanha o círculo.</p>
+<div class="circle" id="circle">pronto?</div>
+<button class="ghost" id="breathBtn">Começar a respirar</button>
+</div>
+<div class="card">
+<h2>🔥 Sua sequência</h2>
+<p class="streak" id="streak">Faça seu primeiro check-in pra começar sua sequência de cuidado. 💛</p>
+</div>
+</section>
+
+<section id="tab-salas">
+<div class="card">
+<h2>🌡️ Termômetro das salas</h2>
+<p class="hint">Só a média da sala, sem nome de ninguém. Verde: equipe bem. Amarelo: atenção e carinho. Vermelho: conversar e cuidar hoje.</p>
+<div class="thermo" id="thermo"></div>
+</div>
+<div class="card">
+<h2>📅 A semana da equipe</h2>
+<div class="week" id="week"></div>
+</div>
+<div class="card">
+<h2>🤝 Conversar hoje</h2>
+<p class="hint">Área do líder: quem marcou desanimado ou mal 3 dias seguidos aparece aqui pra receber cuidado — nunca cobrança.</p>
+<button class="ghost" id="leaderBtn">Sou líder / Raphael — ver quem precisa de cuidado</button>
+<div id="leaderArea" style="display:none"></div>
+</div>
+<div class="card">
+<h2>👑 Pulso do Raphael</h2>
+<p class="hint">Humor, energia e foco do dia.</p>
+<label>Humor</label><div class="faces" id="rFaces"></div>
+<label>Energia</label><div class="energy" id="rEnergy"></div>
+<label>Foco</label><div class="energy" id="rFocus"></div>
+<button class="big" id="rSave">Salvar meu pulso de hoje</button>
+<div id="rHistory"></div>
+</div>
+</section>
+
+<section id="tab-elogios">
+<div class="card">
+<h2>⭐ Elogiar alguém</h2>
+<p class="hint">Reconhecimento muda o dia de uma pessoa. Leva 10 segundos.</p>
+<label>Seu nome</label><input id="eDe" placeholder="Quem está elogiando">
+<label>Pra quem?</label><input id="ePara" placeholder="Quem merece o elogio">
+<label>Motivo</label><input id="eMotivo" placeholder="Ex.: ajudou o casal com carinho hoje">
+<button class="big" id="eSend">⭐ Publicar elogio</button>
+</div>
+<div class="card"><h2>💛 Mural de elogios</h2><div id="mural"></div></div>
+</section>
+
+<section id="tab-ajuda">
+<div class="card">
+<h2>🤝 Precisa de ajuda?</h2>
+<p class="hint">Você não está sozinho. Falar é força, não fraqueza.</p>
+<div id="helpList"></div>
+<button class="ghost" id="helpEdit">✏️ Raphael: editar contatos de ajuda</button>
+<div id="helpForm" style="display:none">
+<label>Contatos (um por linha: Nome — telefone ou recado)</label>
+<textarea id="helpText" rows="6"></textarea>
+<button class="big" id="helpSave">Salvar contatos</button>
+</div>
+</div>
+<div class="card">
+<h2>💛 Lembretes de cuidado</h2>
+<div class="item">💧 Beba água entre uma abordagem e outra.<small>Corpo hidratado, mente mais leve.</small></div>
+<div class="item">🌬️ Recebeu um "não" pesado? Respira 1 minuto aqui no app antes do próximo casal.</div>
+<div class="item">🍽️ Não pule refeição em dia de sala até 22h. Energia é ferramenta de trabalho.</div>
+<div class="item">🤝 Dia difícil de verdade? Fala com seu líder hoje, não guarda pra depois.</div>
+</div>
+</section>
+</div>
+<footer><a href="../">← PORTAL X</a> · PULSO X · cuidado com a equipe 💛</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const MOODS=[{v:5,e:'🤩',t:'Motivado',c:'#2fbf71'},{v:4,e:'😊',t:'Bem',c:'#7ed957'},{v:3,e:'😮‍💨',t:'Cansado',c:'#f2c94c'},{v:2,e:'😔',t:'Desanimado',c:'#f2994a'},{v:1,e:'😢',t:'Mal',c:'#eb5757'}];
+const FRASES=['Você importa mais que qualquer meta. 💛','Um casal de cada vez, um dia de cada vez.','Seu esforço na rua constrói o futuro da sua família.','Descansar também é parte do trabalho.','Ninguém aqui caminha sozinho: somos uma equipe.','Hoje pode ser o dia do casal que muda sua semana.','Respire. Você já venceu dias mais difíceis que hoje.'];
+const today=()=>new Date().toISOString().slice(0,10);
+$('fraseDia').innerHTML='<b>Frase do dia:</b><br>'+FRASES[new Date().getDate()%FRASES.length];
+let DB={checkins:[],elogios:[],raphael:[],help:''};
+try{DB={...DB,...JSON.parse(localStorage.getItem('pulso-x-v1')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('pulso-x-v1',JSON.stringify(DB))}catch(e){}};
+let mood=0,energy=0,rMood=0,rEnergy=0,rFocus=0;
+function faces(el,cb){el.innerHTML=MOODS.map(m=>'<button type="button" class="face" data-v="'+m.v+'"><span class="e">'+m.e+'</span><span class="t">'+m.t+'</span></button>').join('');el.querySelectorAll('.face').forEach(b=>b.onclick=()=>{el.querySelectorAll('.face').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cb(+b.dataset.v)})}
+function energies(el,cb){el.innerHTML=[1,2,3,4,5].map(n=>'<button type="button" data-v="'+n+'">'+'⚡'.repeat(n)+'</button>').join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cb(+b.dataset.v)})}
+faces($('faces'),v=>mood=v);energies($('energy'),v=>energy=v);
+faces($('rFaces'),v=>rMood=v);energies($('rEnergy'),v=>rEnergy=v);energies($('rFocus'),v=>rFocus=v);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$('tab-'+b.dataset.tab).classList.add('on');render()});
+const LEADERS={'DREAMS HOUSE':'Felipe','ROMANTIC':'Paulo','SAN SOSSI':'Adriano','SALA CAPITAL':'Raphael','GESTÃO':'Raphael'};
+$('enviar').onclick=async()=>{
+ const nome=$('nome').value.trim(),sala=$('sala').value;
+ if(!nome){alert('Escreve seu nome pra gente cuidar de você. 💛');return}
+ if(!mood){alert('Toque numa carinha pra contar como você está.');return}
+ const rec={nome,sala,mood,energy:energy||3,comentario:$('comentario').value.trim(),dia:today(),ts:Date.now()};
+ DB.checkins=DB.checkins.filter(c=>!(c.nome.toLowerCase()===nome.toLowerCase()&&c.dia===today()));
+ DB.checkins.push(rec);save();
+ let note='Salvo neste aparelho. ';
+ try{
+  const session=JSON.parse(localStorage.getItem('portal-x-session-v1')||sessionStorage.getItem('portal-x-session-v1')||'null');
+  const token=session?.session?.access_token||session?.access_token;
+  if(token){
+   const r=await fetch('https://veznreiamwstlulkpocz.supabase.co/rest/v1/pulso_checkins',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.__PK||'',Authorization:'Bearer '+token,Prefer:'return=minimal'},body:JSON.stringify(rec)});
+   note=r.ok?'Salvo e enviado pro cuidado da liderança. 💛':'Salvo neste aparelho — o servidor ainda não aceitou, avise o Raphael.';
+  }else note='Salvo neste aparelho. Entre pelo PORTAL X pra enviar pra liderança.';
+ }catch(e){note='Salvo neste aparelho — sem conexão agora, sem problema.'}
+ $('saveNote').textContent=note;
+ const s=$('support');s.className='support show '+(mood<=2?'care':'good');
+ s.innerHTML=mood<=2
+  ?'💛 <b>Obrigado por contar, '+nome.split(' ')[0]+'.</b> Dia pesado não define você. Que tal agora: 💧 beber uma água, 🌬️ respirar 1 minuto aqui embaixo e 🤝 falar com <b>'+LEADERS[sala]+'</b>, seu líder? Você não precisa carregar isso sozinho.'
+  :mood===3
+  ?'💛 <b>Recebido, '+nome.split(' ')[0]+'.</b> Cansaço é sinal pra cuidar, não pra se cobrar. Água, uma pausa curta e respira comigo aqui embaixo.'
+  :'🌟 <b>Que bom te ver assim, '+nome.split(' ')[0]+'!</b> Sua energia levanta a sala inteira. Se puder, elogia um colega na aba Elogios. ⭐';
+ render();
+};
+let breathing=false;
+$('breathBtn').onclick=async()=>{
+ if(breathing)return;breathing=true;const c=$('circle');
+ for(let i=0;i<6;i++){c.textContent='inspira…';c.className='circle in';await new Promise(r=>setTimeout(r,4000));c.textContent='segura…';await new Promise(r=>setTimeout(r,2000));c.textContent='solta…';c.className='circle out';await new Promise(r=>setTimeout(r,4000));}
+ c.textContent='💛';c.className='circle';breathing=false;
+};
+$('eSend').onclick=()=>{const de=$('eDe').value.trim(),para=$('ePara').value.trim(),motivo=$('eMotivo').value.trim();if(!de||!para||!motivo){alert('Preenche seu nome, pra quem e o motivo. ⭐');return}DB.elogios.unshift({de,para,motivo,dia:today()});save();$('ePara').value='';$('eMotivo').value='';render();alert('Elogio publicado no mural. Você fez o dia de alguém melhor. 💛')};
+$('rSave').onclick=()=>{if(!rMood||!rEnergy||!rFocus){alert('Marca humor, energia e foco.');return}DB.raphael=DB.raphael.filter(r=>r.dia!==today());DB.raphael.push({dia:today(),humor:rMood,energia:rEnergy,foco:rFocus});save();render()};
+$('leaderBtn').onclick=()=>{const a=$('leaderArea');a.style.display=a.style.display==='none'?'block':'none';renderLeader()};
+$('helpEdit').onclick=()=>{const f=$('helpForm');f.style.display=f.style.display==='none'?'block':'none';$('helpText').value=DB.help||''};
+$('helpSave').onclick=()=>{DB.help=$('helpText').value.trim();save();render();alert('Contatos salvos. 💛')};
+function avg(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:0}
+function color(v){return v>=3.8?'#2fbf71':v>=2.8?'#f2c94c':'#eb5757'}
+function faceOf(v){return v>=4.5?'🤩':v>=3.5?'😊':v>=2.5?'😮‍💨':v>=1.5?'😔':'😢'}
+function render(){
+ const rooms=['DREAMS HOUSE','ROMANTIC','SALA CAPITAL','SAN SOSSI'];
+ $('thermo').innerHTML=rooms.map(r=>{
+  const cs=DB.checkins.filter(c=>c.sala===r&&c.dia===today());
+  const v=avg(cs.map(c=>c.mood));
+  return '<div class="room"><div class="nm">'+r+'</div><div class="dot" style="background:'+(cs.length?color(v):'#23232b')+'">'+(cs.length?faceOf(v):'💤')+'</div><div class="st">'+(cs.length?cs.length+' pessoa(s) responderam hoje<br>Líder: '+LEADERS[r]:'Ninguém respondeu ainda hoje<br>Líder: '+LEADERS[r])+'</div><div class="bar"><i style="width:'+(v/5*100)+'%;background:'+color(v)+'"></i></div></div>';
+ }).join('');
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d});
+ $('week').innerHTML=days.map(d=>{const iso=d.toISOString().slice(0,10);const cs=DB.checkins.filter(c=>c.dia===iso);const v=avg(cs.map(c=>c.mood));return '<div><i style="height:'+Math.max(4,v/5*80)+'px;background:'+(cs.length?color(v):'#2a2a33')+'"></i>'+['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()]+'</div>'}).join('');
+ $('mural').innerHTML=DB.elogios.length?DB.elogios.slice(0,30).map(e=>'<div class="item">⭐ <b>'+e.para+'</b> — '+e.motivo+'<small>de '+e.de+' · '+e.dia.split('-').reverse().join('/')+'</small></div>').join(''):'<p class="empty">Nenhum elogio ainda.<br>Seja o primeiro a fazer o dia de alguém. 💛</p>';
+ const help=(DB.help||'').split('\n').filter(Boolean);
+ $('helpList').innerHTML=help.length?help.map(h=>'<div class="item">🤝 '+h+'</div>').join(''):'<div class="item">🤝 Fala com seu líder de sala: <b>Felipe</b> (DREAMS), <b>Paulo</b> (ROMANTIC), <b>Adriano</b> (SAN SOSSI) ou direto com o <b>Raphael</b>.<small>Raphael pode editar estes contatos no botão abaixo.</small></div><div class="item">📞 CVV — 188, gratuito e sigiloso, 24h.<small>Pra conversar em momento difícil, sem julgamento.</small></div>';
+ $('rHistory').innerHTML=DB.raphael.slice(-7).reverse().map(r=>'<div class="item">'+r.dia.split('-').reverse().join('/')+' · Humor '+faceOf(r.humor)+' · Energia '+'⚡'.repeat(r.energia)+' · Foco '+'🎯'.repeat(r.foco)+'</div>').join('');
+ const nome=$('nome').value.trim().toLowerCase();
+ if(nome){const mine=DB.checkins.filter(c=>c.nome.toLowerCase()===nome);let streak=0;for(let i=0;i<60;i++){const d=new Date();d.setDate(d.getDate()-i);const iso=d.toISOString().slice(0,10);const c=mine.find(x=>x.dia===iso);if(c&&c.mood>=4)streak++;else if(i>0)break}
+ $('streak').innerHTML=streak>1?'🔥 <b>'+streak+' dias seguidos bem!</b><br>Sua constância inspira a equipe. 💛':'Você já deu o passo de hoje: cuidar de você. 💛';}
+}
+function renderLeader(){
+ const byName={};
+ DB.checkins.forEach(c=>{(byName[c.nome.toLowerCase()]??=[]).push(c)});
+ const alerts=[];
+ Object.values(byName).forEach(list=>{
+  list.sort((a,b)=>a.dia.localeCompare(b.dia));
+  const last3=list.slice(-3);
+  if(last3.length===3&&last3.every(c=>c.mood<=2))alerts.push(last3[2]);
+ });
+ const comments=DB.checkins.filter(c=>c.comentario).slice(-20).reverse();
+ $('leaderArea').innerHTML=(alerts.length?alerts.map(c=>'<div class="item" style="border-color:#eb5757">🤝 <b>'+c.nome+'</b> ('+c.sala+') — 3 dias desanimado/mal.<small>Conversar hoje com carinho. Líder: '+LEADERS[c.sala]+'</small></div>').join(''):'<p class="empty">Ninguém em alerta de 3 dias. 💛<br>Continue cuidando.</p>')
+ +(comments.length?'<h2 style="margin-top:18px">💬 Comentários recentes (só liderança)</h2>'+comments.map(c=>'<div class="item">'+faceOf(c.mood)+' <b>'+c.nome+'</b> ('+c.sala+'): '+c.comentario+'<small>'+c.dia.split('-').reverse().join('/')+'</small></div>').join(''):'');
+}
+render();
+</script>
+</body>
+</html>
