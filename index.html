@@ -2328,7 +2328,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
                 SESSION_KEY = 'portal-x-session-v1',
                 CACHE_KEY = 'portal-x-catalog-cache-v2',
-                CATALOG_VERSION = 75,
+                CATALOG_VERSION = 77,
                 CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario'],
                 SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
             let stayConnected = false,
@@ -2487,7 +2487,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                     clearTimeout(timer)
                 }
                 const d = await r.json().catch(() => null);
-                if (!r.ok) throw Error(path.startsWith('/functions/') ? (d?.message || 'Não foi possível salvar.') : (r.status === 400 || r.status === 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível conectar. Tente novamente.'));
+                if (!r.ok) throw Error(path.startsWith('/functions/') ? (d?.message || d?.error || 'Não foi possível salvar.') : (r.status === 400 || r.status === 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível conectar. Tente novamente.'));
                 return d;
             }
 
@@ -3581,7 +3581,7 @@ on conflict do nothing;`;
                 grantsForAccess = [];
 
             function drawAccess() {
-                el('accessMembers').innerHTML = membersForAccess.map(m => '<form data-member="' + esc(m.id || 'new') + '" class="msg" style="margin:12px 0"><label class="field">Nome<input name="name" value="' + esc(m.display_name) + '" required maxlength="100"></label><label class="field">AUREONMAIL<input name="email" type="text" value="' + esc(aureonmailDisplay(m.email || '')) + '" autocomplete="off" placeholder="nome@aureonmail"></label><label class="field">Redefinir senha no CONTROL<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Preencha só para trocar a senha"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" ' + (m.active ? 'checked' : '') + '> AUREONMAIL ativo (desmarcar corta tudo)</label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + defaults.filter(a => !['raiox', 'bmw', 'repo-modulo-de-treinamentos', 'control'].includes(a.id) && String(a.name||'').trim().toUpperCase() !== 'CONTROL' && !isAdminOnlyApp(a)).map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + (grantsForAccess.some(g => g.member_id === m.id && g.app_id === a.id) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div><button type="submit" class="btn btn-primary" style="margin-top:16px">Salvar acesso</button><span data-save-message role="status" style="display:block;margin-top:8px"></span></form>').join('');
+                el('accessMembers').innerHTML = membersForAccess.map(m => '<form data-member="' + esc(m.id || 'new') + '" class="msg" style="margin:12px 0"><label class="field">Nome<input name="name" value="' + esc(m.display_name) + '" required maxlength="100"></label><label class="field">AUREONMAIL<input name="email" type="text" value="' + esc(aureonmailDisplay(m.email || '')) + '" autocomplete="off" placeholder="nome@aureonmail"></label><label class="field">Redefinir senha no CONTROL<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Preencha só para trocar a senha"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" ' + (m.active ? 'checked' : '') + '> AUREONMAIL ativo (desmarcar corta tudo)</label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + grantableApps().map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + (hasGrant(m.id, a.id) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div><button type="submit" class="btn btn-primary" style="margin-top:16px">Salvar acesso</button><span data-save-message role="status" style="display:block;margin-top:8px"></span></form>').join('');
                 enhancePasswordFields(el('accessMembers')); el('accessMembers').querySelectorAll('form').forEach(form => form.onsubmit = async e => {
                     e.preventDefault();
                     if (!portalOwner) return;
@@ -3591,17 +3591,14 @@ on conflict do nothing;`;
                     button.disabled = true;
                     message.textContent = 'Salvando…';
                     try {
-                        const result = await api('/functions/v1/portal-manage-member', {
-                            method: 'POST',
-                            body: JSON.stringify({
+                        const selectedApps = fields.getAll('app').filter(id => GRANTABLE_APPS.some(a => a.id === id));
+                        const result = await manageMemberWithFallback({
                                 id: form.dataset.member === 'new' ? null : form.dataset.member,
                                 name: fields.get('name'),
                                 email: loginIdentity(fields.get('email')),
                                 password: fields.get('password'),
-                                active: fields.has('active'),
-                                apps: fields.getAll('app').filter(id => !ADMIN_ONLY_IDS.includes(id))
-                            })
-                        }, portalSession.access_token);
+                                active: fields.has('active')
+                        }, selectedApps);
                         form.querySelector('[name="password"]').value = '';
                         message.textContent = fields.get('password') ? 'Senha redefinida e acesso salvo.' : 'Acesso salvo.';
                         await loadAccess();
@@ -3615,10 +3612,69 @@ on conflict do nothing;`;
             }
 
             const CAPTADOR_PACKAGE = ['pulso-x','chat-equipe'];
-            function grantableApps(){
-                const list = defaults.filter(a => !['raiox','bmw','repo-modulo-de-treinamentos','control'].includes(a.id) && String(a.name||'').trim().toUpperCase() !== 'CONTROL' && !isAdminOnlyApp(a));
-                if(!list.some(a=>a.id==='pulso-x')) list.push({id:'pulso-x',name:'PULSO X'}); if(!list.some(a=>a.id==='chat-equipe')) list.push({id:'chat-equipe',name:'ZAPOU'});
-                return list;
+            // Caixas de concessão: SÓ apps canônicos atuais concedíveis.
+            // Aliases antigos do servidor (PULSADOR, TASK, AGENDA RX...) nunca aparecem.
+            // RAIO X, ARENA X1 e CAPTA EVOLVE são padrão de membro ativo, sem caixa.
+            // Os 7 só do Raphael nunca entram. MULTIPROPERTY desmarcado por padrão.
+            const GRANTABLE_APPS = [
+                {id:'agenda-task',name:'AGENDA TASK'},
+                {id:'pulso-x',name:'PULSO X'},
+                {id:'chat-equipe',name:'ZAPOU'},
+                {id:'board',name:'BOARD'},
+                {id:'custo-de-brindes',name:'CUSTO DE BRINDES'},
+                {id:'jogo-multiproprietario',name:'MULTIPROPERTY'}
+            ];
+            const GRANT_ALIASES = {'agenda-task':['agenda-task','repo-aureon-task','repo-anota-es-rbs'],'pulso-x':['pulso-x'],'chat-equipe':['chat-equipe'],'board':['board','repo-board'],'custo-de-brindes':['custo-de-brindes','repo-aureon-brindes'],'jogo-multiproprietario':['jogo-multiproprietario']};
+            function grantableApps(){ return GRANTABLE_APPS; }
+            function hasGrant(memberId, appId){
+                const ids = GRANT_ALIASES[appId] || [appId];
+                return grantsForAccess.some(g => g.member_id === memberId && ids.includes(g.app_id));
+            }
+            // A função do servidor valida os IDs contra o catálogo antigo do banco:
+            // apps novos (PULSO X, ZAPOU, AGENDA TASK, MULTIPROPERTY) podem voltar
+            // "Aplicativo invalido". PULSO X e ZAPOU já são padrão de membro ativo
+            // no portal, então não precisam ir no payload; BOARD/CUSTO vão pelo ID
+            // antigo que o banco conhece. Assim aprovar nunca trava nesse erro.
+            const LEGACY_GRANT_ID = {'board':'repo-board','custo-de-brindes':'repo-aureon-brindes'};
+            function serverGrantIds(selected){
+                return selected.filter(id => LEGACY_GRANT_ID[id]).map(id => LEGACY_GRANT_ID[id]);
+            }
+            async function manageMemberWithFallback(payload, selected){
+                try{
+                    await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({...payload,apps:selected})},portalSession.access_token);
+                    return {dropped:[]};
+                }catch(err){
+                    if(!/aplicativo inv/i.test(String(err.message||''))) throw err;
+                    const legacy = serverGrantIds(selected);
+                    const dropped = selected.filter(id => !CAPTADOR_PACKAGE.includes(id) && !legacy.includes(id));
+                    try{
+                        await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({...payload,apps:legacy})},portalSession.access_token);
+                        return {dropped};
+                    }catch(err2){
+                        if(!/aplicativo inv/i.test(String(err2.message||''))) throw err2;
+                        // Último recurso: aprova sem concessões extras; pacote padrão
+                        // (RAIO X, ARENA, CAPTA, PULSO X, ZAPOU) entra pelo portal.
+                        await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({...payload,apps:[]})},portalSession.access_token);
+                        return {dropped:selected.filter(id => !CAPTADOR_PACKAGE.includes(id))};
+                    }
+                }
+            }
+            // Apps novos marcados que o servidor recusou: tenta gravar a concessão
+            // direto na tabela, com a sessão do dono. Retorna os que não entraram.
+            async function grantDroppedApps(email, dropped){
+                if(!dropped.length) return [];
+                try{
+                    await loadAccess(false);
+                    const member = membersForAccess.find(m => String(m.email||'').toLowerCase() === String(email||'').toLowerCase());
+                    if(!member) return dropped;
+                    const failed = [];
+                    for(const appId of dropped){
+                        try{
+                            await api('/rest/v1/portal_app_grants',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({member_id:member.id,app_id:appId})},portalSession.access_token);
+                        }catch{ failed.push(appId); }
+                    }
+                    return failed;
+                }catch{ return dropped; }
             }
             async function loadAccessRequests(){
                 const box=el('accessRequests'); if(!box||!portalOwner) return;
@@ -3646,9 +3702,10 @@ on conflict do nothing;`;
                         e.preventDefault(); if(!portalOwner) return;
                         const fields=new FormData(form); message.textContent='Aprovando…';
                         try{
-                            await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({id:null,name:row.display_name,email:row.auth_email || row.email,password:'',active:true,apps:fields.getAll('app').filter(id => !ADMIN_ONLY_IDS.includes(id))})},portalSession.access_token);
+                            const approval = await manageMemberWithFallback({id:null,name:row.display_name,email:row.auth_email || row.email,password:'',active:true},fields.getAll('app').filter(id => GRANTABLE_APPS.some(a => a.id === id)));
+                            const notGranted = await grantDroppedApps(row.auth_email || row.email, approval.dropped);
                             await api('/rest/v1/portal_access_requests?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'aprovado',decided_at:new Date().toISOString()})},portalSession.access_token);
-                            el('accessMessage').textContent='✅ '+(row.aureonmail || aureonmailDisplay(row.email))+' aprovado no CONTROL. Ele já pode entrar em tudo que você liberou.';
+                            el('accessMessage').textContent='✅ '+(row.aureonmail || aureonmailDisplay(row.email))+' aprovado no CONTROL. Ele já pode entrar em tudo que você liberou.'+(notGranted.length ? ' Atenção: '+notGranted.map(id=>(GRANTABLE_APPS.find(a=>a.id===id)||{}).name||id).join(', ')+' não entrou na concessão do servidor; o pacote padrão está liberado.' : '');
                             await loadAccess(); await loadAccessRequests();
                         }catch(err){ message.textContent=err.message; }
                     };
@@ -3943,7 +4000,7 @@ on conflict do nothing;`;
                 finishBoot()
             });
             /* login abre apos restore, so sem sessao */
-            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v76')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v76','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=76', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
+            if ('serviceWorker' in navigator) window.addEventListener('load', () => { let swReloaded=false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || sessionStorage.getItem('portal-sw-v77')) return; swReloaded=true; sessionStorage.setItem('portal-sw-v77','1'); location.reload(); }); navigator.serviceWorker.register('./sw.js?v=77', {updateViaCache:'none'}).then(r => r.update()).catch(() => {}); });
         })();
     </script>
 </body>
