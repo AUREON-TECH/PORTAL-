@@ -2385,7 +2385,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
             }
 
             function launchApp(id) {
-                const app = apps.find(a => a.id === id);
+                const app = apps.find(a => a.id === id) || (id === 'agenda-task' ? { id: 'agenda-task', name: 'AGENDA TASK', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/' } : null);
                 if (!app) return;
                 if (!portalSession || !portalUserId) {
                     el('loginBackdrop').classList.remove('hidden');
@@ -2570,9 +2570,10 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                 if (el('manageAccess')) el('manageAccess').hidden = !portalOwner;
                 const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
                 const q = fold(el('search').value.trim());
-                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA RX', 'TASK', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'COMISSAO X', 'CUSTO DE BRINDES', 'PULSADOR', 'ARENA X1', 'NEXUS', 'MULTIPROPERTY'];
+                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA TASK', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'COMISSAO X', 'CUSTO DE BRINDES', 'PULSADOR', 'ARENA X1', 'NEXUS', 'MULTIPROPERTY'];
                 const rank = a => { const i = approvedOrder.findIndex(n => fold(a.name).startsWith(fold(n))); return i === -1 ? approvedOrder.length : i };
-                const gridApps = apps.filter(a => fold(a.name) !== 'control'); const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
+                const mergedApps = (() => { const isOld = a => ['agenda rx','task'].includes(fold(a.name)); const olds = apps.filter(isOld); if (!olds.length || apps.some(a => fold(a.name) === 'agenda task')) return apps; const fav = olds.some(a => a.favorite); return [...apps.filter(a => !isOld(a)), { id: 'agenda-task', name: 'AGENDA TASK', description: 'Agenda, tarefas, registros e organização num lugar só', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/', symbol: 'AT', color: '#d2a35b', category: 'management', area: 'people', favorite: fav }]; })();
+                const gridApps = mergedApps.filter(a => fold(a.name) !== 'control'); const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
                 const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
                 el('count').textContent = found.length === gridApps.length ? String(gridApps.length) : found.length + ' de ' + gridApps.length;
                 document.querySelectorAll('[data-filter]').forEach(b => {

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>AGENDA TASK | Portal X</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100dvh;background-image:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(212,175,55,.14),transparent 70%)}
+header{padding:18px 16px 10px;max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:26px;letter-spacing:2px;font-weight:800}h1 span{color:#d4af37}
+.sub{margin:2px 0 14px;color:#d4af37;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:140px;padding:13px;border-radius:13px;border:1px solid #2a2a2a;background:#0a0a0a;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.tabs button.on{background:linear-gradient(180deg,#e8c85a,#d4af37);color:#000;border-color:#d4af37}
+main{max-width:1100px;margin:0 auto;padding:0 16px 18px}
+.frame{display:none;width:100%;height:calc(100dvh - 190px);min-height:480px;border:1px solid #2a2a2a;border-radius:16px;background:#0a0a0a}
+.frame.on{display:block}
+.note{color:#b8ab8d;font-size:13px;margin:10px 2px 0}
+#gate{max-width:440px;margin:8dvh auto;padding:36px 28px;background:#0a0a0a;border:1px solid #2a2a2a;border-top:3px solid #d4af37;border-radius:24px;text-align:center}
+#gate a{display:block;background:linear-gradient(180deg,#e8c85a,#d4af37);border-radius:14px;padding:15px;color:#000;text-decoration:none;font-weight:800}
+.hidden{display:none!important}
+@media(max-width:560px){h1{font-size:21px}.frame{height:calc(100dvh - 205px)}}
+</style>
+</head>
+<body>
+<div id="gate" class="hidden">
+  <h1>AGENDA <span>TASK</span></h1>
+  <p class="sub">Agenda e tarefas num lugar só</p>
+  <p>Este é o espaço pessoal do proprietário. A entrada é feita com a sua conta pelo <strong>PORTAL X</strong>.</p>
+  <a href="https://aureon-tech.github.io/PORTAL-/?login=1">Entrar pelo Portal X</a>
+</div>
+<div id="app" class="hidden">
+<header>
+  <h1>AGENDA <span>TASK</span></h1>
+  <p class="sub">Agenda · tarefas · registros · organização</p>
+  <nav class="tabs" aria-label="Agenda e tarefas">
+    <button id="tabAgenda" class="on" type="button">📅 Agenda</button>
+    <button id="tabTask" type="button">✅ Tarefas</button>
+  </nav>
+</header>
+<main>
+  <iframe id="frameAgenda" class="frame on" title="Agenda" src="https://aureon-tech.github.io/AGENDA-RX/"></iframe>
+  <iframe id="frameTask" class="frame" title="Tarefas" src="https://aureon-tech.github.io/TASK/"></iframe>
+  <p class="note">Fusão de 22/12/2026: AGENDA RX e TASK agora vivem aqui dentro, com todos os dados preservados. O DIÁRIO DE BORDO continua separado, como você pediu.</p>
+</main>
+</div>
+<script>
+(function(){'use strict';
+var s=null;try{for(var i=0;i<2;i++){var st=i?sessionStorage:localStorage;var v=JSON.parse(st.getItem('portal-x-session-v1')||'null');if(v&&v.access_token){s=v;break;}}}catch(e){}
+if(!s){document.getElementById('gate').classList.remove('hidden');return;}
+document.getElementById('app').classList.remove('hidden');
+var ta=document.getElementById('tabAgenda'),tt=document.getElementById('tabTask'),fa=document.getElementById('frameAgenda'),ft=document.getElementById('frameTask');
+function show(agenda){ta.classList.toggle('on',agenda);tt.classList.toggle('on',!agenda);fa.classList.toggle('on',agenda);ft.classList.toggle('on',!agenda);}
+ta.onclick=function(){show(true)};tt.onclick=function(){show(false)};
+if(location.hash==='#tarefas')show(false);
+})();
+</script>
+</body>
+</html>
