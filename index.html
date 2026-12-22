@@ -2172,14 +2172,15 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                 "link": "<path d=\"M10 14a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2\"/>",
                 "users": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6m0 4a6 6 0 0 1 4 6\"/>",
                 "thermo": "<path d=\"M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z\"/><circle cx=\"12\" cy=\"17.5\" r=\"1.8\"/><path d=\"M12 15.7V7\"/>",
-                "layers": "<path d=\"m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5\"/>"
+                "layers": "<path d=\"m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5\"/>",
+                "chat": "<path d=\"M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z\"/><path d=\"M8 9h8M8 13h5\"/>"
             };
             const appIconTypes = {
                 "capta": "target",
                 "raiox": "chart",
                 "perfil-x": "target",
                 "pulso-x": "heart",
-                "pulso-x": "heart",
+                "chat-equipe": "chat",
                 "lx": "strategy",
                 "nexus": "network",
                 "diario": "clipboard",
@@ -2371,9 +2372,9 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                         ...normalized(a),
                         public_access: a.public_access
                     }));
-                    if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (!apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
+                    if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'CHAT DA EQUIPE',description:'Conversa da equipe: grupos por sala, avisos e líderes',url:'https://aureon-tech.github.io/PORTAL-/chat-equipe/',symbol:'💬',color:'#25d366',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                     portalOwner = !!cached.owner || isOwnerSession(loadSavedSession());
-                    if (!portalOwner) apps = apps.filter(a => !isAdminOnlyApp(a));
+                    if (!portalOwner) apps = apps.filter(a => ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe'].includes(a.id) || a.public_access);
                     usingCache = true;
                     cacheShownFor = userId;
                     render();
@@ -2474,6 +2475,7 @@ on conflict do nothing;`;
                 {id:'lx-strategic',name:'LX STRATEGIC',description:'Planejamento, líderes, metas e reuniões',url:'https://aureon-tech.github.io/LX-Strategic/',symbol:'LX',color:'#d2a35b',category:'management'},
                 {id:'agenda-task',name:'AGENDA TASK',description:'Agenda, tarefas, registros e organização num lugar só',url:'https://aureon-tech.github.io/PORTAL-/agenda-task/',symbol:'AT',color:'#d2a35b',category:'management'},
                 {id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',public_access:true},
+                {id:'chat-equipe',name:'CHAT DA EQUIPE',description:'Conversa da equipe: grupos por sala, avisos e líderes',url:'https://aureon-tech.github.io/PORTAL-/chat-equipe/',symbol:'💬',color:'#25d366',category:'management',area:'people'},
                 {id:'board',name:'BOARD',description:'Quadro de gestão da captação',url:'https://aureon-tech.github.io/BOARD/',symbol:'BD',color:'#d2a35b',category:'management'},
                 {id:'diario-de-bordo',name:'DIÁRIO DE BORDO',description:'Rotina, reuniões e ocorrências do dia',url:'https://aureon-tech.github.io/LOGBOOK/',symbol:'DB',color:'#d2a35b',category:'management'},
                 {id:'repo-modulo-de-treinamentos',name:'CAPTA EVOLVE',description:'Educação, aprendizado e evolução em captação e vendas',url:'https://aureon-tech.github.io/modulo-de-treinamentos/',symbol:'CE',color:'#f9c16a',category:'operation',public_access:true},
@@ -2508,11 +2510,13 @@ on conflict do nothing;`;
                 const appsRequest = api('/rest/v1/portal_apps?select=id,name,description,url,symbol,color,category,public_access&order=sort_order', {}, token);
                 let owners = null,
                     members = null,
+                    grants = null,
                     prefs = null;
                 if (session) {
-                    [owners, members, prefs] = await Promise.all([
+                    [owners, members, grants, prefs] = await Promise.all([
                         api('/rest/v1/portal_owners?select=user_id', {}, token).catch(() => null),
-                        api('/rest/v1/portal_members?select=id,active', {}, token).catch(() => null),
+                        api('/rest/v1/portal_members?select=id,active,user_id', {}, token).catch(() => null),
+                        api('/rest/v1/portal_app_grants?select=member_id,app_id', {}, token).catch(() => null),
                         portalUserId ? api('/rest/v1/portal_user_preferences?select=apps&user_id=eq.' + encodeURIComponent(portalUserId), {}, token).catch(() => null) : Promise.resolve(null)
                     ]);
                     isOwner = !!owners?.length || isOwnerSession(session);
@@ -2527,7 +2531,16 @@ on conflict do nothing;`;
                     else throw Error('Catálogo indisponível.');
                 }
                 if (request !== catalogRequest) return;
-                if (!isOwner) rows = rows.filter(a => !isAdminOnlyApp(a));
+                if (!isOwner) {
+                    const publicIds = ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe'];
+                    const activeMemberIds = new Set((members || []).filter(m => m.active).map(m => m.id));
+                    const grantedIds = new Set((Array.isArray(grants) ? grants : []).filter(g => activeMemberIds.has(g.member_id)).map(g => g.app_id));
+                    const fallbackById = new Map(OWNER_FALLBACK_APPS.map(a => [a.id, a]));
+                    const byId = new Map(rows.map(a => [a.id, a]));
+                    // Pacote padrão sempre presente; demais apps só com concessão explícita.
+                    for (const id of [...publicIds, ...grantedIds]) if (!byId.has(id) && fallbackById.has(id)) byId.set(id, fallbackById.get(id));
+                    rows = [...byId.values()].filter(a => !isAdminOnlyApp(a) && String(a.name || '').trim().toUpperCase() !== 'CONTROL' && (publicIds.includes(a.id) || a.public_access || grantedIds.has(a.id)));
+                }
                 portalOwner = isOwner;
                 portalSession = session;
                 if (session) saveSession(session);
@@ -2548,7 +2561,7 @@ on conflict do nothing;`;
                         public_access: a.public_access
                     }
                 });
-                if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (!apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
+                if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                 if (isOwner) {
                     for (const custom of saved) {
                         if (!rows.some(a => a.id === custom.id) && custom.id && valid(custom.url)) apps.push(normalized(custom));
@@ -2991,7 +3004,7 @@ on conflict do nothing;`;
                     document.querySelector('.mainpanel').after(bar);
                 }
                 const controlApp = apps.find(a => (a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase() === 'CONTROL');
-                bar.hidden = !portalSession || !controlApp;
+                bar.hidden = !portalOwner || !portalSession || !controlApp;
                 if (controlApp) {
                     bar.innerHTML = '<div style="flex:1;min-width:200px"><b style="color:#e8c87e;letter-spacing:.5px">CONTROL</b><div style="color:#b8ab8d;font-size:13px;margin-top:2px">' + esc(controlApp.description || 'Painel técnico e administrativo AUREON TECH') + '</div></div><button type="button" class="btn btn-primary" id="controlOpen">Abrir CONTROL</button>';
                     el('controlOpen').onclick = () => launchApp(controlApp.id);
@@ -3136,16 +3149,17 @@ on conflict do nothing;`;
                 document.body.classList.toggle('portal-owner', portalOwner);
                 ['addTop', 'settings'].forEach(id => el(id).hidden = !portalOwner);
                 el('account').textContent = portalSession ? 'Sair' : 'Entrar';
-                if (el('manageAccess')) el('manageAccess').hidden = !portalOwner;
+                if (el('manageAccess')) el('manageAccess').hidden = !portalOwner; if (el('tabAureon')) el('tabAureon').hidden = !portalOwner; if (!portalOwner && aureonTabOpen) setPortalTab(false);
                 const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
                 const q = fold(el('search').value.trim());
-                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA TASK', 'PULSO X', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'COMISSAO X', 'CUSTO DE BRINDES', 'TERMOMETRO DA EQUIPE', 'ARENA X1', 'NEXUS', 'MULTIPROPERTY'];
+                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA TASK', 'PULSO X', 'CHAT DA EQUIPE', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'COMISSAO X', 'CUSTO DE BRINDES', 'TERMOMETRO DA EQUIPE', 'ARENA X1', 'NEXUS', 'MULTIPROPERTY'];
                 const rank = a => { const i = approvedOrder.findIndex(n => fold(a.name).startsWith(fold(n))); return i === -1 ? approvedOrder.length : i };
                 const mergedApps = (() => { const isOld = a => ['agenda rx','task'].includes(fold(a.name)); const olds = apps.filter(isOld); if (!olds.length || apps.some(a => fold(a.name) === 'agenda task')) return apps; const fav = olds.some(a => a.favorite); return [...apps.filter(a => !isOld(a)), { id: 'agenda-task', name: 'AGENDA TASK', description: 'Agenda, tarefas, registros e organização num lugar só', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/', symbol: 'AT', color: '#d2a35b', category: 'management', area: 'people', favorite: fav }]; })();
                 const gridApps = mergedApps.filter(a => fold(a.name) !== 'control' && (portalOwner || !isAdminOnlyApp(a))); const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
                 const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
                 el('count').textContent = found.length === gridApps.length ? String(gridApps.length) : found.length + ' de ' + gridApps.length;
                 document.querySelectorAll('[data-filter]').forEach(b => {
+                    b.hidden = !['all','favorite'].includes(b.dataset.filter) && !gridApps.some(a => areaFor(a) === b.dataset.filter);
                     const active = b.dataset.filter === filter;
                     b.classList.toggle('active', active);
                     b.setAttribute('aria-pressed', String(active))
@@ -3413,10 +3427,10 @@ on conflict do nothing;`;
                 });
             }
 
-            const CAPTADOR_PACKAGE = ['pulso-x'];
+            const CAPTADOR_PACKAGE = ['pulso-x','chat-equipe'];
             function grantableApps(){
                 const list = defaults.filter(a => !['raiox','bmw','repo-modulo-de-treinamentos'].includes(a.id) && !isAdminOnlyApp(a));
-                if(!list.some(a=>a.id==='pulso-x')) list.push({id:'pulso-x',name:'PULSO X'});
+                if(!list.some(a=>a.id==='pulso-x')) list.push({id:'pulso-x',name:'PULSO X'}); if(!list.some(a=>a.id==='chat-equipe')) list.push({id:'chat-equipe',name:'CHAT DA EQUIPE'});
                 return list;
             }
             async function loadAccessRequests(){
@@ -3432,7 +3446,7 @@ on conflict do nothing;`;
                 }
                 el('manageAccess').textContent = rows.length ? 'Acessos ('+rows.length+')' : 'Acessos';
                 if(!rows.length){ box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes</h3><p>Nenhum pedido pendente. Quando um profissional criar o acesso, ele aparece aqui pra você aprovar.</p>'; return; }
-                box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X + RAIO X, ARENA X1 e CAPTA EVOLVE, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
+                box.innerHTML='<h3 style="margin:4px 0">⏳ Pedidos de acesso pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X, CHAT DA EQUIPE + RAIO X, ARENA X1 e CAPTA EVOLVE, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
                     '<form data-request="'+esc(r.id)+'" class="access-request"><h3>'+esc(r.display_name)+'</h3>'+
                     '<div class="meta">'+esc(r.email)+' · '+esc(r.sala)+' · '+esc(r.funcao)+'<br>Pedido em '+esc(new Date(r.created_at).toLocaleString('pt-BR'))+'</div>'+
                     '<div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(CAPTADOR_PACKAGE.includes(a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div>'+

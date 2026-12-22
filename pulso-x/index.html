@@ -118,13 +118,13 @@ footer a{color:var(--gold2);font-weight:800;text-decoration:none}
 <h2>📅 A semana da equipe</h2>
 <div class="week" id="week"></div>
 </div>
-<div class="card">
+<div class="card" id="leaderCard" style="display:none">
 <h2>🤝 Conversar hoje</h2>
 <p class="hint">Área do líder: quem marcou desanimado ou mal 3 dias seguidos aparece aqui pra receber cuidado — nunca cobrança.</p>
 <button class="ghost" id="leaderBtn">Sou líder / Raphael — ver quem precisa de cuidado</button>
 <div id="leaderArea" style="display:none"></div>
 </div>
-<div class="card">
+<div class="card" id="raphaelCard" style="display:none">
 <h2>👑 Pulso do Raphael</h2>
 <p class="hint">Humor, energia e foco do dia.</p>
 <label>Humor</label><div class="faces" id="rFaces"></div>
@@ -256,6 +256,35 @@ function renderLeader(){
  +(comments.length?'<h2 style="margin-top:18px">💬 Comentários recentes (só liderança)</h2>'+comments.map(c=>'<div class="item">'+faceOf(c.mood)+' <b>'+c.nome+'</b> ('+c.sala+'): '+c.comentario+'<small>'+c.dia.split('-').reverse().join('/')+'</small></div>').join(''):'');
 }
 render();
+</script>
+
+<script>
+/* Gate PULSO X (22/12/2026): só equipe aprovada; líder vê Conversar hoje; Raphael vê o pulso dele. */
+(function(){
+ var API='https://veznreiamwstlulkpocz.supabase.co';
+ var KEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB';
+ var OWNERS=['raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com'];
+ var style=document.createElement('style');style.id='pulso-gate-style';style.textContent='html{visibility:hidden!important}';document.head.appendChild(style);
+ function reveal(){var e=document.getElementById('pulso-gate-style');if(e)e.remove()}
+ function block(title,msg){document.title=title+' · PULSO X';document.body.innerHTML='<main style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#050505;color:#fff;font-family:system-ui,Arial,sans-serif;padding:24px;box-sizing:border-box"><section style="max-width:420px;width:100%;text-align:center;border:1px solid #d2a35b55;border-radius:20px;padding:36px 28px;background:#0d0d0d"><div style="font-size:44px">💛</div><h1 style="font-size:24px;margin:18px 0 10px">'+title+'</h1><p style="color:#cfcfcf;line-height:1.55;margin:0 0 24px">'+msg+'</p><a href="https://aureon-tech.github.io/PORTAL-/" style="display:inline-block;background:#d2a35b;color:#111;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px">Ir para o PORTAL X</a></section></main>';reveal()}
+ function session(){for(var i=0;i<2;i++){try{var st=i?sessionStorage:localStorage;var v=JSON.parse(st.getItem('portal-x-session-v1')||'null');if(v&&v.access_token)return v}catch(e){}}return null}
+ var s=session();if(!s){block('Só a equipe aprovada entra','Entre no PORTAL X com o acesso aprovado pelo Raphael para abrir o PULSO X.');return}
+ function api(path){return fetch(API+path,{headers:{apikey:KEY,Authorization:'Bearer '+s.access_token}}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
+ fetch(API+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+s.access_token}}).then(function(r){return r.ok?r.json():null}).then(function(u){
+  if(!u){block('Sessão terminou','Entre novamente no PORTAL X para abrir o PULSO X.');return}
+  var email=String(u.email||'').toLowerCase(),owner=OWNERS.indexOf(email)>-1;
+  Promise.all([api('/rest/v1/portal_members?select=display_name,active'),api('/rest/v1/portal_access_requests?select=funcao,status&order=created_at.desc&limit=1')]).then(function(res){
+   var member=(res[0]||[]).filter(function(m){return m.active})[0];
+   if(!owner&&!member){block('Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar, o PULSO X abre aqui.');return}
+   var funcao=((res[1]||[])[0]||{}).funcao||'';
+   var leader=owner||/l[ií]der|gerente|coordenador/i.test(funcao);
+   var lc=document.getElementById('leaderCard');if(lc)lc.style.display=leader?'':'none';
+   var rc=document.getElementById('raphaelCard');if(rc)rc.style.display=owner?'':'none';
+   var he=document.getElementById('helpEdit');if(he)he.style.display=owner?'':'none';
+   reveal();
+  });
+ }).catch(function(){block('Não foi possível conferir','Confira sua conexão e entre pelo PORTAL X.');});
+})();
 </script>
 </body>
 </html>
