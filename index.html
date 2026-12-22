@@ -2337,6 +2337,17 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                     return null
                 }
             }
+            // Dono/admin principal: nunca fica pendente nem passa por aprovação.
+            // O e-mail vem da sessão autenticada do Supabase (JWT), não de campo digitado.
+            const OWNER_EMAILS = ['raphaelbueno@gmail.com', 'raphaelbueno.captacao@gmail.com', 'aureonsaassuporte@gmail.com'];
+            function sessionEmail(session) {
+                if (session?.user?.email) return String(session.user.email).trim().toLowerCase();
+                try {
+                    const part = String(session?.access_token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+                    return String(JSON.parse(atob(part + '='.repeat((4 - part.length % 4) % 4))).email || '').trim().toLowerCase() || null
+                } catch { return null }
+            }
+            function isOwnerSession(session) { return OWNER_EMAILS.includes(sessionEmail(session)) }
             function loadCatalogCache(userId) {
                 if (userId && cacheShownFor === userId && apps.length) return true;
                 try {
@@ -2348,7 +2359,7 @@ brandIcons['COMISSAO X']='data:image/webp;base64,UklGRqwlAABXRUJQVlA4IKAlAACwngC
                         public_access: a.public_access
                     }));
                     if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (!apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (!apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
-                    portalOwner = !!cached.owner;
+                    portalOwner = !!cached.owner || isOwnerSession(loadSavedSession());
                     usingCache = true;
                     cacheShownFor = userId;
                     render();
@@ -2431,7 +2442,11 @@ create policy "ver pedido proprio ou dono" on public.portal_access_requests
 drop policy if exists "dono decide pedido" on public.portal_access_requests;
 create policy "dono decide pedido" on public.portal_access_requests
   for update to authenticated using (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()))
-  with check (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()));`;
+  with check (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()));
+-- Dono/admin principal nunca pendente: garante Raphael em portal_owners
+insert into public.portal_owners(user_id)
+select id from auth.users where lower(email) in ('raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com')
+on conflict do nothing;`;
             async function myAccessRequest(token){
                 try{
                     const rows=await api('/rest/v1/portal_access_requests?select=status,sala,funcao,created_at&order=created_at.desc&limit=1',{},token);
@@ -2467,7 +2482,7 @@ create policy "dono decide pedido" on public.portal_access_requests
                         api('/rest/v1/portal_members?select=id,active', {}, token).catch(() => null),
                         portalUserId ? api('/rest/v1/portal_user_preferences?select=apps&user_id=eq.' + encodeURIComponent(portalUserId), {}, token).catch(() => null) : Promise.resolve(null)
                     ]);
-                    isOwner = !!owners?.length;
+                    isOwner = !!owners?.length || isOwnerSession(session);
                     if (!isOwner && !members?.some(m => m.active)) throw Error('Seu acesso ainda não foi liberado por Raphael.');
                 }
                 const rows = await appsRequest;

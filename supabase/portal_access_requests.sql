@@ -24,3 +24,8 @@ drop policy if exists "dono decide pedido" on public.portal_access_requests;
 create policy "dono decide pedido" on public.portal_access_requests
   for update to authenticated using (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()))
   with check (exists(select 1 from public.portal_owners o where o.user_id=auth.uid()));
+
+-- Dono/admin principal nunca pendente: garante Raphael em portal_owners
+insert into public.portal_owners(user_id)
+select id from auth.users where lower(email) in ('raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com')
+on conflict do nothing;
