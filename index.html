@@ -2147,7 +2147,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             <div class="modalhead">
                 <h2 id="signupTitle">Criar meu AUREONMAIL</h2><button type="button" id="signupClose" class="iconbtn" aria-label="Fechar">×</button>
             </div>
-            <div class="identity-note"><b>Primeiro você cria seu AUREONMAIL.</b><br>Ele será seu login único no PORTAL X, WeTalk, PULSO X, CAPTA EVOLVE, RAIO X e ARENA X1. Não use seu e-mail pessoal. O pedido fica <b>pendente</b> até Raphael aprovar no CONTROL.</div>
+            <div class="identity-note"><b>Primeiro você cria seu AUREONMAIL.</b><br>Ele será seu login único no PORTAL X, WETALK X, PULSO X, CAPTA X, RAIO X e ARENA X. Não use seu e-mail pessoal. O pedido fica <b>pendente</b> até Raphael aprovar no CONTROL.</div>
             <label class="field">Nome completo<input id="signupName" autocomplete="name" required maxlength="100" placeholder="Seu nome"></label>
             <label class="field">Seu AUREONMAIL<span class="aureonmail-field"><input id="signupEmail" type="text" autocomplete="username" required maxlength="30" pattern="[a-z0-9][a-z0-9._-]{2,29}" placeholder="seunome" aria-describedby="aureonmailHelp"><span class="aureonmail-suffix">@aureonmail</span></span><small id="aureonmailHelp">3 a 30 caracteres: letras minúsculas, números, ponto, hífen ou underline. Ex.: renan.marques@aureonmail</small></label>
             <label class="field">Sala<select id="signupRoom" required><option value="">Escolha sua sala</option><option>DREAMS HOUSE</option><option>ROMANTIC</option><option>SALA CAPITAL</option><option>SALA SAN SOSSI</option><option>Outra / gestão</option></select></label>
@@ -2173,7 +2173,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             <div class="modalhead">
                 <h2 id="accessTitle">CONTROL · AUREONMAIL</h2><button id="accessClose" class="iconbtn" type="button" aria-label="Fechar acessos">×</button>
             </div>
-            <p>Você aprova aqui o <b>AUREONMAIL</b> de cada profissional e escolhe os aplicativos dele. RAIO X, ARENA X1 e CAPTA EVOLVE são padrão para ativos. Desativar corta o acesso; preencher uma nova senha redefine a senha dele.</p>
+            <p>Você aprova aqui o <b>AUREONMAIL</b> de cada profissional e escolhe os aplicativos dele. RAIO X, ARENA X e CAPTA X são padrão para ativos. Desativar corta o acesso; preencher uma nova senha redefine a senha dele.</p>
             <section class="base-status" aria-label="Aureon Base"><h3>✦ AUREON BASE</h3><p id="aureonBaseStatus">Identidade preparada para a Aureon Base. Hoje o login aprovado roda no servidor atual do PORTAL X; a conta da equipe será ligada ao projeto da Aureon Base quando Raphael ativar o projeto e o CORS dela.</p><p id="privateDataStatus">🔒 Proteção dos dados: aguardando conferência do administrador.</p><div class="row"><button type="button" class="btn" id="protectPrivateData">Proteger dados agora</button><button type="button" class="btn" id="copyAureonmailSql">Copiar SQL AUREONMAIL</button><a class="btn" href="https://aureonbase.vercel.app/health" target="_blank" rel="noopener">Ver Aureon Base no ar</a></div></section>
             <div id="accessRequests"></div><h3 style="margin:20px 0 4px">Pessoas com acesso</h3><div id="accessMembers"></div>
             <p id="accessMessage" role="status"></p><button id="newMember" class="btn" type="button">+ Pessoa</button>
@@ -2193,15 +2193,15 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                 "category": "management"
             }, {
                 "id": "bmw",
-                "name": "ARENA X1 · BMW",
-                "description": "Campanha BMW X1, pontuação e ranking",
+                "name": "ARENA X",
+                "description": "Campanha BMW X1 · BMW, pontuação e ranking",
                 "url": "https://aureon-tech.github.io/ARENA-X1/",
                 "symbol": "X1",
                 "color": "#f7d680",
                 "category": "management"
             }, {
                 "id": "repo-modulo-de-treinamentos",
-                "name": "CAPTA EVOLVE",
+                "name": "CAPTA X",
                 "description": "Educação, aprendizado e evolução em captação e vendas",
                 "url": "https://aureon-tech.github.io/modulo-de-treinamentos/",
                 "symbol": "CE",
@@ -2308,7 +2308,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             };
             const iconType = a => appIconTypes[a.id] || (/finan|pay|bank|invest|trade/i.test(a.name) ? 'wallet' : /ia|ai|agent|tech|bot/i.test(a.name) ? 'bot' : /relat|analytic|result/i.test(a.name) ? 'chart' : /capta|target/i.test(a.name) ? 'target' : /imob|casa|home/i.test(a.name) ? 'home' : /amor|ela|casamento/i.test(a.name) ? 'heart' : 'layers');
             const captaBrandIcon='artes/capta-evolve.svg?v=81';
-            const brandIcons={'RAIO X':'artes/raio-x.svg?v=81','LX STRATEGIC':'artes/lx-strategic.svg?v=81','AGENDA TASK':'artes/agenda-task.svg?v=81','PULSO X':'artes/pulso-x.svg?v=81','WETALK':'artes/wetalk.svg?v=81','BOARD':'artes/board.svg?v=81','DIARIO DE BORDO':'artes/diario-de-bordo.svg?v=81','CAPTA EVOLVE':'artes/capta-evolve.svg?v=81','ATLAS':'artes/atlas.svg?v=81','PERFIL X':'artes/perfil-x.svg?v=81','COMISSAO X':'artes/comissao-x.svg?v=81','CUSTO DE BRINDES':'artes/custo-de-brindes.svg?v=81','TERMOMETRO DA EQUIPE':'artes/termometro-equipe.svg?v=81','ARENA X1':'artes/arena-x1.svg?v=81','NEXUS':'artes/nexus.svg?v=81','MULTIPROPERTY':'artes/multiproperty.svg?v=81','CONTROL':'artes/control.svg?v=81'};
+            const brandIcons={'RAIO X':'artes/raio-x.svg?v=81','LX STRATEGIC':'artes/lx-strategic.svg?v=81','AGENDA TASK':'artes/agenda-task.svg?v=81','PULSO X':'artes/pulso-x.svg?v=81','WETALK':'artes/wetalk.svg?v=81','BOARD':'artes/board.svg?v=81','DIARIO DE BORDO':'artes/diario-de-bordo.svg?v=81','CAPTA EVOLVE':'artes/capta-evolve.svg?v=81','ATLAS':'artes/atlas.svg?v=81','PERFIL X':'artes/perfil-x.svg?v=81','COMISSAO X':'artes/comissao-x.svg?v=81','CUSTO DE BRINDES':'artes/custo-de-brindes.svg?v=81','TERMOMETRO DA EQUIPE':'artes/termometro-equipe.svg?v=81','ARENA X1':'artes/arena-x1.svg?v=81','NEXUS':'artes/nexus.svg?v=81','MULTIPROPERTY':'artes/multiproperty.svg?v=81','CONTROL':'artes/control.svg?v=81','LX X':'artes/lx-strategic.svg?v=81','AGENDA X':'artes/agenda-task.svg?v=81','WETALK X':'artes/wetalk.svg?v=81','BOARD X':'artes/board.svg?v=81','DIARIO X':'artes/diario-de-bordo.svg?v=81','CAPTA X':'artes/capta-evolve.svg?v=81','ATLAS X':'artes/atlas.svg?v=81','CUSTO X':'artes/custo-de-brindes.svg?v=81','TERMOMETRO X':'artes/termometro-equipe.svg?v=81','ARENA X':'artes/arena-x1.svg?v=81','NEXUS X':'artes/nexus.svg?v=81','MULTIPROPERTY X':'artes/multiproperty.svg?v=81'};
             brandIcons['LIVRO X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%237c3aed%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230a0a0c%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23f59e0b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%2770%27%20r%3D%2790%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.18%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27225%27%20font-size%3D%27150%27%20text-anchor%3D%27middle%27%3E%F0%9F%93%9A%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ELIVRO%20X%3C/text%3E%3C/svg%3E';
 brandIcons['MENTE X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230ea5e9%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230a0a0c%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2322c55e%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%2770%27%20r%3D%2790%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.18%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27225%27%20font-size%3D%27150%27%20text-anchor%3D%27middle%27%3E%F0%9F%A7%A0%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EMENTE%20X%3C/text%3E%3C/svg%3E';
 brandIcons['ESTOICO X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23b45309%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230a0a0c%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23facc15%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%2770%27%20r%3D%2790%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.18%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27225%27%20font-size%3D%27150%27%20text-anchor%3D%27middle%27%3E%F0%9F%8F%9B%EF%B8%8F%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EESTOICO%20X%3C/text%3E%3C/svg%3E';
@@ -2336,32 +2336,25 @@ brandIcons['EVOLVE X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www
                 if (/^https:\/\/(?:raphaelbuenocaptacao-creator|aureon-tech)\.github\.io\/NEXUS\/?(?:[?#].*)?$/i.test(raw)) return 'https://aureon-tech.github.io/PORTAL-/nexus/';
                 return raw.replace(/^https:\/\/raphaelbuenocaptacao-creator\.github\.io\/LX-Strategic\/?(?:[?#].*)?$/i, 'https://aureon-tech.github.io/LX-Strategic/')
             };
+            // Nomes finais (22/12/2026): todos os 20 terminam em X. Só exibição muda; IDs/links/dados/permissões iguais.
+            const DISPLAY_NAMES = {'raiox':'RAIO X','lx-strategic':'LX X','agenda-task':'AGENDA X','pulso-x':'PULSO X','chat-equipe':'WETALK X','board':'BOARD X','diario-de-bordo':'DIÁRIO X','repo-modulo-de-treinamentos':'CAPTA X','atlas':'ATLAS X','perfil-x':'PERFIL X','comissao-x':'COMISSÃO X','custo-de-brindes':'CUSTO X','termometro-equipe':'TERMÔMETRO X','bmw':'ARENA X','nexus':'NEXUS X','jogo-multiproprietario':'MULTIPROPERTY X','livro-x':'LIVRO X','mente-x':'MENTE X','estoico-x':'ESTOICO X','evolve-x':'EVOLVE X'};
+            const CORE_ID_BY_NAME = {'RAIO X':'raiox','LX STRATEGIC':'lx-strategic','LX X':'lx-strategic','AGENDA TASK':'agenda-task','AGENDA X':'agenda-task','PULSO X':'pulso-x','WETALK':'chat-equipe','WETALK X':'chat-equipe','ZAPOU':'chat-equipe','CHAT DA EQUIPE':'chat-equipe','FALAZAP':'chat-equipe','BOARD':'board','BOARD X':'board','DIARIO DE BORDO':'diario-de-bordo','DIARIO X':'diario-de-bordo','CAPTA EVOLVE':'repo-modulo-de-treinamentos','CAPTA X':'repo-modulo-de-treinamentos','ATLAS':'atlas','ATLAS X':'atlas','PERFIL X':'perfil-x','LIVRO X':'livro-x','MENTE X':'mente-x','ESTOICO X':'estoico-x','EVOLVE X':'evolve-x','COMISSAO X':'comissao-x','CUSTO DE BRINDES':'custo-de-brindes','CUSTO X':'custo-de-brindes','PULSADOR':'termometro-equipe','TERMOMETRO DA EQUIPE':'termometro-equipe','TERMOMETRO X':'termometro-equipe','ARENA X1':'bmw','ARENA X':'bmw','NEXUS':'nexus','NEXUS X':'nexus','MULTIPROPERTY':'jogo-multiproprietario','MULTIPROPERTY X':'jogo-multiproprietario'};
+            const CORE_ID_BY_LEGACY_ID = {'repo-pulsador-':'termometro-equipe','repo-board':'board','repo-aureon-brindes':'custo-de-brindes','repo-aureon-task':'agenda-task','repo-anota-es-rbs':'agenda-task'};
+            const foldedAppName = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
+            const canonicalCoreId = a => { const byId = DISPLAY_NAMES[a?.id] ? a.id : CORE_ID_BY_LEGACY_ID[a?.id]; if (byId) return byId; const name = foldedAppName(a?.name); return CORE_ID_BY_NAME[name] || (name.startsWith('ARENA X1') ? 'bmw' : null); };
             const normalized = a => {
-                const isTermo = a.id === 'repo-pulsador-' || String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase() === 'PULSADOR';
-                if (isTermo) a = {...a, id: 'termometro-equipe', name: 'TERMÔMETRO DA EQUIPE', description: 'Quem se paga: custo x retorno de cada profissional', url: 'https://aureon-tech.github.io/PORTAL-/termometro-equipe/'};
-                const isZapou = a.id === 'chat-equipe' || ['CHAT DA EQUIPE','FALAZAP'].includes(String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase());
-                if (isZapou) a = {...a, id: 'chat-equipe', name: 'WeTalk', description: 'O mundo começa com uma conversa: grupos, mensagens e equipe', url: 'https://aureon-tech.github.io/PORTAL-/wetalk/', symbol: '💬', color: '#d2a35b'};
-                const coreByName = {'RAIO X':'raiox','LX STRATEGIC':'lx-strategic','AGENDA TASK':'agenda-task','PULSO X':'pulso-x','WeTalk':'chat-equipe','BOARD':'board','DIARIO DE BORDO':'diario-de-bordo','CAPTA EVOLVE':'repo-modulo-de-treinamentos','ATLAS':'atlas','PERFIL X':'perfil-x','LIVRO X':'livro-x','MENTE X':'mente-x','ESTOICO X':'estoico-x','EVOLVE X':'evolve-x','COMISSAO X':'comissao-x','CUSTO DE BRINDES':'custo-de-brindes','TERMOMETRO DA EQUIPE':'termometro-equipe','ARENA X1':'bmw','NEXUS':'nexus','MULTIPROPERTY':'jogo-multiproprietario'};
-                const coreName = String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
-                const coreId = coreByName[coreName] || (coreName.startsWith('ARENA X1') ? 'bmw' : null);
-                if (coreId) a = {...a, id: coreId};
-                return ({
-                id: String(a.id || ('app-' + Date.now())),
-                name: String(a.name || 'Aplicativo').slice(0, 45),
-                description: String(a.description || '').slice(0, 100),
-                url: valid(resolveLegacyUrl(a.url || '')),
-                symbol: String(a.symbol || 'APP').slice(0, 3).toUpperCase(),
-                color: /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : '#d2a35b',
-                category: a.category === 'operation' ? 'operation' : 'management',
-                area: ['operation', 'people', 'strategy', 'control'].includes(a.area) ? a.area : undefined,
-                favorite: !!a.favorite
-                })};
+                const coreId = canonicalCoreId(a);
+                if (coreId) { a = {...a, id: coreId, name: DISPLAY_NAMES[coreId]};
+                    if (coreId === 'termometro-equipe') a = {...a, description: a.description || 'Quem se paga: custo x retorno de cada profissional', url: a.url || 'https://aureon-tech.github.io/PORTAL-/termometro-equipe/'};
+                    if (coreId === 'chat-equipe') a = {...a, description: 'O mundo começa com uma conversa: grupos, mensagens e equipe', url: 'https://aureon-tech.github.io/PORTAL-/wetalk/', symbol: '💬'};
+                    if (coreId === 'bmw') a = {...a, description: 'Campanha BMW X1 · BMW, pontuação e ranking'}; }
+                return ({id: String(a.id || ('app-' + Date.now())),name: String(a.name || 'Aplicativo').slice(0, 45),description: String(a.description || '').slice(0, 100),url: valid(resolveLegacyUrl(a.url || '')),symbol: String(a.symbol || 'APP').slice(0, 3).toUpperCase(),color: /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : '#d2a35b',category: a.category === 'operation' ? 'operation' : 'management',area: ['operation', 'people', 'strategy', 'control'].includes(a.area) ? a.area : undefined,favorite: !!a.favorite})};
 
             const API = 'https://veznreiamwstlulkpocz.supabase.co',
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
                 SESSION_KEY = 'portal-x-session-v1',
                 CACHE_KEY = 'portal-x-catalog-cache-v2',
-                CATALOG_VERSION = 83,
+                CATALOG_VERSION = 84,
                 CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario','livro-x','mente-x','estoico-x','evolve-x'],
                 SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
             let stayConnected = false,
@@ -2389,14 +2382,12 @@ brandIcons['EVOLVE X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www
             // duplicados (ex.: PULSADOR do servidor + TERMÔMETRO embutido)
             // viram um card só, preferindo o id canônico.
             function canonicalApps(list) {
-                const alias = {'PULSADOR':['TERMÔMETRO DA EQUIPE','termometro-equipe'],'CHAT DA EQUIPE':['WeTalk','chat-equipe'],'FALAZAP':['WeTalk','chat-equipe']};
                 const byKey = new Map();
                 for (const raw of (Array.isArray(list) ? list : [])) {
                     if (!raw || !raw.name) continue;
-                    const key0 = foldName(raw.name);
-                    if (['TASK','AGENDA RX','CONTROL'].includes(key0)) continue;
-                    const a = alias[key0] ? {...raw, name: alias[key0][0], id: alias[key0][1]} : raw;
-                    const key = foldName(a.name);
+                    if (['TASK','AGENDA RX','CONTROL'].includes(foldName(raw.name))) continue;
+                    const a = {...raw, ...normalized(raw), public_access: raw.public_access};
+                    const key = DISPLAY_NAMES[a.id] ? 'core:' + a.id : foldName(a.name);
                     const prev = byKey.get(key);
                     if (!prev) { byKey.set(key, a); continue; }
                     const keep = (CORE_APP_IDS.includes(a.id) && !CORE_APP_IDS.includes(prev.id)) ? a : prev;
@@ -2491,7 +2482,7 @@ brandIcons['EVOLVE X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www
             // Equipe aprovada (inclusive líder) não vê na grade/busca/favoritos,
             // não recebe na aprovação e o link direto exige login de administrador.
             const ADMIN_ONLY_IDS = ['lx-strategic', 'diario-de-bordo', 'atlas', 'perfil-x', 'termometro-equipe', 'nexus', 'comissao-x'];
-            const ADMIN_ONLY_NAMES = ['lx strategic', 'diario de bordo', 'atlas', 'perfil x', 'termometro da equipe', 'nexus', 'comissao x'];
+            const ADMIN_ONLY_NAMES = ['lx strategic', 'lx x', 'diario de bordo', 'diario x', 'atlas', 'atlas x', 'perfil x', 'termometro da equipe', 'termometro x', 'nexus', 'nexus x', 'comissao x'];
             function isAdminOnlyApp(a) {
                 if (!a) return false;
                 if (ADMIN_ONLY_IDS.includes(String(a.id || '').toLowerCase())) return true;
@@ -2510,7 +2501,7 @@ brandIcons['EVOLVE X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www
                         ...normalized(a),
                         public_access: a.public_access
                     }));
-                    if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WeTalk',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
+                    if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                     portalOwner = !!cached.owner || isOwnerSession(loadSavedSession());
                     if (!portalOwner) apps = apps.filter(a => ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe','livro-x','mente-x','estoico-x','evolve-x'].includes(a.id) || a.public_access);
                     apps = canonicalApps(apps);
@@ -2629,21 +2620,21 @@ on conflict do nothing;`;
             // Reserva do dono: se o catálogo do banco falhar/voltar vazio (RLS), o admin entra com a grade completa.
             const OWNER_FALLBACK_APPS = [
                 {id:'raiox',name:'RAIO X',description:'Resultados, indicadores, metas e rankings',url:'https://aureon-tech.github.io/RAIO-X/',symbol:'RX',color:'#d2a35b',category:'management',public_access:true},
-                {id:'lx-strategic',name:'LX STRATEGIC',description:'Planejamento, líderes, metas e reuniões',url:'https://aureon-tech.github.io/LX-Strategic/',symbol:'LX',color:'#d2a35b',category:'management'},
-                {id:'agenda-task',name:'AGENDA TASK',description:'Agenda, tarefas, registros e organização num lugar só',url:'https://aureon-tech.github.io/PORTAL-/agenda-task/',symbol:'AT',color:'#d2a35b',category:'management'},
+                {id:'lx-strategic',name:'LX X',description:'Planejamento, líderes, metas e reuniões',url:'https://aureon-tech.github.io/LX-Strategic/',symbol:'LX',color:'#d2a35b',category:'management'},
+                {id:'agenda-task',name:'AGENDA X',description:'Agenda, tarefas, registros e organização num lugar só',url:'https://aureon-tech.github.io/PORTAL-/agenda-task/',symbol:'AT',color:'#d2a35b',category:'management'},
                 {id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',public_access:true},
-                {id:'chat-equipe',name:'WeTalk',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'},
-                {id:'board',name:'BOARD',description:'Quadro de gestão da captação',url:'https://aureon-tech.github.io/BOARD/',symbol:'BD',color:'#d2a35b',category:'management'},
-                {id:'diario-de-bordo',name:'DIÁRIO DE BORDO',description:'Rotina, reuniões e ocorrências do dia',url:'https://aureon-tech.github.io/LOGBOOK/',symbol:'DB',color:'#d2a35b',category:'management'},
-                {id:'repo-modulo-de-treinamentos',name:'CAPTA EVOLVE',description:'Educação, aprendizado e evolução em captação e vendas',url:'https://aureon-tech.github.io/modulo-de-treinamentos/',symbol:'CE',color:'#f9c16a',category:'operation',public_access:true},
-                {id:'atlas',name:'ATLAS',description:'Inteligência do ano inteiro da operação',url:'https://aureon-tech.github.io/ATLAS/',symbol:'AT',color:'#d2a35b',category:'management'},
+                {id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'},
+                {id:'board',name:'BOARD X',description:'Quadro de gestão da captação',url:'https://aureon-tech.github.io/BOARD/',symbol:'BD',color:'#d2a35b',category:'management'},
+                {id:'diario-de-bordo',name:'DIÁRIO X',description:'Rotina, reuniões e ocorrências do dia',url:'https://aureon-tech.github.io/LOGBOOK/',symbol:'DB',color:'#d2a35b',category:'management'},
+                {id:'repo-modulo-de-treinamentos',name:'CAPTA X',description:'Educação, aprendizado e evolução em captação e vendas',url:'https://aureon-tech.github.io/modulo-de-treinamentos/',symbol:'CE',color:'#f9c16a',category:'operation',public_access:true},
+                {id:'atlas',name:'ATLAS X',description:'Inteligência do ano inteiro da operação',url:'https://aureon-tech.github.io/ATLAS/',symbol:'AT',color:'#d2a35b',category:'management'},
                 {id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management'},
                 {id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management'},
-                {id:'custo-de-brindes',name:'CUSTO DE BRINDES',description:'Custo de brindes por sala e por casal',url:'https://aureon-tech.github.io/CUSTO-DE-BRINDES/',symbol:'CB',color:'#d2a35b',category:'management'},
-                {id:'termometro-equipe',name:'TERMÔMETRO DA EQUIPE',description:'Quem se paga: custo x retorno de cada profissional',url:'https://aureon-tech.github.io/PORTAL-/termometro-equipe/',symbol:'🌡️',color:'#eb5757',category:'management'},
-                {id:'bmw',name:'ARENA X1 · BMW',description:'Campanha BMW X1, pontuação e ranking',url:'https://aureon-tech.github.io/ARENA-X1/',symbol:'X1',color:'#f7d680',category:'management',public_access:true},
-                {id:'nexus',name:'NEXUS',description:'Tudo da operação num lugar só, de forma diferente',url:'https://aureon-tech.github.io/PORTAL-/nexus/',symbol:'NX',color:'#d2a35b',category:'management'},
-                {id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management'}
+                {id:'custo-de-brindes',name:'CUSTO X',description:'Custo de brindes por sala e por casal',url:'https://aureon-tech.github.io/CUSTO-DE-BRINDES/',symbol:'CB',color:'#d2a35b',category:'management'},
+                {id:'termometro-equipe',name:'TERMÔMETRO X',description:'Quem se paga: custo x retorno de cada profissional',url:'https://aureon-tech.github.io/PORTAL-/termometro-equipe/',symbol:'🌡️',color:'#eb5757',category:'management'},
+                {id:'bmw',name:'ARENA X',description:'Campanha BMW X1 · BMW, pontuação e ranking',url:'https://aureon-tech.github.io/ARENA-X1/',symbol:'X1',color:'#f7d680',category:'management',public_access:true},
+                {id:'nexus',name:'NEXUS X',description:'Tudo da operação num lugar só, de forma diferente',url:'https://aureon-tech.github.io/PORTAL-/nexus/',symbol:'NX',color:'#d2a35b',category:'management'},
+                {id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management'}
 ,
                 {id:'livro-x',name:'LIVRO X',description:'Livro do mês, lição do dia e desafio prático',url:'https://aureon-tech.github.io/PORTAL-/livro-x/',symbol:'📚',color:'#f59e0b',category:'management',area:'people',public_access:true},
                 {id:'mente-x',name:'MENTE X',description:'Respiração, diário e foco para lidar com o não',url:'https://aureon-tech.github.io/PORTAL-/mente-x/',symbol:'🧠',color:'#22c55e',category:'management',area:'people',public_access:true},
@@ -2656,10 +2647,10 @@ on conflict do nothing;`;
             // o HTML público vira só uma casca que busca o conteúdo no servidor.
             const PRIVATE_PAGES = [
                 ['comissao-x-private','COMISSÃO X','https://aureon-tech.github.io/PORTAL-/comissao-x/'],
-                ['termometro-equipe-private','TERMÔMETRO DA EQUIPE','https://aureon-tech.github.io/PORTAL-/termometro-equipe/'],
+                ['termometro-equipe-private','TERMÔMETRO X','https://aureon-tech.github.io/PORTAL-/termometro-equipe/'],
                 ['perfil-x-private','PERFIL X','https://aureon-tech.github.io/PORTAL-/perfil-x/'],
-                ['atlas-private','ATLAS','https://aureon-tech.github.io/ATLAS/'],
-                ['nexus-private','NEXUS','https://aureon-tech.github.io/PORTAL-/nexus/']
+                ['atlas-private','ATLAS X','https://aureon-tech.github.io/ATLAS/'],
+                ['nexus-private','NEXUS X','https://aureon-tech.github.io/PORTAL-/nexus/']
             ];
             let privateSeedRunning = false;
             function setPrivateStatus(text){ const n=el('privateDataStatus'); if(n) n.textContent=text; }
@@ -2700,7 +2691,7 @@ on conflict do nothing;`;
                         setPrivateStatus('🔒 '+name+' protegido no servidor…');
                     }
                     localStorage.setItem('portal-private-seed-v72','ok');
-                    setPrivateStatus('✅ Dados protegidos no servidor: COMISSÃO X, TERMÔMETRO, PERFIL X, ATLAS e NEXUS. Avise o aureon para remover os valores do HTML público.');
+                    setPrivateStatus('✅ Dados protegidos no servidor: COMISSÃO X, TERMÔMETRO X, PERFIL X, ATLAS X e NEXUS X. Avise o aureon para remover os valores do HTML público.');
                     notify('Dados dos apps só seus protegidos no servidor.');
                     return true;
                 }catch(e){
@@ -2788,7 +2779,7 @@ on conflict do nothing;`;
                         public_access: a.public_access
                     }
                 });
-                if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WeTalk',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
+                if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                 if (isOwner) {
                     for (const custom of saved) {
                         if (!rows.some(a => a.id === custom.id) && custom.id && valid(custom.url)) apps.push(normalized(custom));
@@ -3202,7 +3193,7 @@ on conflict do nothing;`;
             }
 
             function launchApp(id) {
-                const app = apps.find(a => a.id === id) || (id === 'agenda-task' ? { id: 'agenda-task', name: 'AGENDA TASK', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/' } : null);
+                const app = apps.find(a => a.id === id) || (id === 'agenda-task' ? { id: 'agenda-task', name: 'AGENDA X', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/' } : null);
                 if (!app) return;
                 if (isAdminOnlyApp(app) && !portalOwner) { notify('Este aplicativo é só do administrador.'); return }
                 if (!portalSession || !portalUserId) {
@@ -3389,34 +3380,36 @@ on conflict do nothing;`;
                 if (el('manageAccess')) el('manageAccess').hidden = !portalOwner; if (el('tabAureon')) el('tabAureon').hidden = !portalOwner; if (!portalOwner && aureonTabOpen) setPortalTab(false);
                 const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
                 const q = fold(el('search').value.trim());
-                const approvedOrder = ['RAIO X', 'LX STRATEGIC', 'AGENDA TASK', 'PULSO X', 'WeTalk', 'BOARD', 'DIARIO DE BORDO', 'CAPTA EVOLVE', 'ATLAS', 'PERFIL X', 'COMISSAO X', 'CUSTO DE BRINDES', 'TERMOMETRO DA EQUIPE', 'ARENA X1', 'NEXUS', 'MULTIPROPERTY'];
+                const approvedOrder = ['RAIO X', 'LX X', 'AGENDA X', 'PULSO X', 'WETALK X', 'BOARD X', 'DIARIO X', 'CAPTA X', 'ATLAS X', 'PERFIL X', 'COMISSAO X', 'CUSTO X', 'TERMOMETRO X', 'ARENA X', 'NEXUS X', 'MULTIPROPERTY X', 'LIVRO X', 'MENTE X', 'ESTOICO X', 'EVOLVE X'];
                 const rank = a => { const i = approvedOrder.findIndex(n => fold(a.name).startsWith(fold(n))); return i === -1 ? approvedOrder.length : i };
                 const mergedApps = (() => {
                     // Grade canônica: servidor + embutida sem duplicar. Aliases antigos
                     // (TASK/AGENDA RX, PULSADOR, CHAT DA EQUIPE) nunca aparecem soltos.
-                    const canon = {'pulsador':['TERMÔMETRO DA EQUIPE','termometro-equipe'],'chat da equipe':['WeTalk','chat-equipe'],'falazap':['WeTalk','chat-equipe'],'arena x1 · bmw':['ARENA X1 · BMW','bmw']};
-                    const canonId = {'raio x':'raiox','lx strategic':'lx-strategic','agenda task':'agenda-task','pulso x':'pulso-x','zapou':'chat-equipe','wetalk':'chat-equipe','we talk':'chat-equipe','board':'board','diario de bordo':'diario-de-bordo','capta evolve':'repo-modulo-de-treinamentos','atlas':'atlas','perfil x':'perfil-x','comissao x':'comissao-x','custo de brindes':'custo-de-brindes','termometro da equipe':'termometro-equipe','arena x1 · bmw':'bmw','nexus':'nexus','multiproperty':'jogo-multiproprietario'};
+                    const canon = {'pulsador':['TERMÔMETRO X','termometro-equipe'],'termometro da equipe':['TERMÔMETRO X','termometro-equipe'],'chat da equipe':['WETALK X','chat-equipe'],'falazap':['WETALK X','chat-equipe'],'zapou':['WETALK X','chat-equipe'],'wetalk':['WETALK X','chat-equipe'],'lx strategic':['LX X','lx-strategic'],'agenda task':['AGENDA X','agenda-task'],'board':['BOARD X','board'],'diario de bordo':['DIÁRIO X','diario-de-bordo'],'capta evolve':['CAPTA X','repo-modulo-de-treinamentos'],'atlas':['ATLAS X','atlas'],'custo de brindes':['CUSTO X','custo-de-brindes'],'arena x1':['ARENA X','bmw'],'arena x1 · bmw':['ARENA X','bmw'],'nexus':['NEXUS X','nexus'],'multiproperty':['MULTIPROPERTY X','jogo-multiproprietario']};
+                    const canonId = {'raio x':'raiox','lx strategic':'lx-strategic','lx x':'lx-strategic','agenda task':'agenda-task','agenda x':'agenda-task','pulso x':'pulso-x','zapou':'chat-equipe','wetalk':'chat-equipe','wetalk x':'chat-equipe','we talk':'chat-equipe','board':'board','board x':'board','diario de bordo':'diario-de-bordo','diario x':'diario-de-bordo','capta evolve':'repo-modulo-de-treinamentos','capta x':'repo-modulo-de-treinamentos','atlas':'atlas','atlas x':'atlas','perfil x':'perfil-x','comissao x':'comissao-x','custo de brindes':'custo-de-brindes','custo x':'custo-de-brindes','termometro da equipe':'termometro-equipe','termometro x':'termometro-equipe','arena x1':'bmw','arena x1 · bmw':'bmw','arena x':'bmw','nexus':'nexus','nexus x':'nexus','multiproperty':'jogo-multiproprietario','multiproperty x':'jogo-multiproprietario','livro x':'livro-x','mente x':'mente-x','estoico x':'estoico-x','evolve x':'evolve-x'};
                     const olds = apps.filter(a => ['agenda rx','task'].includes(fold(a.name)));
                     let list = apps.filter(a => !['agenda rx','task'].includes(fold(a.name))).map(a => {
                         const c = canon[fold(a.name)];
                         return c ? {...a, name: c[0], id: c[1]} : a;
                     });
-                    if (olds.length && !list.some(a => fold(a.name) === 'agenda task')) {
-                        list.push({id:'agenda-task', name:'AGENDA TASK', description:'Agenda, tarefas, registros e organização num lugar só', url:'https://aureon-tech.github.io/PORTAL-/agenda-task/', symbol:'AT', color:'#d2a35b', category:'management', area:'people', favorite: olds.some(a => a.favorite)});
+                    if (olds.length && !list.some(a => fold(a.name) === 'agenda x')) {
+                        list.push({id:'agenda-task', name:'AGENDA X', description:'Agenda, tarefas, registros e organização num lugar só', url:'https://aureon-tech.github.io/PORTAL-/agenda-task/', symbol:'AT', color:'#d2a35b', category:'management', area:'people', favorite: olds.some(a => a.favorite)});
                     }
                     const byKey = new Map();
                     for (const a of list) {
-                        const key = fold(a.name);
+                        const key = canonId[fold(a.name)] ? 'core:' + canonId[fold(a.name)] : fold(a.name);
                         const prev = byKey.get(key);
                         if (!prev) { byKey.set(key, a); continue; }
                         // duplicado: fica o de id canônico (e favorito se algum era)
-                        const keep = (canonId[key] && a.id === canonId[key] && prev.id !== canonId[key]) ? a : prev;
+                        const keep = (canonId[fold(a.name)] && a.id === canonId[fold(a.name)] && prev.id !== canonId[fold(a.name)]) ? a : prev;
                         byKey.set(key, {...keep, favorite: !!(prev.favorite || a.favorite)});
                     }
                     return [...byKey.values()];
                 })();
                 const gridApps = mergedApps.filter(a => fold(a.name) !== 'control' && (portalOwner || !isAdminOnlyApp(a))); const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
-                const found = ordered.filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
+                const searchAliases = {'lx-strategic':'lx strategic','agenda-task':'agenda task','chat-equipe':'wetalk zapou chat equipe','diario-de-bordo':'diario bordo','repo-modulo-de-treinamentos':'capta evolve','custo-de-brindes':'custo brindes','termometro-equipe':'termometro equipe pulsador','bmw':'arena x1 bmw','jogo-multiproprietario':'multiproperty jogo'};
+                const exactNameApps = q ? ordered.filter(a => fold(a.name) === q) : [];
+                const found = (exactNameApps.length ? exactNameApps : ordered).filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (searchAliases[a.id] || '') + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
                 el('count').textContent = found.length === gridApps.length ? String(gridApps.length) : found.length + ' de ' + gridApps.length;
                 document.querySelectorAll('[data-filter]').forEach(b => {
                     b.hidden = !['all','favorite'].includes(b.dataset.filter) && !gridApps.some(a => areaFor(a) === b.dataset.filter);
@@ -3687,19 +3680,19 @@ on conflict do nothing;`;
             const CAPTADOR_PACKAGE = ['pulso-x','chat-equipe','livro-x','mente-x','estoico-x','evolve-x'];
             // Caixas de concessão: SÓ apps canônicos atuais concedíveis.
             // Aliases antigos do servidor (PULSADOR, TASK, AGENDA RX...) nunca aparecem.
-            // RAIO X, ARENA X1 e CAPTA EVOLVE são padrão de membro ativo, sem caixa.
-            // Os 7 só do Raphael nunca entram. MULTIPROPERTY desmarcado por padrão.
+            // RAIO X, ARENA X e CAPTA X são padrão de membro ativo, sem caixa.
+            // Os 7 só do Raphael nunca entram. MULTIPROPERTY X desmarcado por padrão.
             const GRANTABLE_APPS = [
-                {id:'agenda-task',name:'AGENDA TASK'},
+                {id:'agenda-task',name:'AGENDA X'},
                 {id:'pulso-x',name:'PULSO X'},
-                {id:'chat-equipe',name:'WeTalk'},
+                {id:'chat-equipe',name:'WETALK X'},
                 {id:'livro-x',name:'LIVRO X'},
                 {id:'mente-x',name:'MENTE X'},
                 {id:'estoico-x',name:'ESTOICO X'},
                 {id:'evolve-x',name:'EVOLVE X'},
-                {id:'board',name:'BOARD'},
-                {id:'custo-de-brindes',name:'CUSTO DE BRINDES'},
-                {id:'jogo-multiproprietario',name:'MULTIPROPERTY'}
+                {id:'board',name:'BOARD X'},
+                {id:'custo-de-brindes',name:'CUSTO X'},
+                {id:'jogo-multiproprietario',name:'MULTIPROPERTY X'}
             ];
             const GRANT_ALIASES = {'agenda-task':['agenda-task','repo-aureon-task','repo-anota-es-rbs'],'pulso-x':['pulso-x'],'chat-equipe':['chat-equipe'],'board':['board','repo-board'],'custo-de-brindes':['custo-de-brindes','repo-aureon-brindes'],'jogo-multiproprietario':['jogo-multiproprietario']};
             function grantableApps(){ return GRANTABLE_APPS; }
@@ -3766,7 +3759,7 @@ on conflict do nothing;`;
                 }
                 el('manageAccess').textContent = rows.length ? 'CONTROL ('+rows.length+')' : 'CONTROL';
                 if(!rows.length){ box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><p>Nenhum AUREONMAIL pendente. Quando um profissional criar o dele, ele aparece aqui no CONTROL pra você aprovar.</p>'; return; }
-                box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X, WeTalk, LIVRO X, MENTE X, ESTOICO X, EVOLVE X + RAIO X, ARENA X1 e CAPTA EVOLVE, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
+                box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X, WETALK X, LIVRO X, MENTE X, ESTOICO X, EVOLVE X + RAIO X, ARENA X e CAPTA X, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
                     '<form data-request="'+esc(r.id)+'" class="access-request"><h3>'+esc(r.display_name)+'</h3>'+
                     '<div class="meta"><b>'+esc(r.aureonmail || aureonmailDisplay(r.email))+'</b> · '+esc(r.sala)+' · '+esc(r.funcao)+'<br>Pedido em '+esc(new Date(r.created_at).toLocaleString('pt-BR'))+' · Aureon Base: '+esc(r.aureon_base_status || 'aguardando_projeto')+'</div>'+
                     '<div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(CAPTADOR_PACKAGE.includes(a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div>'+
