@@ -1,4 +1,4 @@
-const CACHE='portal-v79';
+const CACHE='portal-v80';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg?v=7','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>Promise.all(ASSETS.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(r.ok)return cache.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()));
