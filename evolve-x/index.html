@@ -1,0 +1,80 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVOLVE X · PORTAL X</title><meta name="theme-color" content="#070708"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070708;color:#fff}
+a{color:#f5c86b}.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.cover{border-radius:24px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:1px solid #ffffff2a;box-shadow:0 18px 50px #0009}
+.cover:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,#fff7,transparent 28%),linear-gradient(135deg,var(--c1),#09090b 62%,var(--c2));opacity:.95}
+.cover>*{position:relative}.cover .big{font-size:64px;line-height:1}.cover h1{font-size:clamp(34px,7vw,58px);margin:8px 0 4px;letter-spacing:.04em}.cover p{margin:0;color:#fff;font-size:18px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0}.btn{background:linear-gradient(135deg,#f5c86b,#b8862f);color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.btn2{background:#1b1b1f;color:#fff;border:1px solid #d2a35b66}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#1a1a1e,#101012);border:1px solid #ffffff1f;border-radius:20px;padding:18px;min-width:0}
+.card h2{margin:0 0 8px;font-size:22px}.card h3{margin:14px 0 6px;color:#f5c86b}.muted{color:#c9c2b4;line-height:1.55}.pill{display:inline-block;background:#f5c86b22;border:1px solid #f5c86b66;color:#ffe1a1;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;margin:3px}
+input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:13px;font:inherit;margin:6px 0 12px}label{font-weight:700}
+.progress{height:14px;background:#2a2a2e;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));width:0}
+.book{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 0;border-top:1px solid #ffffff18}.book:first-of-type{border-top:0}.spine{height:104px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:inset 8px 0 #0005}
+.check{display:flex;gap:10px;align-items:flex-start;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:14px;padding:12px;margin:8px 0}.check input{width:auto;margin-top:3px;transform:scale(1.25)}
+.breath{width:190px;height:190px;border-radius:50%;margin:18px auto;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:22px;background:radial-gradient(circle,#ffe1a1,#d2a35b 55%,#7c4a12);color:#111;transition:transform 4s ease-in-out,opacity 4s}.breath.in{transform:scale(1.18)}.breath.out{transform:scale(.82);opacity:.85}
+.quote{font-size:clamp(24px,4vw,38px);line-height:1.25;font-weight:800}.stat{font-size:38px;font-weight:900;color:#f5c86b}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
+#gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}.gatebox{max-width:520px;text-align:center;background:#141416;border:1px solid #d2a35b55;border-radius:24px;padding:30px}
+@media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:170px;padding:20px}.cover .big{font-size:50px}.top{align-items:flex-start;flex-direction:column}}
+:root{--c1:#db2777;--c2:#f59e0b}</style></head>
+<body><div id="gate"><div class="gatebox"><div style="font-size:56px">🚀</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a></div></div>
+<main id="app" class="wrap hidden">
+<section class="cover"><div class="big">🚀</div><h1>EVOLVE X</h1><p>Seu caminho de crescimento</p></section>
+<div class="top"><div><b id="who"></b><div id="saved" class="muted">Progresso salvo neste aparelho.</div></div><a class="btn btn2" href="../">← PORTAL X</a></div>
+
+<section class="grid">
+<article class="card"><h2>📍 Onde você está</h2><label>Casais neste mês</label><input id="couples" type="number" min="0" max="200" placeholder="Ex.: 18"><label>Meses de casa</label><input id="months" type="number" min="0" max="60" placeholder="Ex.: 2"><button class="btn" id="calc">Calcular meu caminho</button><p class="quote" id="result" style="font-size:26px"></p><div class="progress"><i id="bar"></i></div><p class="muted" id="next"></p></article>
+<article class="card"><h2>🪜 Faixas do profissional</h2>
+<div class="check"><span>🌱 <b>Primeiros 3 meses</b><br><span class="muted">R$ 1.500 garantido</span></span></div>
+<div class="check"><span>🥉 <b>22 casais</b><br><span class="muted">R$ 2.000 fixo</span></span></div>
+<div class="check"><span>🥈 <b>35 casais</b><br><span class="muted">R$ 2.500 fixo</span></span></div>
+<div class="check"><span>🥇 <b>50 casais</b><br><span class="muted">R$ 3.000 fixo</span></span></div>
+<p class="muted">Todo mundo: + R$ 500 de ajuda de custo + 1% de comissão proporcional à entrada que o cliente pagou. Carro busca e leva em casa.</p></article>
+<article class="card"><h2>🎯 Minha meta pessoal</h2><label>Meta de casais do mês</label><input id="goal" type="number" min="1" max="200"><label>O que vou fazer pra chegar lá</label><textarea id="plan" rows="3" placeholder="Ex.: chegar 30 min antes, estudar abordagem, pedir feedback..."></textarea><button class="btn" id="saveGoal">Salvar meta</button><p class="muted" id="goalShow"></p></article>
+<article class="card"><h2>🏆 Conquistas e próximos passos</h2><div id="ach"></div><div class="row"><a class="btn" href="https://aureon-tech.github.io/modulo-de-treinamentos/#videoaulas">🎓 Estudar no CAPTA EVOLVE</a><a class="btn btn2" href="https://aureon-tech.github.io/RAIO-X/">📊 Ver RAIO X</a><a class="btn btn2" href="https://aureon-tech.github.io/ARENA-X1/">🏎️ ARENA X1</a></div></article>
+</section>
+</main><script>const APP_ID='evolve-x';
+const API='https://veznreiamwstlulkpocz.supabase.co',APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',SESSION_KEY='portal-x-session-v1';
+const OWNER=['raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com'];
+let session=null,me=null;
+function saved(){for(const st of [localStorage,sessionStorage]){try{const s=JSON.parse(st.getItem(SESSION_KEY)||'null');if(s&&s.access_token)return s}catch(e){}}return null}
+async function api(p){const r=await fetch(API+p,{headers:{apikey:APIKEY,Authorization:'Bearer '+(session?session.access_token:APIKEY)}});if(!r.ok)throw new Error(r.status);return r.json()}
+function storeKey(){return APP_ID+'-'+(me?me.id:'anon')}
+function loadState(def){try{return Object.assign({},def,JSON.parse(localStorage.getItem(storeKey())||'{}'))}catch(e){return def}}
+function saveState(s){localStorage.setItem(storeKey(),JSON.stringify(s));const n=document.getElementById('saved');if(n)n.textContent='✓ Progresso salvo neste aparelho · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+async function boot(){
+ session=saved();
+ if(!session){gate('Entre pelo PORTAL X','Este app é da equipe aprovada. Entre no portal com seu AUREONMAIL e volte aqui.');return}
+ try{
+  const user=await api('/auth/v1/user');me=user;
+  const owner=OWNER.includes(String(user.email||'').toLowerCase());
+  let member=null;
+  if(!owner){const rows=await api('/rest/v1/portal_members?select=display_name,active').catch(()=>[]);member=(rows||[]).find(m=>m.active)}
+  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre.');return}
+  document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+  const who=document.getElementById('who');if(who)who.textContent='Olá, '+((user.user_metadata&&user.user_metadata.display_name)||String(user.email||'').split('@')[0])+' 👋';
+  init();
+ }catch(e){gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.')}
+}
+function gate(t,x){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x}
+document.addEventListener('DOMContentLoaded',boot);
+
+
+let S;
+function init(){S=loadState({couples:'',months:'',goal:35,plan:''});
+ couples.value=S.couples;months.value=S.months;goal.value=S.goal;plan.value=S.plan;
+ calc.onclick=()=>{S.couples=couples.value;S.months=months.value;saveState(S);render()};
+ saveGoal.onclick=()=>{S.goal=+goal.value||35;S.plan=plan.value;saveState(S);render()};
+ render();}
+function render(){const c=+S.couples||0,m=+S.months||0;
+ let faixa,fixo,nextBand=null;
+ if(c>=50){faixa='🥇 Faixa máxima';fixo=3000}else if(c>=35){faixa='🥈 Faixa 35';fixo=2500;nextBand=50}
+ else if(c>=22){faixa='🥉 Faixa 22';fixo=2000;nextBand=35}else if(m<3){faixa='🌱 Garantido dos 3 primeiros meses';fixo=1500;nextBand=22}
+ else{faixa='🌱 Construindo a primeira faixa';fixo=0;nextBand=22}
+ result.textContent=c?faixa+' · '+(fixo?'R$ '+fixo.toLocaleString('pt-BR')+' fixo':'buscando os 22 casais'):'Informe seus casais do mês';
+ bar.style.width=Math.min(100,c/50*100)+'%';
+ next.textContent=nextBand?('Faltam '+(nextBand-c)+' casais pra próxima faixa ('+nextBand+'). Você está com '+c+'.'):'Você está no topo das faixas. Agora é manter e liderar pelo exemplo.';
+ goalShow.textContent='Meta: '+S.goal+' casais'+(S.plan?' · Plano: '+S.plan:'');
+ const A=[[c>=1,'🌱 Primeiro casal do mês'],[c>=10,'🔟 10 casais'],[c>=22,'🥉 Faixa de 22'],[c>=35,'🥈 Faixa de 35'],[c>=50,'🥇 Faixa de 50'],[c>=+S.goal&&c>0,'🎯 Meta pessoal batida']];
+ ach.innerHTML=A.map(a=>`<div class="check"><span>${a[0]?'✅':'⬜'} <b>${a[1]}</b></span></div>`).join('');}
+</script></body></html>

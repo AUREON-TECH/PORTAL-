@@ -1,0 +1,82 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESTOICO X · PORTAL X</title><meta name="theme-color" content="#070708"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070708;color:#fff}
+a{color:#f5c86b}.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.cover{border-radius:24px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:1px solid #ffffff2a;box-shadow:0 18px 50px #0009}
+.cover:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,#fff7,transparent 28%),linear-gradient(135deg,var(--c1),#09090b 62%,var(--c2));opacity:.95}
+.cover>*{position:relative}.cover .big{font-size:64px;line-height:1}.cover h1{font-size:clamp(34px,7vw,58px);margin:8px 0 4px;letter-spacing:.04em}.cover p{margin:0;color:#fff;font-size:18px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0}.btn{background:linear-gradient(135deg,#f5c86b,#b8862f);color:#111;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.btn2{background:#1b1b1f;color:#fff;border:1px solid #d2a35b66}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#1a1a1e,#101012);border:1px solid #ffffff1f;border-radius:20px;padding:18px;min-width:0}
+.card h2{margin:0 0 8px;font-size:22px}.card h3{margin:14px 0 6px;color:#f5c86b}.muted{color:#c9c2b4;line-height:1.55}.pill{display:inline-block;background:#f5c86b22;border:1px solid #f5c86b66;color:#ffe1a1;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;margin:3px}
+input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:13px;font:inherit;margin:6px 0 12px}label{font-weight:700}
+.progress{height:14px;background:#2a2a2e;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));width:0}
+.book{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 0;border-top:1px solid #ffffff18}.book:first-of-type{border-top:0}.spine{height:104px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:inset 8px 0 #0005}
+.check{display:flex;gap:10px;align-items:flex-start;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:14px;padding:12px;margin:8px 0}.check input{width:auto;margin-top:3px;transform:scale(1.25)}
+.breath{width:190px;height:190px;border-radius:50%;margin:18px auto;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:22px;background:radial-gradient(circle,#ffe1a1,#d2a35b 55%,#7c4a12);color:#111;transition:transform 4s ease-in-out,opacity 4s}.breath.in{transform:scale(1.18)}.breath.out{transform:scale(.82);opacity:.85}
+.quote{font-size:clamp(24px,4vw,38px);line-height:1.25;font-weight:800}.stat{font-size:38px;font-weight:900;color:#f5c86b}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
+#gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}.gatebox{max-width:520px;text-align:center;background:#141416;border:1px solid #d2a35b55;border-radius:24px;padding:30px}
+@media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:170px;padding:20px}.cover .big{font-size:50px}.top{align-items:flex-start;flex-direction:column}}
+:root{--c1:#b45309;--c2:#facc15}</style></head>
+<body><div id="gate"><div class="gatebox"><div style="font-size:56px">🏛️</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a></div></div>
+<main id="app" class="wrap hidden">
+<section class="cover"><div class="big">🏛️</div><h1>ESTOICO X</h1><p>Calma e força todos os dias</p></section>
+<div class="top"><div><b id="who"></b><div id="saved" class="muted">Progresso salvo neste aparelho.</div></div><a class="btn btn2" href="../">← PORTAL X</a></div>
+
+<section class="grid">
+<article class="card"><span class="pill">🏛️ FRASE DO DIA</span><p class="quote" id="quote"></p><p class="muted" id="author"></p><p class="muted" id="apply"></p><button class="btn" id="doneToday">✓ Refleti hoje</button> <span class="pill" id="streak"></span></article>
+<article class="card"><h2>⚖️ Controlo × Não controlo</h2><label>✅ Está no meu controle</label><textarea id="control" rows="3" placeholder="Minha abordagem, minha energia, meu estudo..."></textarea><label>🌧️ Não está no meu controle</label><textarea id="nocontrol" rows="3" placeholder="O humor do casal, o tempo, a resposta dos outros..."></textarea><button class="btn" id="saveControl">Salvar de hoje</button></article>
+<article class="card"><h2>🌅 Reflexão da manhã</h2><textarea id="morning" rows="4" placeholder="Hoje eu vou enfrentar... e vou agir assim..."></textarea><h2>🌙 Reflexão da noite</h2><textarea id="night" rows="4" placeholder="O que fiz bem? O que aprendi? O que solto pra amanhã?"></textarea><button class="btn" id="saveReflect">Salvar reflexões</button></article>
+<article class="card"><h2>🛡️ Desafio estoico da semana</h2><p class="quote" id="challenge" style="font-size:26px"></p><label class="check"><input type="checkbox" id="challengeDone"><span><b>Desafio cumprido</b><br><span class="muted">Semana atual, salvo neste aparelho.</span></span></label><p class="muted">Frases em paráfrase própria a partir de autores clássicos em domínio público.</p></article>
+</section>
+</main><script>const APP_ID='estoico-x';
+const API='https://veznreiamwstlulkpocz.supabase.co',APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',SESSION_KEY='portal-x-session-v1';
+const OWNER=['raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com'];
+let session=null,me=null;
+function saved(){for(const st of [localStorage,sessionStorage]){try{const s=JSON.parse(st.getItem(SESSION_KEY)||'null');if(s&&s.access_token)return s}catch(e){}}return null}
+async function api(p){const r=await fetch(API+p,{headers:{apikey:APIKEY,Authorization:'Bearer '+(session?session.access_token:APIKEY)}});if(!r.ok)throw new Error(r.status);return r.json()}
+function storeKey(){return APP_ID+'-'+(me?me.id:'anon')}
+function loadState(def){try{return Object.assign({},def,JSON.parse(localStorage.getItem(storeKey())||'{}'))}catch(e){return def}}
+function saveState(s){localStorage.setItem(storeKey(),JSON.stringify(s));const n=document.getElementById('saved');if(n)n.textContent='✓ Progresso salvo neste aparelho · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+async function boot(){
+ session=saved();
+ if(!session){gate('Entre pelo PORTAL X','Este app é da equipe aprovada. Entre no portal com seu AUREONMAIL e volte aqui.');return}
+ try{
+  const user=await api('/auth/v1/user');me=user;
+  const owner=OWNER.includes(String(user.email||'').toLowerCase());
+  let member=null;
+  if(!owner){const rows=await api('/rest/v1/portal_members?select=display_name,active').catch(()=>[]);member=(rows||[]).find(m=>m.active)}
+  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre.');return}
+  document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+  const who=document.getElementById('who');if(who)who.textContent='Olá, '+((user.user_metadata&&user.user_metadata.display_name)||String(user.email||'').split('@')[0])+' 👋';
+  init();
+ }catch(e){gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.')}
+}
+function gate(t,x){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x}
+document.addEventListener('DOMContentLoaded',boot);
+
+
+const QUOTES=[
+ ['Você tem poder sobre sua mente, não sobre os acontecimentos. Entenda isso e encontrará força.','Marco Aurélio','Na sala: controle sua abordagem; a resposta do casal é dele.'],
+ ['Não é o que acontece com você, é como você reage que importa.','Epicteto','Um “não” vira treino, não derrota.'],
+ ['Sofremos mais na imaginação do que na realidade.','Sêneca','Antes de abordar, volte pro fato: é só uma conversa.'],
+ ['A felicidade da sua vida depende da qualidade dos seus pensamentos.','Marco Aurélio','Troque “não consigo” por “ainda estou aprendendo”.'],
+ ['Nenhum vento ajuda quem não sabe pra onde vai.','Sêneca','Meta do dia clara antes de sair pro ponto.'],
+ ['Primeiro diga a si mesmo quem você quer ser; depois faça o que precisa ser feito.','Epicteto','Identidade primeiro: batedor de meta age como batedor de meta.'],
+ ['O impedimento à ação faz avançar a ação. O obstáculo vira o caminho.','Marco Aurélio','Objeção do casal é a estrada da venda, não o fim dela.']];
+const CH=['Sem reclamar por 24h. Reclamou? Recomeça.','Banho frio ou desconforto escolhido por 2 minutos.','Um dia sem redes sociais fora do trabalho.','Agradeça 3 pessoas olhando nos olhos.','Faça a tarefa difícil primeiro, antes das 10h.','Ouça sem interromper em todas as conversas de hoje.','Escreva sua pior preocupação e o plano se ela acontecer.'];
+let S;const today=new Date().toISOString().slice(0,10);
+function weekKey(){const d=new Date();const one=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-S'+Math.ceil((((d-one)/864e5)+one.getDay()+1)/7)}
+function init(){S=loadState({days:{},control:'',nocontrol:'',morning:'',night:'',challenges:{}});
+ const day=Math.floor(Date.now()/864e5),q=QUOTES[day%QUOTES.length];
+ quote.textContent='“'+q[0]+'”';author.textContent='— '+q[1];apply.textContent='🎯 '+q[2];
+ challenge.textContent=CH[day%CH.length];
+ control.value=S.control||'';nocontrol.value=S.nocontrol||'';morning.value=S.morning||'';night.value=S.night||'';
+ challengeDone.checked=!!S.challenges[weekKey()];
+ doneToday.onclick=()=>{S.days[today]=true;saveState(S);render()};
+ saveControl.onclick=()=>{S.control=control.value;S.nocontrol=nocontrol.value;saveState(S)};
+ saveReflect.onclick=()=>{S.morning=morning.value;S.night=night.value;saveState(S)};
+ challengeDone.onchange=e=>{S.challenges[weekKey()]=e.target.checked;saveState(S)};
+ render();}
+function render(){let n=0,d=new Date();while(S.days[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}
+ streak.textContent='🔥 '+n+' dia(s) seguidos · '+Object.keys(S.days).length+' no total'}
+</script></body></html>

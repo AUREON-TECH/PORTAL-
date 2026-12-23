@@ -1212,6 +1212,32 @@
         .identity-note{border:1px solid #d2a35b55;background:#1c160b;border-radius:14px;padding:13px 15px;line-height:1.55;color:#f2e7cf}.identity-note b{color:#e8c87e}
         .base-status{border:1px solid #d2a35b44;background:#14120e;border-radius:14px;padding:14px 16px;margin:14px 0;line-height:1.55}.base-status h3{margin:0 0 6px;color:#e8c87e}.base-status p{margin:5px 0;color:#d8d2c4}.base-status .row{display:flex;flex-wrap:wrap;gap:8px}.base-status .btn{white-space:normal;text-align:center}
 </style>
+
+<style id="grade-20-apps">
+/* v81: 20 apps — desktop 5x4 todos na tela sem rolar; celular 4 colunas compacto */
+@media(min-width:901px){
+ .wrap{max-width:1500px!important;padding:10px 18px 12px!important}
+ .top{margin:0 0 8px!important}
+ .mainpanel{padding:12px 14px!important}
+ html body .mainpanel .launcher-grid.launcher-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important}
+ html body .mainpanel .launcher-grid.launcher-grid .app.app{min-height:0!important;height:calc((100dvh - 235px)/4)!important;max-height:150px;padding:8px 8px 7px!important;gap:0!important;overflow:hidden}
+ html body .mainpanel .launcher-grid.launcher-grid .appicon{width:44px!important;height:44px!important;border-radius:13px!important}
+ html body .mainpanel .launcher-grid.launcher-grid .appname{font-size:13px!important;margin-top:5px!important;line-height:1.15!important;white-space:normal!important}
+ html body .mainpanel .launcher-grid.launcher-grid .appdesc{font-size:11px!important;line-height:1.25!important;margin-top:2px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(max-width:900px) and (min-width:601px){
+ html body .mainpanel .launcher-grid.launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+ html body .mainpanel .launcher-grid.launcher-grid .app.app{min-height:104px!important;padding:9px 6px!important}
+}
+@media(max-width:600px){
+ .wrap{padding:8px 8px 14px!important}
+ html body .mainpanel .launcher-grid.launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+ html body .mainpanel .launcher-grid.launcher-grid .app.app{min-height:96px!important;padding:8px 4px 7px!important;gap:0!important}
+ html body .mainpanel .launcher-grid.launcher-grid .appicon{width:38px!important;height:38px!important;border-radius:11px!important}
+ html body .mainpanel .launcher-grid.launcher-grid .appname{font-size:10px!important;letter-spacing:-.02em;margin-top:4px!important;line-height:1.15!important;white-space:normal!important;word-break:normal;overflow-wrap:normal}
+ html body .mainpanel .launcher-grid.launcher-grid .appdesc{display:none!important}
+}
+</style>
 </head>
 <style id="apps-first-v7">
 
@@ -2222,6 +2248,10 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                 "perfil-x": "target",
                 "pulso-x": "heart",
                 "chat-equipe": "chat",
+                "livro-x": "book",
+                "mente-x": "heart",
+                "estoico-x": "shield",
+                "evolve-x": "ascend",
                 "lx": "strategy",
                 "nexus": "network",
                 "diario": "clipboard",
@@ -2279,6 +2309,10 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             const iconType = a => appIconTypes[a.id] || (/finan|pay|bank|invest|trade/i.test(a.name) ? 'wallet' : /ia|ai|agent|tech|bot/i.test(a.name) ? 'bot' : /relat|analytic|result/i.test(a.name) ? 'chart' : /capta|target/i.test(a.name) ? 'target' : /imob|casa|home/i.test(a.name) ? 'home' : /amor|ela|casamento/i.test(a.name) ? 'heart' : 'layers');
             const captaBrandIcon='artes/capta-evolve.svg?v=81';
             const brandIcons={'RAIO X':'artes/raio-x.svg?v=81','LX STRATEGIC':'artes/lx-strategic.svg?v=81','AGENDA TASK':'artes/agenda-task.svg?v=81','PULSO X':'artes/pulso-x.svg?v=81','WETALK':'artes/wetalk.svg?v=81','BOARD':'artes/board.svg?v=81','DIARIO DE BORDO':'artes/diario-de-bordo.svg?v=81','CAPTA EVOLVE':'artes/capta-evolve.svg?v=81','ATLAS':'artes/atlas.svg?v=81','PERFIL X':'artes/perfil-x.svg?v=81','COMISSAO X':'artes/comissao-x.svg?v=81','CUSTO DE BRINDES':'artes/custo-de-brindes.svg?v=81','TERMOMETRO DA EQUIPE':'artes/termometro-equipe.svg?v=81','ARENA X1':'artes/arena-x1.svg?v=81','NEXUS':'artes/nexus.svg?v=81','MULTIPROPERTY':'artes/multiproperty.svg?v=81','CONTROL':'artes/control.svg?v=81'};
+            brandIcons['LIVRO X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%237c3aed%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230a0a0c%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23f59e0b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%2770%27%20r%3D%2790%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.18%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27225%27%20font-size%3D%27150%27%20text-anchor%3D%27middle%27%3E%F0%9F%93%9A%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ELIVRO%20X%3C/text%3E%3C/svg%3E';
+brandIcons['MENTE X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230ea5e9%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230a0a0c%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2322c55e%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%2770%27%20r%3D%2790%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.18%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27225%27%20font-size%3D%27150%27%20text-anchor%3D%27middle%27%3E%F0%9F%A7%A0%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EMENTE%20X%3C/text%3E%3C/svg%3E';
+brandIcons['ESTOICO X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23b45309%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230a0a0c%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23facc15%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%2770%27%20r%3D%2790%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.18%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27225%27%20font-size%3D%27150%27%20text-anchor%3D%27middle%27%3E%F0%9F%8F%9B%EF%B8%8F%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EESTOICO%20X%3C/text%3E%3C/svg%3E';
+brandIcons['EVOLVE X']='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23db2777%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230a0a0c%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23f59e0b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%2770%27%20r%3D%2790%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.18%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27225%27%20font-size%3D%27150%27%20text-anchor%3D%27middle%27%3E%F0%9F%9A%80%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2742%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EEVOLVE%20X%3C/text%3E%3C/svg%3E';
             const brandKey=a=>(a.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s*·.*$/,'').trim();
             const svgIcon = a => brandIcons[brandKey(a)] ? '<img class="capta-brand-icon" style="width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;border-radius:inherit;display:block" src="' + brandIcons[brandKey(a)] + '" alt="" aria-hidden="true">' : a.id === 'repo-modulo-de-treinamentos' ? '<img class="capta-brand-icon" style="width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;border-radius:inherit;display:block" src="' + captaBrandIcon + '" alt="" aria-hidden="true">' : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">' + (iconPaths[iconType(a)] || iconPaths.layers) + '</svg>';
             const el = id => document.getElementById(id);
@@ -2307,7 +2341,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                 if (isTermo) a = {...a, id: 'termometro-equipe', name: 'TERMÔMETRO DA EQUIPE', description: 'Quem se paga: custo x retorno de cada profissional', url: 'https://aureon-tech.github.io/PORTAL-/termometro-equipe/'};
                 const isZapou = a.id === 'chat-equipe' || ['CHAT DA EQUIPE','FALAZAP'].includes(String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase());
                 if (isZapou) a = {...a, id: 'chat-equipe', name: 'WeTalk', description: 'O mundo começa com uma conversa: grupos, mensagens e equipe', url: 'https://aureon-tech.github.io/PORTAL-/wetalk/', symbol: '💬', color: '#d2a35b'};
-                const coreByName = {'RAIO X':'raiox','LX STRATEGIC':'lx-strategic','AGENDA TASK':'agenda-task','PULSO X':'pulso-x','WeTalk':'chat-equipe','BOARD':'board','DIARIO DE BORDO':'diario-de-bordo','CAPTA EVOLVE':'repo-modulo-de-treinamentos','ATLAS':'atlas','PERFIL X':'perfil-x','COMISSAO X':'comissao-x','CUSTO DE BRINDES':'custo-de-brindes','TERMOMETRO DA EQUIPE':'termometro-equipe','ARENA X1':'bmw','NEXUS':'nexus','MULTIPROPERTY':'jogo-multiproprietario'};
+                const coreByName = {'RAIO X':'raiox','LX STRATEGIC':'lx-strategic','AGENDA TASK':'agenda-task','PULSO X':'pulso-x','WeTalk':'chat-equipe','BOARD':'board','DIARIO DE BORDO':'diario-de-bordo','CAPTA EVOLVE':'repo-modulo-de-treinamentos','ATLAS':'atlas','PERFIL X':'perfil-x','LIVRO X':'livro-x','MENTE X':'mente-x','ESTOICO X':'estoico-x','EVOLVE X':'evolve-x','COMISSAO X':'comissao-x','CUSTO DE BRINDES':'custo-de-brindes','TERMOMETRO DA EQUIPE':'termometro-equipe','ARENA X1':'bmw','NEXUS':'nexus','MULTIPROPERTY':'jogo-multiproprietario'};
                 const coreName = String(a.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
                 const coreId = coreByName[coreName] || (coreName.startsWith('ARENA X1') ? 'bmw' : null);
                 if (coreId) a = {...a, id: coreId};
@@ -2327,8 +2361,8 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
                 SESSION_KEY = 'portal-x-session-v1',
                 CACHE_KEY = 'portal-x-catalog-cache-v2',
-                CATALOG_VERSION = 78,
-                CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario'],
+                CATALOG_VERSION = 83,
+                CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario','livro-x','mente-x','estoico-x','evolve-x'],
                 SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
             let stayConnected = false,
                 usingCache = false,
@@ -2478,7 +2512,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
                     }));
                     if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WeTalk',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                     portalOwner = !!cached.owner || isOwnerSession(loadSavedSession());
-                    if (!portalOwner) apps = apps.filter(a => ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe'].includes(a.id) || a.public_access);
+                    if (!portalOwner) apps = apps.filter(a => ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe','livro-x','mente-x','estoico-x','evolve-x'].includes(a.id) || a.public_access);
                     apps = canonicalApps(apps);
                     if (portalOwner && !CORE_APP_IDS.every(id => apps.some(a => a.id === id))) { localStorage.removeItem(CACHE_KEY); apps = []; return false; }
                     usingCache = true;
@@ -2610,6 +2644,11 @@ on conflict do nothing;`;
                 {id:'bmw',name:'ARENA X1 · BMW',description:'Campanha BMW X1, pontuação e ranking',url:'https://aureon-tech.github.io/ARENA-X1/',symbol:'X1',color:'#f7d680',category:'management',public_access:true},
                 {id:'nexus',name:'NEXUS',description:'Tudo da operação num lugar só, de forma diferente',url:'https://aureon-tech.github.io/PORTAL-/nexus/',symbol:'NX',color:'#d2a35b',category:'management'},
                 {id:'jogo-multiproprietario',name:'MULTIPROPERTY',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management'}
+,
+                {id:'livro-x',name:'LIVRO X',description:'Livro do mês, lição do dia e desafio prático',url:'https://aureon-tech.github.io/PORTAL-/livro-x/',symbol:'📚',color:'#f59e0b',category:'management',area:'people',public_access:true},
+                {id:'mente-x',name:'MENTE X',description:'Respiração, diário e foco para lidar com o não',url:'https://aureon-tech.github.io/PORTAL-/mente-x/',symbol:'🧠',color:'#22c55e',category:'management',area:'people',public_access:true},
+                {id:'estoico-x',name:'ESTOICO X',description:'Frase do dia, reflexão e desafio estoico',url:'https://aureon-tech.github.io/PORTAL-/estoico-x/',symbol:'🏛️',color:'#facc15',category:'management',area:'people',public_access:true},
+                {id:'evolve-x',name:'EVOLVE X',description:'Faixas, meta pessoal e próximas conquistas',url:'https://aureon-tech.github.io/PORTAL-/evolve-x/',symbol:'🚀',color:'#f59e0b',category:'management',area:'people',public_access:true},
             ];
 
             // Fechamento definitivo (22/12/2026): copia as páginas só do Raphael
@@ -2720,7 +2759,7 @@ on conflict do nothing;`;
                     rows = [...byId.values()];
                 }
                 if (!isOwner) {
-                    const publicIds = ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe'];
+                    const publicIds = ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe','livro-x','mente-x','estoico-x','evolve-x'];
                     const activeMemberIds = new Set((members || []).filter(m => m.active).map(m => m.id));
                     const grantedIds = new Set((Array.isArray(grants) ? grants : []).filter(g => activeMemberIds.has(g.member_id)).map(g => g.app_id));
                     const fallbackById = new Map(OWNER_FALLBACK_APPS.map(a => [a.id, a]));
@@ -3645,7 +3684,7 @@ on conflict do nothing;`;
                 });
             }
 
-            const CAPTADOR_PACKAGE = ['pulso-x','chat-equipe'];
+            const CAPTADOR_PACKAGE = ['pulso-x','chat-equipe','livro-x','mente-x','estoico-x','evolve-x'];
             // Caixas de concessão: SÓ apps canônicos atuais concedíveis.
             // Aliases antigos do servidor (PULSADOR, TASK, AGENDA RX...) nunca aparecem.
             // RAIO X, ARENA X1 e CAPTA EVOLVE são padrão de membro ativo, sem caixa.
@@ -3654,6 +3693,10 @@ on conflict do nothing;`;
                 {id:'agenda-task',name:'AGENDA TASK'},
                 {id:'pulso-x',name:'PULSO X'},
                 {id:'chat-equipe',name:'WeTalk'},
+                {id:'livro-x',name:'LIVRO X'},
+                {id:'mente-x',name:'MENTE X'},
+                {id:'estoico-x',name:'ESTOICO X'},
+                {id:'evolve-x',name:'EVOLVE X'},
                 {id:'board',name:'BOARD'},
                 {id:'custo-de-brindes',name:'CUSTO DE BRINDES'},
                 {id:'jogo-multiproprietario',name:'MULTIPROPERTY'}
@@ -3723,7 +3766,7 @@ on conflict do nothing;`;
                 }
                 el('manageAccess').textContent = rows.length ? 'CONTROL ('+rows.length+')' : 'CONTROL';
                 if(!rows.length){ box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><p>Nenhum AUREONMAIL pendente. Quando um profissional criar o dele, ele aparece aqui no CONTROL pra você aprovar.</p>'; return; }
-                box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X, WeTalk + RAIO X, ARENA X1 e CAPTA EVOLVE, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
+                box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes ('+rows.length+')</h3><p>Confira quem pediu, marque os aplicativos (pacote captador já vem marcado: PULSO X, WeTalk, LIVRO X, MENTE X, ESTOICO X, EVOLVE X + RAIO X, ARENA X1 e CAPTA EVOLVE, que são padrão) e aprove ou recuse.</p>'+rows.map(r=>
                     '<form data-request="'+esc(r.id)+'" class="access-request"><h3>'+esc(r.display_name)+'</h3>'+
                     '<div class="meta"><b>'+esc(r.aureonmail || aureonmailDisplay(r.email))+'</b> · '+esc(r.sala)+' · '+esc(r.funcao)+'<br>Pedido em '+esc(new Date(r.created_at).toLocaleString('pt-BR'))+' · Aureon Base: '+esc(r.aureon_base_status || 'aguardando_projeto')+'</div>'+
                     '<div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(CAPTADOR_PACKAGE.includes(a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div>'+
