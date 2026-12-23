@@ -1,5 +1,5 @@
-const CACHE='portal-v80';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg?v=7','./apple-touch-icon.png'];
+const CACHE='portal-v81';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg?v=7','./apple-touch-icon.png','./artes/raio-x.svg','./artes/lx-strategic.svg','./artes/agenda-task.svg','./artes/pulso-x.svg','./artes/wetalk.svg','./artes/board.svg','./artes/diario-de-bordo.svg','./artes/capta-evolve.svg','./artes/atlas.svg','./artes/perfil-x.svg','./artes/comissao-x.svg','./artes/custo-de-brindes.svg','./artes/termometro-equipe.svg','./artes/arena-x1.svg','./artes/nexus.svg','./artes/multiproperty.svg','./artes/control.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>Promise.all(ASSETS.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(r.ok)return cache.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
