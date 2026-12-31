@@ -13,8 +13,8 @@ a{color:var(--gold);text-decoration:none}
 .back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(18,22,26,.85)}
 .back:active{transform:scale(.98)}
 .hero{margin-top:14px;border:1px solid rgba(232,200,126,.35);border-radius:22px;overflow:hidden;background:var(--panel);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.hero img{display:block;width:100%;height:250px;object-fit:cover;object-position:center 88%}
-.hero-body{padding:20px 22px 22px;background:linear-gradient(160deg,rgba(20,61,43,.55),rgba(18,22,26,.2) 55%),var(--panel)}
+.hero img{display:block;width:100%;height:118px;object-fit:cover;object-position:center 88%}
+.hero-body{padding:16px 22px 18px;background:linear-gradient(160deg,rgba(20,61,43,.55),rgba(18,22,26,.2) 55%),var(--panel)}
 .eyebrow{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--green);font-weight:800;margin:0 0 6px}
 h1{margin:0;font-size:clamp(32px,6vw,46px);letter-spacing:.5px;line-height:1.05}
 h1 b{color:var(--gold)}
@@ -73,6 +73,46 @@ h2.sec{font-size:21px;margin:0 0 4px}
 .btn{display:inline-block;margin-top:14px;background:linear-gradient(160deg,#f3d894,var(--gold2));color:#241a05;border:0;border-radius:12px;padding:12px 20px;font-weight:850;font-size:15px;cursor:pointer}
 .search{width:100%;margin:16px 0 4px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#0a0e10;color:var(--text);font-size:15px;outline:none}
 .search:focus{border-color:var(--gold2)}
+.atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.atalhos a{font-size:13.5px;font-weight:800;padding:9px 14px;border-radius:999px;border:1px solid rgba(232,200,126,.4);background:rgba(232,200,126,.08);color:var(--gold)}
+.upload-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.upload-bar .btn{margin-top:0;padding:10px 16px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid rgba(232,200,126,.45)}
+.col-select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0a0e10;color:var(--text);font-size:14.5px;font-weight:700;max-width:100%}
+.search-row{display:flex;gap:8px;align-items:center}
+.search-row .search{flex:1;min-width:0}
+.search-row .btn{margin-top:16px;padding:11px 14px;font-size:14px;white-space:nowrap}
+tr.hl td{background:rgba(232,200,126,.10)}
+.contexto{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.contexto .mini{background:rgba(7,9,11,.5);border:1px solid var(--line);border-radius:14px;padding:12px}
+.contexto .mini b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.contexto .mini span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+.filtro-chip{font-size:13.5px;font-weight:800;padding:9px 14px;border-radius:999px;border:1px solid rgba(232,200,126,.4);background:transparent;color:var(--gold);cursor:pointer}
+.filtro-chip[aria-pressed="true"]{background:linear-gradient(160deg,#f3d894,var(--gold2));color:#241a05}
+tr[data-nome]{cursor:pointer}
+.detalhe-pessoa{background:rgba(232,200,126,.08);border:1px solid rgba(232,200,126,.35);border-radius:14px;padding:14px 16px;margin-top:12px;line-height:1.65;font-size:14.5px;color:var(--soft)}
+.detalhe-pessoa b{color:var(--text)}
+a.btn{text-decoration:none}
+.comparacao{margin-top:16px;border:1px solid rgba(232,200,126,.35);border-radius:14px;padding:14px 16px;background:rgba(232,200,126,.05)}
+.comparacao h3{margin:0 0 4px;font-size:16px}
+.comparacao table{margin-top:8px}
+.comparacao td.num,.comparacao th.num{white-space:nowrap}
+.comparacao td,.comparacao th{padding:10px 5px}
+@media(max-width:560px){.comparacao{padding:12px 10px}.comparacao td{font-size:13.5px}}
+.diff-up{color:#5fe39b;font-weight:850}.diff-down{color:#ff9a9a;font-weight:850}
+.conferencia{margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid}
+.conferencia.okbox{background:rgba(47,191,113,.07);border-color:rgba(47,191,113,.35)}
+.conferencia.warnbox{background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.45)}
+.conferencia h3{margin:0 0 6px;font-size:16px}
+.conferencia p{margin:0;color:var(--soft);line-height:1.6;font-size:14.5px}
+.conferencia ul{margin:8px 0 0;padding-left:20px;color:var(--soft);line-height:1.65;font-size:14.5px}
+.conferencia details{margin-top:8px}
+.conf-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.conf-acoes .btn{margin-top:0;flex:1 1 240px;text-align:center}
+.conf-status{margin-top:8px!important;font-size:14px}
+.conferencia summary{cursor:pointer;font-weight:800;color:var(--gold);font-size:14px}
+@media(max-width:560px){.contexto{grid-template-columns:1fr 1fr}}
+section{scroll-margin-top:12px}
 table{width:100%;border-collapse:collapse;margin-top:12px}
 th,td{padding:11px 10px;text-align:left;border-bottom:1px solid #232a26;font-size:14.5px;vertical-align:middle}
 th{color:var(--gold);font-size:12.5px;text-transform:uppercase;letter-spacing:.7px}
@@ -83,8 +123,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
 @media(max-width:560px){
  .wrap{padding:14px 12px 40px}
- .hero img{height:170px}
- .hero-body{padding:16px}
+ .hero img{height:64px}
+ .hero-body{padding:14px 16px 16px} .sub{font-size:14.5px} .chips{margin-top:12px} .chip{font-size:12px;padding:6px 10px} .atalhos{flex-wrap:nowrap} .atalhos a{flex:1;text-align:center;padding:9px 4px;font-size:13px;white-space:nowrap}
  .grid{grid-template-columns:1fr}
  .big{font-size:29px}
  .alerts{grid-template-columns:1fr}
@@ -111,9 +151,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
  </div>
 </header>
 
+<nav class="atalhos" aria-label="Atalhos">
+ <a href="#bordero">Borderô</a><a href="#equipe">Equipe</a><a href="#atencao">Atenção</a><a href="#planilha">Planilha</a>
+</nav>
+
 <div class="grid">
  <div class="card"><h2>Seu borderô · liberado</h2><div class="big green">R$ 5.087,84</div>
-  <p>Collina D'Italia, competência nov/2026 — vencimento <b>20/12/2026</b>. Auditado linha a linha: <b>252 lançamentos</b>, tudo fecha.</p>
+  <p>Collina D'Italia, competência nov/2026 — vencimento foi <b>20/12/2026</b><span id="dias-vencimento"></span>, confira se já caiu na conta. Auditado linha a linha: <b>252 lançamentos</b>, tudo fecha.</p>
   <span class="tag ok">Liberado</span></div>
  <div class="card"><h2>Travado no borderô</h2><div class="big red">R$ 27.437,81</div>
   <p>Não liberado: inadimplentes, pendentes e tags que inibem. É o que ainda pode pingar nos próximos meses.</p>
@@ -126,7 +170,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <span class="tag warn">Ponto de atenção</span></div>
 </div>
 
-<section>
+<section id="bordero">
  <h2 class="sec">Liberado × travado no seu borderô</h2>
  <p class="secsub">De R$ 32.525,65 em comissão no borderô de novembro, só 15,6% liberou — o resto está travado esperando o cliente regularizar.</p>
  <div class="cols">
@@ -159,7 +203,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
  </div>
 </section>
 
-<section>
+<section id="equipe">
  <h2 class="sec">Maiores totais da equipe · novembro/2026</h2>
  <p class="secsub">Coluna <b>total geral</b> da Planilha Final Comissões Captação Nov/26 — 46 pessoas, R$ 90.208,33 no total.</p>
  <div class="panel">
@@ -172,10 +216,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <div class="rank-row"><div class="pos p3">3</div>
    <div><div class="rank-name">Paulo Victor</div><div class="rank-bar"><div class="fill gold" style="width:52.2%"></div></div></div>
    <div class="rank-val">R$ 6.932,00</div></div>
+  <p class="note" id="contexto-equipe">Os 3 maiores somam <b>R$ 29.225,97</b> — <b>32,4%</b> do total geral da equipe. Média por pessoa: <b>R$ 1.961,05</b> (46 pessoas).</p>
  </div>
 </section>
 
-<section>
+<section id="atencao">
  <h2 class="sec">Pontos de atenção</h2>
  <p class="secsub">O que a conferência de novembro levantou pra você cobrar ou acompanhar.</p>
  <div class="alerts">
@@ -186,12 +231,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
  </div>
 </section>
 
-<section>
+<section id="planilha">
  <h2 class="sec">Subir planilha nova (CSV)</h2>
  <p class="secsub">Quando fechar o mês, arraste o CSV aqui ou toque pra selecionar. A soma e o ranking aparecem na hora, <b>só neste aparelho</b> — nada é enviado pra servidor.</p>
  <label class="drop" id="drop">
   <p class="t">Arraste o CSV pra cá</p>
-  <p>Arquivo com nome e valor por linha, separado por ; ou ,<br>Valores no formato brasileiro (1.234,56) são reconhecidos.</p>
+  <p>Arquivo com nome e valor por linha, separado por ; ou ,<br>Se tiver várias colunas de valor (comissão, total geral…), você escolhe qual somar — nada é somado no escuro.<br>No Excel: Arquivo → Salvar como → CSV. Acento de CSV do Excel entra certo aqui.</p>
   <span class="btn">Selecionar arquivo</span>
   <input type="file" id="f" accept=".csv,.txt">
  </label>
@@ -205,58 +250,405 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </div>
 <script>
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-let items=[],total=0;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+let rawRows=[],headers=null,nameCol=0,valueCols=[],valueCol=-1,fileName='',items=[],total=0,lancamentos=0,filtro='todos',ordenar='maior',detalheNome='',ignoradas=[],totalDeclarado=null,linhasTotal=0;
 function parseVal(raw){
  raw=(raw||'').trim().replace(/^"|"$/g,'').replace(/R\$\s?/g,'').trim();
  if(!raw)return NaN;
  const neg=/^-/.test(raw)||/^\(.*\)$/.test(raw);
- raw=raw.replace(/[()\-]/g,'');
+ raw=raw.replace(/[()\-\s]/g,'');
  if(/,\d{1,2}$/.test(raw)) raw=raw.replace(/\./g,'').replace(',','.');
+ else if(/^\d{1,3}(\.\d{3})+$/.test(raw)) raw=raw.replace(/\./g,'');
  else raw=raw.replace(/,/g,'');
  const v=parseFloat(raw);
  return isNaN(v)?NaN:(neg?-v:v);
 }
+function splitLine(line){
+ const d=line.includes(';')?';':(line.includes('\t')?'\t':',');
+ if(d===',')return line.split(/,(?=\s*-?\(?\d)/).map(c=>c.trim());
+ return line.split(d).map(c=>c.trim());
+}
+function colLabel(i){
+ if(headers&&headers[i])return headers[i].replace(/^"|"$/g,'').trim();
+ return 'última coluna de valor';
+}
+function compute(){
+ const map=new Map();total=0;lancamentos=0;ignoradas=[];totalDeclarado=null;linhasTotal=0;
+ let linhaN=0;
+ for(const cells of rawRows){ linhaN++;
+  const name=(cells[nameCol]||'').replace(/^"|"$/g,'').trim();
+  const n=norm(name);
+  const val=parseVal(cells[valueCol]);
+  if(/^(total|total geral|geral)$/.test(n)){
+   linhasTotal++;
+   if(!isNaN(val))totalDeclarado=val;
+   continue;
+  }
+  if(n==='subtotal')continue;
+  if(!name){
+   if(!isNaN(val))ignoradas.push({linha:linhaN,rotulo:'(linha sem nome)',motivo:'valor '+brl(val)+' na coluna '+colLabel(valueCol)+' ficou fora da soma',bruto:(cells[valueCol]||'').trim(),original:cells.join(' | ')});
+   continue;
+  }
+  if(isNaN(val)){
+   const bruto=(cells[valueCol]||'').replace(/^"|"$/g,'').trim();
+   ignoradas.push({linha:linhaN,rotulo:name,motivo:bruto?('valor "'+bruto+'" não é número na coluna '+colLabel(valueCol)):'valor em branco na coluna '+colLabel(valueCol),bruto:bruto,original:cells.join(' | ')});
+   continue;
+  }
+  lancamentos++;total+=val;
+  const cur=map.get(n)||{name,value:0,count:0};
+  cur.value+=val;cur.count++;
+  if(cur.name===cur.name.toUpperCase()&&name!==name.toUpperCase())cur.name=name;
+  map.set(n,cur);
+ }
+ items=[...map.values()].sort((a,b)=>b.value-a.value).map((it,i)=>({...it,pos:i+1}));
+}
+
+const NOV={total:90208.33,pessoas:46,top3:29225.97};
+const pct1=v=>(Math.round(v*10)/10).toString().replace('.',',')+'%';
+function comparavel(){return /total/.test(norm(colLabel(valueCol)));}
+function diffMoney(atual,base){
+ const d=atual-base;
+ const sinal=d>0?'+':(d<0?'−':'');
+ const pct=base?Math.abs(d/base*100):0;
+ return sinal+brl(Math.abs(d))+(base?' ('+sinal+pct1(pct)+')':'');
+}
+function comparacaoTexto(){
+ if(!comparavel()||!items.length)return '';
+ const media=total/items.length, mediaNov=NOV.total/NOV.pessoas;
+ const top3=items.slice(0,3).reduce((a,i)=>a+i.value,0);
+ return '\nComparação com novembro/2026 (total geral '+brl(NOV.total)+' · '+NOV.pessoas+' pessoas):'+
+  '\nTotal: '+brl(total)+' × '+brl(NOV.total)+' = '+diffMoney(total,NOV.total)+
+  '\nPessoas: '+items.length+' × '+NOV.pessoas+' ('+(items.length-NOV.pessoas>0?'+':'')+(items.length-NOV.pessoas)+')'+
+  '\nMédia/pessoa: '+brl(media)+' × '+brl(mediaNov)+' = '+diffMoney(media,mediaNov)+
+  '\nTop 3: '+pct1(total?top3/total*100:0)+' × '+pct1(NOV.top3/NOV.total*100)+' em novembro';
+}
+const brlHtml=v=>brl(v).replace('R$ ','R$<br>');
+function diffHtml(atual,base){const d=atual-base;const sinal=d>0?'+':(d<0?'−':'');const pct=base?Math.abs(d/base*100):0;return sinal+brl(Math.abs(d)).replace('R$ ','R$<br>')+(base?'<br><span class="small">('+sinal+pct1(pct)+')</span>':'');}
+function comparacaoHtml(){
+ if(!items.length)return '';
+ if(!comparavel()){
+  return '<div class="comparacao"><h3>⚖️ Comparar com novembro/2026</h3>'+
+   '<p class="small" style="margin:0">Novembro na tela é a coluna <b>total geral</b> ('+brl(NOV.total)+' · '+NOV.pessoas+' pessoas). '+
+   'Você está somando <b>'+esc(colLabel(valueCol))+'</b> — comparar colunas diferentes engana. '+
+   (valueCols.length>1?'Troque pra coluna de total geral acima e a comparação aparece aqui.':'Suba a planilha com a coluna de total geral pra comparar.')+'</p></div>';
+ }
+ const media=total/items.length, mediaNov=NOV.total/NOV.pessoas;
+ const top3=items.slice(0,3).reduce((a,i)=>a+i.value,0);
+ const top3Pct=total?top3/total*100:0, top3NovPct=NOV.top3/NOV.total*100;
+ const cls=d=>d>0?'diff-up':(d<0?'diff-down':'');
+ const row=(lbl,atual,nov,diff,d)=>'<tr><td>'+lbl+'</td><td class="num">'+atual+'</td><td class="num">'+nov+'</td><td class="num '+cls(d)+'">'+diff+'</td></tr>';
+ return '<div class="comparacao"><h3>⚖️ Planilha subida × novembro/2026</h3>'+
+  '<p class="small" style="margin:0">Mesma coluna (<b>total geral</b>), só agregados — nada fica guardado. Diferença = planilha subida − novembro.</p>'+
+  '<table><tr><th></th><th class="num">Subida</th><th class="num">Nov/2026</th><th class="num">Diferença</th></tr>'+
+  row('Total geral',brlHtml(total),brlHtml(NOV.total),diffHtml(total,NOV.total),total-NOV.total)+
+  row('Pessoas',items.length,NOV.pessoas,(items.length-NOV.pessoas>0?'+':'')+(items.length-NOV.pessoas),items.length-NOV.pessoas)+
+  row('Média por pessoa',brlHtml(media),brlHtml(mediaNov),diffHtml(media,mediaNov),media-mediaNov)+
+  row('Top 3 no total',pct1(top3Pct)+'<br><span class="small">('+brl(top3)+')</span>',pct1(top3NovPct)+'<br><span class="small">('+brl(NOV.top3)+')</span>',
+      (top3Pct-top3NovPct>0?'+':(top3Pct-top3NovPct<0?'−':''))+pct1(Math.abs(top3Pct-top3NovPct)).replace('%',' p.p.'),top3Pct-top3NovPct)+
+  '</table></div>';
+}
+function conferenciaTexto(){
+ if(!items.length)return '';
+ let t='\nConferência da leitura: '+lancamentos+' lançamento(s) somado(s)';
+ if(totalDeclarado!==null){
+  const d=total-totalDeclarado;
+  t+='\nLinha Total da planilha: '+brl(totalDeclarado)+' × soma das pessoas '+brl(total)+(Math.abs(d)<0.005?' — fecha ✓':' — diferença de '+brl(d)+' ⚠️');
+ }
+ if(ignoradas.length)t+='\nFora da soma ('+ignoradas.length+'): '+ignoradas.map(i=>i.rotulo+' ('+i.motivo+')').join('; ');
+ return t;
+}
+function conferenciaHtml(){
+ if(!items.length)return '';
+ const dif=totalDeclarado!==null?total-totalDeclarado:null;
+ const fecha=dif!==null&&Math.abs(dif)<0.005;
+ const problema=ignoradas.length>0||(dif!==null&&!fecha);
+ let h='<div class="conferencia '+(problema?'warnbox':'okbox')+'"><h3>'+(problema?'🧾 Conferência da leitura — olhe o que ficou fora':'🧾 Conferência da leitura')+'</h3><p>';
+ h+='<b>'+lancamentos+' lançamento(s)</b> entraram na soma';
+ if(linhasTotal)h+=' · linha de total fora da soma (de propósito, pra não somar duas vezes)';
+ h+='.';
+ if(totalDeclarado!==null){
+  h+='<br>Linha <b>Total</b> da planilha diz <b>'+brl(totalDeclarado)+'</b> · soma das pessoas <b>'+brl(total)+'</b> — '+
+   (fecha?'<b class="green">fecha ✓</b>':'<b class="red">diferença de '+brl(dif)+' ⚠️ confira antes de pagar</b>');
+ }
+ h+='</p>';
+ if(ignoradas.length){
+  const li=i=>'<li><b>'+esc(i.rotulo)+'</b> — '+esc(i.motivo)+'</li>';
+  h+='<p style="margin-top:8px"><b>'+ignoradas.length+' linha(s) fora da soma</b> na coluna <b>'+esc(colLabel(valueCol))+'</b>:</p><ul>'+
+   ignoradas.slice(0,8).map(li).join('')+'</ul>';
+  if(ignoradas.length>8)h+='<details><summary>Ver as outras '+(ignoradas.length-8)+' linhas</summary><ul>'+ignoradas.slice(8).map(li).join('')+'</ul></details>';
+ }
+ if(problema)h+='<div class="conf-acoes"><button type="button" class="btn ghost" id="confCsvBtn" title="CSV só com o que ficou fora da soma, pra devolver ao financeiro corrigir">⬇️ Baixar linhas fora da soma (CSV)</button>'+
+  '<button type="button" class="btn ghost" id="confCopyBtn" title="Texto pronto pra colar no WhatsApp do financeiro, só com o que ficou fora da soma">📋 Copiar linhas fora da soma (texto pro financeiro)</button>'+
+  '<a class="btn ghost" id="confWhatsBtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(conferenciaTextoFinanceiro())+'" title="Abre o WhatsApp com o mesmo texto pronto — você escolhe o contato do financeiro e toca em enviar">💬 Mandar pro financeiro no WhatsApp</a></div>'+
+  '<p class="conf-status" id="confCopyStatus" aria-live="polite"></p>';
+ return h+'</div>';
+}
+function conferenciaCsv(){
+ const linhas=[['Linha na leitura','Nome/rótulo','Motivo','Valor bruto na coluna '+colLabel(valueCol),'Conteúdo original da linha'].map(csvCell).join(';')];
+ for(const i of ignoradas)linhas.push([i.linha||'',csvCell(i.rotulo),csvCell(i.motivo),csvCell(i.bruto||''),csvCell(i.original||'')].join(';'));
+ if(totalDeclarado!==null&&Math.abs(total-totalDeclarado)>=0.005)
+  linhas.push(['',csvCell('Linha Total da planilha'),csvCell('Total declarado '+brl(totalDeclarado)+' × soma das pessoas '+brl(total)+' — diferença de '+brl(total-totalDeclarado)),csvNum(totalDeclarado),''].join(';'));
+ return '\uFEFF'+linhas.join('\r\n')+'\r\n';
+}
+function baixarConferenciaCsv(btn){
+ const base=fileName.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9À-ÿ_-]+/g,'-').replace(/^-+|-+$/g,'')||'planilha';
+ const col=norm(colLabel(valueCol)).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'valor';
+ const hoje=new Date();
+ const data=String(hoje.getDate()).padStart(2,'0')+'-'+String(hoje.getMonth()+1).padStart(2,'0')+'-'+hoje.getFullYear();
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([conferenciaCsv()],{type:'text/csv;charset=utf-8'}));
+ a.download='conferencia-'+col+'-'+base+'-'+data+'.csv';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ btn.textContent='✅ CSV baixado — '+ignoradas.length+' linha(s) fora da soma';
+ setTimeout(()=>{const b=document.getElementById('confCsvBtn');if(b)b.textContent='⬇️ Baixar linhas fora da soma (CSV)';},3000);
+}
+function conferenciaTextoFinanceiro(){
+ const hoje=new Date();
+ const data=String(hoje.getDate()).padStart(2,'0')+'/'+String(hoje.getMonth()+1).padStart(2,'0')+'/'+hoje.getFullYear();
+ let t='COMISSÃO X — linhas fora da soma pra corrigir\n'+
+  'Planilha: '+fileName+' · coluna somada: '+colLabel(valueCol)+' · '+data+'\n';
+ if(ignoradas.length){
+  t+='\n'+ignoradas.length+' linha(s) fora da soma:\n'+ignoradas.map(i=>
+   '• Linha '+(i.linha||'?')+' — '+i.rotulo+': '+i.motivo+' (valor bruto: '+(i.bruto?i.bruto:'em branco')+')').join('\n')+'\n';
+ }
+ if(totalDeclarado!==null&&Math.abs(total-totalDeclarado)>=0.005)
+  t+='\nLinha Total divergente: declarado '+brl(totalDeclarado)+' × soma das pessoas '+brl(total)+' — diferença de '+brl(total-totalDeclarado)+'\n';
+ t+='\nPor favor, corrijam essas linhas e reenviem a planilha — quem já entrou na soma não está nesta lista. Obrigado!';
+ return t;
+}
+async function copiarConferencia(btn){
+ const txt=conferenciaTextoFinanceiro();
+ const status=document.getElementById('confCopyStatus');
+ let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true;}
+ catch(_){
+  try{
+   const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+   document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();
+  }catch(_){ok=false;}
+ }
+ if(ok){
+  btn.textContent='✅ Copiado — '+ignoradas.length+' linha(s) fora da soma, é só colar no WhatsApp';
+  if(status)status.innerHTML='<b class="green">✅ Texto copiado</b> — cole no WhatsApp do financeiro.';
+ }else{
+  btn.textContent='⚠️ Não consegui copiar — toque de novo ou baixe o CSV';
+  if(status)status.innerHTML='<b class="red">⚠️ A cópia não funcionou neste aparelho.</b> Baixe o CSV acima e mande o arquivo pro financeiro.';
+ }
+ setTimeout(()=>{const b=document.getElementById('confCopyBtn');if(b)b.textContent='📋 Copiar linhas fora da soma (texto pro financeiro)';},3500);
+}
+function csvCell(v){
+ let t=String(v??'');
+ if(/^[=+\-@\t\r]/.test(t))t="'"+t;
+ return /[";\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;
+}
+const csvNum=v=>v.toFixed(2).replace('.',',');
+function rankingCsv(){
+ const linhas=[['Posição','Nome',colLabel(valueCol),'Lançamentos somados','% do total'].map(csvCell).join(';')];
+ for(const i of items){
+  linhas.push([i.pos,csvCell(i.name),csvNum(i.value),i.count,(total?(i.value/total*100):0).toFixed(1).replace('.',',')].join(';'));
+ }
+ linhas.push(['','Total',csvNum(total),lancamentos,total?'100,0':'0,0'].join(';'));
+ return '\uFEFF'+linhas.join('\r\n')+'\r\n';
+}
+function baixarRankingCsv(btn){
+ const base=fileName.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9À-ÿ_-]+/g,'-').replace(/^-+|-+$/g,'')||'planilha';
+ const col=norm(colLabel(valueCol)).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'valor';
+ const hoje=new Date();
+ const data=String(hoje.getDate()).padStart(2,'0')+'-'+String(hoje.getMonth()+1).padStart(2,'0')+'-'+hoje.getFullYear();
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([rankingCsv()],{type:'text/csv;charset=utf-8'}));
+ a.download='ranking-'+col+'-'+base+'-'+data+'.csv';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ btn.textContent='✅ CSV baixado — '+items.length+' pessoas';
+ setTimeout(()=>{const b=document.getElementById('csvBtn');if(b)b.textContent='⬇️ Baixar ranking CSV';},3000);
+}
+function resumoTexto(){
+ const top=items.slice(0,3).map(i=>i.pos+'º '+i.name+': '+brl(i.value)).join('\n');
+ const media=items.length?total/items.length:0;
+ const top3=items.slice(0,3).reduce((a,i)=>a+i.value,0);
+ const neg=items.filter(i=>i.value<0).length, zer=items.filter(i=>i.value===0).length;
+ return 'COMISSÃO X — resumo da planilha '+fileName+'\nColuna somada: '+colLabel(valueCol)+
+  '\n'+items.length+' pessoas · '+lancamentos+' lançamentos · total '+brl(total)+
+  '\nMédia por pessoa: '+brl(media)+' · top 3 = '+(total?Math.round(top3/total*1000)/10:0).toString().replace('.',',')+'% do total'+
+  (neg||zer?'\nAtenção: '+neg+' negativo(s), '+zer+' zerado(s)':'')+
+  conferenciaTexto()+comparacaoTexto()+'\nMaiores:\n'+top;
+}
 function render(filter){
  const out=document.getElementById('out');
- const q=(filter||'').trim().toLowerCase();
- const shown=items.filter(i=>!q||i[0].toLowerCase().includes(q));
- const max=Math.max(...items.map(i=>Math.abs(i[1])),1);
- const shownTotal=shown.reduce((a,i)=>a+i[1],0);
+ const q=norm(filter);
+ let shown=items.filter(i=>!q||norm(i.name).includes(q));
+ if(filtro==='negativos')shown=shown.filter(i=>i.value<0);
+ if(filtro==='zerados')shown=shown.filter(i=>i.value===0);
+ if(filtro==='top10')shown=shown.filter(i=>i.pos<=10);
+ if(ordenar==='menor')shown=[...shown].sort((a,b)=>a.value-b.value);
+ if(ordenar==='nome')shown=[...shown].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ const max=Math.max(...items.map(i=>Math.abs(i.value)),1);
+ const shownTotal=shown.reduce((a,i)=>a+i.value,0);
+ const selector=valueCols.length>1?
+  '<label class="small" style="font-weight:800">Somando a coluna:</label><select class="col-select" id="colSel" aria-label="Coluna de valor somada">'+
+  valueCols.map(i=>'<option value="'+i+'"'+(i===valueCol?' selected':'')+'>'+esc(colLabel(i))+'</option>').join('')+'</select>':
+  '<span class="small">Somando a coluna: <b>'+esc(colLabel(valueCol))+'</b></span>';
+ const media=items.length?total/items.length:0;
+ const top3=items.slice(0,3).reduce((a,i)=>a+i.value,0);
+ const neg=items.filter(i=>i.value<0), zer=items.filter(i=>i.value===0);
+ const chip=(f,t)=>'<button type="button" class="filtro-chip" data-filtro="'+f+'" aria-pressed="'+(filtro===f)+'">'+t+'</button>';
+ const det=items.find(i=>norm(i.name)===detalheNome);
+ let detHtml='';
+ if(det){
+  const acima=items[det.pos-2];
+  const pct=total?Math.round(det.value/total*1000)/10:0;
+  const pctTxt=pct.toString().replace('.',',');
+  const detTexto='COMISSÃO X — detalhe da planilha '+fileName+'\n'+
+   det.pos+'º '+det.name+': '+brl(det.value)+' (coluna somada: '+colLabel(valueCol)+')\n'+
+   pctTxt+'% do total de '+brl(total)+' · '+det.count+' lançamento'+(det.count>1?'s':'')+' somado'+(det.count>1?'s':'')+'\n'+
+   'Valor lido da planilha subida neste aparelho — confira a competência antes de repassar.';
+  detHtml='<div class="detalhe-pessoa"><b>'+det.pos+'º '+esc(det.name)+' — '+brl(det.value)+'</b> ('+pctTxt+'% do total · '+det.count+' lançamento'+(det.count>1?'s':'')+')<br>'+
+   (det.pos===1?'É o maior total da planilha'+(items[1]?' — vantagem de <b>'+brl(det.value-items[1].value)+'</b> pro 2º.':'.')
+    :'Faltam <b>'+brl(acima.value-det.value)+'</b> pra passar '+esc(acima.name)+' ('+(det.pos-1)+'º).')+
+   ' Toque de novo na linha pra fechar.'+
+   '<div class="conf-acoes"><button type="button" class="btn ghost" id="detCopyBtn" title="Copia só o detalhe desta pessoa, com a coluna somada nomeada">📋 Copiar detalhe desta pessoa</button>'+
+   '<a class="btn ghost" id="detWhatsBtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(detTexto)+'" title="Abre o WhatsApp com o detalhe desta pessoa pronto — você escolhe o contato e toca em enviar">💬 Mandar detalhe no WhatsApp</a></div>'+
+   '<p class="conf-status" id="detCopyStatus" aria-live="polite"></p></div>';
+ }
  out.innerHTML=
-  '<p style="margin:18px 0 0"><b>'+items.length+' lançamentos · total '+brl(total)+'</b>'+
-  (q?' <span class="small">— mostrando '+shown.length+' ('+brl(shownTotal)+')</span>':'')+'</p>'+
-  '<input class="search" id="q" type="search" placeholder="Buscar nome na lista…" value="'+esc(filter||'')+'">'+
+  '<p style="margin:18px 0 0"><b>'+esc(fileName)+' · '+items.length+' pessoas · '+lancamentos+' lançamentos · total '+brl(total)+'</b>'+
+  ((q||filtro!=='todos')?' <span class="small">— mostrando '+shown.length+' ('+brl(shownTotal)+')</span>':'')+'</p>'+
+  '<div class="contexto">'+
+  '<div class="mini"><b>'+brl(media)+'</b><span>média por pessoa</span></div>'+
+   '<div class="mini"><b>'+(total?Math.round(top3/total*1000)/10:0).toString().replace('.',',')+'%</b><span>do total está no top 3 ('+brl(top3)+')'+(neg.length?' — passa de 100% porque negativo puxa o total pra baixo':'')+'</span></div>'+
+  '<div class="mini"><b class="'+(neg.length?'red':'')+'">'+neg.length+'</b><span>negativo(s)'+(neg.length?' somando '+brl(neg.reduce((a,i)=>a+i.value,0)):'')+'</span></div>'+
+  '<div class="mini"><b class="'+(zer.length?'amber':'')+'">'+zer.length+'</b><span>zerado(s) na coluna somada</span></div></div>'+
+  conferenciaHtml()+
+  comparacaoHtml()+
+  '<div class="upload-bar">'+selector+
+  '<label class="small" style="font-weight:800">Ordenar:</label><select class="col-select" id="ordenar" aria-label="Ordenar lista">'+
+  '<option value="maior"'+(ordenar==='maior'?' selected':'')+'>Maior → menor</option>'+
+  '<option value="menor"'+(ordenar==='menor'?' selected':'')+'>Menor → maior</option>'+
+  '<option value="nome"'+(ordenar==='nome'?' selected':'')+'>Nome A–Z</option></select>'+
+  '<button type="button" class="btn" id="copyBtn">📋 Copiar resumo</button>'+
+  '<button type="button" class="btn ghost" id="csvBtn" title="Ranking completo somado por pessoa, na coluna escolhida — pra arquivar ou mandar ao financeiro">⬇️ Baixar ranking CSV</button>'+
+  '<a class="btn ghost" id="whatsBtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(resumoTexto())+'">💬 WhatsApp</a>'+
+  '<button type="button" class="btn ghost" id="clearBtn">Limpar planilha</button></div>'+
+  '<div class="upload-bar" role="group" aria-label="Filtrar lista">'+chip('todos','Todos '+items.length)+chip('top10','🏆 Top 10')+chip('negativos','🔴 Negativos '+neg.length)+chip('zerados','🟡 Zerados '+zer.length)+
+  '<span class="small">Toque numa pessoa pra ver o detalhe.</span></div>'+detHtml+
+  '<div class="search-row"><input class="search" id="q" type="search" placeholder="Buscar nome (sem acento também acha)…" aria-label="Buscar nome na lista" value="'+esc(filter||'')+'">'+
+  (q?'<button type="button" class="btn ghost" id="clearSearch">✕ Limpar busca</button>':'')+'</div>'+
   (shown.length?
-   '<table><tr><th>#</th><th>Nome</th><th class="num">Valor</th></tr>'+
-   shown.slice(0,200).map((i,idx)=>'<tr><td class="small">'+(idx+1)+'</td><td>'+esc(i[0])+
-    '<div class="mini-track"><div class="fill '+(i[1]<0?'red':'gold')+'" style="width:'+Math.max(2,Math.abs(i[1])/max*100)+'%"></div></div></td>'+
-    '<td class="num '+(i[1]<0?'red':'')+'">'+brl(i[1])+'</td></tr>').join('')+'</table>'+
+   '<table><tr><th>#</th><th>Nome</th><th class="num">'+esc(colLabel(valueCol))+'</th></tr>'+
+   shown.slice(0,200).map(i=>'<tr data-nome="'+esc(norm(i.name))+'"'+(q||norm(i.name)===detalheNome?' class="hl"':'')+'><td class="small">'+i.pos+'</td><td>'+esc(i.name)+
+    (i.count>1?' <span class="small">('+i.count+' lançamentos somados)</span>':'')+
+    '<div class="mini-track"><div class="fill '+(i.value<0?'red':'gold')+'" style="width:'+Math.max(2,Math.abs(i.value)/max*100)+'%"></div></div></td>'+
+    '<td class="num '+(i.value<0?'red':'')+'">'+brl(i.value)+'</td></tr>').join('')+'</table>'+
    (shown.length>200?'<p class="small">Mostrando os 200 primeiros — use a busca pra achar o resto.</p>':'')
-   :'<p class="small">Nenhum nome encontrado com essa busca.</p>');
+   :'<p class="small">Ninguém nessa combinação de busca/filtro. <button type="button" class="btn ghost" id="verTodos">Ver todos</button></p>');
  const qEl=document.getElementById('q');
  qEl.addEventListener('input',e=>{const v=e.target.value;render(v);const n=document.getElementById('q');n.focus();n.setSelectionRange(v.length,v.length);});
+ const cs=document.getElementById('clearSearch');
+ if(cs)cs.addEventListener('click',()=>render(''));
+ const sel=document.getElementById('colSel');
+ if(sel)sel.addEventListener('change',e=>{valueCol=Number(e.target.value);detalheNome='';compute();render('');});
+ const ord=document.getElementById('ordenar');
+ if(ord)ord.addEventListener('change',e=>{ordenar=e.target.value;render(filter||'');});
+ out.querySelectorAll('.filtro-chip').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.filtro;render(filter||'');}));
+ out.querySelectorAll('tr[data-nome]').forEach(tr=>tr.addEventListener('click',()=>{
+  detalheNome=detalheNome===tr.dataset.nome?'':tr.dataset.nome;render(filter||'');
+  const d=out.querySelector('.detalhe-pessoa');if(d)d.scrollIntoView({block:'nearest'});
+ }));
+ const detCopyBtn=document.getElementById('detCopyBtn');
+ if(detCopyBtn)detCopyBtn.addEventListener('click',async e=>{
+  const detW=document.getElementById('detWhatsBtn');
+  const txt=detW?decodeURIComponent(detW.href.split('?text=')[1]):'';
+  const status=document.getElementById('detCopyStatus');
+  let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true;}
+  catch(_){
+   try{
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();
+   }catch(_){ok=false;}
+  }
+  if(ok){
+   e.target.textContent='✅ Detalhe copiado — é só colar onde quiser';
+   if(status)status.innerHTML='<b class="green">✅ Detalhe copiado</b> — só desta pessoa, com a coluna somada nomeada.';
+  }else{
+   e.target.textContent='⚠️ Não consegui copiar — toque de novo ou use o WhatsApp';
+   if(status)status.innerHTML='<b class="red">⚠️ A cópia não funcionou neste aparelho.</b> Use o botão do WhatsApp ao lado.';
+  }
+  setTimeout(()=>{const b=document.getElementById('detCopyBtn');if(b)b.textContent='📋 Copiar detalhe desta pessoa';},3500);
+ });
+ const vt=document.getElementById('verTodos');
+ if(vt)vt.addEventListener('click',()=>{filtro='todos';render('');});
+ document.getElementById('clearBtn').addEventListener('click',()=>{
+  rawRows=[];items=[];total=0;lancamentos=0;fileName='';filtro='todos';ordenar='maior';detalheNome='';ignoradas=[];totalDeclarado=null;linhasTotal=0;
+  document.getElementById('f').value='';
+  out.innerHTML='<p class="small" style="margin-top:16px">Planilha limpa. Suba outra quando quiser — continua tudo só neste aparelho.</p>';
+ });
+ document.getElementById('csvBtn').addEventListener('click',e=>baixarRankingCsv(e.target));
+ const confBtn=document.getElementById('confCsvBtn');if(confBtn)confBtn.addEventListener('click',e=>baixarConferenciaCsv(e.target));
+ const confCopyBtn=document.getElementById('confCopyBtn');if(confCopyBtn)confCopyBtn.addEventListener('click',e=>copiarConferencia(e.target));
+ document.getElementById('copyBtn').addEventListener('click',async e=>{
+  const txt=resumoTexto();
+  try{await navigator.clipboard.writeText(txt);}
+  catch(_){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  e.target.textContent='✅ Resumo copiado!';
+  setTimeout(()=>{const b=document.getElementById('copyBtn');if(b)b.textContent='📋 Copiar resumo';},2500);
+ });
 }
 async function handle(file){
  if(!file)return;
- const text=await file.text();
- const rows=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
- items=[];total=0;
- for(const line of rows){
-  const parts=line.split(/[;\t]/).length>1?line.split(/[;\t]/):line.split(/,(?=\s*-?\(?\d)/);
-  if(parts.length<2)continue;
-  const val=parseVal(parts[parts.length-1]);
-  const name=parts.slice(0,-1).join(' ').replace(/^"|"$/g,'').trim();
-  if(!isNaN(val)&&name&&!/^(nome|profissional|total|lan[çc]amento)$/i.test(name)){total+=val;items.push([name,val]);}
+ fileName=file.name;
+ filtro='todos';ordenar='maior';detalheNome='';
+ const out0=document.getElementById('out');
+ if(/\.(xlsx|xls|ods)$/i.test(file.name)){
+  out0.innerHTML='<p class="small" style="margin-top:16px">Esse arquivo é planilha do Excel ('+esc(file.name)+'), não CSV. No Excel: <b>Arquivo → Salvar como → CSV</b> e suba o CSV aqui — a soma e o ranking aparecem na hora.</p>';
+  return;
  }
+ let text=await file.text();
+ if(text.includes('\uFFFD')){
+  const buf=await file.arrayBuffer();
+  text=new TextDecoder('windows-1252').decode(buf);
+ }
+ const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ const rows=lines.map(splitLine).filter(r=>r.length>=2);
  const out=document.getElementById('out');
+ if(!rows.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei linhas com nome e valor nesse arquivo. Confira se é CSV com nome e valor por linha.</p>';return;}
+ headers=null;nameCol=0;
+ const first=rows[0];
+ const headerLike=first.some(c=>isNaN(parseVal(c))&&/[a-zà-ÿ]/i.test(c))&&rows.length>1&&rows[1].some(c=>!isNaN(parseVal(c)));
+ let data=rows;
+ if(headerLike){
+  headers=first;data=rows.slice(1);
+  const ni=headers.findIndex(h=>/nome|profissional|colaborador|captador|consultor|closer/i.test(norm(h)));
+  if(ni>=0)nameCol=ni;
+ }
+ const width=Math.max(...data.map(r=>r.length));
+ valueCols=[];
+ for(let i=0;i<width;i++){
+  if(i===nameCol)continue;
+  const numeric=data.filter(r=>!isNaN(parseVal(r[i]))).length;
+  if(numeric>=Math.max(1,Math.ceil(data.length/2)))valueCols.push(i);
+ }
+ if(!valueCols.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei uma coluna de valores nesse arquivo. Confira se os valores estão como 1.234,56.</p>';return;}
+ rawRows=data;
+ const totalIdx=valueCols.find(i=>/total/.test(norm(colLabel(i))));
+ valueCol=totalIdx!==undefined?totalIdx:valueCols[valueCols.length-1];
+ compute();
  if(!items.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei valores nesse arquivo. Confira se é CSV com nome e valor por linha.</p>';return;}
- items.sort((a,b)=>b[1]-a[1]);
  render('');
 }
 const drop=document.getElementById('drop'),input=document.getElementById('f');
-input.addEventListener('change',e=>handle(e.target.files[0]));
+input.addEventListener('change',e=>{handle(e.target.files[0]);e.target.value='';});
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
 drop.addEventListener('drop',e=>handle(e.dataTransfer.files[0]));
+(function(){
+ const el=document.getElementById('dias-vencimento');if(!el)return;
+ const hoje=new Date();hoje.setHours(0,0,0,0);
+ const venc=new Date(2026,11,20);
+ const dias=Math.round((hoje-venc)/86400000);
+ el.textContent=dias>0?' (há '+dias+' dia'+(dias>1?'s':'')+')':(dias===0?' (é hoje)':' (em '+(-dias)+' dia'+(dias<-1?'s':'')+')');
+})();
 </script></body></html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WeTalk · O mundo começa com uma conversa</title>
+<title>WETALK X · O mundo começa com uma conversa</title>
 <meta name="theme-color" content="#0066ff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -24,7 +24,14 @@ header .spacer{flex:1}
 #aviso b{color:#7cc4ff}
 #localBanner{display:none;background:#3a1414;color:#ffd7d7;padding:10px 14px;font-size:14px;line-height:1.45}
 #localBanner button{margin-left:8px}
-#searchRow{padding:10px 14px;background:#0a0a0a}
+#searchRow{padding:10px 14px;background:#0a0a0a;display:flex;gap:8px;align-items:center}
+#searchClear{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#161616;color:#fff;border:1px solid #333;font-size:17px}
+#thread{position:relative}
+#newMsgsBtn{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:86px;z-index:5;background:#1e90ff;color:#111;border:0;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 4px 16px #000a;white-space:nowrap}
+#newMsgsBtn.show{display:block}
+#backToReplyBtn{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:140px;z-index:6;background:#ffd98a;color:#111;border:0;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 4px 16px #000a;white-space:nowrap;cursor:pointer}
+#backToReplyBtn.show{display:block}
+.draftPrev{color:#4ade80;font-weight:700}
 #search{width:100%;background:#161616;border:1px solid #333;color:#fff;border-radius:999px;padding:12px 16px;font-size:16px}
 main{flex:1;display:flex;min-height:0}
 #groups{width:320px;border-right:1px solid #222;overflow-y:auto;background:#080808}
@@ -50,7 +57,7 @@ main{flex:1;display:flex;min-height:0}
 .msg .when{display:flex;justify-content:flex-end;align-items:center;gap:4px}
 .ticks{color:#4db2ff;font-size:12px;letter-spacing:-3px;font-weight:700}
 #composerWrap{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0d0d0d}
-#composer{flex:1;display:flex;gap:2px;align-items:flex-end;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:26px;padding:4px 6px;border-top:0}
+#composer{flex:1;min-width:0;display:flex;gap:2px;align-items:flex-end;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:26px;padding:4px 6px;border-top:0}
 #text{background:transparent;border:0;padding:11px 8px}
 #text:focus{outline:none}
 #emojiBtn{background:transparent;border:0;width:44px;height:44px}
@@ -58,7 +65,7 @@ main{flex:1;display:flex;min-height:0}
 #send{display:none}
 body.typing #send{display:block}
 body.typing #micBtn{display:none}
-@media(max-width:760px){#portalLink{display:none}header .sub{display:none}header h1{font-size:17px;white-space:nowrap}header{gap:6px;padding:10px}header .ghost{padding:7px 9px;font-size:13px}body.inThread #searchRow{display:none}body.inThread #portalLink{display:none}header h1{overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:760px){header .sub{display:none}header .lbl{display:none}header .ghost{flex:0 0 auto}header h1{font-size:17px;white-space:nowrap}header{gap:6px;padding:10px}header .ghost{padding:7px 9px;font-size:13px}body.inThread #searchRow{display:none}body.inThread #portalLink{display:none}header h1{overflow:hidden;text-overflow:ellipsis}}
 .day{align-self:center;background:#1a1a1a;color:#d8d8d8;border-radius:999px;padding:4px 14px;font-size:13px;margin:8px 0}
 .msg{max-width:78%;padding:9px 12px 6px;border-radius:14px;background:#1c1c1c;align-self:flex-start;line-height:1.45;word-wrap:break-word}
 .msg.mine{align-self:flex-end;background:#0a2a52;border:1px solid #1e90ff55}
@@ -67,7 +74,7 @@ body.typing #micBtn{display:none}
 .msg .when{font-size:11px;color:#9a9a9a;text-align:right;margin-top:2px}
 .msg .del{background:none;border:0;color:#ff9c9c;font-size:13px;padding:0 0 0 8px}
 .empty{color:#a8a8a8;text-align:center;padding:40px 20px;line-height:1.6}
-#text{flex:1;color:#fff;font-size:16px;resize:none;max-height:120px;font-family:inherit}
+#text{flex:1;min-width:0;color:#fff;font-size:16px;resize:none;max-height:120px;font-family:inherit}
 #send{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#1e90ff;color:#111;border:0;font-size:22px;font-weight:800}
 #emojiBtn{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:#161616;color:#fff;border:1px solid #333;font-size:22px}
 #emojis{display:none;padding:8px 12px;background:#0d0d0d;gap:4px;flex-wrap:wrap}
@@ -107,11 +114,64 @@ body.light #thread,body.light #messages{background:#e8f1fc}body.light .msg{backg
 body.light #search,body.light #composer{background:#eef5ff;color:#0b1526;border-color:#c9dcf2}body.light #text{color:#0b1526}
 body.light dialog{background:#fff;color:#0b1526}body.light dialog input,body.light dialog select,body.light dialog textarea{background:#f4f8ff;color:#0b1526;border-color:#c9dcf2}
 body.light .ghost{background:#eef5ff;color:#0b1526;border-color:#c9dcf2}body.light .card{background:#fff}
-.quote{border-left:3px solid #1e90ff;background:#1e90ff22;border-radius:8px;padding:6px 9px;margin-bottom:6px;font-size:13px;opacity:.92}
+.msgLink{color:#4db2ff;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+body.light .msgLink{color:#0b5cad}
+.quote{border-left:3px solid #1e90ff;background:#1e90ff22;border-radius:8px;padding:6px 9px;margin-bottom:6px;font-size:13px;opacity:.92;cursor:pointer}.quote .verOriginal{display:block;margin-top:3px;color:#4db2ff;font-size:12px;font-weight:700}body.light .quote .verOriginal{color:#0b5cad}.quote .semOriginal{display:block;margin-top:3px;color:#ffb84d;font-size:12px;font-weight:700}.msg.flash{outline:3px solid #ffd98a;outline-offset:2px;transition:outline-color .4s}
 .msg img.att{max-width:min(320px,70vw);border-radius:10px;display:block}.msg audio{max-width:260px}
 #replyBar{display:none;align-items:center;gap:8px;padding:8px 14px;background:#0a2a52;color:#dff1ff;font-size:14px}
 body.light #replyBar{background:#d9ecff;color:#0b2a4d}
 .iconBtn{background:transparent;border:0;width:44px;height:44px;font-size:21px;color:inherit}
+.unreadBar{display:block;width:calc(100% - 24px);margin:0 12px 4px;background:#0a2a52;color:#dff1ff;border:1px solid #1e90ff88;border-radius:14px;padding:12px;font-weight:800;text-align:left}
+.unreadDivider{align-self:center;background:#1e90ff;color:#111;border-radius:999px;padding:5px 16px;font-size:13px;font-weight:800;margin:10px 0}
+#queueBanner{display:none;background:#3a2a10;color:#ffe2b0;padding:10px 14px;font-size:14px;line-height:1.45}
+#queueBanner button{margin-left:8px}
+#queueBanner button:disabled{opacity:.55}
+#sendStatus{display:none;padding:7px 14px;background:#0a2a52;color:#dff1ff;font-size:14px;font-weight:700}
+body.light #sendStatus{background:#d9ecff;color:#0b2a4d}
+body.sending #send{display:block;opacity:.65}
+body.sending #micBtn{display:none}
+.msg.pending button:disabled{opacity:.45}
+.msg.pending{opacity:.75;border:1px dashed #ffb84d}
+.pendingTag{color:#ffb84d;font-size:12px;font-weight:700}
+.msgActions{display:none;gap:10px;justify-content:flex-end;margin-top:6px}
+.msgActions.show{display:flex}
+.msgActions button{background:none;border:0;font-size:13px;padding:2px 0;color:#4db2ff}
+.msgActions button[data-del]{color:#ff9c9c}
+.card button{display:inline-block;background:#1e90ff;color:#111;font-weight:700;border:0;padding:14px 26px;border-radius:999px;margin-top:14px;margin-left:8px}
+.empty button{background:#1e90ff;color:#111;border:0;border-radius:999px;padding:10px 18px;font-weight:800;margin-top:10px}
+body.light .unreadBar{background:#d9ecff;color:#0b2a4d}
+#threadSearchBtn{display:none}
+body.inThread #threadSearchBtn{display:block}
+@media(max-width:760px){body.inThread #themeBtn{display:none}}
+@media(min-width:761px){#threadSearchBtn{display:block}}
+#threadSearchBar{display:none;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#061a33;border-bottom:1px solid #1e90ff66}
+#threadSearchBar.open{display:flex}
+#threadSearchInput{flex:1;min-width:110px;background:#0d0d0d;border:1px solid #1e90ff88;color:#fff;border-radius:999px;padding:11px 14px;font-size:16px}
+#threadSearchCount{flex:0 0 auto;min-width:52px;text-align:center;font-weight:800;color:#ffd98a;font-size:14px;white-space:nowrap}
+#threadSearchBar .tsBtn{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#161616;color:#fff;border:1px solid #1e90ff88;font-size:17px}
+#threadSearchBar .tsBtn:disabled{opacity:.35}
+#threadSearchStatus{display:none;flex:1 0 100%;color:#ffe2b0;font-size:14px;line-height:1.4;padding:2px 4px}
+.msg.threadHit{outline:2px solid #d4af37;outline-offset:1px}
+.msg.threadHitCurrent{outline:3px solid #ffd700;outline-offset:2px;box-shadow:0 0 0 4px #ffd70055,0 4px 18px #000c}
+body.light #threadSearchBar{background:#d9ecff;border-color:#1e90ff66}
+body.light #threadSearchInput{background:#fff;color:#0b1526;border-color:#1e90ff88}
+body.light #threadSearchCount{color:#7a5a00}
+body.light #threadSearchStatus{color:#5a4300}
+mark.tsMark{background:#ffd700;color:#111;border-radius:3px;padding:0 1px}
+.msg.threadHitCurrent mark.tsMark{background:#ffb300;box-shadow:0 0 0 1px #ffd700}
+body.light mark.tsMark{background:#ffe27a;color:#111}
+.searchHit{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1b1b1b;color:#fff;padding:12px 14px}
+.searchHit:hover{background:#141414}
+.searchHit .shTop{display:flex;gap:8px;justify-content:space-between;font-size:12.5px;color:#7cc4ff;font-weight:700}
+.searchHit .shTop .shWhen{color:#8f8f8f;font-weight:400;white-space:nowrap}
+.searchHit .shBody{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:#e8e8e8;word-wrap:break-word}
+.searchHit .shGo{display:block;margin-top:5px;font-size:12.5px;color:#ffd98a;font-weight:700}
+.searchHit.pendHit{background:rgba(255,184,77,.07);box-shadow:inset 3px 0 0 #ffb84d}
+.searchHit.pendHit .shTop{color:#ffb84d}
+.searchMore{padding:10px 14px;color:#a8a8a8;font-size:13px;line-height:1.5}
+body.light .searchHit{color:#0b1526;border-color:#e3edf8}
+body.light .searchHit:hover{background:#eaf3ff}
+body.light .searchHit .shBody{color:#0b1526}
 .metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.metric div{border:1px solid #1e90ff55;border-radius:14px;padding:14px;text-align:center}.metric b{font-size:26px;display:block;color:#4db2ff}
 </style>
 </head>
@@ -119,31 +179,43 @@ body.light #replyBar{background:#d9ecff;color:#0b2a4d}
 <div id="app">
   <header>
     <button class="back" id="backBtn" aria-label="Voltar">←</button>
-    <span id="headAvatar"><svg width="34" height="34" viewBox="0 0 64 64" aria-label="WeTalk"><rect x="4" y="6" width="56" height="44" rx="16" fill="#0066ff"/><path d="M14 18l6 22 6-16 6 16 6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50l-4 10 16-10" fill="#0066ff"/></svg></span>
+    <span id="headAvatar"><svg width="34" height="34" viewBox="0 0 64 64" aria-label="WETALK X"><rect x="4" y="6" width="56" height="44" rx="16" fill="#0066ff"/><path d="M14 18l6 22 6-16 6 16 6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50l-4 10 16-10" fill="#0066ff"/></svg></span>
     <div>
-      <h1 id="title">WeTalk</h1>
+      <h1 id="title">WETALK X</h1>
       <div class="sub" id="subtitle">O mundo começa com uma conversa</div>
     </div>
     <div class="spacer"></div>
-    <button class="ghost" id="themeBtn" title="Tema claro/escuro">☀️</button><button class="ghost" id="profileBtn" title="Meu perfil">👤</button><button class="ghost" id="panelBtn" style="display:none">📊 Painel</button><button class="ghost" id="adminBtn" style="display:none">⚙️ Grupos</button>
-    <a class="ghost" id="portalLink" href="../" style="text-decoration:none">PORTAL X</a>
+    <button class="ghost" id="threadSearchBtn" type="button" title="Buscar nesta conversa" aria-label="Buscar nesta conversa">🔎<span class="lbl"> Buscar</span></button><button class="ghost" id="themeBtn" title="Tema claro/escuro" aria-label="Tema claro ou escuro">☀️</button><button class="ghost" id="profileBtn" title="Meu perfil" aria-label="Meu perfil">👤</button><button class="ghost" id="panelBtn" style="display:none" aria-label="Painel">📊<span class="lbl"> Painel</span></button><button class="ghost" id="adminBtn" style="display:none" aria-label="Grupos">⚙️<span class="lbl"> Grupos</span></button>
+    <a class="ghost" id="portalLink" href="../" style="text-decoration:none" aria-label="Voltar ao PORTAL X">⌂<span class="lbl"> PORTAL X</span></a>
   </header>
   <div id="aviso"></div>
   <div id="localBanner"></div>
-  <div id="loading"><div class="card"><div style="font-size:40px">💬</div><p>Entrando no WeTalk…</p></div></div>
+  <div id="queueBanner" role="status"></div>
+  <div id="loading"><div class="card"><div style="font-size:40px">💬</div><p>Entrando no WETALK X…</p></div></div>
   <div id="blocked" style="display:none"><div class="card">
     <div style="font-size:44px">🔒</div>
     <h2 id="blockedTitle">Acesso só da equipe aprovada</h2>
     <p id="blockedText">Entre no PORTAL X com sua conta. Se você criou o acesso agora, ele fica pendente até o Raphael aprovar.</p>
-    <a href="../">Ir para o PORTAL X</a>
+    <a href="../">Ir para o PORTAL X</a><button id="blockedRetry" type="button" style="display:none">↻ Tentar de novo</button>
   </div></div>
   <div id="chatUI" style="display:none;flex:1;flex-direction:column;min-height:0">
-    <div id="searchRow"><input id="search" type="search" placeholder="🔎 Buscar grupo ou mensagem"></div>
+    <div id="searchRow"><input id="search" type="search" placeholder="🔎 Buscar grupo ou mensagem" aria-label="Buscar grupo ou mensagem"><button id="searchClear" type="button" aria-label="Limpar busca" style="display:none">✕</button></div>
     <main>
       <nav id="groups" aria-label="Grupos"></nav>
       <section id="thread">
+        <div id="threadSearchBar" role="search">
+          <input id="threadSearchInput" type="search" placeholder="Buscar nesta conversa" aria-label="Buscar nesta conversa">
+          <span id="threadSearchCount" aria-live="polite"></span>
+          <button class="tsBtn" id="threadSearchPrev" type="button" aria-label="Resultado anterior">↑</button>
+          <button class="tsBtn" id="threadSearchNext" type="button" aria-label="Próximo resultado">↓</button>
+          <button class="tsBtn" id="threadSearchClose" type="button" aria-label="Fechar busca nesta conversa">✕</button>
+          <div id="threadSearchStatus" aria-live="polite"></div>
+        </div>
         <div id="messages"></div>
+        <button id="newMsgsBtn" type="button"></button>
+        <button id="backToReplyBtn" type="button">↩ voltar pra resposta</button>
         <div id="emojis"></div><div id="replyBar"><span style="flex:1" id="replyText"></span><button class="iconBtn" id="replyCancel" type="button">✕</button></div>
+        <div id="sendStatus" role="status" aria-live="polite"></div>
         <div id="composerWrap">
           <form id="composer">
             <button type="button" id="emojiBtn" aria-label="Emojis">😊</button><button type="button" class="iconBtn" id="attachBtn" aria-label="Enviar foto, arquivo ou áudio">📎</button><input type="file" id="fileInput" hidden>
@@ -206,13 +278,13 @@ body.light #replyBar{background:#d9ecff;color:#0b2a4d}
 </dialog>
 
 
-<dialog id="profileDlg"><h2 style="margin:0">👤 Meu perfil WeTalk</h2>
+<dialog id="profileDlg"><h2 style="margin:0">👤 Meu perfil WETALK X</h2>
 <label>Nome</label><input id="profName" maxlength="60">
 <label>@username</label><input id="profUser" maxlength="30" placeholder="seu.nome">
 <label>Bio</label><input id="profBio" maxlength="120" placeholder="O mundo começa com uma conversa">
 <p style="opacity:.75;line-height:1.5" id="profInfo"></p>
 <div class="row"><button class="ghost" id="profCancel" type="button">Cancelar</button><button class="gold" id="profSave" type="button">Salvar perfil</button></div></dialog>
-<dialog id="panelDlg"><h2 style="margin:0">📊 Painel WeTalk</h2>
+<dialog id="panelDlg"><h2 style="margin:0">📊 Painel WETALK X</h2>
 <p style="opacity:.8;line-height:1.55">Métricas agregadas da plataforma. Privacidade: este painel não lê o conteúdo das conversas.</p>
 <div class="metric" id="panelMetrics"></div>
 <p style="opacity:.8;line-height:1.55" id="panelBackend"></p>
@@ -239,23 +311,80 @@ var messages=[], settings={}, current='geral', searchTerm='';
 var dynGroups=[], memberships=[], groupsOnline=false, newColor='linear-gradient(135deg,#ffb08a,#b5522e)';
 var COLORS=['linear-gradient(135deg,#7cc4ff,#0057d9)','linear-gradient(135deg,#ffb08a,#b5522e)','linear-gradient(135deg,#7ee2c0,#1d7a5f)','linear-gradient(135deg,#9ec9ff,#3a5f9e)','linear-gradient(135deg,#e6c8ff,#7a3aa0)','linear-gradient(135deg,#ff9ec4,#a03a5f)'];
 var lastRead={}; try{lastRead=JSON.parse(localStorage.getItem('chat-equipe-lido')||'{}')}catch(e){}
+var drafts={}; try{drafts=JSON.parse(localStorage.getItem('wetalk-rascunhos')||'{}')}catch(e){}
+var replies={}; try{replies=JSON.parse(localStorage.getItem('wetalk-respostas')||'{}')}catch(e){}
+var forceScroll=true, lastMsgCount={}, lastSignature='';
+var pending=[]; try{pending=JSON.parse(localStorage.getItem('wetalk-pendentes')||'[]')}catch(e){}
+var unreadSince={geral:lastRead.geral||''}, flushing=false, sendingNow=false;
+function savePending(){try{localStorage.setItem('wetalk-pendentes',JSON.stringify(pending))}catch(e){}}
+function renderQueueBanner(){
+  var el=$('queueBanner'); if(!el)return;
+  if(!pending.length){el.style.display='none';el.innerHTML='';return}
+  el.innerHTML='⏳ <b>'+pending.length+(pending.length===1?' mensagem esperando':' mensagens esperando')+' conexão.</b> '+
+    'Ela fica guardada neste aparelho e tenta enviar sozinha quando a internet voltar. '+
+    '<button class="gold" id="queueRetry" type="button"'+(flushing?' disabled aria-busy="true"':'')+'>'+(flushing?'⏳ Tentando enviar…':'↻ Tentar enviar agora')+'</button>';
+  el.style.display='block';
+  $('queueRetry').onclick=function(){flushPending(true)};
+}
+function queuePending(msg){
+  if(!pending.some(function(x){return x.id===msg.id}))
+    pending.push({id:msg.id,group_id:msg.group_id,body:msg.body,created_at:msg.created_at});
+  savePending(); renderQueueBanner(); render();
+}
+function flushPending(manual){
+  if(flushing||!pending.length||!me||!online)return Promise.resolve();
+  flushing=true; renderQueueBanner(); render();
+  var item=pending[0];
+  return api('/rest/v1/portal_chat_messages',{method:'POST',timeoutMs:15000,headers:{Prefer:'return=representation'},
+    body:JSON.stringify({group_id:item.group_id,user_id:me.id,author_name:me.name,sala:me.sala||null,funcao:me.funcao||null,body:item.body})})
+  .then(function(rows){
+    pending=pending.filter(function(x){return x.id!==item.id}); savePending();
+    if(rows&&rows[0]&&!messages.some(function(m){return m.id===rows[0].id}))messages.push(rows[0]);
+    flushing=false; renderQueueBanner(); render();
+    if(pending.length)return flushPending(manual);
+  }).catch(function(){flushing=false; renderQueueBanner(); render()});
+}
+window.addEventListener('online',function(){flushPending(false)});
+function saveDrafts(){try{localStorage.setItem('wetalk-rascunhos',JSON.stringify(drafts))}catch(e){}}
+function saveReplies(){try{localStorage.setItem('wetalk-respostas',JSON.stringify(replies))}catch(e){}}
+function restoreReply(){
+  replyTo=replies[current]||null;
+  var rb=$('replyBar');if(!rb)return;
+  if(replyTo){$('replyText').textContent='Respondendo a '+replyTo.author_name+': '+String(replyTo.body||'').slice(0,80);rb.style.display='flex'}
+  else rb.style.display='none';
+}
+function syncComposer(){
+  var t=$('text');t.value=drafts[current]||'';
+  document.body.classList.toggle('typing',!!t.value.trim());
+  t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px';
+}
+function updateTitleBadge(){
+  if(!me)return;
+  var n=visibleGroups().reduce(function(a,g){return a+(g.id===current&&document.body.classList.contains('inThread')?0:unread(g.id))},0);
+  document.title=(n?'('+n+') ':'')+'WETALK X · O mundo começa com uma conversa';
+}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fold(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function savedSession(){var st=[localStorage,sessionStorage];for(var i=0;i<st.length;i++){try{var s=JSON.parse(st[i].getItem(SESSION_KEY)||'null');if(s&&s.access_token)return s}catch(e){}}return null}
 function api(path,opts){
-  opts=opts||{};opts.headers=Object.assign({apikey:APIKEY,Authorization:'Bearer '+(session?session.access_token:APIKEY),'Content-Type':'application/json'},opts.headers||{});
-  return fetch(API+path,opts).then(function(r){
+  opts=opts||{};
+  var timer=null;
+  if(opts.timeoutMs&&window.AbortController){var ctl=new AbortController();opts.signal=ctl.signal;
+    timer=setTimeout(function(){ctl.abort()},opts.timeoutMs);delete opts.timeoutMs}
+  opts.headers=Object.assign({apikey:APIKEY,Authorization:'Bearer '+(session?session.access_token:APIKEY),'Content-Type':'application/json'},opts.headers||{});
+  return fetch(API+path,opts).then(function(r){if(timer)clearTimeout(timer);
     if(r.status===204)return null;
     return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}
       if(!r.ok){var err=new Error((j&&(j.message||j.msg))||('HTTP '+r.status));err.status=r.status;err.body=j;throw err}
       return j});
-  });
+  }).catch(function(e){if(timer)clearTimeout(timer);throw e});
 }
-function block(title,text){
+function block(title,text,retry){
   $('loading').style.display='none';$('chatUI').style.display='none';
   if(title)$('blockedTitle').textContent=title;
   if(text)$('blockedText').textContent=text;
+  $('blockedRetry').style.display=retry?'inline-block':'none';
   $('blocked').style.display='flex';
 }
 function allGroups(){return GROUPS.concat(dynGroups)}
@@ -291,38 +420,65 @@ function unread(gid){
 function renderAviso(){
   var aviso=(settings[current]&&settings[current].aviso)||(settings.geral&&settings.geral.aviso)||'';
   var el=$('aviso');
-  if(aviso){el.innerHTML='📌 <b>Aviso do Raphael:</b> '+esc(aviso);el.style.display='block'}
+  if(aviso){el.innerHTML='📌 <b>Aviso do Raphael:</b> '+linkify(aviso);el.style.display='block'}
   else el.style.display='none';
 }
 function renderGroups(){
   var nav=$('groups');nav.innerHTML='';
   var ex=document.createElement('button');ex.className='exploreBtn';ex.textContent='🔎 Explorar grupos — entrar se quiser';
   ex.onclick=openExplore;nav.appendChild(ex);
-  var sec=document.createElement('div');sec.className='secTitle';sec.textContent='MEUS GRUPOS';nav.appendChild(sec);
+  if(!searchTerm){
+    var comNovas=visibleGroups().filter(function(g){return unread(g.id)>0&&!(g.id===current&&document.body.classList.contains('inThread'))});
+    var totalNovas=comNovas.reduce(function(a,g){return a+unread(g.id)},0);
+    if(totalNovas){
+      var ub=document.createElement('button');ub.className='unreadBar';
+      ub.textContent='🔔 '+totalNovas+(totalNovas===1?' mensagem nova':' mensagens novas')+' em '+comNovas.length+(comNovas.length===1?' grupo':' grupos')+' — tocar pra abrir';
+      ub.onclick=function(){openGroup(comNovas[0].id)};
+      nav.appendChild(ub);
+    }
+  }
+  var sec=document.createElement('div');sec.className='secTitle';
+  sec.textContent=searchTerm?'RESULTADO DA BUSCA':'MEUS GRUPOS';nav.appendChild(sec);
   visibleGroups().forEach(function(g){
     if(searchTerm&&fold(g.name).indexOf(searchTerm)===-1&&
-       !messages.some(function(m){return m.group_id===g.id&&fold(m.body).indexOf(searchTerm)>-1}))return;
+       !messages.some(function(m){return m.group_id===g.id&&fold(m.body).indexOf(searchTerm)>-1})&&
+       !pending.some(function(x){return x.group_id===g.id&&fold(x.body).indexOf(searchTerm)>-1}))return;
     var last=messages.filter(function(m){return m.group_id===g.id}).slice(-1)[0];
+    var pendLast=pending.filter(function(x){return x.group_id===g.id}).slice(-1)[0];
+    var pendNewer=!!pendLast&&(!last||pendLast.created_at>last.created_at);
+    var draft=(drafts[g.id]||'').trim();
     var n=unread(g.id),cfg=groupCfg(g.id);
     var b=document.createElement('button');
     b.className='group'+(g.id===current?' active':'');
     b.innerHTML='<span class="avatar" style="background:'+g.color+'">'+g.icon+'</span><span style="flex:1;min-width:0">'+
       '<span class="gname">'+esc(g.name)+(cfg.silenciado?' <span class="mutedIcon">🔕</span>':'')+'</span>'+
-      '<span class="gprev" style="display:block">'+(last?esc((last.user_id===me.id?'Você: ':last.author_name.split(' ')[0]+': ')+last.body):esc(g.description||'Nenhuma mensagem ainda'))+(isDyn(g.id)?' · 👥 '+memberCount(g.id):'')+(g.archived?' · 🗄️ arquivado':'')+'</span></span>'+
-      '<span class="meta">'+(last?'<span class="gtime'+(n?' hot':'')+'">'+(fmtDay(last.created_at)==='Hoje'?fmtTime(last.created_at):fmtDay(last.created_at))+'</span>':'')+
+      '<span class="gprev" style="display:block">'+(draft?'<span class="draftPrev">'+(replies[g.id]?'Rascunho (resposta):':'Rascunho:')+'</span> '+esc(draft):replies[g.id]?'<span class="draftPrev">↩ Respondendo a '+esc(replies[g.id].author_name)+':</span> '+esc(String(replies[g.id].body||'').slice(0,60)):pendNewer?'<span class="pendingTag">⏳ Você (esperando conexão):</span> '+esc(pendLast.body):last?esc((last.user_id===me.id?'Você: ':last.author_name.split(' ')[0]+': ')+last.body):esc(g.description||'Nenhuma mensagem ainda'))+(isDyn(g.id)?' · 👥 '+memberCount(g.id):'')+(g.archived?' · 🗄️ arquivado':'')+'</span></span>'+
+      '<span class="meta">'+((pendNewer||last)?'<span class="gtime'+(n?' hot':'')+'">'+(fmtDay((pendNewer?pendLast:last).created_at)==='Hoje'?fmtTime((pendNewer?pendLast:last).created_at):fmtDay((pendNewer?pendLast:last).created_at))+'</span>':'')+
       (n?'<span class="badge">'+n+'</span>':'')+'</span>';
     b.onclick=function(){openGroup(g.id)};
     nav.appendChild(b);
   });
-  if(nav.querySelectorAll('.group').length===0)nav.innerHTML+='<div class="empty">Nada encontrado na busca.</div>';
+  if(nav.querySelectorAll('.group').length===0){
+    var em=document.createElement('div');em.className='empty';
+    em.innerHTML='Nada encontrado na busca.<br><button id="searchEmptyClear" type="button">Limpar busca e ver todos os grupos</button>';
+    nav.appendChild(em);
+    $('searchEmptyClear').onclick=function(){$('search').value='';searchTerm='';$('searchClear').style.display='none';render();$('search').focus()};
+  }
 }
 function renderMessages(){
-  var box=$('messages');box.innerHTML='<div class="notice">🔒 Conversa só da equipe aprovada no PORTAL X. Quem sai da equipe perde o acesso.</div>';
+  var box=$('messages');
+  var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<140;
+  var prevCount=lastMsgCount[current]||0;
+  box.innerHTML='<div class="notice">🔒 Conversa só da equipe aprovada no PORTAL X. Quem sai da equipe perde o acesso.</div>';
   var list=messages.filter(function(m){return m.group_id===current});
   if(searchTerm)list=list.filter(function(m){return fold(m.body).indexOf(searchTerm)>-1||fold(m.author_name).indexOf(searchTerm)>-1});
-  if(!list.length){box.innerHTML+='<div class="empty">💬<br>Nenhuma mensagem aqui ainda.<br>Seja o primeiro a falar com a equipe!</div>'}
-  var lastDay='';
+  if(!list.length){box.innerHTML+='<div class="empty">💬<br>'+(searchTerm?'Nada encontrado na busca aqui.':'Nenhuma mensagem aqui ainda.<br>Seja o primeiro a falar com a equipe!')+'</div>'}
+  var lastDay='', dividerEl=null, since=unreadSince[current]||'';
   list.forEach(function(m){
+    if(!dividerEl&&since&&m.user_id!==me.id&&m.created_at>since&&!searchTerm){
+      dividerEl=document.createElement('div');dividerEl.className='unreadDivider';
+      dividerEl.textContent='↓ Mensagens novas';box.appendChild(dividerEl);
+    }
     var day=fmtDay(m.created_at);
     if(day!==lastDay){lastDay=day;var d=document.createElement('div');d.className='day';d.textContent=day;box.appendChild(d)}
     var mine=m.user_id===me.id;
@@ -337,20 +493,44 @@ function renderMessages(){
   box.querySelectorAll('[data-del]').forEach(function(btn){
     btn.onclick=function(){deleteMessage(btn.getAttribute('data-del'))};
   });
-  box.scrollTop=box.scrollHeight;
+  pending.filter(function(x){return x.group_id===current&&(!searchTerm||fold(x.body).indexOf(searchTerm)>-1)}).forEach(function(x){
+    var el=document.createElement('div');el.className='msg mine pending';
+    el.innerHTML='<div class="msgBody">'+esc(x.body).replace(/\n/g,'<br>')+'</div>'+
+      '<div class="when"><span class="pendingTag">⏳ esperando conexão</span> '+
+      '<button class="del" style="color:#4db2ff" data-pending-retry="'+esc(x.id)+'" type="button"'+(flushing?' disabled aria-busy="true"':'')+'>'+(flushing?'⏳ tentando…':'↻ tentar agora')+'</button>'+
+      '<button class="del" data-pending-cancel="'+esc(x.id)+'" type="button"'+(flushing?' disabled':'')+'>cancelar envio</button></div>';
+    box.appendChild(el);
+  });
+  box.querySelectorAll('[data-pending-retry]').forEach(function(b){b.onclick=function(){flushPending(true)}});
+  box.querySelectorAll('[data-pending-cancel]').forEach(function(b){b.onclick=function(){
+    pending=pending.filter(function(x){return x.id!==b.getAttribute('data-pending-cancel')});
+    savePending();renderQueueBanner();render();
+  }});
+  var total=messages.filter(function(m){return m.group_id===current}).length;
+  var novas=Math.max(0,total-prevCount);
+  lastMsgCount[current]=total;
+  if(forceScroll&&dividerEl){box.scrollTop=Math.max(0,dividerEl.offsetTop-90);$('newMsgsBtn').classList.remove('show')}
+  else if(forceScroll||nearBottom||searchTerm){box.scrollTop=box.scrollHeight;$('newMsgsBtn').classList.remove('show')}
+  else if(novas>0){var nb=$('newMsgsBtn');nb.textContent='↓ '+novas+(novas===1?' mensagem nova':' mensagens novas');nb.classList.add('show')}
+  forceScroll=false;
   var ok=canPost(current);
-  $('text').disabled=!ok;$('send').disabled=!ok;$('emojiBtn').disabled=!ok;
+  $('text').disabled=!ok;$('send').disabled=!ok||sendingNow;$('emojiBtn').disabled=!ok;$('attachBtn').disabled=!ok;$('micBtn').disabled=!ok;
   $('text').placeholder=ok?'Mensagem':(groupCfg(current).silenciado?'🔕 Grupo silenciado pelo Raphael':'Só leitura neste grupo');
 }
 function render(){renderAviso();renderGroups();renderMessages()}
 function openGroup(id){
   if(isDyn(id)&&!joined(id)){openExplore();return}
-  current=id;
+  unreadSince[id]=lastRead[id]||'';
+  current=id;forceScroll=true;hideBackToReply();
+  try{localStorage.setItem('wetalk-ultimo-grupo',id)}catch(e){}
+  restoreReply();
+  var eb=$('emojis');if(eb)eb.style.display='none';
+  if(searchTerm){searchTerm='';$('search').value='';$('searchClear').style.display='none'}
   var g=findGroup(id);if(!g)return;
   $('title').textContent=g.name;
   var ha=$('headAvatar');ha.innerHTML=g.icon;ha.style.background=g.color;
   document.body.classList.add('inThread');
-  markRead();render();
+  markRead();render();syncComposer();updateTitleBadge();
 }
 function markRead(){
   var list=messages.filter(function(m){return m.group_id===current});
@@ -398,14 +578,19 @@ function loadRemote(){
     if(res[2]){dynGroups=res[2];memberships=res[3]||[]}
     else{localGroupsLoad();showGroupsBanner()}
     online=true;if(groupsOnline)$('localBanner').style.display='none';
+    var sig=JSON.stringify([messages.map(function(m){return m.id+':'+m.body}),settings,dynGroups,memberships]);
+    if(sig===lastSignature)return;
+    lastSignature=sig;
     if(isDyn(current)&&!joined(current))current='geral';
-    markRead();render();
+    if(document.body.classList.contains('inThread')||window.innerWidth>760)markRead();
+    render();renderQueueBanner();
+    if(pending.length)flushPending(false);
   });
 }
 function showGroupsBanner(){
   if(!isOwner)return;
   var el=$('localBanner');
-  el.innerHTML='⚠️ <b>Grupos novos em modo neste aparelho:</b> pra equipe ver e entrar, rode o SQL de grupos uma vez no Supabase. <button class="gold" id="copyGroupsSql" type="button">Copiar SQL do WeTalk</button>';
+  el.innerHTML='⚠️ <b>Grupos novos em modo neste aparelho:</b> pra equipe ver e entrar, rode o SQL de grupos uma vez no Supabase. <button class="gold" id="copyGroupsSql" type="button">Copiar SQL do WETALK X</button>';
   el.style.display='block';
   $('copyGroupsSql').onclick=function(){
     fetch('wetalk.sql').then(function(r){return r.text()}).then(function(sql){return navigator.clipboard.writeText(sql)})
@@ -428,6 +613,8 @@ function startRealtime(){
 function deleteMessage(id){
   if(!confirm('Apagar esta mensagem pra todo mundo?'))return;
   messages=messages.filter(function(m){return String(m.id)!==String(id)});
+  Object.keys(replies).forEach(function(gid){if(String(replies[gid].id)===String(id))delete replies[gid]});
+  saveReplies();restoreReply();
   render();
   if(online)api('/rest/v1/portal_chat_messages?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}})
     .catch(function(){alert('Não consegui apagar no servidor. Tenta de novo.')});
@@ -438,9 +625,10 @@ function sendMessage(body){
     user_id:me.id,author_name:me.name,sala:me.sala||null,funcao:me.funcao||null,
     body:body,created_at:new Date().toISOString()};
   if(!online){messages.push(msg);localSave();markRead();render();return Promise.resolve()}
-  return api('/rest/v1/portal_chat_messages',{method:'POST',headers:{Prefer:'return=representation'},
+  return api('/rest/v1/portal_chat_messages',{method:'POST',timeoutMs:15000,headers:{Prefer:'return=representation'},
     body:JSON.stringify({group_id:msg.group_id,user_id:me.id,author_name:msg.author_name,sala:msg.sala,funcao:msg.funcao,body:body})})
-    .then(function(rows){if(rows&&rows[0])messages.push(rows[0]);markRead();render()});
+    .then(function(rows){if(rows&&rows[0])messages.push(rows[0]);markRead();render()})
+    .catch(function(){queuePending(msg)});
 }
 function openExplore(){
   var box=$('exploreList');box.innerHTML='';
@@ -507,47 +695,83 @@ function boot(){
     isOwner=OWNER_EMAILS.indexOf(email)>-1;
     me={id:user.id,email:email.replace('@aureonmail.invalid','@aureonmail'),name:(user.user_metadata&&(user.user_metadata.display_name||user.user_metadata.name))||email.split('@')[0],sala:null,funcao:null};
     return Promise.all([
-      api('/rest/v1/portal_members?select=display_name,active').catch(function(){return[]}),
-      api('/rest/v1/portal_access_requests?select=display_name,sala,funcao,status&order=created_at.desc&limit=1').catch(function(){return[]})
+      api('/rest/v1/portal_members?select=display_name,active,user_id').catch(function(){return[]}),
+      api('/rest/v1/portal_access_requests?select=display_name,sala,funcao,status,user_id&order=created_at.desc').catch(function(){return[]})
     ]).then(function(res){
-      var member=(res[0]||[]).filter(function(m){return m.active})[0];
-      var req=(res[1]||[])[0];
+      var member=(res[0]||[]).filter(function(m){return m.active&&m.user_id===user.id})[0]
+        ||(isOwner?null:(res[0]||[]).filter(function(m){return m.active&&!m.user_id})[0]);
+      var req=(res[1]||[]).filter(function(r){return r.user_id===user.id})[0]
+        ||(isOwner?null:(res[1]||[])[0]);
       if(req){me.name=req.display_name||me.name;me.sala=req.sala;me.funcao=req.funcao}
       if(member&&member.display_name)me.name=member.display_name;
       isLeader=isOwner||/l[ií]der|gerente|coordenador/i.test(me.funcao||'');
       if(!isOwner&&!member){
-        block('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar, o WeTalk abre aqui.');
+        block('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar, o WETALK X abre aqui. Se ele já aprovou, toca em tentar de novo.',true);
         return;
       }
       $('subtitle').textContent=me.name+' · '+me.email+(me.sala?' · '+me.sala:'')+(isOwner?' · administrador':'');
       if(isOwner){$('adminBtn').style.display='';$('panelBtn').style.display=''}
       $('loading').style.display='none';
       $('chatUI').style.display='flex';
-      loadRemote().then(function(){startRealtime()}).catch(function(){
+      restoreReply();syncComposer();
+      renderQueueBanner();
+      loadRemote().then(function(){
+        startRealtime();
+        if(window.innerWidth>760){
+          var ultimo=null;try{ultimo=localStorage.getItem('wetalk-ultimo-grupo')}catch(e){}
+          if(ultimo&&ultimo!==current&&visibleGroups().some(function(g){return g.id===ultimo}))openGroup(ultimo);
+          else if(findGroup(current)){$('title').textContent=findGroup(current).name}
+        }
+      }).catch(function(){
         online=false;localLoad();showLocalBanner();markRead();render();
       });
     });
-  }).catch(function(){block('Sessão expirada','Entre de novo no PORTAL X pra abrir o WeTalk.')});
+  }).catch(function(err){
+    if(err&&err.status)block('Sessão expirada','Entre de novo no PORTAL X pra abrir o WETALK X.');
+    else block('📡 Sem conexão agora','Não consegui falar com o servidor. Confere a internet e toca em tentar de novo — seu acesso continua o mesmo.',true);
+  });
 }
-$('backBtn').onclick=function(){document.body.classList.remove('inThread');$('title').textContent='WeTalk';var ha=$('headAvatar');ha.innerHTML='<svg width="34" height="34" viewBox="0 0 64 64" aria-label="WeTalk"><rect x="4" y="6" width="56" height="44" rx="16" fill="#0066ff"/><path d="M14 18l6 22 6-16 6 16 6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50l-4 10 16-10" fill="#0066ff"/></svg>';ha.style.background='#1d1d1d';renderGroups()};
-$('search').addEventListener('input',function(e){searchTerm=fold(e.target.value.trim());render()});
+$('blockedRetry').onclick=function(){$('blocked').style.display='none';$('loading').style.display='flex';boot()};
+$('backBtn').onclick=function(){document.body.classList.remove('inThread');$('title').textContent='WETALK X';var ha=$('headAvatar');ha.innerHTML='<svg width="34" height="34" viewBox="0 0 64 64" aria-label="WETALK X"><rect x="4" y="6" width="56" height="44" rx="16" fill="#0066ff"/><path d="M14 18l6 22 6-16 6 16 6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50l-4 10 16-10" fill="#0066ff"/></svg>';ha.style.background='#1d1d1d';renderGroups();updateTitleBadge()};
+$('search').addEventListener('input',function(e){searchTerm=fold(e.target.value.trim());$('searchClear').style.display=e.target.value?'block':'none';render()});
+$('searchClear').onclick=function(){$('search').value='';searchTerm='';$('searchClear').style.display='none';render();$('search').focus()};
+$('newMsgsBtn').onclick=function(){var box=$('messages');box.scrollTop=box.scrollHeight;$('newMsgsBtn').classList.remove('show');markRead();renderGroups();updateTitleBadge()};
+$('backToReplyBtn').onclick=function(){backToReply()};
+$('messages').addEventListener('scroll',function(){var box=$('messages');if(box.scrollHeight-box.scrollTop-box.clientHeight<60)$('newMsgsBtn').classList.remove('show');if(backToReplyId&&msgVisible(msgElById(backToReplyId)))hideBackToReply()});
 var emojiBox=$('emojis');
 EMOJIS.forEach(function(em){var b=document.createElement('button');b.type='button';b.textContent=em;
-  b.onclick=function(){$('text').value+=em;$('text').focus()};emojiBox.appendChild(b)});
+  b.onclick=function(){$('text').value+=em;$('text').dispatchEvent(new Event('input',{bubbles:true}));$('text').focus()};emojiBox.appendChild(b)});
 $('emojiBtn').onclick=function(){emojiBox.style.display=emojiBox.style.display==='flex'?'none':'flex'};
+function setSending(on){
+  document.body.classList.toggle('sending',!!on);
+  var b=$('send'); b.disabled=!!on||!canPost(current);
+  b.textContent=on?'⏳':'➤';
+  b.setAttribute('aria-label',on?'Enviando sua mensagem':'Enviar');
+  if(on)b.setAttribute('aria-busy','true');else b.removeAttribute('aria-busy');
+  var st=$('sendStatus');
+  st.textContent=on?'⏳ Enviando sua mensagem…':''; st.style.display=on?'block':'none';
+}
 $('composer').addEventListener('submit',function(e){
   e.preventDefault();
+  if(sendingNow)return;
   var body=$('text').value.trim();if(!body||!canPost(current))return;
-  $('text').value='';document.body.classList.remove('typing');emojiBox.style.display='none';
-  sendMessage(body).catch(function(){alert('Não consegui enviar. Confere a internet e tenta de novo.');$('text').value=body});
+  sendingNow=true; setSending(true);
+  $('text').value='';delete drafts[current];saveDrafts();document.body.classList.remove('typing');emojiBox.style.display='none';syncComposer();
+  forceScroll=true;
+  sendMessage(body).then(function(){sendingNow=false;setSending(false)}).catch(function(){sendingNow=false;setSending(false);drafts[current]=body;saveDrafts();syncComposer();renderGroups()});
 });
-$('text').addEventListener('input',function(e){document.body.classList.toggle('typing',!!e.target.value.trim())});
+$('text').addEventListener('input',function(e){
+  document.body.classList.toggle('typing',!!e.target.value.trim());
+  if(e.target.value)drafts[current]=e.target.value;else delete drafts[current];
+  saveDrafts();
+  e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,120)+'px';
+});
 $('micBtn').onclick=function(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert('Seu aparelho não tem ditado por voz aqui. Toca no campo e escreve a mensagem.');$('text').focus();return}
   var rec=new SR();rec.lang='pt-BR';rec.interimResults=false;
   $('micBtn').textContent='🔴';
-  rec.onresult=function(ev){var t=ev.results[0][0].transcript;$('text').value=($('text').value+' '+t).trim();document.body.classList.add('typing');$('text').focus()};
+  rec.onresult=function(ev){var t=ev.results[0][0].transcript;$('text').value=($('text').value+' '+t).trim();$('text').dispatchEvent(new Event('input',{bubbles:true}));$('text').focus()};
   rec.onend=function(){$('micBtn').textContent='🎤'};
   rec.onerror=function(){$('micBtn').textContent='🎤'};
   rec.start();
@@ -626,15 +850,88 @@ try{profile=JSON.parse(localStorage.getItem('wetalk-profile')||'{}')}catch(e){}
 if(localStorage.getItem('wetalk-theme')==='light')document.body.classList.add('light');
 $('themeBtn').onclick=function(){document.body.classList.toggle('light');localStorage.setItem('wetalk-theme',document.body.classList.contains('light')?'light':'dark');$('themeBtn').textContent=document.body.classList.contains('light')?'🌙':'☀️'};
 if(document.body.classList.contains('light'))$('themeBtn').textContent='🌙';
+function linkify(text){
+  var re=/(https?:\/\/[^\s<]+|www\.[^\s<]+)/g, out='', last=0, m;
+  text=String(text==null?'':text);
+  while((m=re.exec(text))){
+    var url=m[0], trail='';
+    while(url.length>4&&/[.,;:!?]$/.test(url)){trail=url.slice(-1)+trail;url=url.slice(0,-1)}
+    while(url.slice(-1)===')'&&url.split(')').length>url.split('(').length){trail=')'+trail;url=url.slice(0,-1)}
+    var href=/^www\./i.test(url)?'https://'+url:url;
+    out+=esc(text.slice(last,m.index))+'<a class="msgLink" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a>'+esc(trail);
+    last=m.index+m[0].length;
+  }
+  return out+esc(text.slice(last));
+}
 function bodyHtml(body){
   var q='';
-  if(body.indexOf('↪ ')===0){var i=body.indexOf('\n');if(i>0){q='<div class="quote">'+esc(body.slice(2,i))+'</div>';body=body.slice(i+1)}}
+  if(body.indexOf('↪ ')===0){var i=body.indexOf('\n');if(i>0){q='<div class="quote" role="button" tabindex="0" title="Tocar pra ver a mensagem original">'+linkify(body.slice(2,i))+'<span class="verOriginal">↩ tocar pra ver a mensagem original</span></div>';body=body.slice(i+1)}}
   var m=body.match(/^\[arquivo:([^\]]+)\]\((https?:[^)]+)\)$/);
   if(m){var url=m[2],name=m[1];
     if(/\.(png|jpe?g|webp|gif)(\?|$)/i.test(url))return q+'<a href="'+esc(url)+'" target="_blank" rel="noopener"><img class="att" src="'+esc(url)+'" alt="'+esc(name)+'"></a><div>'+esc(name)+'</div>';
     if(/\.(webm|mp3|ogg|m4a|wav)(\?|$)/i.test(url))return q+'<audio controls src="'+esc(url)+'"></audio><div>🎧 '+esc(name)+'</div>';
     return q+'<a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:#4db2ff">📎 '+esc(name)+'</a>';}
-  return q+esc(body).replace(/\n/g,'<br>');
+  return q+linkify(body).replace(/\n/g,'<br>');
+}
+function flatBody(b){return String(b||'').replace(/\n/g,' ')}
+var backToReplyId=null;
+function msgElById(id){try{return $('messages').querySelector('[data-msg-id="'+(window.CSS&&CSS.escape?CSS.escape(String(id)):String(id))+'"]')}catch(e){return null}}
+function centerMsg(el){
+  var box=$('messages'),er=el.getBoundingClientRect(),br=box.getBoundingClientRect();
+  box.scrollTop+=(er.top-br.top)-Math.max(0,(box.clientHeight-er.height)/2);
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  setTimeout(function(){el.classList.remove('flash')},2600);
+}
+function msgVisible(el){
+  if(!el)return false;
+  var box=$('messages'),er=el.getBoundingClientRect(),br=box.getBoundingClientRect();
+  return er.bottom>br.top+4&&er.top<br.bottom-4;
+}
+function hideBackToReply(){backToReplyId=null;var b=$('backToReplyBtn');if(b)b.classList.remove('show')}
+function showBackToReply(selfId){
+  // so oferece o retorno se a resposta ficou fora da tela depois do pulo
+  if(!selfId||msgVisible(msgElById(selfId))){hideBackToReply();return}
+  backToReplyId=selfId;
+  var b=$('backToReplyBtn'); if(b)b.classList.add('show');
+}
+function backToReply(){
+  var id=backToReplyId; hideBackToReply(); if(!id)return;
+  var el=msgElById(id);
+  if(el){centerMsg(el);return}
+  if(searchTerm){searchTerm='';var si=$('search');if(si)si.value='';var sc=$('searchClear');if(sc)sc.style.display='none';render();el=msgElById(id);if(el)centerMsg(el)}
+}
+function jumpToQuote(quoteEl,body,selfId){
+  var line=String(body||'').split('\n')[0].replace(/^↪ /,'');
+  var sep=line.indexOf(': '); if(sep<1)return;
+  var author=line.slice(0,sep), excerpt=line.slice(sep+2);
+  var cands=messages.filter(function(x){return x.group_id===current&&x.id!==selfId&&x.author_name===author&&flatBody(x.body).slice(0,90)===excerpt});
+  var target=cands.length?cands[cands.length-1]:null;
+  if(!target){
+    hideBackToReply();
+    if(!quoteEl.querySelector('.semOriginal')){
+      var note=document.createElement('span');note.className='semOriginal';
+      note.textContent='⚠️ A mensagem original não está nesta conversa (pode ter sido apagada).';
+      quoteEl.appendChild(note);
+      var hint=quoteEl.querySelector('.verOriginal'); if(hint)hint.remove();
+    }
+    return;
+  }
+  var locate=function(){
+    var el=msgElById(target.id);
+    if(!el)return false;
+    centerMsg(el);
+    showBackToReply(selfId);
+    return true;
+  };
+  if(locate())return;
+  // original fora da tela por causa da busca: limpa a busca e tenta de novo
+  if(searchTerm){searchTerm='';var si=$('search');if(si)si.value='';var sc=$('searchClear');if(sc)sc.style.display='none';render();locate()}
+}
+function wireQuote(el,body,selfId){
+  var q=el.querySelector('.quote'); if(!q||q.getAttribute('data-wired'))return;
+  q.setAttribute('data-wired','1');
+  q.onclick=function(ev){if(ev.target.closest&&ev.target.closest('a'))return;jumpToQuote(q,body,selfId)};
+  q.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();jumpToQuote(q,body,selfId)}};
 }
 // patch renderMessages body rendering + reply button via MutationObserver-free hook: wrap original
 var _renderMessages=renderMessages;
@@ -643,21 +940,41 @@ renderMessages=function(){
   var list=messages.filter(function(m){return m.group_id===current});
   if(searchTerm)list=list.filter(function(m){return fold(m.body).indexOf(searchTerm)>-1||fold(m.author_name).indexOf(searchTerm)>-1});
   var els=$('messages').querySelectorAll('.msg');
-  els.forEach(function(el,i){var m=list[i];if(!m)return;
+  var pendList=pending.filter(function(x){return x.group_id===current&&(!searchTerm||fold(x.body).indexOf(searchTerm)>-1)});
+  els.forEach(function(el,i){
+    if(i>=list.length){var px=pendList[i-list.length];var pb=el.querySelector('.msgBody');
+      if(px&&pb){el.setAttribute('data-msg-id',px.id);pb.innerHTML=bodyHtml(px.body);wireQuote(el,px.body,px.id)}return}
+    var m=list[i];if(!m)return;
+    el.setAttribute('data-msg-id',m.id);
     var divs=el.children; // who?, body, when
     var bodyDiv=el.querySelector('.who')?divs[1]:divs[0];
-    if(bodyDiv)bodyDiv.innerHTML=bodyHtml(m.body);
+    if(bodyDiv){bodyDiv.className='msgBody';bodyDiv.innerHTML=bodyHtml(m.body);wireQuote(el,m.body,m.id)}
     var when=el.querySelector('.when');
     if(when&&!when.querySelector('[data-reply]')){var b=document.createElement('button');b.className='del';b.style.color='#4db2ff';b.textContent='↩ responder';b.setAttribute('data-reply',m.id);
-      b.onclick=function(){replyTo=m;$('replyText').textContent='Respondendo a '+m.author_name+': '+m.body.slice(0,80);$('replyBar').style.display='flex';$('text').focus()};
-      when.appendChild(b);}
+      b.onclick=function(){replies[current]={id:m.id,author_name:m.author_name,body:String(m.body||'').slice(0,500)};saveReplies();restoreReply();renderGroups();$('text').focus()};
+      when.appendChild(b);
+      var mb=document.createElement('button');mb.className='del';mb.style.color='#aaa';mb.textContent='⋯';mb.setAttribute('data-menu',m.id);
+      mb.setAttribute('aria-label','Mais opções da mensagem');
+      var acts=document.createElement('div');acts.className='msgActions';
+      var cp=document.createElement('button');cp.type='button';cp.textContent='📋 copiar';cp.setAttribute('data-copy',m.id);
+      cp.onclick=function(){
+        var ok=function(){cp.textContent='✅ copiada';setTimeout(function(){cp.textContent='📋 copiar'},2500)};
+        var fail=function(){cp.textContent='⚠️ não copiou — segure o texto pra copiar';setTimeout(function(){cp.textContent='📋 copiar'},3500)};
+        var fallback=function(){try{var ta=document.createElement('textarea');ta.value=m.body;ta.style.position='fixed';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();var done=document.execCommand('copy');ta.remove();done?ok():fail()}catch(e){fail()}};
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m.body).then(ok).catch(fallback);else fallback()};
+      acts.appendChild(cp);
+      var del=when.querySelector('[data-del]');if(del)acts.appendChild(del);
+      el.appendChild(acts);
+      mb.onclick=function(){acts.classList.toggle('show')};
+      when.appendChild(mb);}
   });
 };
-render=function(){renderAviso();renderGroups();renderMessages()};
-$('replyCancel').onclick=function(){replyTo=null;$('replyBar').style.display='none'};
+render=function(){renderAviso();renderGroups();renderMessages();updateTitleBadge()};
+$('replyCancel').onclick=function(){delete replies[current];saveReplies();restoreReply();renderGroups()};
 var _sendMessage=sendMessage;
 sendMessage=function(body){
-  if(replyTo&&body.indexOf('[arquivo:')!==0){body='↪ '+replyTo.author_name+': '+replyTo.body.replace(/\n/g,' ').slice(0,90)+'\n'+body;replyTo=null;$('replyBar').style.display='none';}
+  if(replyTo&&body.indexOf('[arquivo:')!==0){body='↪ '+replyTo.author_name+': '+String(replyTo.body||'').replace(/\n/g,' ').slice(0,90)+'\n'+body;delete replies[current];saveReplies();restoreReply();}
   return _sendMessage(body);
 };
 $('attachBtn').onclick=function(){$('fileInput').click()};
@@ -669,7 +986,7 @@ $('fileInput').addEventListener('change',function(e){
   .then(function(r){if(!r.ok)throw new Error(r.status);
     var url=API+'/storage/v1/object/public/wetalk-files/'+path;
     return sendMessage('[arquivo:'+f.name+']('+url+')');})
-  .catch(function(){alert('Envio de arquivo ainda não ativado no servidor. Raphael: rode o SQL do WeTalk (cria o espaço de arquivos) e tente de novo.')});
+  .catch(function(){alert('Envio de arquivo ainda não ativado no servidor. Raphael: rode o SQL do WETALK X (cria o espaço de arquivos) e tente de novo.')});
 });
 $('profileBtn').onclick=function(){
   $('profName').value=profile.name||me.name||'';
@@ -714,6 +1031,193 @@ startRealtime=function(){
     ch.subscribe(function(st){if(st==='SUBSCRIBED')ch.track({name:me.name,at:new Date().toISOString()})});
   }catch(e){}
 };
+// --- Destaque do termo dentro do texto (volta 4) ---
+function foldMap(str){
+  str=String(str||''); var folded='', map=[];
+  for(var i=0;i<str.length;i++){
+    var f=fold(str[i]);
+    for(var j=0;j<f.length;j++){folded+=f[j];map.push(i)}
+  }
+  return {folded:folded,map:map};
+}
+function markHtml(text,term){
+  text=String(text||'');
+  if(!term)return esc(text);
+  var fm=foldMap(text), out='', last=0, pos=0, idx;
+  while((idx=fm.folded.indexOf(term,pos))>-1){
+    var a=fm.map[idx], b=fm.map[idx+term.length-1]+1;
+    out+=esc(text.slice(last,a))+'<mark class="tsMark">'+esc(text.slice(a,b))+'</mark>';
+    last=b; pos=idx+term.length;
+  }
+  return out+esc(text.slice(last));
+}
+function snippetHtml(body,term){
+  body=String(body||'').replace(/\s+/g,' ').trim();
+  var fm=foldMap(body), idx=fm.folded.indexOf(term);
+  if(idx===-1)return markHtml(body.slice(0,110)+(body.length>110?'…':''),term);
+  var a=fm.map[idx], from=Math.max(0,a-42), to=Math.min(body.length,a+term.length+58);
+  return (from>0?'…':'')+markHtml(body.slice(from,to),term)+(to<body.length?'…':'');
+}
+function clearMarks(el){
+  el.querySelectorAll('mark.tsMark').forEach(function(mk){
+    mk.parentNode.replaceChild(document.createTextNode(mk.textContent),mk);
+  });
+  el.querySelectorAll('span.tsWrap').forEach(function(sp){
+    while(sp.firstChild)sp.parentNode.insertBefore(sp.firstChild,sp);
+    sp.parentNode.removeChild(sp);
+  });
+  el.normalize();
+}
+function markInEl(root,term){
+  if(!root||!term)return;
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(node){
+    if(fold(node.nodeValue).indexOf(term)===-1)return;
+    var span=document.createElement('span');span.className='tsWrap';
+    span.innerHTML=markHtml(node.nodeValue,term);
+    node.parentNode.replaceChild(span,node);
+  });
+}
+// busca global: mensagens encontradas tocaveis, pulando direto no resultado.
+// Inclui as pendentes deste aparelho (ainda nao enviadas), marcadas com ⏳.
+function renderSearchHits(nav){
+  if(!searchTerm)return;
+  var vis={}; visibleGroups().forEach(function(g){vis[g.id]=g});
+  var sentIds={}; messages.forEach(function(m){sentIds[String(m.id)]=1});
+  var hits=messages.filter(function(m){
+    return vis[m.group_id]&&(fold(m.body).indexOf(searchTerm)>-1||fold(m.author_name).indexOf(searchTerm)>-1);
+  }).map(function(m){return{m:m,pend:false}});
+  pending.filter(function(x){
+    return vis[x.group_id]&&!sentIds[String(x.id)]&&
+      (fold(x.body).indexOf(searchTerm)>-1||fold('Você').indexOf(searchTerm)>-1);
+  }).forEach(function(x){
+    hits.push({m:{id:x.id,group_id:x.group_id,author_name:'Você',body:x.body,created_at:x.created_at},pend:true});
+  });
+  hits.sort(function(a,b){return a.m.created_at<b.m.created_at?1:-1});
+  var sec=document.createElement('div');sec.className='secTitle';
+  sec.textContent='MENSAGENS ('+hits.length+')';nav.appendChild(sec);
+  if(!hits.length){
+    var none=document.createElement('div');none.className='searchMore';
+    none.textContent='Nenhuma mensagem com esse termo nos seus grupos nem nas esperando conexão neste aparelho.';
+    nav.appendChild(none);return;
+  }
+  hits.slice(0,30).forEach(function(h){
+    var m=h.m, g=vis[m.group_id];
+    var b=document.createElement('button');b.type='button';b.className='searchHit'+(h.pend?' pendHit':'');
+    b.setAttribute('data-hit-mid',String(m.id));
+    if(h.pend)b.setAttribute('data-hit-pend','1');
+    b.innerHTML='<span class="shTop"><span>'+esc(g.icon+' '+g.name)+' · '+esc(m.author_name)+(h.pend?' · ⏳ esperando conexão':'')+'</span>'+
+      '<span class="shWhen">'+esc(fmtDay(m.created_at)==='Hoje'?fmtTime(m.created_at):fmtDay(m.created_at))+'</span></span>'+
+      '<span class="shBody">'+snippetHtml(m.body,searchTerm)+'</span>'+
+      '<span class="shGo">'+(h.pend?'Ainda não enviada — tocar pra abrir nela →':'Tocar pra abrir nesta mensagem →')+'</span>';
+    b.onclick=function(){jumpToMessage(m.group_id,String(m.id))};
+    nav.appendChild(b);
+  });
+  if(hits.length>30){
+    var more=document.createElement('div');more.className='searchMore';
+    more.textContent='Mostrando as 30 mais recentes de '+hits.length+'. Refina a palavra pra achar as outras.';
+    nav.appendChild(more);
+  }
+}
+function jumpToMessage(gid,mid){
+  var raw=$('search').value.trim();
+  openGroup(gid);
+  if(!raw)return;
+  tsOpen=true; tsRaw=raw; tsTerm=fold(raw); tsIdx=0; tsCurrentId=mid;
+  $('threadSearchInput').value=raw;
+  tsApply(true);
+}
+// --- Busca dentro da conversa aberta (volta 3): destaca sem esconder o historico ---
+var tsOpen=false, tsRaw='', tsTerm='', tsIdx=0, tsCurrentId=null, tsMatches=[];
+function tsScrollTo(el){
+  var box=$('messages'); if(!box||!el)return;
+  var br=box.getBoundingClientRect(), er=el.getBoundingClientRect();
+  box.scrollTop += (er.top-br.top) - Math.max(0,(box.clientHeight-er.height)/2);
+}
+function tsApply(scrollToCurrent){
+  var bar=$('threadSearchBar'); if(!bar)return;
+  bar.classList.toggle('open',tsOpen);
+  var list=messages.filter(function(m){return m.group_id===current});
+  if(searchTerm)list=list.filter(function(m){return fold(m.body).indexOf(searchTerm)>-1||fold(m.author_name).indexOf(searchTerm)>-1});
+  var pend=pending.filter(function(x){return x.group_id===current&&(!searchTerm||fold(x.body).indexOf(searchTerm)>-1)});
+  var items=list.map(function(m){return{id:String(m.id),text:(m.author_name||'')+' '+(m.body||'')}})
+    .concat(pend.map(function(x){return{id:String(x.id),text:'voce '+(x.body||'')}}));
+  var els=$('messages').querySelectorAll('.msg');
+  tsMatches=[];
+  els.forEach(function(el,i){
+    el.classList.remove('threadHit'); el.classList.remove('threadHitCurrent');
+    clearMarks(el);
+    var it=items[i]; if(!it)return;
+    el.setAttribute('data-thread-mid',it.id);
+    if(tsOpen&&tsTerm&&fold(it.text).indexOf(tsTerm)>-1){
+      tsMatches.push(it.id);el.classList.add('threadHit');
+      markInEl(el.querySelector('.msgBody'),tsTerm);
+      markInEl(el.querySelector('.who'),tsTerm);
+    }
+  });
+  if(!tsOpen)return;
+  var count=$('threadSearchCount'), status=$('threadSearchStatus');
+  if(!tsTerm){
+    count.textContent=''; status.style.display='none'; status.textContent='';
+    $('threadSearchPrev').disabled=true; $('threadSearchNext').disabled=true; return;
+  }
+  if(!tsMatches.length){
+    tsIdx=0; tsCurrentId=null;
+    count.textContent='0 de 0';
+    status.textContent="Nenhuma mensagem com '"+tsRaw+"' nesta conversa. Tenta outra palavra ou toca no ✕ pra fechar.";
+    status.style.display='block';
+    $('threadSearchPrev').disabled=true; $('threadSearchNext').disabled=true; return;
+  }
+  status.style.display='none'; status.textContent='';
+  var pos=tsCurrentId?tsMatches.indexOf(tsCurrentId):-1;
+  if(pos>-1)tsIdx=pos; else {tsIdx=Math.min(Math.max(tsIdx,0),tsMatches.length-1); tsCurrentId=tsMatches[tsIdx]}
+  count.textContent=(tsIdx+1)+' de '+tsMatches.length;
+  $('threadSearchPrev').disabled=false; $('threadSearchNext').disabled=false;
+  var cur=null;
+  els.forEach(function(el){if(el.getAttribute('data-thread-mid')===tsCurrentId)cur=el});
+  if(cur){cur.classList.add('threadHitCurrent'); if(scrollToCurrent)tsScrollTo(cur)}
+}
+function tsClose(focusBtn){
+  tsOpen=false; tsRaw=''; tsTerm=''; tsIdx=0; tsCurrentId=null; tsMatches=[];
+  var inp=$('threadSearchInput'); if(inp)inp.value='';
+  tsApply(false);
+  if(focusBtn)$('threadSearchBtn').focus();
+}
+function tsStep(dir){
+  if(!tsMatches.length)return;
+  tsIdx=(tsIdx+dir+tsMatches.length)%tsMatches.length;
+  tsCurrentId=tsMatches[tsIdx];
+  tsApply(true);
+}
+$('threadSearchBtn').onclick=function(){
+  if($('chatUI').style.display==='none')return;
+  if(tsOpen){tsClose(false);return}
+  if(searchTerm){searchTerm='';$('search').value='';$('searchClear').style.display='none';render()}
+  tsOpen=true; tsRaw=''; tsTerm=''; tsIdx=0; tsCurrentId=null;
+  tsApply(false);
+  $('threadSearchInput').focus();
+};
+$('threadSearchInput').addEventListener('input',function(e){
+  tsRaw=e.target.value.trim(); tsTerm=fold(tsRaw); tsIdx=0; tsCurrentId=null;
+  tsApply(!!tsTerm);
+});
+$('threadSearchInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();tsStep(e.shiftKey?-1:1)}
+  else if(e.key==='Escape'){e.preventDefault();tsClose(true)}
+});
+$('threadSearchPrev').onclick=function(){tsStep(-1)};
+$('threadSearchNext').onclick=function(){tsStep(1)};
+$('threadSearchClose').onclick=function(){tsClose(true)};
+// re-render (poll/realtime/envio) reaplica destaque sem rolar nem fechar a busca
+var _renderMessagesTs=renderMessages;
+renderMessages=function(){_renderMessagesTs(); tsApply(false)};
+// trocar de grupo ou voltar pra lista limpa a busca (nao vaza pra outro grupo)
+var _openGroupTs=openGroup;
+openGroup=function(id){tsClose(false); _openGroupTs(id)};
+$('backBtn').addEventListener('click',function(){tsClose(false)});
+var _renderGroupsHits=renderGroups;
+renderGroups=function(){_renderGroupsHits(); if(searchTerm)renderSearchHits($('groups'))};
 boot();
 })();
 </script>

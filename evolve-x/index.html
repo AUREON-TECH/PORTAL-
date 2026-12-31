@@ -16,22 +16,43 @@ input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid 
 .quote{font-size:clamp(24px,4vw,38px);line-height:1.25;font-weight:800}.stat{font-size:38px;font-weight:900;color:#f5c86b}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
 #gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}.gatebox{max-width:520px;text-align:center;background:#141416;border:1px solid #d2a35b55;border-radius:24px;padding:30px}
 @media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:170px;padding:20px}.cover .big{font-size:50px}.top{align-items:flex-start;flex-direction:column}}
+.note{color:#86efac;font-weight:700;min-height:20px;margin:8px 0 0}
+.scale{display:flex;justify-content:space-between;color:#c9c2b4;font-size:12px;margin-top:5px}
+.check.atual{border-color:#22c55e;background:#22c55e1f}
+.check.proxima{border-color:#f5c86b}
+.tag{float:right;font-size:12px;font-weight:900;color:#86efac}
+.tag.next{color:#ffe1a1}
+@media(max-width:720px){.cover{min-height:0;padding:16px}.cover .big{font-size:34px}.cover h1{font-size:32px;margin:4px 0 2px}.cover p{font-size:15px}}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;margin:14px 0 4px;padding:22px 4px 0;border-bottom:2px solid #ffffff2a;position:relative}
+.chart .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart .val{font-weight:900;font-size:15px;margin-bottom:4px}
+.chart .bar2{width:100%;max-width:52px;border-radius:8px 8px 0 0;background:#5b5546;min-height:4px}
+.chart .bar2.faixa{background:linear-gradient(180deg,#4ade80,#15803d)}
+.chart .bar2.atual{background:linear-gradient(180deg,#ffe1a1,#b8862f)}
+.chart .lab{font-size:12px;color:#c9c2b4;margin-top:6px;text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.chart .lab .labShort{display:none}@media(max-width:720px){.chart{gap:4px}.chart .lab{font-size:11px}.chart .lab .labFull{display:none}.chart .lab .labShort{display:inline}}
+.chartwrap{margin-bottom:8px}
+.streak{background:linear-gradient(135deg,#22c55e26,#f5c86b1f);border:1px solid #22c55e88;border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:800;line-height:1.5}
+.milestone{background:linear-gradient(135deg,#f5c86b26,#22c55e1f);border:1px solid #f5c86b88;border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:800;line-height:1.5}
+.milestone .mtrack{height:10px;border-radius:99px;background:#ffffff1f;margin-top:8px;overflow:hidden}
+.milestone .mfill{height:100%;border-radius:99px;background:linear-gradient(90deg,#f5c86b,#22c55e)}
+.streak:empty{display:none}
 :root{--c1:#db2777;--c2:#f59e0b}</style></head>
-<body><div id="gate"><div class="gatebox"><div style="font-size:56px">🚀</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a></div></div>
+<body><div id="gate"><div class="gatebox"><div style="font-size:56px">🚀</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a> <button class="btn btn2 hidden" id="gateRetry" type="button">↻ Tentar de novo</button></div></div>
 <main id="app" class="wrap hidden">
 <section class="cover"><div class="big">🚀</div><h1>EVOLVE X</h1><p>Seu caminho de crescimento</p></section>
 <div class="top"><div><b id="who"></b><div id="saved" class="muted">Progresso salvo neste aparelho.</div></div><a class="btn btn2" href="../">← PORTAL X</a></div>
 
 <section class="grid">
-<article class="card"><h2>📍 Onde você está</h2><label>Casais neste mês</label><input id="couples" type="number" min="0" max="200" placeholder="Ex.: 18"><label>Meses de casa</label><input id="months" type="number" min="0" max="60" placeholder="Ex.: 2"><button class="btn" id="calc">Calcular meu caminho</button><p class="quote" id="result" style="font-size:26px"></p><div class="progress"><i id="bar"></i></div><p class="muted" id="next"></p></article>
+<article class="card"><h2>📍 Onde você está</h2><label for="couples">Casais neste mês</label><input id="couples" type="number" inputmode="numeric" min="0" max="200" placeholder="Ex.: 18"><label for="months">Meses de casa</label><input id="months" type="number" inputmode="numeric" min="0" max="60" placeholder="Ex.: 2"><p class="muted" style="margin:0 0 10px">É só digitar: calcula e salva sozinho neste aparelho.</p><p class="quote" id="result" style="font-size:26px"></p><div class="progress"><i id="bar"></i></div><div class="scale"><span>0</span><span>🥉 22</span><span>🥈 35</span><span>🥇 50</span></div><p class="muted" id="next"></p><p class="muted" id="pace"></p><div class="row"><button class="btn" id="copyShare" type="button">📋 Copiar minha evolução</button><a class="btn btn2" id="waShare" href="#" target="_blank" rel="noopener">💬 WhatsApp</a></div><p class="note" id="shareNote"></p></article>
 <article class="card"><h2>🪜 Faixas do profissional</h2>
-<div class="check"><span>🌱 <b>Primeiros 3 meses</b><br><span class="muted">R$ 1.500 garantido</span></span></div>
-<div class="check"><span>🥉 <b>22 casais</b><br><span class="muted">R$ 2.000 fixo</span></span></div>
-<div class="check"><span>🥈 <b>35 casais</b><br><span class="muted">R$ 2.500 fixo</span></span></div>
-<div class="check"><span>🥇 <b>50 casais</b><br><span class="muted">R$ 3.000 fixo</span></span></div>
+<div class="check" id="band0"><span>🌱 <b>Primeiros 3 meses</b><br><span class="muted">R$ 1.500 garantido</span></span></div>
+<div class="check" id="band22"><span>🥉 <b>22 casais</b><br><span class="muted">R$ 2.000 fixo</span></span></div>
+<div class="check" id="band35"><span>🥈 <b>35 casais</b><br><span class="muted">R$ 2.500 fixo</span></span></div>
+<div class="check" id="band50"><span>🥇 <b>50 casais</b><br><span class="muted">R$ 3.000 fixo</span></span></div>
 <p class="muted">Todo mundo: + R$ 500 de ajuda de custo + 1% de comissão proporcional à entrada que o cliente pagou. Carro busca e leva em casa.</p></article>
-<article class="card"><h2>🎯 Minha meta pessoal</h2><label>Meta de casais do mês</label><input id="goal" type="number" min="1" max="200"><label>O que vou fazer pra chegar lá</label><textarea id="plan" rows="3" placeholder="Ex.: chegar 30 min antes, estudar abordagem, pedir feedback..."></textarea><button class="btn" id="saveGoal">Salvar meta</button><p class="muted" id="goalShow"></p></article>
-<article class="card"><h2>🏆 Conquistas e próximos passos</h2><div id="ach"></div><div class="row"><a class="btn" href="https://aureon-tech.github.io/modulo-de-treinamentos/#videoaulas">🎓 Estudar no CAPTA EVOLVE</a><a class="btn btn2" href="https://aureon-tech.github.io/RAIO-X/">📊 Ver RAIO X</a><a class="btn btn2" href="https://aureon-tech.github.io/ARENA-X1/">🏎️ ARENA X1</a></div></article>
+<article class="card"><h2>🎯 Minha meta pessoal</h2><label for="goal">Meta de casais do mês</label><input id="goal" type="number" inputmode="numeric" min="1" max="200"><label for="plan">O que vou fazer pra chegar lá</label><textarea id="plan" rows="3" placeholder="Ex.: chegar 30 min antes, estudar abordagem, pedir feedback..."></textarea><div class="progress"><i id="goalBar"></i></div><p class="muted" id="goalShow"></p><p class="note" id="goalNote"></p></article>
+<article class="card"><h2>🏆 Conquistas e próximos passos</h2><p class="muted" id="achCount"></p><div id="ach"></div><div class="row"><a class="btn" href="https://aureon-tech.github.io/modulo-de-treinamentos/#videoaulas">🎓 Estudar no CAPTA X</a><a class="btn btn2" href="https://aureon-tech.github.io/RAIO-X/">📊 Ver RAIO X</a><a class="btn btn2" href="https://aureon-tech.github.io/ARENA-X1/">🏎️ ARENA X</a></div></article>
+<article class="card"><h2>📅 Meus meses</h2><p class="muted" id="histCount"></p><div class="streak" id="histStreak"></div><div class="milestone" id="histMilestone" style="display:none"></div><div id="histChart"></div><p class="muted" id="histTrend"></p><div id="hist"></div><p class="muted">Quando o mês vira, o mês que fechou entra aqui sozinho e os casais começam do zero — sua evolução fica guardada neste aparelho.</p><p class="muted" id="copyStatus" style="margin:8px 0" aria-live="polite"></p><div class="row"><button class="btn btn2" id="downloadHist" type="button">⬇️ Baixar arquivo (.txt)</button><button class="btn btn2" id="importHist" type="button">⬆️ Trazer de volta (.txt)</button><input id="importFile" type="file" accept=".txt,text/plain" hidden><button class="btn btn2" id="delHist" type="button">🗑️ Apagar histórico deste aparelho</button></div><div id="importBox"></div><p class="muted" style="font-size:13px">Trocar de celular não precisa apagar sua evolução: “Baixar arquivo” guarda num .txt seus meses fechados, os casais e a meta/plano do mês atual e os meses de casa; “Trazer de volta” lê esse arquivo no aparelho novo e soma com o que já estiver aqui — mês que já existe aqui não é apagado nem trocado, com confirmação antes. O arquivo é pessoal: guarde onde só você alcança.</p><p class="note" id="histNote"></p></article>
 </section>
 </main><script>const APP_ID='evolve-x';
 const API='https://veznreiamwstlulkpocz.supabase.co',APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',SESSION_KEY='portal-x-session-v1';
@@ -50,31 +71,277 @@ async function boot(){
   const owner=OWNER.includes(String(user.email||'').toLowerCase());
   let member=null;
   if(!owner){const rows=await api('/rest/v1/portal_members?select=display_name,active').catch(()=>[]);member=(rows||[]).find(m=>m.active)}
-  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre.');return}
+  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre.',true);return}
   document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
   const who=document.getElementById('who');if(who)who.textContent='Olá, '+((user.user_metadata&&user.user_metadata.display_name)||String(user.email||'').split('@')[0])+' 👋';
   init();
- }catch(e){gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.')}
+ }catch(e){if(e&&e.message&&/^\d+$/.test(e.message))gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.');else gate('📶 Sem conexão agora','Não consegui conferir seu acesso. Confira a internet e tente de novo — seu progresso continua salvo neste aparelho.',true)}
 }
-function gate(t,x){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x}
+function gate(t,x,retry){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x;const b=document.getElementById('gateRetry');if(b)b.classList.toggle('hidden',!retry)}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('gateRetry');if(b)b.onclick=()=>location.reload()});
 document.addEventListener('DOMContentLoaded',boot);
 
 
-let S;
-function init(){S=loadState({couples:'',months:'',goal:35,plan:''});
+let S,monthNotice='';
+function monthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function monthLabel(k){const p=String(k||'').split('-');if(p.length!==2)return String(k||'');return new Date(+p[0],+p[1]-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}
+function faixaDe(c){return c>=50?'🥇 Faixa 50':c>=35?'🥈 Faixa 35':c>=22?'🥉 Faixa 22':'🌱 Construindo a primeira faixa'}
+function monthIdx(k){const q=String(k||'').split('-');return q.length===2?(+q[0])*12+(+q[1]-1):null}
+function streakInfo(){const byMonth={};(Array.isArray(S.history)?S.history:[]).forEach(h=>{if(monthIdx(h.month)!=null)byMonth[h.month]=+h.couples||0});
+ const keys=Object.keys(byMonth).sort();let best=0,run=0,prevIdx=null;
+ keys.forEach(k=>{const i=monthIdx(k);run=(byMonth[k]>=22)?((prevIdx!=null&&i===prevIdx+1)?run+1:1):0;prevIdx=i;if(run>best)best=run});
+ let closed=0;const streakMonths=[];
+ for(let j=keys.length-1;j>=0;j--){const k=keys[j];if(byMonth[k]<22)break;if(j<keys.length-1&&monthIdx(keys[j+1])!==monthIdx(k)+1)break;closed++;streakMonths.push(k)}
+ const curIdx=monthIdx(S.month||monthKey(new Date()));
+ const adjacent=keys.length&&curIdx!=null&&monthIdx(keys[keys.length-1])===curIdx-1;
+ return {closed:closed,best:best,aliveBase:adjacent?closed:0,streakMonths:adjacent?streakMonths:[],hasHist:keys.length>0}}
+function shareText(){const hasC=S.couples!==''&&S.couples!=null,c=+S.couples||0,g=+S.goal||35;
+ if(!hasC)return '';
+ const faixa=faixaDe(c),nextBand=c>=50?null:c>=35?50:c>=22?35:22;
+ return '🚀 Minha evolução no EVOLVE X — '+monthLabel(S.month||monthKey(new Date()))+'\nCasais no mês: '+c+'\nFaixa: '+faixa+(nextBand?'\nFaltam '+(nextBand-c)+' casais pra faixa de '+nextBand:'\nEstou na faixa máxima!')+'\nMeta pessoal: '+g+' casais ('+Math.min(100,Math.round(c/g*100))+'%)'+(c>=g?' — meta batida! 🎯':'')+streakLine(c)}
+function streakLine(c){const st=streakInfo(),eff=st.aliveBase+(c>=22?1:0);
+ const marco=[3,6,12,24].filter(x=>eff>=x).pop();
+ const record=Math.max(st.best,eff),recordMarco=[3,6,12,24].filter(x=>record>=x).pop();
+ let line=eff>=2?'\n🔥 Sequência: '+eff+' meses seguidos na faixa de 22+'+(marco?' — marco de '+marco+' meses! 🏆':''):'';
+ if(recordMarco&&record>eff)line+='\n🏅 Recorde: '+record+' meses seguidos na faixa de 22+ — marco de '+recordMarco+' já conquistado!';
+ return line}
+
+function escHtml(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function evolveFileText(){
+ const hist=[...(Array.isArray(S.history)?S.history:[])].sort((a,b)=>String(a.month).localeCompare(String(b.month)));
+ const cur=S.month||monthKey(new Date());
+ const lines=['🚀 Meu EVOLVE X — arquivo pra trocar de celular',
+  'Gerado em '+new Date().toLocaleDateString('pt-BR')+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.',
+  'Arquivo pessoal: guarde onde só você alcança. No aparelho novo, abra o EVOLVE X, toque em “⬆️ Trazer de volta (.txt)” e escolha este arquivo.',
+  '',
+  '📍 Mês atual ('+monthLabel(cur)+'): '+((S.couples!==''&&S.couples!=null)?(+S.couples||0)+' casais':'ainda sem casais informados')+' · meta '+(+S.goal||35)+' casais'+((S.months!==''&&S.months!=null)?' · '+S.months+' meses de casa':''),
+  '📅 Meses fechados: '+hist.length];
+ hist.forEach(h=>lines.push('• '+monthLabel(h.month)+': '+(+h.couples||0)+' casais · '+(h.faixa||faixaDe(+h.couples||0))+' · meta '+(+h.goal||35)));
+ lines.push('','--- EVOLVE-X-DADOS (não apague daqui pra baixo) ---',
+  'MES_ATUAL='+cur,
+  'CASAIS_MES_ATUAL='+((S.couples!==''&&S.couples!=null)?(+S.couples||0):''),
+  'MESES_DE_CASA='+((S.months!==''&&S.months!=null)?S.months:''),
+  'META='+(+S.goal||35),
+  'PLANO_INICIO',String(S.plan||''),'PLANO_FIM',
+  'HISTORICO_INICIO');
+ hist.forEach(h=>lines.push(h.month+'|'+(+h.couples||0)+'|'+(+h.goal||35)));
+ lines.push('HISTORICO_FIM');
+ return lines.join('\n');
+}
+function parseEvolveFile(text){
+ const t=String(text||'').replace(/^\ufeff/,'');
+ if(!t.includes('EVOLVE-X-DADOS'))return null;
+ const get=k=>{const m=t.match(new RegExp('^'+k+'=(.*)$','m'));return m?m[1].trim():''};
+ const planM=t.match(/PLANO_INICIO\r?\n([\s\S]*?)\r?\nPLANO_FIM/);
+ const histM=t.match(/HISTORICO_INICIO\r?\n([\s\S]*?)\r?\nHISTORICO_FIM/);
+ const history=[];
+ if(histM)histM[1].split(/\r?\n/).forEach(line=>{
+   const q=line.trim().split('|');
+   if(q.length>=2&&monthIdx(q[0])!=null&&/^\d{4}-\d{2}$/.test(q[0])){
+     const c=clamp(q[1],0,200);if(c==='')return;
+     history.push({month:q[0],couples:c,goal:clamp(q[2],1,200)||35,faixa:faixaDe(c)});
+   }});
+ const mes=get('MES_ATUAL');
+ return {month:/^\d{4}-\d{2}$/.test(mes)?mes:'',
+  couples:get('CASAIS_MES_ATUAL')===''? '':clamp(get('CASAIS_MES_ATUAL'),0,200),
+  months:get('MESES_DE_CASA')===''? '':clamp(get('MESES_DE_CASA'),0,60),
+  goal:clamp(get('META'),1,200)||35,
+  plan:planM?planM[1]:'',history:history};
+}
+function importPlan(data){
+ const cur=S.month||monthKey(new Date());
+ const here={};(Array.isArray(S.history)?S.history:[]).forEach(h=>here[h.month]=h);
+ const novos=[],conflitos=[];
+ const entries=[...data.history];
+ // arquivo baixado num mês que já virou: o mês atual do arquivo fecha e entra no histórico
+ if(data.month&&data.month<cur&&data.couples!==''&&data.couples!=null&&!entries.some(h=>h.month===data.month))
+   entries.push({month:data.month,couples:+data.couples||0,goal:data.goal,faixa:faixaDe(+data.couples||0)});
+ entries.forEach(h=>{
+   if(h.month>=cur)return;
+   if(!here[h.month])novos.push(h);
+   else if((+here[h.month].couples||0)!==(+h.couples||0))conflitos.push(h);
+ });
+ const fill={};
+ if(data.month===cur){
+   if((S.couples===''||S.couples==null)&&data.couples!==''&&data.couples!=null)fill.couples=+data.couples||0;
+   if(!String(S.plan||'').trim()&&String(data.plan||'').trim())fill.plan=data.plan;
+   if((+S.goal||35)===35&&data.goal!==35&&((S.couples===''||S.couples==null)||fill.couples!=null))fill.goal=data.goal;
+ }
+ if((S.months===''||S.months==null)&&data.months!==''&&data.months!=null)fill.months=data.months;
+ const futuro=data.month&&data.month>cur;
+ return {novos:novos,conflitos:conflitos,fill:fill,futuro:futuro};
+}
+function copyParts(){return{meses:(Array.isArray(S.history)?S.history:[]).map(h=>h.month+'|'+(+h.couples||0)+'|'+(+h.goal||35)).sort(),
+ atual:{month:S.month||monthKey(new Date()),couples:(S.couples!==''&&S.couples!=null)?(+S.couples||0):'',goal:+S.goal||35,
+  plan:String(S.plan||''),months:(S.months!==''&&S.months!=null)?S.months:''}}}
+function copySnapshot(){return Object.assign({em:new Date().toLocaleDateString('pt-BR')},copyParts())}
+function renderCopyStatus(){const el=document.getElementById('copyStatus');if(!el||!S)return;
+ const atual=copyParts();
+ if(!atual.meses.length&&atual.atual.couples===''&&!atual.atual.plan.trim()){el.textContent='';return}
+ const c=S.ultimaCopia;
+ if(!c||!Array.isArray(c.meses)||!c.atual){el.textContent='💾 Você ainda não baixou o arquivo neste aparelho. Baixar de vez em quando guarda seus meses fechados, os casais/meta/plano do mês atual e os meses de casa pra trocar de celular sem perder nada.';el.className='muted';return}
+ const partes=[];
+ const antigos=new Set(c.meses.map(m=>String(m).split('|')[0]));
+ const novos=atual.meses.filter(m=>!antigos.has(String(m).split('|')[0])).length;
+ if(novos)partes.push('+'+novos+(novos===1?' mês fechado novo':' meses fechados novos'));
+ if(atual.atual.month===c.atual.month){
+  if(atual.atual.couples!==c.atual.couples)partes.push(c.atual.couples===''?('casais deste mês informados ('+atual.atual.couples+')'):('casais deste mês de '+c.atual.couples+' pra '+atual.atual.couples));
+  if(atual.atual.goal!==c.atual.goal)partes.push('meta pessoal de '+c.atual.goal+' pra '+atual.atual.goal+' casais');
+  if(atual.atual.plan!==String(c.atual.plan||''))partes.push('plano do mês mudou');
+ }else if(atual.atual.couples!=='')partes.push('casais do novo mês já informados ('+atual.atual.couples+')');
+ if(String(atual.atual.months)!==String(c.atual.months==null?'':c.atual.months))partes.push('meses de casa mudaram');
+ if(!partes.length){el.textContent='✅ Cópia em dia: último arquivo baixado em '+c.em+' e nada novo desde então.';el.className='note';return}
+ el.textContent='💾 Último arquivo baixado em '+c.em+' — desde então: '+partes.join(', ')+'. Baixe de novo quando quiser atualizar a cópia.';
+ el.className='muted'}
+function clamp(v,min,max){v=parseInt(v,10);if(isNaN(v))return '';return Math.max(min,Math.min(max,v))}
+function money(v){return 'R$ '+v.toLocaleString('pt-BR')}
+function init(){S=loadState({couples:'',months:'',goal:35,plan:'',month:'',history:[]});
+ if(!Array.isArray(S.history))S.history=[];
+ const cur=monthKey(new Date());
+ if(!S.month){S.month=cur;saveState(S)}
+ else if(S.month!==cur){const prev=S.month;
+   if(S.couples!==''&&S.couples!=null){const entry={month:prev,couples:+S.couples||0,goal:+S.goal||35,faixa:faixaDe(+S.couples||0)};
+     S.history=S.history.filter(h=>h.month!==prev);S.history.push(entry);
+     monthNotice='🎉 '+monthLabel(prev)+' fechou com '+entry.couples+' casais ('+entry.faixa+') e entrou no seu histórico. '+monthLabel(cur)+' começa do zero — bora!';}
+   else monthNotice='📅 Novo mês: '+monthLabel(cur)+'. Informe seus casais pra começar.';
+   S.couples='';S.plan='';S.month=cur;saveState(S)}
  couples.value=S.couples;months.value=S.months;goal.value=S.goal;plan.value=S.plan;
- calc.onclick=()=>{S.couples=couples.value;S.months=months.value;saveState(S);render()};
- saveGoal.onclick=()=>{S.goal=+goal.value||35;S.plan=plan.value;saveState(S);render()};
- render();}
-function render(){const c=+S.couples||0,m=+S.months||0;
- let faixa,fixo,nextBand=null;
- if(c>=50){faixa='🥇 Faixa máxima';fixo=3000}else if(c>=35){faixa='🥈 Faixa 35';fixo=2500;nextBand=50}
- else if(c>=22){faixa='🥉 Faixa 22';fixo=2000;nextBand=35}else if(m<3){faixa='🌱 Garantido dos 3 primeiros meses';fixo=1500;nextBand=22}
- else{faixa='🌱 Construindo a primeira faixa';fixo=0;nextBand=22}
- result.textContent=c?faixa+' · '+(fixo?'R$ '+fixo.toLocaleString('pt-BR')+' fixo':'buscando os 22 casais'):'Informe seus casais do mês';
+ const auto=(note)=>{S.couples=clamp(couples.value,0,200);S.months=clamp(months.value,0,60);S.goal=clamp(goal.value,1,200)||35;S.plan=plan.value;saveState(S);render();
+   const n=document.getElementById('goalNote');if(n&&note)n.textContent='✓ Meta e plano salvos neste aparelho · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+ [couples,months,goal].forEach(el=>el.addEventListener('input',()=>auto(false)));
+ plan.addEventListener('input',()=>auto(true));
+ document.getElementById('copyShare').onclick=async()=>{const t=shareText(),n=document.getElementById('shareNote');
+   if(!t){n.textContent='Informe seus casais do mês primeiro pra compartilhar sua evolução.';couples.focus();return}
+   try{await navigator.clipboard.writeText(t);n.textContent='✅ Evolução copiada! Cole no WETALK X ou no WhatsApp.'}
+   catch(e){n.textContent='Não consegui copiar neste aparelho — use o botão do WhatsApp.'}};
+ let delArmed=false,delTimer=null;
+ document.getElementById('delHist').onclick=()=>{const b=document.getElementById('delHist'),n=document.getElementById('histNote');
+   if(!S.history.length){n.textContent='Ainda não há meses fechados no histórico pra apagar.';return}
+   if(!delArmed){delArmed=true;b.textContent='⚠️ Tocar de novo pra apagar o histórico';n.textContent='Isso apaga só os meses fechados deste aparelho. O mês atual fica.';
+     delTimer=setTimeout(()=>{delArmed=false;b.textContent='🗑️ Apagar histórico deste aparelho'},4000);return}
+   clearTimeout(delTimer);delArmed=false;S.history=[];saveState(S);render();
+   b.textContent='🗑️ Apagar histórico deste aparelho';n.textContent='✅ Histórico apagado deste aparelho.'};
+
+ document.getElementById('downloadHist').onclick=()=>{
+   const n=document.getElementById('histNote');
+   const vazio=!S.history.length&&(S.couples===''||S.couples==null)&&!String(S.plan||'').trim();
+   if(vazio){n.textContent='Ainda não há evolução pra baixar — informe seus casais do mês primeiro.';return}
+   try{const url=URL.createObjectURL(new Blob(['\ufeff'+evolveFileText()+'\n'],{type:'text/plain;charset=utf-8'}));
+     const a=document.createElement('a');a.href=url;a.download='meu-evolve-x.txt';document.body.appendChild(a);a.click();a.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),4000);
+     S.ultimaCopia=copySnapshot();saveState(S);renderCopyStatus();
+     n.textContent='✅ Arquivo baixado (meu-evolve-x.txt). Guarde onde só você alcança e use “Trazer de volta” no aparelho novo.';}
+   catch(e){n.textContent='Não consegui baixar neste aparelho — tente de novo.'}};
+ const importFile=document.getElementById('importFile');
+ document.getElementById('importHist').onclick=()=>importFile.click();
+ importFile.onchange=async()=>{
+   const f=importFile.files&&importFile.files[0];importFile.value='';
+   const box=document.getElementById('importBox'),n=document.getElementById('histNote');
+   if(!f)return;
+   let data=null;
+   try{data=parseEvolveFile(await f.text())}catch(e){}
+   if(!data){box.innerHTML='';n.textContent='⚠️ Esse arquivo não é do EVOLVE X (nada foi mexido). Use o .txt baixado pelo botão “Baixar arquivo” daqui.';return}
+   const planoImp=importPlan(data);
+   const partes=[];
+   if(planoImp.novos.length)partes.push(planoImp.novos.length+(planoImp.novos.length===1?' mês fechado novo entra':' meses fechados novos entram')+' ('+planoImp.novos.map(h=>monthLabel(h.month)+': '+h.couples+' casais').join(' · ')+')');
+   if(planoImp.fill.couples!=null)partes.push('os casais deste mês ('+planoImp.fill.couples+') preenchem o campo vazio daqui');
+   if(planoImp.fill.months!=null)partes.push('meses de casa ('+planoImp.fill.months+') preenchem o campo vazio daqui');
+   if(planoImp.fill.goal!=null)partes.push('meta pessoal vira '+planoImp.fill.goal+' casais (a daqui ainda era a padrão)');
+   if(planoImp.fill.plan!=null)partes.push('seu plano do mês volta pro campo vazio daqui');
+   if(planoImp.conflitos.length)partes.push(planoImp.conflitos.length+(planoImp.conflitos.length===1?' mês já existe aqui com outro número e fica o daqui':' meses já existem aqui com outro número e ficam os daqui')+' ('+planoImp.conflitos.map(h=>monthLabel(h.month)).join(' · ')+')');
+   if(planoImp.futuro)partes.push('o mês atual do arquivo é futuro e não entra');
+   if(!planoImp.novos.length&&!Object.keys(planoImp.fill).length){
+     box.innerHTML='';n.textContent='ℹ️ Já está tudo aqui — esse arquivo não traz mês novo nem campo vazio pra preencher. Nada foi mexido.';return}
+   box.innerHTML='<div class="check proxima"><span><b>⬆️ Trazer de volta desse arquivo?</b><br><span class="muted">'+escHtml(partes.join('; '))+'. Nada deste aparelho se perde.</span><br><span class="row" style="margin-top:8px"><button class="btn" id="confirmImport" type="button">✅ Trazer de volta</button><button class="btn btn2" id="cancelImport" type="button">Cancelar</button></span></span></div>';
+   document.getElementById('cancelImport').onclick=()=>{box.innerHTML='';n.textContent='Cancelado — nada foi mexido.'};
+   document.getElementById('confirmImport').onclick=()=>{
+     planoImp.novos.forEach(h=>S.history.push(h));
+     S.history.sort((a,b)=>String(a.month).localeCompare(String(b.month)));
+     if(planoImp.fill.couples!=null){S.couples=planoImp.fill.couples;couples.value=S.couples}
+     if(planoImp.fill.months!=null){S.months=planoImp.fill.months;months.value=S.months}
+     if(planoImp.fill.goal!=null){S.goal=planoImp.fill.goal;goal.value=S.goal}
+     if(planoImp.fill.plan!=null){S.plan=planoImp.fill.plan;plan.value=S.plan}
+     saveState(S);render();box.innerHTML='';
+     n.textContent='✅ Evolução trazida de volta! '+(planoImp.novos.length?planoImp.novos.length+(planoImp.novos.length===1?' mês fechado entrou':' meses fechados entraram')+' no histórico. ':'')+'Confira em “Meus meses” aqui em cima.';};
+ };
+ render();
+ if(monthNotice){const n=document.getElementById('histNote');if(n)n.textContent=monthNotice}}
+function render(){renderCopyStatus();const hasC=S.couples!==''&&S.couples!=null,c=+S.couples||0,hasM=S.months!==''&&S.months!=null,m=+S.months||0;
+ let faixa,fixo=null,nextBand=null,bandId=null;
+ if(c>=50){faixa='🥇 Faixa máxima';fixo=3000;bandId='band50'}
+ else if(c>=35){faixa='🥈 Faixa 35';fixo=2500;nextBand=50;bandId='band35'}
+ else if(c>=22){faixa='🥉 Faixa 22';fixo=2000;nextBand=35;bandId='band22'}
+ else if(hasM&&m<3){faixa='🌱 Garantido dos 3 primeiros meses';fixo=1500;nextBand=22;bandId='band0'}
+ else{faixa='🌱 Construindo a primeira faixa';nextBand=22}
+ result.textContent=!hasC?'Informe seus casais do mês':faixa+(fixo!=null?' · '+money(fixo)+' fixo da faixa + '+money(500)+' de ajuda = '+money(fixo+500):(hasM?' · buscando os 22 casais':' · informe os meses de casa pra saber se vale o garantido'));
  bar.style.width=Math.min(100,c/50*100)+'%';
- next.textContent=nextBand?('Faltam '+(nextBand-c)+' casais pra próxima faixa ('+nextBand+'). Você está com '+c+'.'):'Você está no topo das faixas. Agora é manter e liderar pelo exemplo.';
- goalShow.textContent='Meta: '+S.goal+' casais'+(S.plan?' · Plano: '+S.plan:'');
- const A=[[c>=1,'🌱 Primeiro casal do mês'],[c>=10,'🔟 10 casais'],[c>=22,'🥉 Faixa de 22'],[c>=35,'🥈 Faixa de 35'],[c>=50,'🥇 Faixa de 50'],[c>=+S.goal&&c>0,'🎯 Meta pessoal batida']];
- ach.innerHTML=A.map(a=>`<div class="check"><span>${a[0]?'✅':'⬜'} <b>${a[1]}</b></span></div>`).join('');}
+ next.textContent=!hasC?'Com seus casais de hoje, mostro sua faixa e quanto falta pra próxima.':nextBand?('Faltam '+(nextBand-c)+' casais pra próxima faixa ('+nextBand+'). Você está com '+c+'.'):'Você está no topo das faixas. Agora é manter e liderar pelo exemplo.';
+ const now=new Date(),lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=lastDay-now.getDate()+1;
+ const alvo=nextBand||(+S.goal||35),falta=Math.max(0,alvo-c);
+ pace.textContent=!hasC?'':falta===0?'🎉 Alvo alcançado — o que vier agora é pra consolidar a faixa.':('📅 Ritmo: faltam '+falta+' casais em '+left+(left===1?' dia':' dias')+' até o fim do mês — média de '+(falta/left).toFixed(1).replace('.',',')+' por dia pra chegar em '+alvo+'.');
+ ['band0','band22','band35','band50'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.classList.remove('atual','proxima');const old=el.querySelector('.tag');if(old)old.remove()});
+ if(bandId){const el=document.getElementById(bandId);el.classList.add('atual');el.insertAdjacentHTML('beforeend','<span class="tag">✅ você está aqui</span>')}
+ if(nextBand){const el=document.getElementById('band'+nextBand);if(el){el.classList.add('proxima');el.insertAdjacentHTML('beforeend','<span class="tag next">🎯 próxima</span>')}}
+ const g=+S.goal||35;
+ document.getElementById('goalBar').style.width=Math.min(100,c/g*100)+'%';
+ goalShow.textContent='Meta: '+g+' casais · você está com '+c+' ('+Math.min(100,Math.round(c/g*100))+'%)'+(c>=g?' · 🎯 meta batida!':' · faltam '+(g-c))+(S.plan?' · Plano: '+S.plan:'');
+ const A=[[c>=1,'🌱 Primeiro casal do mês',1],[c>=10,'🔟 10 casais',10],[c>=22,'🥉 Faixa de 22',22],[c>=35,'🥈 Faixa de 35',35],[c>=50,'🥇 Faixa de 50',50],[c>=g&&c>0,'🎯 Meta pessoal batida',g]];
+ const done=A.filter(a=>a[0]).length,prox=A.find(a=>!a[0]);
+ document.getElementById('achCount').textContent='Você já desbloqueou '+done+' de '+A.length+' conquistas.'+(prox&&hasC?' Próxima: '+prox[1]+' — faltam '+(prox[2]-c)+' casais.':'');
+ ach.innerHTML=A.map(a=>`<div class="check"><span>${a[0]?'✅':'⬜'} <b>${a[1]}</b></span></div>`).join('');
+ const wa=document.getElementById('waShare'),txt=shareText();
+ if(wa)wa.href=txt?'https://wa.me/?text='+encodeURIComponent(txt):'#';
+ const hist=[...S.history].sort((a,b)=>String(b.month).localeCompare(String(a.month)));
+ const batidas=hist.filter(h=>(+h.couples||0)>=22).length;
+ const best=hist.reduce((m,h)=>Math.max(m,+h.couples||0),0);
+ document.getElementById('histCount').textContent=hist.length?('Você tem '+hist.length+(hist.length===1?' mês fechado':' meses fechados')+' neste aparelho · faixa de 22+ batida em '+batidas+(batidas===1?' mês':' meses')+' · melhor mês: '+best+' casais.'):'Nenhum mês fechado ainda — quando o mês virar, ele aparece aqui.';
+ const curRow='<div class="check atual"><span>📍 <b>'+monthLabel(S.month||monthKey(new Date()))+'</b> · em andamento<br><span class="muted">'+(hasC?c+' casais · '+faixaDe(c)+' · meta '+g:'informe seus casais pra começar')+'</span></span></div>';
+ const chartData=[...hist].sort((a,b)=>String(a.month).localeCompare(String(b.month))).map(h=>({month:h.month,c:+h.couples||0,atual:false}));
+ chartData.push({month:S.month||monthKey(new Date()),c:hasC?c:0,atual:true});
+ const last6=chartData.slice(-6),maxC=Math.max(50,...last6.map(d=>d.c));
+ const monthOnly=k=>{const q=String(k||'').split('-');return q.length===2?new Date(+q[0],+q[1]-1,1).toLocaleDateString('pt-BR',{month:'short'}).replace('.',''):String(k||'')};
+ const shortLab=k=>{const q=String(k||'').split('-');return q.length===2?monthOnly(k)+'/'+q[0].slice(2):String(k||'')};
+ const st=streakInfo();
+ document.getElementById('histChart').innerHTML=hist.length?('<div class="chartwrap"><b>📊 Seus últimos '+last6.length+' meses</b> <span class="muted">(verde = faixa de 22+ · dourado = mês atual · de '+shortLab(last6[0].month)+' a '+shortLab(last6[last6.length-1].month)+')</span><div class="chart">'+last6.map(d=>{const fire=(!d.atual&&st.streakMonths.includes(d.month))||(d.atual&&hasC&&c>=22);const full=shortLab(d.month)+(fire?' 🔥':'');const short=monthOnly(d.month)+(fire?' 🔥':'');return '<div class="col" title="'+shortLab(d.month)+(d.atual?' · agora':'')+(fire?' 🔥':'')+': '+d.c+' casais"><div class="val">'+d.c+'</div><div class="bar2'+(d.atual?' atual':d.c>=22?' faixa':'')+'" style="height:'+Math.max(3,Math.round(d.c/maxC*104))+'px"></div><div class="lab"'+(d.atual?' style="color:#ffe1a1;font-weight:800"':'')+'><span class="labFull">'+full+'</span><span class="labShort">'+short+'</span></div></div>'}).join('')+'</div></div>'):'';
+ const stEl=document.getElementById('histStreak');
+ if(!st.hasHist&&!(hasC&&c>=22))stEl.textContent='';
+ else if(hasC&&c>=22){const eff=st.aliveBase+1;
+  stEl.textContent=eff>=2?('🔥 Sequência viva: '+eff+' meses seguidos na faixa de 22+ contando este mês ('+c+' casais). Feche o mês assim pra cravar a conquista!'):('🔥 Você já está na faixa de 22+ este mês ('+c+' casais) — feche o mês assim pra começar sua sequência de meses na faixa!')}
+ else if(st.aliveBase>=1)stEl.textContent='🔥 Você vem de '+st.aliveBase+(st.aliveBase===1?' mês seguido':' meses seguidos')+' na faixa de 22+. '+(hasC?('Faltam '+(22-c)+' casais este mês pra manter a sequência viva!'):'Informe seus casais deste mês pra manter a sequência viva!');
+ else if(st.best>=2)stEl.textContent='🌱 Sequência pausada — sem drama, o recorde continua seu. A retomada começa no próximo mês fechado na faixa de 22+.';
+ else stEl.textContent='🌱 Sua sequência começa no primeiro mês fechado com 22+ casais. '+(hasC?('Faltam '+(22-c)+' casais pra entrar na faixa este mês.'):'Informe seus casais deste mês pra acompanhar.');
+ const msEl=document.getElementById('histMilestone');
+ const effStreak=st.aliveBase+((hasC&&c>=22)?1:0);
+ const MARCOS=[3,6,12,24];
+ const record=Math.max(st.best,effStreak);
+ const recordMarco=MARCOS.filter(x=>record>=x).pop();
+ if(effStreak>=2){
+  const conquered=MARCOS.filter(x=>effStreak>=x).pop();
+  const nextM=MARCOS.find(x=>effStreak<x);
+  const prevM=conquered||0;
+  let msg;
+  if(conquered&&effStreak===conquered)msg='🏆 Marco de '+conquered+' meses seguidos na faixa de 22+! Constância de verdade — '+(conquered>=12?'um ano inteiro no nível.':conquered>=6?'meio ano sustentando o padrão.':'um trimestre inteiro no padrão.')+' Feche o mês assim pra cravar.';
+  else if(conquered)msg='🏆 Marco de '+conquered+' meses já conquistado nesta sequência.';
+  else msg='🏆 Rumo ao primeiro marco de sequência.';
+  if(nextM){const faltaM=nextM-effStreak;
+   msg+=' Próximo marco: '+nextM+' meses — '+(faltaM===1?'fechar este mês na faixa já fecha o marco!':'faltam '+faltaM+' meses seguidos na faixa.');}
+  if(record>effStreak)msg+=' 🏅 Seu recorde é '+record+' meses seguidos'+(recordMarco?' (marco de '+recordMarco+' já conquistado na sua história)':'')+' — faltam '+(record-effStreak)+' pra igualar.';
+  else if(effStreak>=3)msg+=' 🏅 Essa já é sua maior sequência!';
+  const pct=nextM?Math.round((effStreak-prevM)/(nextM-prevM)*100):100;
+  msEl.innerHTML=msg+'<div class="mtrack"><div class="mfill" style="width:'+pct+'%"></div></div>';
+  msEl.style.display='';
+ }else if(record>=2){
+  let msg='🏅 Seu recorde: '+record+' meses seguidos na faixa de 22+'+(recordMarco?' — marco de '+recordMarco+' meses já conquistado na sua história. 🏆':'.')+' ';
+  if(hasC&&c>=22)msg+='Você já voltou à faixa este mês — feche assim e a nova sequência começa rumo ao recorde.';
+  else if(st.aliveBase>=1)msg+='Feche este mês na faixa pra manter a sequência viva rumo ao recorde.';
+  else msg+='Bora retomar: '+(hasC?('faltam '+(22-c)+' casais pra voltar à faixa este mês e começar a nova sequência.'):'informe seus casais deste mês pra começar a nova sequência.');
+  const pct=Math.round(effStreak/record*100);
+  msEl.innerHTML=msg+'<div class="mtrack"><div class="mfill" style="width:'+pct+'%"></div></div>';
+  msEl.style.display='';
+ }else msEl.style.display='none';
+ const trendEl=document.getElementById('histTrend');
+ if(hist.length&&hasC){const last=hist[0],lc=+last.couples||0,diff=c-lc;
+  trendEl.textContent=diff>0?('📈 Você já está '+diff+(diff===1?' casal':' casais')+' acima de '+monthLabel(last.month)+' ('+lc+') — e o mês ainda não fechou!'):diff===0?('➡️ Você empatou com '+monthLabel(last.month)+' ('+lc+' casais) — o próximo casal já te coloca acima.') :('🎯 Faltam '+(-diff)+((-diff)===1?' casal':' casais')+' pra igualar '+monthLabel(last.month)+' ('+lc+'). Ritmo e constância!');}
+ else trendEl.textContent=hist.length?'Informe seus casais deste mês pra ver a comparação com o mês passado.':'';
+ document.getElementById('hist').innerHTML=curRow+hist.map(h=>'<div class="check"><span>'+(h.faixa||faixaDe(+h.couples||0)).split(' ')[0]+' <b>'+monthLabel(h.month)+'</b><br><span class="muted">'+(+h.couples||0)+' casais · '+(h.faixa||faixaDe(+h.couples||0))+' · meta '+(+h.goal||35)+((+h.couples||0)>=(+h.goal||35)?' batida 🎯':'')+'</span></span></div>').join('');}
 </script></body></html>

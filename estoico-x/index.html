@@ -16,17 +16,31 @@ input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid 
 .quote{font-size:clamp(24px,4vw,38px);line-height:1.25;font-weight:800}.stat{font-size:38px;font-weight:900;color:#f5c86b}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
 #gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}.gatebox{max-width:520px;text-align:center;background:#141416;border:1px solid #d2a35b55;border-radius:24px;padding:30px}
 @media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:170px;padding:20px}.cover .big{font-size:50px}.top{align-items:flex-start;flex-direction:column}}
+.ok{background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#fff!important}
+.week{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.week span{flex:1;min-width:34px;text-align:center;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:10px;padding:7px 2px;font-size:12px;color:#c9c2b4}
+.week span.done{background:#22c55e26;border-color:#22c55e88;color:#bbf7d0;font-weight:800}
+.week span.today{border-color:#f5c86b;color:#ffe1a1}
+.note{color:#86efac;font-weight:700;min-height:20px;margin:8px 0 0}
+details{margin-top:12px}summary{cursor:pointer;color:#f5c86b;font-weight:800}
+.hist{border-top:1px solid #ffffff18;padding:10px 0}
+.searchrow{display:flex;gap:8px;align-items:flex-start;margin-top:10px}.searchrow input{flex:1;margin:0;min-width:0}.searchrow .btn{flex:none;padding:12px 14px}
+.fav{border-top:1px solid #ffffff18;padding:10px 0}.fav p{margin:6px 0}
+.milestone{margin-top:12px;background:#f5c86b14;border:1px solid #f5c86b55;border-radius:14px;padding:12px}
+.milestone b{color:#ffe1a1}.milestone .bar{height:10px;background:#2a2a2e;border-radius:999px;overflow:hidden;margin-top:8px}
+.milestone .bar i{display:block;height:100%;background:linear-gradient(90deg,#b8862f,#22c55e)}
+@media(max-width:720px){.cover{min-height:0;padding:16px}.cover .big{font-size:34px}.cover h1{font-size:32px;margin:4px 0 2px}.cover p{font-size:15px}}
 :root{--c1:#b45309;--c2:#facc15}</style></head>
-<body><div id="gate"><div class="gatebox"><div style="font-size:56px">🏛️</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a></div></div>
+<body><div id="gate"><div class="gatebox"><div style="font-size:56px">🏛️</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a> <button class="btn btn2 hidden" id="gateRetry" type="button">↻ Tentar de novo</button></div></div>
 <main id="app" class="wrap hidden">
 <section class="cover"><div class="big">🏛️</div><h1>ESTOICO X</h1><p>Calma e força todos os dias</p></section>
 <div class="top"><div><b id="who"></b><div id="saved" class="muted">Progresso salvo neste aparelho.</div></div><a class="btn btn2" href="../">← PORTAL X</a></div>
 
 <section class="grid">
-<article class="card"><span class="pill">🏛️ FRASE DO DIA</span><p class="quote" id="quote"></p><p class="muted" id="author"></p><p class="muted" id="apply"></p><button class="btn" id="doneToday">✓ Refleti hoje</button> <span class="pill" id="streak"></span></article>
-<article class="card"><h2>⚖️ Controlo × Não controlo</h2><label>✅ Está no meu controle</label><textarea id="control" rows="3" placeholder="Minha abordagem, minha energia, meu estudo..."></textarea><label>🌧️ Não está no meu controle</label><textarea id="nocontrol" rows="3" placeholder="O humor do casal, o tempo, a resposta dos outros..."></textarea><button class="btn" id="saveControl">Salvar de hoje</button></article>
-<article class="card"><h2>🌅 Reflexão da manhã</h2><textarea id="morning" rows="4" placeholder="Hoje eu vou enfrentar... e vou agir assim..."></textarea><h2>🌙 Reflexão da noite</h2><textarea id="night" rows="4" placeholder="O que fiz bem? O que aprendi? O que solto pra amanhã?"></textarea><button class="btn" id="saveReflect">Salvar reflexões</button></article>
-<article class="card"><h2>🛡️ Desafio estoico da semana</h2><p class="quote" id="challenge" style="font-size:26px"></p><label class="check"><input type="checkbox" id="challengeDone"><span><b>Desafio cumprido</b><br><span class="muted">Semana atual, salvo neste aparelho.</span></span></label><p class="muted">Frases em paráfrase própria a partir de autores clássicos em domínio público.</p></article>
+<article class="card"><span class="pill" id="quoteDay">🏛️ FRASE DO DIA</span><p class="quote" id="quote"></p><p class="muted" id="author"></p><p class="muted" id="apply"></p><button class="btn" id="doneToday">✓ Refleti hoje</button> <button class="btn btn2" id="copyQuote" type="button">📋 Copiar frase do dia</button> <button class="btn btn2" id="favQuote" type="button">⭐ Guardar esta frase</button><p class="note" id="quoteNote"></p><details id="favBox"><summary id="favSummary">⭐ Frases guardadas (0)</summary><div class="row" id="favActions"><button class="btn btn2" id="copyFavs" type="button">📋 Copiar todas as guardadas</button><a class="btn btn2" id="whatsFavs" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">💬 WhatsApp</a></div><p class="muted hidden" id="favHint" style="margin:8px 0 0">Guarde uma frase e aqui aparece o botão pra copiar todas de uma vez e mandar pra equipe.</p><div id="favList"></div></details> <span class="pill" id="streak"></span><div class="milestone hidden" id="streakMilestone" aria-live="polite"></div><div class="week" id="weekStrip" aria-label="Sua semana"></div><p class="muted" style="margin:4px 0 0">🗓️ Sua semana — ✓ é dia refletido, o de hoje vem destacado.</p></article>
+<article class="card"><h2>⚖️ Controlo × Não controlo</h2><p class="muted" id="controlDay" style="margin:0 0 8px"></p><label>✅ Está no meu controle</label><textarea id="control" rows="3" placeholder="Minha abordagem, minha energia, meu estudo..."></textarea><label>🌧️ Não está no meu controle</label><textarea id="nocontrol" rows="3" placeholder="O humor do casal, o tempo, a resposta dos outros..."></textarea><button class="btn" id="saveControl">Salvar de hoje</button><p class="note" id="controlNote"></p></article>
+<article class="card"><h2>🌅 Reflexão da manhã</h2><p class="muted" id="reflectDay" style="margin:0 0 8px"></p><textarea id="morning" rows="4" placeholder="Hoje eu vou enfrentar... e vou agir assim..."></textarea><h2>🌙 Reflexão da noite</h2><textarea id="night" rows="4" placeholder="O que fiz bem? O que aprendi? O que solto pra amanhã?"></textarea><button class="btn" id="saveReflect">Salvar reflexões de hoje</button><p class="note" id="reflectNote"></p><details id="historyBox"><summary id="historySummary">📚 Reflexões e controle de dias anteriores</summary><div class="searchrow hidden" id="histSearchWrap"><input id="histSearch" type="search" placeholder="🔎 Buscar nas reflexões e no controle (ex.: nao, venda, 22/12)" aria-label="Buscar nas reflexões e no controle de dias anteriores"><button class="btn btn2 hidden" id="histClear" type="button">✕ Limpar</button></div><p class="muted hidden" id="histCount" style="margin:8px 0 0"></p><div id="historyList"></div><p class="muted" id="copyStatus" style="margin:8px 0 0" aria-live="polite"></p><div class="row"><button class="btn btn2" id="copyHistory" type="button">📋 Copiar minhas reflexões</button><button class="btn btn2" id="downloadHistory" type="button">⬇️ Baixar arquivo (.txt)</button><button class="btn btn2" id="importHistory" type="button">⬆️ Trazer de volta (.txt)</button><input id="importFile" type="file" accept=".txt,text/plain" hidden></div><div id="importBox"></div><p class="muted" style="font-size:13px">Trocar de celular não precisa apagar sua história: “Baixar arquivo” guarda num .txt suas reflexões e controle (inclusive os campos de hoje), os dias refletidos da sequência, os desafios cumpridos e as frases guardadas; “Trazer de volta” lê esse arquivo no aparelho novo e soma com o que já estiver aqui — nada deste aparelho se perde, com confirmação antes. O arquivo é pessoal: guarde onde só você alcança.</p><p class="note" id="historyNote"></p></details></article>
+<article class="card"><h2>🛡️ Desafio estoico da semana</h2><p class="quote" id="challenge" style="font-size:26px"></p><label class="check"><input type="checkbox" id="challengeDone"><span><b>Desafio cumprido</b><br><span class="muted" id="challengeWeek">Vale pra semana inteira, salvo neste aparelho.</span></span></label><p class="muted">Frases em paráfrase própria a partir de autores clássicos em domínio público.</p></article>
 </section>
 </main><script>const APP_ID='estoico-x';
 const API='https://veznreiamwstlulkpocz.supabase.co',APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',SESSION_KEY='portal-x-session-v1';
@@ -45,13 +59,14 @@ async function boot(){
   const owner=OWNER.includes(String(user.email||'').toLowerCase());
   let member=null;
   if(!owner){const rows=await api('/rest/v1/portal_members?select=display_name,active').catch(()=>[]);member=(rows||[]).find(m=>m.active)}
-  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre.');return}
+  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre.',true);return}
   document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
   const who=document.getElementById('who');if(who)who.textContent='Olá, '+((user.user_metadata&&user.user_metadata.display_name)||String(user.email||'').split('@')[0])+' 👋';
   init();
- }catch(e){gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.')}
+ }catch(e){if(e&&e.message&&/^\d+$/.test(e.message))gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.');else gate('📶 Sem conexão agora','Não consegui conferir seu acesso. Confira a internet e tente de novo — seu progresso continua salvo neste aparelho.',true)}
 }
-function gate(t,x){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x}
+function gate(t,x,retry){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x;const b=document.getElementById('gateRetry');if(b)b.classList.toggle('hidden',!retry)}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('gateRetry');if(b)b.onclick=()=>location.reload()});
 document.addEventListener('DOMContentLoaded',boot);
 
 
@@ -64,19 +79,295 @@ const QUOTES=[
  ['Primeiro diga a si mesmo quem você quer ser; depois faça o que precisa ser feito.','Epicteto','Identidade primeiro: batedor de meta age como batedor de meta.'],
  ['O impedimento à ação faz avançar a ação. O obstáculo vira o caminho.','Marco Aurélio','Objeção do casal é a estrada da venda, não o fim dela.']];
 const CH=['Sem reclamar por 24h. Reclamou? Recomeça.','Banho frio ou desconforto escolhido por 2 minutos.','Um dia sem redes sociais fora do trabalho.','Agradeça 3 pessoas olhando nos olhos.','Faça a tarefa difícil primeiro, antes das 10h.','Ouça sem interromper em todas as conversas de hoje.','Escreva sua pior preocupação e o plano se ela acontecer.'];
-let S;const today=new Date().toISOString().slice(0,10);
+let S;
+function localKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDay(d){return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}
+const today=localKey(new Date());
 function weekKey(){const d=new Date();const one=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-S'+Math.ceil((((d-one)/864e5)+one.getDay()+1)/7)}
-function init(){S=loadState({days:{},control:'',nocontrol:'',morning:'',night:'',challenges:{}});
- const day=Math.floor(Date.now()/864e5),q=QUOTES[day%QUOTES.length];
+function weekIndex(){const d=new Date();const one=new Date(d.getFullYear(),0,1);return Math.ceil((((d-one)/864e5)+one.getDay()+1)/7)}
+function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtKey(k){const p=String(k||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(k||'')}
+function init(){S=loadState({days:{},control:'',nocontrol:'',morning:'',night:'',fieldsDay:'',challenges:{},history:{},favs:{}});
+ S.history=S.history||{};S.favs=S.favs||{};S.challenges=S.challenges||{};S.days=S.days||{};
+ let rollNote='',legacyNote='';
+ const hasFields=['control','nocontrol','morning','night'].some(k=>String(S[k]||'').trim());
+ if(S.fieldsDay&&S.fieldsDay!==today){
+  if(hasFields){const h=Object.assign({},S.history[S.fieldsDay]);
+   for(const k of ['control','nocontrol','morning','night'])if(String(S[k]||'').trim())h[k]=S[k];
+   S.history[S.fieldsDay]=h;
+   rollNote='🌅 Novo dia: o texto de '+fmtKey(S.fieldsDay)+' foi guardado em “Reflexões e controle de dias anteriores” e os campos de hoje começaram limpos — nada se perdeu.'}
+  S.control='';S.nocontrol='';S.morning='';S.night='';S.fieldsDay=today;saveState(S);
+ }else if(!S.fieldsDay){
+  S.fieldsDay=today;
+  if(hasFields)legacyNote='📝 Mantive o texto que já estava neste aparelho — confira se ele é de hoje antes de salvar. Daqui pra frente, ao virar o dia ele é guardado com a data e os campos começam limpos.';
+  saveState(S);
+ }
+ const now=new Date(),dayNum=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate())/864e5),qi=dayNum%QUOTES.length,q=QUOTES[qi];
+ quoteDay.textContent='🏛️ FRASE DE HOJE · '+fmtDay(now);
  quote.textContent='“'+q[0]+'”';author.textContent='— '+q[1];apply.textContent='🎯 '+q[2];
- challenge.textContent=CH[day%CH.length];
+ challenge.textContent=CH[(weekIndex()-1)%CH.length];
+ challengeWeek.textContent='Semana '+weekIndex()+' · o mesmo desafio a semana inteira, salvo neste aparelho.';
  control.value=S.control||'';nocontrol.value=S.nocontrol||'';morning.value=S.morning||'';night.value=S.night||'';
+ controlDay.textContent='Campos de hoje · '+fmtDay(new Date())+' — ao virar o dia, o texto é guardado com a data e estes campos começam limpos.';
+ reflectDay.textContent='Reflexões de hoje · '+fmtDay(new Date())+' — ao virar o dia, o texto é guardado com a data e estes campos começam limpos.';
+ if(rollNote){controlNote.textContent=rollNote;reflectNote.textContent=rollNote}
+ if(legacyNote){controlNote.textContent=legacyNote;reflectNote.textContent=legacyNote}
+ setInterval(()=>{if(localKey(new Date())!==today)location.reload()},60000);
  challengeDone.checked=!!S.challenges[weekKey()];
- doneToday.onclick=()=>{S.days[today]=true;saveState(S);render()};
- saveControl.onclick=()=>{S.control=control.value;S.nocontrol=nocontrol.value;saveState(S)};
- saveReflect.onclick=()=>{S.morning=morning.value;S.night=night.value;saveState(S)};
- challengeDone.onchange=e=>{S.challenges[weekKey()]=e.target.checked;saveState(S)};
- render();}
-function render(){let n=0,d=new Date();while(S.days[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}
- streak.textContent='🔥 '+n+' dia(s) seguidos · '+Object.keys(S.days).length+' no total'}
+ doneToday.onclick=()=>{if(S.days[today])delete S.days[today];else S.days[today]=true;saveState(S);render()};
+ copyQuote.onclick=async()=>{const txt='🏛️ ESTOICO X · '+fmtDay(now)+'\n\n“'+q[0]+'”\n— '+q[1]+'\n\n🎯 '+q[2];
+  try{await navigator.clipboard.writeText(txt);quoteNote.textContent='✅ Frase copiada — cole no WETALK X ou no WhatsApp da equipe.'}
+  catch(e){quoteNote.textContent='Não consegui copiar neste aparelho. Segure na frase pra selecionar e copiar.'}};
+ copyHistory.onclick=async()=>{const keys=Object.keys(S.history||{}).sort();
+  if(!keys.length){historyNote.textContent='Ainda não há reflexões nem controle salvos pra copiar.';return}
+  const txt='🏛️ ESTOICO X — minhas reflexões e controle ('+keys.length+' dia(s))\n\n'+keys.map(k=>{const h=S.history[k],pp=k.split('-');
+   return pp[2]+'/'+pp[1]+'/'+pp[0]+(h.control?'\n✅ No meu controle: '+h.control:'')+(h.nocontrol?'\n🌧️ Fora do meu controle: '+h.nocontrol:'')+(h.morning?'\n🌅 Manhã: '+h.morning:'')+(h.night?'\n🌙 Noite: '+h.night:'')}).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);historyNote.textContent='✅ '+keys.length+' dia(s) de reflexões e controle copiados — guarde onde quiser.'}
+  catch(e){historyNote.textContent='Não consegui copiar neste aparelho.'}};
+
+ const HIST_LABELS=[['control','✅ No meu controle'],['nocontrol','🌧️ Fora do meu controle'],['morning','🌅 Manhã'],['night','🌙 Noite']];
+ function mergedHistory(){const hist=JSON.parse(JSON.stringify(S.history||{}));
+  const hoje=Object.assign({},hist[today]);
+  for(const k of ['control','nocontrol','morning','night'])if(String(S[k]||'').trim())hoje[k]=S[k];
+  if(Object.keys(hoje).length)hist[today]=hoje;return hist}
+ function historyFileText(){const hist=mergedHistory(),keys=Object.keys(hist).sort();
+  const dias=Object.keys(S.days||{}).filter(k=>S.days[k]).sort();
+  const desafios=Object.keys(S.challenges||{}).filter(k=>S.challenges[k]).sort();
+  const favKeys=Object.keys(S.favs||{}).sort((a,b)=>a-b);
+  let t='🏛️ ESTOICO X — minhas reflexões e controle ('+keys.length+' dia(s))\n'
+   +'Baixado em '+new Date().toLocaleDateString('pt-BR')+' · arquivo pessoal, guarde onde só você alcança.\n\n';
+  if(dias.length)t+='🔥 Dias refletidos ('+dias.length+'): '+dias.join(', ')+'\n';
+  if(desafios.length)t+='🛡️ Desafios cumpridos ('+desafios.length+'): '+desafios.join(', ')+'\n';
+  if(favKeys.length)t+='\n⭐ Frases guardadas ('+favKeys.length+')\n'+favKeys.map(k=>{const f=S.favs[k];
+   return '['+k+'] “'+f.q+'”\n— '+f.a+(f.apply?'\n🎯 '+String(f.apply).replace(/\n/g,'\n  '):'')}).join('\n\n')+'\n';
+  if(keys.length)t+='\n'+keys.map(k=>{const h=hist[k],pp=k.split('-');
+   return pp[2]+'/'+pp[1]+'/'+pp[0]+HIST_LABELS.filter(([f])=>h[f]).map(([f,lab])=>'\n'+lab+': '+String(h[f]).replace(/\n/g,'\n  ')).join('')}).join('\n\n');
+  return t}
+ downloadHistory.onclick=e=>{const btn=e.currentTarget;
+  const hist=mergedHistory();
+  if(!Object.keys(hist).length&&!Object.keys(S.days||{}).length&&!Object.keys(S.favs||{}).length){
+   historyNote.textContent='Ainda está tudo vazio — nada pra baixar. Escreva 1 linha ou reflita hoje primeiro.';return}
+  const nome='minhas-reflexoes-estoico-x-'+today+'.txt';
+  try{const url=URL.createObjectURL(new Blob(['\ufeff'+historyFileText()+'\n'],{type:'text/plain;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),4000);
+   S.ultimaCopia=copySnapshot();saveState(S);renderCopyStatus();
+    const old=btn.textContent;btn.textContent='✅ Arquivo baixado!';setTimeout(()=>btn.textContent=old,2500);
+   historyNote.textContent='⬇️ Arquivo '+nome+' baixado — '+Object.keys(hist).length+' dia(s) de reflexões/controle, '
+    +Object.keys(S.days||{}).filter(k=>S.days[k]).length+' dia(s) refletido(s) e '+Object.keys(S.favs||{}).length+' frase(s) guardada(s). Ao trocar de celular, use “Trazer de volta” com ele. Guarde onde só você alcança.'}
+  catch(err){historyNote.textContent='Não consegui baixar neste aparelho — use “Copiar minhas reflexões” e cole onde quiser.'}};
+ function parseHistoryFile(txt){const hist={},dias=[],desafios=[],favs={};
+  let cur=null,campo=null,fav=null,emFavs=false;
+  String(txt||'').replace(/^\ufeff/,'').split(/\r?\n/).forEach(linha=>{
+   const dM=linha.match(/^🔥 Dias refletidos \(\d+\):\s*(.*)$/);
+   if(dM){dM[1].split(',').map(x=>x.trim()).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).forEach(x=>dias.push(x));return}
+   const cM=linha.match(/^🛡️ Desafios cumpridos \(\d+\):\s*(.*)$/);
+   if(cM){cM[1].split(',').map(x=>x.trim()).filter(x=>/^\d{4}-S\d{1,2}$/.test(x)).forEach(x=>desafios.push(x));return}
+   if(/^⭐ Frases guardadas/.test(linha)){emFavs=true;cur=null;campo=null;return}
+   const ini=linha.match(/^(\d{2})\/(\d{2})\/(\d{4})\s*$/);
+   if(ini){emFavs=false;fav=null;const k=ini[3]+'-'+ini[2]+'-'+ini[1];cur=hist[k]=hist[k]||{};campo=null;return}
+   if(emFavs){
+    const fM=linha.match(/^\[([^\]]+)\] “(.+)”$/);
+    if(fM){fav={q:fM[2],a:'',apply:'',d:today};favs[fM[1]]=fav;campo='q';return}
+    if(!fav)return;
+    const aM=linha.match(/^—\s*(.+)$/);if(aM){fav.a=aM[1].trim();campo='a';return}
+    const apM=linha.match(/^🎯\s?(.*)$/);if(apM){fav.apply=apM[1];campo='apply';return}
+    if(linha.startsWith('  ')&&campo)fav[campo]+='\n'+linha.slice(2);
+    return}
+   if(!cur)return;
+   for(const [f,lab] of HIST_LABELS){
+    if(linha.startsWith(lab+':')){cur[f]=linha.slice(lab.length+1).trim();campo=f;return}
+    if(f==='morning'&&linha.startsWith('🌅 ')&&!linha.startsWith('🌅 Manhã')){cur.morning=linha.slice(3).trim();campo='morning';return}
+    if(f==='night'&&linha.startsWith('🌙 ')&&!linha.startsWith('🌙 Noite')){cur.night=linha.slice(3).trim();campo='night';return}}
+   if(linha.startsWith('  ')&&campo)cur[campo]+='\n'+linha.slice(2);
+   else if(linha.trim()&&campo)cur[campo]+='\n'+linha});
+  for(const k of Object.keys(hist)){for(const f of Object.keys(hist[k]))hist[k][f]=String(hist[k][f]).trim();
+   if(!Object.keys(hist[k]).some(f=>hist[k][f]))delete hist[k]}
+  for(const k of Object.keys(favs))if(!favs[k].q)delete favs[k];
+  return{hist,dias:[...new Set(dias)],desafios:[...new Set(desafios)],favs}}
+ let pendenteImport=null;
+ const importBox=document.getElementById('importBox');
+ const fecharImport=()=>{pendenteImport=null;importBox.innerHTML=''};
+ importHistory.onclick=()=>importFile.click();
+ importFile.onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  let dados=null;try{dados=parseHistoryFile(await f.text())}catch(err){}
+  if(!dados||(!Object.keys(dados.hist).length&&!dados.dias.length&&!Object.keys(dados.favs).length)){
+   fecharImport();historyNote.textContent='Não achei reflexões do ESTOICO X nesse arquivo — use o .txt baixado pelo botão “Baixar arquivo” (nada foi mexido).';return}
+  const aqui=mergedHistory();let diasHistNovos=0,camposNovos=0;
+  for(const k of Object.keys(dados.hist)){let novo=false;
+   for(const campo of ['control','nocontrol','morning','night'])
+    if(dados.hist[k][campo]&&!String((aqui[k]||{})[campo]||'').trim()){camposNovos++;novo=true}
+   if(novo)diasHistNovos++}
+  const diasNovos=dados.dias.filter(k=>!S.days[k]);
+  const desafiosNovos=dados.desafios.filter(k=>!S.challenges[k]);
+  const favsNovos={};for(const k of Object.keys(dados.favs))if(!S.favs[k])favsNovos[k]=dados.favs[k];
+  pendenteImport={hist:dados.hist,diasNovos,desafiosNovos,favsNovos};
+  const nada=!diasHistNovos&&!diasNovos.length&&!desafiosNovos.length&&!Object.keys(favsNovos).length;
+  importBox.innerHTML='<div class="milestone"><b>⬆️ Trazer de volta desse arquivo?</b>'
+   +'<p class="muted" style="margin:6px 0">Entram '+diasHistNovos+(diasHistNovos===1?' dia novo':' dias novos')+' de reflexões/controle ('+camposNovos+(camposNovos===1?' campo que falta aqui':' campos que faltam aqui')+'), '
+   +diasNovos.length+(diasNovos.length===1?' dia novo':' dias novos')+' refletido(s), '
+   +desafiosNovos.length+(desafiosNovos.length===1?' desafio':' desafios')+' e '
+   +Object.keys(favsNovos).length+(Object.keys(favsNovos).length===1?' frase guardada nova':' frases guardadas novas')
+   +'. O que já está neste aparelho fica — o arquivo só soma o que falta, campo a campo.'
+   +(nada?' Na verdade já está tudo aqui — nada muda.':'')
+   +'</p><div class="row"><button type="button" class="btn" id="confirmImport">✅ Trazer de volta</button><button type="button" class="btn btn2" id="cancelImport">Cancelar</button></div></div>';
+  document.getElementById('cancelImport').onclick=()=>{fecharImport();historyNote.textContent='Importação cancelada — nada foi mexido.'};
+  document.getElementById('confirmImport').onclick=()=>{
+   if(!pendenteImport)return;const d=pendenteImport;fecharImport();
+   for(const k of Object.keys(d.hist)){const h=Object.assign({},S.history[k]);
+    for(const campo of ['control','nocontrol','morning','night'])
+     if(d.hist[k][campo]&&!String(h[campo]||'').trim())h[campo]=d.hist[k][campo];
+    if(Object.keys(h).length)S.history[k]=h}
+   d.diasNovos.forEach(k=>S.days[k]=true);
+   d.desafiosNovos.forEach(k=>S.challenges[k]=true);
+   Object.assign(S.favs,d.favsNovos);
+   const hoje=S.history[today]||{};
+   for(const k of ['control','nocontrol','morning','night'])
+    if(!String(S[k]||'').trim()&&hoje[k])S[k]=hoje[k];
+   control.value=S.control||'';nocontrol.value=S.nocontrol||'';morning.value=S.morning||'';night.value=S.night||'';
+   challengeDone.checked=!!S.challenges[weekKey()];
+   saveState(S);render();renderHistory();renderFavs(qi);
+   historyNote.textContent='✅ História trazida de volta: '+Object.keys(S.history).length+' dia(s) de reflexões/controle, '
+    +Object.keys(S.days).filter(k=>S.days[k]).length+' dia(s) refletido(s) e '+Object.keys(S.favs).length+' frase(s) guardada(s) neste aparelho.'}};
+ const draft=(el,key,note)=>{el.addEventListener('input',()=>{S[key]=el.value;S.fieldsDay=today;saveState(S);note.textContent='✓ Rascunho salvo neste aparelho — pode sair e voltar.';renderCopyStatus()})};
+ favQuote.onclick=()=>{if(S.favs[qi]){delete S.favs[qi];quoteNote.textContent='⭐ Frase tirada das guardadas.'}else{S.favs[qi]={q:q[0],a:q[1],apply:q[2],d:today};quoteNote.textContent='⭐ Frase guardada — fica em “Frases guardadas”, aqui neste aparelho.'}saveState(S);renderFavs(qi)};
+ histSearch.addEventListener('input',renderHistory);
+ histClear.onclick=()=>{histSearch.value='';renderHistory();histSearch.focus()};
+ const favsText=()=>{const keys=Object.keys(S.favs||{}).sort((a,b)=>String(S.favs[b].d||'').localeCompare(String(S.favs[a].d||'')));
+  return {keys,txt:'🏛️ ESTOICO X — minhas frases guardadas ('+keys.length+')\n\n'+keys.map((k,i)=>{const f=S.favs[k];
+   return (i+1)+'. “'+f.q+'”\n— '+f.a+(f.apply?'\n🎯 '+f.apply:'')}).join('\n\n')}};
+ copyFavs.onclick=async()=>{const {keys,txt}=favsText();
+  if(!keys.length){quoteNote.textContent='Ainda não há frase guardada pra copiar.';return}
+  try{await navigator.clipboard.writeText(txt);quoteNote.textContent='✅ '+keys.length+' frase(s) guardada(s) copiada(s) — cole no WETALK X ou no WhatsApp da equipe.'}
+  catch(e){quoteNote.textContent='Não consegui copiar neste aparelho.'}};
+ whatsFavs.onclick=e=>{const {keys,txt}=favsText();
+  if(!keys.length){e.preventDefault();quoteNote.textContent='Ainda não há frase guardada pra mandar.';return}
+  whatsFavs.href='https://wa.me/?text='+encodeURIComponent(txt)};
+ draft(control,'control',controlNote);draft(nocontrol,'nocontrol',controlNote);
+ draft(morning,'morning',reflectNote);draft(night,'night',reflectNote);
+ saveControl.onclick=()=>{S.control=control.value;S.nocontrol=nocontrol.value;S.fieldsDay=today;
+  const h=Object.assign({},S.history[today]);
+  if(control.value.trim()||nocontrol.value.trim()){h.control=control.value;h.nocontrol=nocontrol.value;S.history[today]=h;
+   controlNote.textContent='✅ Controle de hoje salvo neste aparelho — amanhã ele fica guardado com a data abaixo e os campos começam limpos.'}
+  else{delete h.control;delete h.nocontrol;
+   if(h.morning||h.night)S.history[today]=h;else delete S.history[today];
+   controlNote.textContent='✅ Campos de controle limpos pra hoje.'}
+  saveState(S);renderHistory()};
+ saveReflect.onclick=()=>{S.morning=morning.value;S.night=night.value;S.fieldsDay=today;
+  const h=Object.assign({},S.history[today]);
+  if(morning.value.trim()||night.value.trim()){h.morning=morning.value;h.night=night.value;S.history[today]=h;
+   reflectNote.textContent='✅ Reflexões de hoje salvas — amanhã ficam guardadas com a data abaixo e os campos começam limpos.'}
+  else{delete h.morning;delete h.night;
+   if(h.control||h.nocontrol)S.history[today]=h;else delete S.history[today];
+   reflectNote.textContent='✅ Reflexões de hoje limpas.'}
+  saveState(S);renderHistory()};
+ challengeDone.onchange=e=>{S.challenges[weekKey()]=e.target.checked;saveState(S);renderCopyStatus();
+  challengeWeek.textContent=e.target.checked?'🎉 Desafio da semana '+weekIndex()+' cumprido. Orgulho estoico!':'Semana '+weekIndex()+' · o mesmo desafio a semana inteira, salvo neste aparelho.'};
+ if(challengeDone.checked)challengeWeek.textContent='🎉 Desafio da semana '+weekIndex()+' cumprido. Orgulho estoico!';
+ render();renderHistory();renderFavs(qi);}
+function copyParts(){const hist=JSON.parse(JSON.stringify(S.history||{}));
+ const hoje=Object.assign({},hist[today]);
+ for(const k of ['control','nocontrol','morning','night'])if(String(S[k]||'').trim())hoje[k]=S[k];
+ if(Object.keys(hoje).length)hist[today]=hoje;
+ const campos=[];for(const d of Object.keys(hist).sort())for(const f of ['control','nocontrol','morning','night'])
+  if(String(hist[d][f]||'').trim())campos.push(d+'|'+f+'|'+hist[d][f]);
+ return{campos,dias:Object.keys(S.days||{}).filter(k=>S.days[k]).sort(),
+  desafios:Object.keys(S.challenges||{}).filter(k=>S.challenges[k]).sort(),
+  frases:Object.keys(S.favs||{}).sort().map(k=>k+'|'+(S.favs[k].q||''))}}
+function copySnapshot(){return Object.assign({em:new Date().toLocaleDateString('pt-BR')},copyParts())}
+function renderCopyStatus(){const el=document.getElementById('copyStatus');if(!el||!S)return;
+ const atual=copyParts();
+ if(!atual.campos.length&&!atual.dias.length&&!atual.desafios.length&&!atual.frases.length){el.textContent='';return}
+ const c=S.ultimaCopia;
+ if(!c||!Array.isArray(c.campos)){el.textContent='💾 Você ainda não baixou o arquivo neste aparelho. Baixar de vez em quando guarda suas reflexões, sua sequência, seus desafios e suas frases pra trocar de celular sem perder nada.';el.className='muted';return}
+ const novos=(a,b)=>{const g=new Set(b||[]);return a.filter(x=>!g.has(x)).length};
+ const nCampos=novos(atual.campos,c.campos),nDias=novos(atual.dias,c.dias),
+  nDesafios=novos(atual.desafios,c.desafios),nFrases=novos(atual.frases,c.frases);
+ if(!nCampos&&!nDias&&!nDesafios&&!nFrases){el.textContent='✅ Cópia em dia: último arquivo baixado em '+c.em+' e nada novo desde então.';el.className='muted ok';return}
+ const partes=[];
+ if(nCampos)partes.push('+'+nCampos+(nCampos===1?' campo de reflexão/controle':' campos de reflexão/controle'));
+ if(nDias)partes.push('+'+nDias+(nDias===1?' dia refletido':' dias refletidos'));
+ if(nDesafios)partes.push('+'+nDesafios+(nDesafios===1?' desafio cumprido':' desafios cumpridos'));
+ if(nFrases)partes.push('+'+nFrases+(nFrases===1?' frase guardada':' frases guardadas'));
+ el.textContent='💾 Último arquivo baixado em '+c.em+' — desde então: '+partes.join(', ')+'. Baixe de novo quando quiser atualizar a cópia.';
+ el.className='muted'}
+function norm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function renderFavs(qi){renderCopyStatus();const keys=Object.keys(S.favs||{}).sort((a,b)=>String(S.favs[b].d||'').localeCompare(String(S.favs[a].d||'')));
+ favSummary.textContent='⭐ Frases guardadas ('+keys.length+')';
+ favActions.classList.toggle('hidden',!keys.length);
+ favHint.classList.toggle('hidden',!!keys.length);
+ favQuote.textContent=S.favs[qi]?'⭐ Guardada — tocar pra tirar':'⭐ Guardar esta frase';
+ favQuote.classList.toggle('ok',!!S.favs[qi]);
+ favList.innerHTML=keys.length?keys.map(k=>{const f=S.favs[k];
+  return '<div class="fav"><p><b>“'+esc(f.q)+'”</b></p><p class="muted">— '+esc(f.a)+(f.apply?' · 🎯 '+esc(f.apply):'')+'</p>'
+  +'<button class="btn btn2" type="button" data-favcopy="'+k+'" style="padding:8px 14px">📋 Copiar esta</button> '
+  +'<button class="btn btn2" type="button" data-favdel="'+k+'" style="padding:8px 14px">Tirar das guardadas</button></div>'}).join('')
+  :'<p class="muted">Nenhuma ainda. Quando uma frase te pegar, toque em “⭐ Guardar esta frase” e ela fica aqui pra reler no dia difícil.</p>';
+ favList.querySelectorAll('[data-favcopy]').forEach(b=>b.onclick=async()=>{const f=S.favs[b.dataset.favcopy];if(!f)return;
+  try{await navigator.clipboard.writeText('🏛️ ESTOICO X\n\n“'+f.q+'”\n— '+f.a+(f.apply?'\n\n🎯 '+f.apply:''));
+   quoteNote.textContent='✅ Frase copiada — cole onde quiser.'}
+  catch(e){quoteNote.textContent='Não consegui copiar neste aparelho.'}});
+ favList.querySelectorAll('[data-favdel]').forEach(b=>b.onclick=()=>{delete S.favs[b.dataset.favdel];saveState(S);renderFavs(qi);
+  quoteNote.textContent='⭐ Frase tirada das guardadas.'})}
+function renderHistory(){renderCopyStatus();const all=Object.keys(S.history||{}).filter(k=>k!==today).sort().reverse();
+ const term=norm(histSearch.value.trim());
+ const keys=term?all.filter(k=>{const h=S.history[k],p=k.split('-');
+  return norm((h.control||'')+' '+(h.nocontrol||'')+' '+(h.morning||'')+' '+(h.night||'')+' '+p[2]+'/'+p[1]+'/'+p[0]+' '+p[2]+'/'+p[1]).includes(term)}):all;
+ historySummary.textContent='📚 Reflexões e controle de dias anteriores ('+all.length+')';
+ histSearchWrap.classList.toggle('hidden',all.length<4&&!term);
+ histClear.classList.toggle('hidden',!term);
+ histCount.classList.toggle('hidden',!term);
+ if(term)histCount.textContent='Achei '+keys.length+' de '+all.length+' dia(s) com “'+histSearch.value.trim()+'”.';
+ historyList.innerHTML=keys.length?keys.map(k=>{const h=S.history[k],p=k.split('-');
+  return '<div class="hist"><b>'+p[2]+'/'+p[1]+'/'+p[0]+'</b>'+(h.control?'<p class="muted">✅ No meu controle: '+esc(h.control)+'</p>':'')+(h.nocontrol?'<p class="muted">🌧️ Fora do meu controle: '+esc(h.nocontrol)+'</p>':'')+(h.morning?'<p class="muted">🌅 '+esc(h.morning)+'</p>':'')+(h.night?'<p class="muted">🌙 '+esc(h.night)+'</p>':'')+'<button class="btn btn2" type="button" data-del="'+k+'" style="padding:8px 14px">🗑️ Apagar este dia</button></div>'}).join('')
+  :(term?'<p class="muted">Nenhuma reflexão com esse termo. Confira a palavra ou toque em ✕ Limpar pra ver todos os dias.</p>'
+        :'<p class="muted">Ainda nada. Escreva hoje e amanhã o texto aparece aqui, guardado com a data — os campos de hoje começam limpos.</p>');
+ historyList.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.armed){delete S.history[b.dataset.del];saveState(S);renderHistory();
+   historyNote.textContent='🗑️ Dia apagado deste aparelho.'}
+  else{b.dataset.armed='1';b.textContent='⚠️ Tocar de novo pra apagar de vez';
+   setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='🗑️ Apagar este dia'}},4000)}})}
+function bestStreak(){const keys=Object.keys(S.days||{}).sort();let best=0,run=0,prev=null;
+ for(const k of keys){const t=Date.parse(k+'T12:00:00');
+  run=(prev!==null&&t-prev===864e5)?run+1:1;prev=t;if(run>best)best=run}
+ return best}
+function render(){renderCopyStatus();let n=0,d=new Date();
+ if(!S.days[localKey(d)])d.setDate(d.getDate()-1);
+ while(S.days[localKey(d)]){n++;d.setDate(d.getDate()-1)}
+ const totalDias=Object.keys(S.days).length,recorde=bestStreak();
+ streak.textContent='🔥 '+n+' dia(s) seguidos · '+totalDias+' no total'+(recorde>n?' · 🏅 recorde '+recorde:'');
+ const done=!!S.days[today];
+ doneToday.textContent=done?'✅ Refleti hoje — tocar pra desfazer':'✓ Refleti hoje';
+ doneToday.classList.toggle('ok',done);
+ const labels=['dom','seg','ter','qua','qui','sex','sáb'];let html='';
+ for(let i=6;i>=0;i--){const dd=new Date();dd.setDate(dd.getDate()-i);
+  html+='<span class="'+(S.days[localKey(dd)]?'done':'')+(i===0?' today':'')+'">'+labels[dd.getDay()]+'<br>'+(S.days[localKey(dd)]?'✓':dd.getDate())+'</span>'}
+ weekStrip.innerHTML=html;
+ const MARCOS=[7,14,30,60,90];
+ const box=document.getElementById('streakMilestone');
+ if(!n){if(!totalDias){box.classList.add('hidden');box.innerHTML='';return}
+  box.classList.remove('hidden');
+  box.innerHTML='<b>🌱 Sequência pausada — sem drama, recomeça hoje.</b><p class="muted" style="margin:4px 0 0">Seu recorde é '+recorde+' dia(s) seguidos ('+totalDias+' no total) e ele continua seu. Toque em “✓ Refleti hoje” e o dia 1 da nova sequência começa — o estoico não lamenta a pausa, ele retoma.</p>';
+  return}
+ const atual=MARCOS.filter(m=>m<=n).pop()||0;
+ const proximo=MARCOS.find(m=>m>n)||0;
+ let titulo,detalhe;
+ if(MARCOS.includes(n)){titulo='🏛️ Marco de '+n+' dias seguidos refletindo!';
+  detalhe=n===7?'Uma semana inteira de cabeça firme. O estoico não vence o dia difícil — ele atravessa.':
+   n===14?'Duas semanas de constância. Isso já não é empolgação, é caráter.':
+   n===30?'Um mês inteiro refletindo. Quem governa a própria cabeça governa a sala.':
+   'Constância rara. Você virou referência de cabeça firme pra equipe.';if(!done)detalhe+=' Refletir hoje mantém a sequência viva.'}
+ else if(atual){titulo='🏅 Marco de '+atual+' dias já conquistado nesta sequência.';
+  detalhe=proximo?'Faltam '+(proximo-n)+' dia(s) pro marco de '+proximo+'. Um dia de cada vez, sem negociar com a preguiça.':'Você passou do maior marco — segue firme.'}
+ else{titulo='🌱 Rumo ao primeiro marco: 7 dias seguidos.';
+  detalhe=!done&&proximo-n===1?'Refletir hoje fecha o marco de 7 dias!':
+   'Faltam '+(proximo-n)+' dia(s) pro marco de 7. A frase do dia + “Refleti hoje” é o caminho.'}
+ if(atual&&proximo&&!done&&proximo-n===1)detalhe='Refletir hoje fecha o marco de '+proximo+' dias!';
+ if(recorde>n)detalhe+=' Seu recorde é '+recorde+' dia(s) — faltam '+(recorde-n)+' pra igualar.';
+ else if(n>1&&recorde===n)detalhe+=' Essa já é sua maior sequência. 🏅';
+ const base=atual||0, alvo=proximo||n;
+ const pct=MARCOS.includes(n)?100:(alvo>base?Math.min(100,Math.round((n-base)/(alvo-base)*100)):100);
+ box.classList.remove('hidden');
+ box.innerHTML='<b>'+titulo+'</b><p class="muted" style="margin:4px 0 0">'+detalhe+'</p>'
+  +(proximo?'<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso pro próximo marco"><i style="width:'+pct+'%"></i></div>':'')}
 </script></body></html>

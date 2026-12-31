@@ -5,24 +5,45 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<title>AGENDA TASK | Portal X</title>
+<title>AGENDA X | Portal X</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100dvh;background-image:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(212,175,55,.14),transparent 70%)}
-header{padding:18px 16px 10px;max-width:1100px;margin:0 auto}
+html,body{height:100%}
+body{margin:0;background:#000;color:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background-image:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(212,175,55,.14),transparent 70%)}
 h1{margin:0;font-size:26px;letter-spacing:2px;font-weight:800}h1 span{color:#d4af37}
 .sub{margin:2px 0 14px;color:#d4af37;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{flex:1;min-width:140px;padding:13px;border-radius:13px;border:1px solid #2a2a2a;background:#0a0a0a;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+#app{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1100px;margin:0 auto;padding:12px 16px 14px}
+.bar{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}
+.voltar{display:flex;align-items:center;gap:6px;padding:0 16px;border-radius:13px;border:1px solid rgba(212,175,55,.55);background:#0a0a0a;color:#e8c85a;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex:1}
+.tabs button{flex:1;padding:13px;border-radius:13px;border:1px solid #2a2a2a;background:#0a0a0a;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 .tabs button.on{background:linear-gradient(180deg,#e8c85a,#d4af37);color:#000;border-color:#d4af37}
-main{max-width:1100px;margin:0 auto;padding:0 16px 18px}
-.frame{display:none;width:100%;height:calc(100dvh - 190px);min-height:480px;border:1px solid #2a2a2a;border-radius:16px;background:#0a0a0a}
+.stage{position:relative;flex:1;min-height:0}
+.frame{display:none;width:100%;height:100%;border:1px solid #2a2a2a;border-radius:16px;background:#0a0a0a}
 .frame.on{display:block}
-.note{color:#b8ab8d;font-size:13px;margin:10px 2px 0}
-#gate{max-width:440px;margin:8dvh auto;padding:36px 28px;background:#0a0a0a;border:1px solid #2a2a2a;border-top:3px solid #d4af37;border-radius:24px;text-align:center}
+.carregando{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:#d4af37;font-weight:700;border:1px solid #2a2a2a;border-radius:16px;background:#0a0a0a;text-align:center;padding:20px}
+.recarregar{padding:0 16px;border-radius:13px;border:1px solid #2a2a2a;background:#0a0a0a;color:#e8c85a;font-size:20px;font-weight:800;cursor:pointer}
+.lento{display:none;flex-direction:column;gap:10px;align-items:center;color:#fff;font-weight:600;max-width:420px}
+.lento.on{display:flex}
+.lento .acoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lento button,.lento a{padding:12px 18px;border-radius:12px;border:1px solid rgba(212,175,55,.55);background:#141414;color:#e8c85a;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none}
+.lento button.principal{background:linear-gradient(180deg,#e8c85a,#d4af37);color:#000;border-color:#d4af37}
+.carregando .spin{width:38px;height:38px;border-radius:50%;border:4px solid #2a2a2a;border-top-color:#d4af37;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+#gate{max-width:440px;width:calc(100% - 32px);margin:8dvh auto;padding:36px 28px;background:#0a0a0a;border:1px solid #2a2a2a;border-top:3px solid #d4af37;border-radius:24px;text-align:center}
 #gate a{display:block;background:linear-gradient(180deg,#e8c85a,#d4af37);border-radius:14px;padding:15px;color:#000;text-decoration:none;font-weight:800}
 .hidden{display:none!important}
-@media(max-width:560px){h1{font-size:21px}.frame{height:calc(100dvh - 205px)}}
+#conexao{display:none;margin-bottom:12px;padding:12px 14px;border-radius:13px;border:1px solid rgba(255,90,90,.6);background:#1a0505;color:#ffb3b3;font-size:14px;font-weight:700;text-align:center}
+#conexao.on{display:block}
+#conexao.voltou{border-color:rgba(80,200,120,.6);background:#04150a;color:#9fe8b8}
+#voltou{display:none;margin-bottom:12px;padding:12px 14px;border-radius:13px;border:1px solid rgba(212,175,55,.6);background:#141005;color:#f3e2a7;font-size:14px;font-weight:700;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center}
+#voltou.on{display:flex}
+#voltou .acoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#voltou button{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid rgba(212,175,55,.55);background:#0a0a0a;color:#e8c85a;font-size:15px;font-weight:800;cursor:pointer}
+#voltou button.principal{background:linear-gradient(180deg,#e8c85a,#d4af37);color:#000;border-color:#d4af37}
+#copiado{display:none;margin-bottom:12px;padding:12px 14px;border-radius:13px;border:1px solid rgba(80,200,120,.6);background:#04150a;color:#9fe8b8;font-size:14px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+#copiado.on{display:block}
+@media(max-width:560px){#app{padding:10px 10px 10px}.bar{gap:6px}.voltar{padding:0 10px;font-size:13px}.tabs{gap:6px}.tabs button{padding:13px 4px;font-size:14px;white-space:nowrap}.recarregar{padding:0 11px;font-size:18px}.aureon-cover{padding:10px 12px!important}.aureon-cover img{width:46px!important;height:46px!important}}
 </style>
 </head>
 <body><!-- capa do app: mesma foto do card no PORTAL X --><style id="aureon-cover-style">
@@ -34,37 +55,153 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 18px}
 .aureon-cover .ac-name{color:#fff;font-weight:900;font-size:clamp(20px,3.4vw,32px);letter-spacing:.06em;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.8);white-space:normal;overflow-wrap:break-word}
 .aureon-cover .ac-sub{color:#e8cf9a;font-size:clamp(12px,1.6vw,15px);margin-top:4px;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.85)}
 @media(max-width:600px){.aureon-cover{gap:12px;padding:12px 14px}.aureon-cover img{width:58px;height:58px;border-radius:13px}}
-</style><div class="aureon-cover" style="--ac-img:url(../artes/agenda-task.svg?v=81)"><img src="../artes/agenda-task.svg?v=81" alt="Capa AGENDA TASK"><div class="ac-txt"><div class="ac-name">AGENDA TASK</div><div class="ac-sub">Agenda, tarefas, registros e organização num lugar só</div></div></div>
+</style><div class="aureon-cover" style="--ac-img:url(../artes/agenda-task.svg?v=81)"><img src="../artes/agenda-task.svg?v=81" alt="Capa AGENDA X"><div class="ac-txt"><div class="ac-name">AGENDA X</div><div class="ac-sub">Agenda, tarefas, registros e organização num lugar só</div></div></div>
 <div id="gate" class="hidden">
-  <h1>AGENDA <span>TASK</span></h1>
+  <h1>AGENDA <span>X</span></h1>
   <p class="sub">Agenda e tarefas num lugar só</p>
-  <p>Este é o espaço pessoal do proprietário. A entrada é feita com a sua conta pelo <strong>PORTAL X</strong>.</p>
+  <p id="gateTxt">Sua agenda e suas tarefas ficam salvas na sua conta. Entre pelo <strong>PORTAL X</strong> para abrir.</p>
   <a href="https://aureon-tech.github.io/PORTAL-/?login=1">Entrar pelo Portal X</a>
 </div>
 <div id="app" class="hidden">
-<header>
-  <h1>AGENDA <span>TASK</span></h1>
-  <p class="sub">Agenda · tarefas · registros · organização</p>
-  <nav class="tabs" aria-label="Agenda e tarefas">
-    <button id="tabAgenda" class="on" type="button">📅 Agenda</button>
-    <button id="tabTask" type="button">✅ Tarefas</button>
-  </nav>
-</header>
-<main>
-  <iframe id="frameAgenda" class="frame on" title="Agenda" src="https://aureon-tech.github.io/AGENDA-RX/"></iframe>
-  <iframe id="frameTask" class="frame" title="Tarefas" src="https://aureon-tech.github.io/TASK/"></iframe>
-  <p class="note">Fusão de 22/12/2026: AGENDA RX e TASK agora vivem aqui dentro, com todos os dados preservados. O DIÁRIO DE BORDO continua separado, como você pediu.</p>
-</main>
+  <div class="bar">
+    <a class="voltar" href="https://aureon-tech.github.io/PORTAL-/">← Portal X</a>
+    <nav class="tabs" aria-label="Agenda e tarefas">
+      <button id="tabAgenda" class="on" type="button">📅 Agenda</button>
+      <button id="tabTask" type="button">✅ Tarefas</button>
+    </nav>
+    <button id="recarregar" class="recarregar" type="button" title="Recarregar esta tela" aria-label="Recarregar esta tela">↻</button>
+    <button id="enviarLink" class="recarregar" type="button" title="Enviar link desta aba" aria-label="Enviar link desta aba">📤</button>
+  </div>
+  <div id="copiado" role="status" aria-live="polite"></div>
+  <div id="conexao" role="status" aria-live="polite"></div>
+  <div id="voltou" role="status" aria-live="polite"><span id="voltouTxt"></span><span class="acoes"><button id="voltouAtualizar" class="principal" type="button">↻ Atualizar</button><button id="voltouContinuar" type="button">Continuar assim</button></span></div>
+  <div class="stage">
+    <iframe id="frameAgenda" class="frame on" title="Agenda" data-src="https://aureon-tech.github.io/AGENDA-RX/"></iframe>
+    <iframe id="frameTask" class="frame" title="Tarefas" data-src="https://aureon-tech.github.io/TASK/"></iframe>
+    <div id="carregando" class="carregando"><div class="spin"></div><div id="carregandoTxt">Carregando sua agenda…</div><div id="lento" class="lento"><div id="lentoTxt">Está demorando mais que o normal. Pode ser a conexão — sua agenda e suas tarefas continuam salvas na sua conta.</div><div class="acoes"><button id="tentarDeNovo" class="principal" type="button">↻ Tentar de novo</button><a id="abrirDireto" href="#" target="_blank" rel="noopener">Abrir direto</a><a href="https://aureon-tech.github.io/PORTAL-/">← Portal X</a></div></div></div>
+  </div>
 </div>
 <script>
 (function(){'use strict';
-var s=null;try{for(var i=0;i<2;i++){var st=i?sessionStorage:localStorage;var v=JSON.parse(st.getItem('portal-x-session-v1')||'null');if(v&&v.access_token){s=v;break;}}}catch(e){}
-if(!s){document.getElementById('gate').classList.remove('hidden');return;}
+var s=null,vencida=false;try{for(var i=0;i<2;i++){var st=i?sessionStorage:localStorage;var v=JSON.parse(st.getItem('portal-x-session-v1')||'null');if(v&&v.access_token){var velha=v.savedAt&&Date.now()-v.savedAt>30*24*3600*1000;var expirou=v.expires_at&&v.expires_at<Date.now()/1000&&!v.refresh_token;if(velha||expirou){vencida=true;}else{s=v;}break;}}}catch(e){}
+if(!s){if(vencida)document.getElementById('gateTxt').innerHTML='Sua sessão terminou neste aparelho. Entre de novo pelo <strong>PORTAL X</strong> — sua agenda e suas tarefas continuam salvas na sua conta.';document.getElementById('gate').classList.remove('hidden');return;}
+var ultimaCarga=null;
+function atualizarCapa(){try{var hoje=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});var sub=document.querySelector('.ac-sub');if(!sub)return;var txt='Hoje · '+hoje+' — agenda e tarefas num lugar só';if(ultimaCarga)txt+=' · atualizado às '+ultimaCarga.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});sub.textContent=txt;}catch(e){}}
+atualizarCapa();
 document.getElementById('app').classList.remove('hidden');
-var ta=document.getElementById('tabAgenda'),tt=document.getElementById('tabTask'),fa=document.getElementById('frameAgenda'),ft=document.getElementById('frameTask');
-function show(agenda){ta.classList.toggle('on',agenda);tt.classList.toggle('on',!agenda);fa.classList.toggle('on',agenda);ft.classList.toggle('on',!agenda);}
+var ta=document.getElementById('tabAgenda'),tt=document.getElementById('tabTask'),
+    fa=document.getElementById('frameAgenda'),ft=document.getElementById('frameTask'),
+    load=document.getElementById('carregando'),loadTxt=document.getElementById('carregandoTxt');
+var carregado={},carregandoAgora={},atual='agenda',timerLento=null;
+var lento=document.getElementById('lento'),direto=document.getElementById('abrirDireto');
+function abrir(frame,nome,forcar){
+  atual=nome;
+  if(carregado[nome]&&!forcar){load.classList.add('hidden');return;}
+  // Tocar de novo na aba aberta (impaciência na rua) ou voltar pra uma aba
+  // que ainda está carregando NÃO reinicia a carga do zero: a tela que já
+  // vem a caminho continua vindo, só o aviso de carregando reaparece.
+  // Recarregar de propósito segue pelo ↻/Tentar de novo (forcar).
+  function armarLento(){
+    clearTimeout(timerLento);
+    timerLento=setTimeout(function(){if(!carregado[nome]&&frame.classList.contains('on')){loadTxt.textContent=nome==='agenda'?'Sua agenda ainda está carregando…':'Suas tarefas ainda estão carregando…';document.getElementById('lentoTxt').textContent=navigator.onLine===false?'Você está sem internet agora — não é a sua conta. Sua agenda e suas tarefas continuam salvas e voltam sozinhas quando a conexão voltar.':'Está demorando mais que o normal — parece o servidor, não a sua internet. Sua agenda e suas tarefas continuam salvas na sua conta.';lento.classList.add('on');}},12000);
+  }
+  if(carregandoAgora[nome]&&!forcar){
+    loadTxt.textContent=nome==='agenda'?'Carregando sua agenda…':'Carregando suas tarefas…';
+    lento.classList.remove('on');direto.href=frame.getAttribute('data-src');
+    load.classList.remove('hidden');
+    armarLento();
+    return;
+  }
+  carregado[nome]=false;carregandoAgora[nome]=true;
+  loadTxt.textContent=nome==='agenda'?'Carregando sua agenda…':'Carregando suas tarefas…';
+  lento.classList.remove('on');direto.href=frame.getAttribute('data-src');
+  load.classList.remove('hidden');
+  armarLento();
+  frame.onload=function(){carregado[nome]=true;carregandoAgora[nome]=false;ultimaCarga=new Date();atualizarCapa();clearTimeout(timerLento);if(frame.classList.contains('on'))load.classList.add('hidden');};
+  frame.src=frame.getAttribute('data-src');
+}
+// Enviar o link direto da aba aberta: no celular (e no app instalado) não
+// há barra de endereço pra copiar — o líder manda "abre suas tarefas" e a
+// pessoa cai na aba certa, entrando pela conta dela (nenhum dado vai junto).
+// No celular abre direto a folha de envio (WhatsApp etc.), sem copiar e
+// colar na mão; sem envio (computador), copia como antes. Cancelar a folha
+// não copia escondido nem mostra erro — a pessoa só desistiu de enviar.
+var copiado=document.getElementById('copiado'),timerCopiado=null;
+document.getElementById('enviarLink').onclick=function(){
+  var aba=atual==='agenda'?'Agenda':'Tarefas';
+  var link=location.href.split('#')[0]+'#'+(atual==='agenda'?'agenda':'tarefas');
+  function mostrar(txt){copiado.textContent=txt;copiado.classList.add('on');clearTimeout(timerCopiado);timerCopiado=setTimeout(function(){copiado.classList.remove('on');},5000);}
+  function ok(){mostrar('✅ Link da aba '+aba+' copiado — quem abrir entra pela conta dela e cai direto nesta aba.');}
+  function falhou(){mostrar('Copie o link da aba '+aba+': '+link);}
+  function copiar(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(ok).catch(function(){
+      try{var ta2=document.createElement('textarea');ta2.value=link;ta2.style.position='fixed';ta2.style.opacity='0';document.body.appendChild(ta2);ta2.select();var deu=document.execCommand('copy');ta2.remove();if(deu)ok();else falhou();}catch(e){falhou();}
+    });}else falhou();
+  }
+  var dados={title:'AGENDA X — '+aba,text:atual==='agenda'?'Abre sua agenda na AGENDA X (entra pela sua conta):':'Abre suas tarefas na AGENDA X (entra pela sua conta):',url:link};
+  if(navigator.share&&(!navigator.canShare||navigator.canShare(dados))){
+    navigator.share(dados).then(function(){
+      mostrar('✅ Pronto — quem abrir o link entra pela conta dela e cai direto na aba '+aba+'.');
+    }).catch(function(e){
+      if(e&&e.name==='AbortError')return;
+      copiar();
+    });
+  }else copiar();
+};
+document.getElementById('tentarDeNovo').onclick=function(){abrir(atual==='agenda'?fa:ft,atual,true);};
+// O ↻ fica colado na aba Tarefas: toque errado recarregava a tela e podia
+// perder o que a pessoa estava digitando dentro dela. Tela já carregada pede
+// confirmação na faixa (Atualizar/Continuar); tela ainda carregando recarrega direto.
+document.getElementById('recarregar').onclick=function(){
+  if(!carregado[atual]){abrir(atual==='agenda'?fa:ft,atual,true);return;}
+  pedirAtualizacao('↻ Recarregar esta tela? O que você estiver digitando nela pode se perder.');
+};
+function show(agenda){
+  ta.classList.toggle('on',agenda);tt.classList.toggle('on',!agenda);ta.setAttribute('aria-selected',agenda);tt.setAttribute('aria-selected',!agenda);
+  fa.classList.toggle('on',agenda);ft.classList.toggle('on',!agenda);
+  try{localStorage.setItem('agenda-x-aba',agenda?'agenda':'tarefas');}catch(e){}
+  try{history.replaceState(null,'',agenda?'#agenda':'#tarefas');}catch(e){}
+  document.title=(agenda?'📅 Agenda':'✅ Tarefas')+' | AGENDA X';
+  abrir(agenda?fa:ft,agenda?'agenda':'tarefas');
+}
 ta.onclick=function(){show(true)};tt.onclick=function(){show(false)};
-if(location.hash==='#tarefas')show(false);
+// Sem internet na rua/sala: a faixa diz a verdade na hora (sem esperar o
+// aviso de demora) e, quando a conexão volta, recarrega só a tela aberta.
+var conexao=document.getElementById('conexao'),estavaOffline=false,timerVoltou=null;
+function mostrarOffline(){estavaOffline=true;clearTimeout(timerVoltou);conexao.className='on';conexao.textContent='📴 Sem internet agora — sua agenda e suas tarefas estão salvas na sua conta e voltam sozinhas quando a conexão voltar.';}
+function mostrarOnline(){if(!estavaOffline){conexao.className='';return;}estavaOffline=false;
+  // Tela já carregada pode ter digitação em andamento: nada recarrega por
+  // cima — a pessoa escolhe atualizar ou continuar (mesma faixa do ↻).
+  if(carregado[atual]){conexao.className='';pedirAtualizacao('✅ Conexão voltou — atualizar esta tela pra pegar o mais novo? Continuar não perde o que você digitou.');return;}
+  conexao.className='on voltou';conexao.textContent='✅ Conexão voltou — recarregando esta tela…';abrir(atual==='agenda'?fa:ft,atual,true);timerVoltou=setTimeout(function(){conexao.className='';},4000);}
+window.addEventListener('offline',mostrarOffline);
+window.addEventListener('online',mostrarOnline);
+if(navigator.onLine===false)mostrarOffline();
+// Voltou depois de um tempo (ou virou o dia com o app aberto): a tela pode
+// estar velha. Nada recarrega sozinho — digitação no interior não se perde;
+// a pessoa escolhe atualizar ou continuar assim.
+var voltou=document.getElementById('voltou'),voltouTxt=document.getElementById('voltouTxt'),saiuEm=null,diaAberto=new Date().toDateString();
+function pedirAtualizacao(txt){voltouTxt.textContent=txt;voltou.classList.add('on');}
+function voltouAoApp(){atualizarCapa();if(navigator.onLine===false)return;var virouDia=new Date().toDateString()!==diaAberto;var fora=saiuEm&&Date.now()-saiuEm>=15*60*1000;if(!virouDia&&!fora)return;pedirAtualizacao(virouDia?'🌙 Virou o dia — esta tela ainda é de ontem. Atualizar pra hoje?':'👋 Você voltou depois de um tempo — esta tela pode estar desatualizada.');}
+document.addEventListener('visibilitychange',function(){if(document.hidden){saiuEm=Date.now();}else{voltouAoApp();}});
+window.addEventListener('pageshow',function(e){if(e.persisted)voltouAoApp();});
+document.getElementById('voltouAtualizar').onclick=function(){voltou.classList.remove('on');saiuEm=null;diaAberto=new Date().toDateString();abrir(atual==='agenda'?fa:ft,atual,true);};
+document.getElementById('voltouContinuar').onclick=function(){voltou.classList.remove('on');saiuEm=null;diaAberto=new Date().toDateString();};
+// No computador: 1 = Agenda, 2 = Tarefas (nunca digitando num campo).
+document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='1')show(true);else if(e.key==='2')show(false);});
+// Link da aba chegando com o app JÁ aberto (toque no WhatsApp reaproveita a
+// janela): sem isto o endereço mudava e a tela ficava na aba antiga — parecia
+// que o link do líder não funcionava. replaceState do show() não dispara
+// hashchange, então não há laço.
+window.addEventListener('hashchange',function(){
+  if(location.hash==='#tarefas'&&atual!=='tarefas')show(false);
+  else if(location.hash==='#agenda'&&atual!=='agenda')show(true);
+});
+// Abre na última aba usada neste aparelho; link com #tarefas/#agenda manda mais.
+var inicial=true;
+if(location.hash==='#tarefas')inicial=false;
+else if(location.hash!=='#agenda'){try{inicial=localStorage.getItem('agenda-x-aba')!=='tarefas';}catch(e){}}
+show(inicial);
 })();
 </script>
 </body>

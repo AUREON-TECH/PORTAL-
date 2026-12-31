@@ -15,19 +15,38 @@ input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid 
 .breath{width:190px;height:190px;border-radius:50%;margin:18px auto;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:22px;background:radial-gradient(circle,#ffe1a1,#d2a35b 55%,#7c4a12);color:#111;transition:transform 4s ease-in-out,opacity 4s}.breath.in{transform:scale(1.18)}.breath.out{transform:scale(.82);opacity:.85}
 .quote{font-size:clamp(24px,4vw,38px);line-height:1.25;font-weight:800}.stat{font-size:38px;font-weight:900;color:#f5c86b}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
 #gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}.gatebox{max-width:520px;text-align:center;background:#141416;border:1px solid #d2a35b55;border-radius:24px;padding:30px}
-@media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:170px;padding:20px}.cover .big{font-size:50px}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:118px;padding:16px 18px}.cover .big{font-size:34px}.cover h1{font-size:34px;margin:2px 0}.cover p{font-size:15px}.top{align-items:center}.top .btn{padding:10px 13px;white-space:nowrap}.breath{width:170px;height:170px}}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.quick a{flex:1;min-width:0;white-space:nowrap;font-size:14px;text-align:center;background:#ffffff0d;border:1px solid #f5c86b55;color:#ffe1a1;border-radius:14px;padding:13px 8px;font-weight:800;text-decoration:none}
+.breath{cursor:pointer;border:0;font-family:inherit}.btn:disabled{opacity:.45;cursor:default}.ok{color:#4ade80;font-weight:700}.warn{color:#fbbf24;font-weight:700}
+.del{background:none;border:1px solid #ffffff33;color:#c9c2b4;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;margin-top:8px}
+.dots{font-size:18px;letter-spacing:6px;text-align:center;color:#f5c86b;min-height:24px}
+.stepbox{background:#ffffff0d;border:1px solid #f5c86b55;border-radius:16px;padding:16px;margin:12px 0}
+.stepbox .passo{font-size:20px;font-weight:800;line-height:1.35;margin:6px 0 4px}
+.searchrow{display:flex;gap:8px;align-items:stretch;margin:10px 0 4px}
+.searchrow input{margin:0;flex:1;min-width:0}
+.searchrow .del{margin-top:0;flex:none;padding:6px 16px;font-size:16px}
+.streak{background:linear-gradient(135deg,#f5c86b26,#22c55e1f);border:1px solid #f5c86b66;border-radius:16px;padding:13px 16px;margin:0 0 14px;font-size:16px;line-height:1.5}
+.streak b{color:#ffe1a1}.streak .sub{display:block;color:#c9c2b4;font-size:13px;margin-top:2px}
+.streak .mile{display:block;margin-top:8px;font-size:14px;color:#ffe1a1}
+.streak .bar{display:block;height:8px;border-radius:99px;background:#ffffff22;margin-top:6px;overflow:hidden}
+.streak .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f5c86b,#22c55e)}
 :root{--c1:#0ea5e9;--c2:#22c55e}</style></head>
-<body><div id="gate"><div class="gatebox"><div style="font-size:56px">🧠</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a></div></div>
+<body><div id="gate"><div class="gatebox"><div style="font-size:56px">🧠</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a> <button class="btn btn2 hidden" id="gateRetry" type="button">↻ Tentar de novo</button></div></div>
 <main id="app" class="wrap hidden">
 <section class="cover"><div class="big">🧠</div><h1>MENTE X</h1><p>Cabeça forte, sem ser terapia</p></section>
 <div class="top"><div><b id="who"></b><div id="saved" class="muted">Progresso salvo neste aparelho.</div></div><a class="btn btn2" href="../">← PORTAL X</a></div>
 
+<nav class="quick"><a href="#respiracao">🌬️ Respirar</a><a href="#nao">🙅 Recebi um “não”</a><a href="#diario">💭 Diário</a></nav>
+<div class="streak hidden" id="careStreak" aria-live="polite"></div>
 <section class="grid">
-<article class="card"><h2>🌬️ Respiração guiada · 1 minuto</h2><div class="breath" id="breath">Pronto?</div><div class="row"><button class="btn" id="startBreath">▶ Começar</button><button class="btn btn2" id="stopBreath">Parar</button></div><p class="muted">Inspira 4s · segura 4s · solta 6s. Use antes da abordagem ou depois de um “não”.</p></article>
-<article class="card"><h2>💭 Diário de pensamentos</h2><label>O que aconteceu?</label><input id="fact" placeholder="Ex.: casal disse não na porta"><label>O que passou na minha cabeça?</label><input id="thought" placeholder="Ex.: não sirvo pra isso"><label>Um olhar mais justo</label><textarea id="reframe" rows="3" placeholder="Ex.: foi um não pro momento, não pra mim. Próximo casal, nova chance."></textarea><button class="btn" id="saveDiary">Salvar no diário</button><div id="diary"></div></article>
-<article class="card"><h2>🚪 Ansiedade antes da abordagem</h2><p class="muted">Roteiro de 30 segundos: pés firmes no chão, ombros soltos, respira, sorri e lembra: <b>você só precisa começar a conversa</b>. O casal decide depois.</p><h3>🙅 Lidar com o “não”</h3><p class="muted">Não é rejeição pessoal. É informação: horário, bolso, momento ou confiança. Agradeça, deseje bom passeio e vá pro próximo com a mesma energia.</p><a class="btn btn2" href="../pulso-x/">💛 Fazer check-in no PULSO X</a></article>
-<article class="card"><h2>🎯 Foco e autoestima</h2><label>Minha frase forte de hoje</label><input id="mantra" placeholder="Ex.: eu sou batedor de meta"><button class="btn" id="saveMantra">Salvar frase</button><p class="quote" id="mantraShow" style="font-size:26px"></p>
-<div class="card" style="background:#3b1111;border-color:#ff8a8a66"><b>⚠️ Importante</b><p class="muted" style="color:#ffd7d7">O MENTE X ajuda no dia a dia, mas <b>não é terapia</b> e não substitui psicólogo ou médico. Se a tristeza, ansiedade ou vontade de se machucar apertar, procure um profissional de saúde ou ligue <b>CVV 188</b> — gratuito, sigiloso, 24h.</p></div></article>
+<article class="card" id="respiracao"><h2>🌬️ Respiração guiada · 1 minuto</h2><div class="dots" id="breathDots"></div><button type="button" class="breath" id="breath" aria-label="Começar ou parar a respiração">Pronto?</button><p class="muted" id="breathProgress" style="text-align:center">4 ciclos · inspira 4s, segura 4s, solta 6s. Toque no círculo pra começar ou parar.</p><div class="row"><button class="btn" id="startBreath">▶ Começar</button><button class="btn btn2" id="stopBreath">Parar</button></div><p class="muted">Use antes da abordagem ou depois de um “não”.</p></article>
+<article class="card" id="diario"><h2>💭 Diário de pensamentos</h2><p class="muted" id="diaryCount"></p><label>O que aconteceu?</label><input id="fact" placeholder="Ex.: casal disse não na porta"><label>O que passou na minha cabeça?</label><input id="thought" placeholder="Ex.: não sirvo pra isso"><label>Um olhar mais justo</label><textarea id="reframe" rows="3" placeholder="Ex.: foi um não pro momento, não pra mim. Próximo casal, nova chance."></textarea><button class="btn" id="saveDiary">Salvar no diário</button> <span class="muted" id="diaryStatus"></span><div class="searchrow hidden" id="diarySearchRow"><input id="diarySearch" type="search" placeholder="🔎 Buscar nos meus registros (ex.: porta, casal, medo)" aria-label="Buscar nos registros do diário"><button type="button" class="del hidden" id="clearSearch" aria-label="Limpar busca">✕</button></div><p class="muted hidden" id="searchCount" style="margin:4px 0"></p><p class="muted hidden" id="undoBar" style="margin:8px 0" aria-live="polite"></p><div id="diary"></div><button class="btn btn2 hidden" id="toggleDiary" type="button"></button><div class="row" style="margin-top:10px"><button class="btn btn2" id="copyDiary" type="button">📋 Copiar meu diário</button><button class="btn btn2" id="downloadDiary" type="button">⬇️ Baixar arquivo (.txt)</button><button class="btn btn2" id="importDiary" type="button">⬆️ Trazer de volta (.txt)</button><input id="importFile" type="file" accept=".txt,text/plain" hidden><button class="btn btn2" id="wipeDiary" type="button">🗑️ Apagar tudo deste aparelho</button></div><p class="muted" id="copyStatus" style="margin:8px 0 0" aria-live="polite"></p><div id="importBox"></div><p class="muted" style="font-size:13px">Trocar de celular não precisa apagar sua história: “Baixar arquivo” guarda num .txt o diário, os dias da sua sequência de cuidado e sua frase forte; “Trazer de volta” lê esse arquivo no aparelho novo e soma com o que já estiver aqui — nada deste aparelho se perde, com confirmação antes. O arquivo é pessoal: guarde onde só você alcança.</p><p class="muted" id="wipeStatus"></p></article>
+<article class="card" id="nao"><h2>🚪 Ansiedade antes da abordagem</h2><p class="muted">Roteiro de 30 segundos: pés firmes no chão, ombros soltos, respira, sorri e lembra: <b>você só precisa começar a conversa</b>. O casal decide depois.</p><h3>🙅 Lidar com o “não”</h3><p class="muted">Não é rejeição pessoal. É informação: horário, bolso, momento ou confiança. Agradeça, deseje bom passeio e vá pro próximo com a mesma energia.</p><button class="btn" id="startSteps" type="button">▶ Roteiro de 30 segundos, passo a passo</button>
+<div class="stepbox hidden" id="stepBox"><div class="muted" id="stepCount"></div><div class="progress" style="margin:8px 0"><i id="stepBar"></i></div><p class="passo" id="stepText"></p><p class="muted" id="stepHint" style="margin:0"></p><div class="row" style="margin-top:12px"><button class="btn" id="stepNext" type="button">Feito, próximo →</button><button class="btn btn2" id="stepBack" type="button">← Voltar</button><button class="btn btn2" id="stepExit" type="button">Sair</button></div></div>
+<p class="muted" id="stepDone"></p>
+<div class="row"><a class="btn btn2" href="../pulso-x/">💛 Fazer check-in no PULSO X</a></div></article>
+<article class="card"><h2>🎯 Foco e autoestima</h2><p class="muted" style="margin-top:0">💡 Sem ideia pra frase de hoje? Sugestão do dia:</p><p class="quote" id="mantraIdea" style="font-size:22px;margin:6px 0"></p><div class="row" style="margin-bottom:12px"><button class="btn btn2" id="useIdea" type="button">Usar esta frase</button><button class="btn btn2" id="nextIdea" type="button">↻ Outra ideia</button></div><label>Minha frase forte de hoje</label><input id="mantra" placeholder="Ex.: eu sou batedor de meta"><button class="btn" id="saveMantra">Salvar frase</button> <span class="muted" id="mantraStatus"></span><p class="quote" id="mantraShow" style="font-size:26px"></p>
+<div class="card" style="background:#3b1111;border-color:#ff8a8a66"><b>⚠️ Importante</b><p class="muted" style="color:#ffd7d7">O MENTE X ajuda no dia a dia, mas <b>não é terapia</b> e não substitui psicólogo ou médico. Se a tristeza, ansiedade ou vontade de se machucar apertar, procure um profissional de saúde ou ligue pro CVV — gratuito, sigiloso, 24h.</p><a class="btn" href="tel:188" style="background:linear-gradient(135deg,#fca5a5,#dc2626);color:#fff">📞 Ligar agora · CVV 188</a></div></article>
 </section>
 </main><script>const APP_ID='mente-x';
 const API='https://veznreiamwstlulkpocz.supabase.co',APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',SESSION_KEY='portal-x-session-v1';
@@ -46,31 +65,305 @@ async function boot(){
   const owner=OWNER.includes(String(user.email||'').toLowerCase());
   let member=null;
   if(!owner){const rows=await api('/rest/v1/portal_members?select=display_name,active').catch(()=>[]);member=(rows||[]).find(m=>m.active)}
-  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre.');return}
+  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre. Se ele já liberou, toque em tentar de novo.',true);return}
   document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
   const who=document.getElementById('who');if(who)who.textContent='Olá, '+((user.user_metadata&&user.user_metadata.display_name)||String(user.email||'').split('@')[0])+' 👋';
   init();
- }catch(e){gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.')}
+ }catch(e){const st=String(e&&e.message||'');if(st==='401'||st==='403')gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.');else gate('Sem conexão com o servidor','Confira sua internet e toque em tentar de novo. Seu diário salvo neste aparelho continua aqui.',true)}
 }
-function gate(t,x){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x}
+function gate(t,x,retry){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x;const b=document.getElementById('gateRetry');if(b)b.classList.toggle('hidden',!retry)}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('gateRetry');if(b)b.onclick=()=>location.reload()});
 document.addEventListener('DOMContentLoaded',boot);
 
 
-let S,timer=null;
-function init(){S=loadState({diary:[],mantra:'Eu sou batedor de meta.'});
- document.getElementById('mantra').value=S.mantra;showMantra();renderDiary();
- document.getElementById('saveMantra').onclick=()=>{S.mantra=document.getElementById('mantra').value.trim()||S.mantra;saveState(S);showMantra()};
- document.getElementById('saveDiary').onclick=()=>{const f=document.getElementById('fact').value.trim();if(!f)return alert('Conta o que aconteceu primeiro.');
+let S,timer=null,breathing=false,showAllDiary=false,draftTimer=null,diaryQuery='';
+function init(){S=loadState({diary:[],mantra:'Eu sou batedor de meta.',draft:{fact:'',thought:'',reframe:''},careDays:[]});
+ if(!Array.isArray(S.careDays))S.careDays=[];
+ S.draft=S.draft||{fact:'',thought:'',reframe:''};
+ document.getElementById('mantra').value=S.mantra;showMantra();renderDiary();renderStreak();
+ ['fact','thought','reframe'].forEach(id=>{document.getElementById(id).value=S.draft[id]||'';
+  document.getElementById(id).addEventListener('input',()=>{
+   S.draft[id]=document.getElementById(id).value;
+   clearTimeout(draftTimer);draftTimer=setTimeout(()=>{saveState(S);
+    const st=document.getElementById('diaryStatus');
+    st.textContent=(S.draft.fact||S.draft.thought||S.draft.reframe)?'✓ Rascunho salvo neste aparelho — pode sair e voltar':'';
+    st.className='muted ok'},600)})});
+ if(S.draft.fact||S.draft.thought||S.draft.reframe){
+  const st=document.getElementById('diaryStatus');st.textContent='✓ Rascunho recuperado — continue de onde parou';st.className='muted ok'}
+ document.getElementById('saveMantra').onclick=()=>{const v=document.getElementById('mantra').value.trim();
+  const st=document.getElementById('mantraStatus');
+  if(!v){st.textContent='Escreve sua frase primeiro.';st.className='muted warn';return}
+  S.mantra=v;saveState(S);showMantra();renderCopyStatus();st.textContent='✅ Frase salva neste aparelho';st.className='muted ok'};
+ document.getElementById('saveDiary').onclick=()=>{const f=document.getElementById('fact').value.trim();
+  const st=document.getElementById('diaryStatus');
+  if(!f){st.textContent='Conta o que aconteceu primeiro — só uma linha já ajuda.';st.className='muted warn';document.getElementById('fact').focus();return}
+  hideUndo();const saiu=S.diary.length>=30?S.diary[S.diary.length-1]:null;
   S.diary.unshift({d:new Date().toLocaleDateString('pt-BR'),f,t:document.getElementById('thought').value.trim(),r:document.getElementById('reframe').value.trim()});
-  S.diary=S.diary.slice(0,30);saveState(S);renderDiary();['fact','thought','reframe'].forEach(id=>document.getElementById(id).value='')};
- document.getElementById('startBreath').onclick=startBreath;document.getElementById('stopBreath').onclick=stopBreath;
+  S.diary=S.diary.slice(0,30);S.draft={fact:'',thought:'',reframe:''};const k=dayKey();if(!S.careDays.includes(k))S.careDays.push(k);saveState(S);renderDiary();renderStreak();
+  ['fact','thought','reframe'].forEach(id=>document.getElementById(id).value='');
+  if(saiu){st.textContent='✅ Salvo no diário, só neste aparelho. Como estava cheio (30 de 30), o registro mais antigo saiu daqui: “'+saiu.f+'”. Pra não perder os próximos, baixe o arquivo do diário aqui embaixo de vez em quando.';st.className='muted warn'}
+  else{st.textContent='✅ Salvo no diário, só neste aparelho';st.className='muted ok'}};
+ document.getElementById('toggleDiary').onclick=()=>{showAllDiary=!showAllDiary;renderDiary()};
+ const IDEAS=['Eu sou batedor de meta.','Um não de cada vez, sem perder a energia.','Hoje eu começo a conversa, o resto é consequência.','Meu trabalho é apresentar, a decisão é do casal.','Cabeça fria, sorriso no rosto, próximo casal.','Quem aborda mais, vende mais.','Eu não desisto no meio do dia.','Cada abordagem me deixa melhor que a anterior.','Foco no próximo casal, não no último não.','Eu represento meu time com orgulho.','Disciplina hoje, resultado amanhã.','Minha energia contagia a sala.','Eu mereço estar aqui — e vou provar trabalhando.','Calma na abordagem, firmeza na proposta.'];
+ let ideaIdx=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000)%IDEAS.length;
+ const showIdea=()=>{document.getElementById('mantraIdea').textContent='“'+IDEAS[ideaIdx]+'”'};
+ showIdea();
+ document.getElementById('nextIdea').onclick=()=>{ideaIdx=(ideaIdx+1)%IDEAS.length;showIdea()};
+ document.getElementById('useIdea').onclick=()=>{S.mantra=IDEAS[ideaIdx];saveState(S);renderCopyStatus();
+  document.getElementById('mantra').value=S.mantra;showMantra();
+  const st=document.getElementById('mantraStatus');st.textContent='✅ Frase do dia salva neste aparelho';st.className='muted ok'};
+ document.getElementById('copyDiary').onclick=async()=>{
+  const st=document.getElementById('wipeStatus');
+  if(!S.diary.length){st.textContent='Seu diário ainda está vazio — nada pra copiar.';st.className='muted warn';return}
+  const txt='💭 Meu diário MENTE X ('+S.diary.length+(S.diary.length===1?' registro':' registros')+')\n\n'+
+   S.diary.map(x=>x.d+' · '+x.f+'\nPensamento: '+(x.t||'—')+'\nOlhar justo: '+(x.r||'—')).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);st.textContent='✅ Diário copiado — cole onde quiser guardar.';st.className='muted ok'}
+  catch(e){st.textContent='Não consegui copiar neste aparelho. Tente de novo.';st.className='muted warn'}};
+
+ function diaryFileText(){
+  const care=[...careSet()].sort();
+  let t='💭 Meu diário MENTE X ('+S.diary.length+(S.diary.length===1?' registro':' registros')+')\n'
+   +'Baixado em '+new Date().toLocaleDateString('pt-BR')+' · arquivo pessoal, guarde onde só você alcança.\n\n';
+  if(care.length)t+='🔥 Dias de cuidado ('+care.length+'): '+care.join(', ')+'\n';
+  if(S.mantra)t+='💪 Minha frase forte: '+S.mantra+'\n';
+  if(S.diary.length)t+='\n'+S.diary.map(x=>x.d+' · '+x.f+'\nPensamento: '+(x.t||'—')+'\nOlhar justo: '+String(x.r||'—').replace(/\n/g,'\n  ')).join('\n\n');
+  return t}
+ document.getElementById('downloadDiary').onclick=e=>{
+  const st=document.getElementById('wipeStatus'),btn=e.currentTarget;
+  if(!S.diary.length&&!careSet().size){st.textContent='Seu diário ainda está vazio — nada pra baixar. Escreva 1 linha primeiro.';st.className='muted warn';return}
+  const nome='meu-diario-mente-x-'+dayKey()+'.txt';
+  try{const url=URL.createObjectURL(new Blob(['\ufeff'+diaryFileText()+'\n'],{type:'text/plain;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),4000);
+   const old=btn.textContent;btn.textContent='✅ Arquivo baixado!';setTimeout(()=>btn.textContent=old,2500);
+   S.ultimaCopia=copySnapshot();saveState(S);renderCopyStatus();
+   st.textContent='⬇️ Arquivo '+nome+' baixado — '+S.diary.length+(S.diary.length===1?' registro':' registros')+', '+careSet().size+(careSet().size===1?' dia':' dias')+' de cuidado e sua frase. Ao trocar de celular, use “Trazer de volta” com ele. Guarde onde só você alcança.';
+   st.className='muted ok'}
+  catch(err){st.textContent='Não consegui baixar neste aparelho — use “Copiar meu diário” e cole onde quiser.';st.className='muted warn'}};
+ function parseDiaryFile(txt){
+  const care=[],entries=[];let mantra='',cur=null,campo=null;
+  String(txt||'').replace(/^\ufeff/,'').split(/\r?\n/).forEach(linha=>{
+   const careM=linha.match(/^🔥 Dias de cuidado \(\d+\):\s*(.*)$/);
+   if(careM){careM[1].split(',').map(x=>x.trim()).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).forEach(x=>care.push(x));return}
+   const manM=linha.match(/^💪 Minha frase forte:\s*(.+)$/);
+   if(manM){mantra=manM[1].trim();return}
+   const ini=linha.match(/^(\d{2}\/\d{2}\/\d{4}) · (.+)$/);
+   if(ini){cur={d:ini[1],f:ini[2].trim(),t:'',r:''};entries.push(cur);campo='f';return}
+   if(!cur)return;
+   const pen=linha.match(/^Pensamento:\s?(.*)$/);if(pen){cur.t=pen[1]==='—'?'':pen[1];campo='t';return}
+   const olh=linha.match(/^Olhar justo:\s?(.*)$/);if(olh){cur.r=olh[1]==='—'?'':olh[1];campo='r';return}
+   if(linha.startsWith('  ')&&campo){cur[campo]+='\n'+linha.slice(2);return}
+   if(linha.trim()&&campo&&campo!=='f')cur[campo]+='\n'+linha});
+  entries.forEach(x=>{x.t=x.t.trim();x.r=x.r.trim()});
+  return{entries:entries.filter(x=>x.f),care:[...new Set(care)],mantra}}
+ const entryKey=x=>x.d+'|'+x.f+'|'+x.t+'|'+x.r;
+ const entryDate=x=>{const m=String(x.d||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?Number(m[3]+m[2]+m[1]):0};
+ let pendenteImport=null;
+ const importBox=document.getElementById('importBox');
+ const fecharImport=()=>{pendenteImport=null;importBox.innerHTML=''};
+ document.getElementById('importDiary').onclick=()=>document.getElementById('importFile').click();
+ document.getElementById('importFile').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const st=document.getElementById('wipeStatus');
+  let dados=null;try{dados=parseDiaryFile(await f.text())}catch(err){}
+  if(!dados||(!dados.entries.length&&!dados.care.length&&!dados.mantra)){
+   fecharImport();st.textContent='Não achei diário do MENTE X nesse arquivo — use o .txt baixado pelo botão “Baixar arquivo” (nada foi mexido).';st.className='muted warn';return}
+  const aqui=new Set(S.diary.map(entryKey));
+  const novos=dados.entries.filter(x=>!aqui.has(entryKey(x)));
+  const careAqui=careSet();const careNovos=dados.care.filter(x=>!careAqui.has(x));
+  const totalDepois=Math.min(30,S.diary.length+novos.length);
+  const fora=S.diary.length+novos.length-totalDepois;
+  const mantraEntra=!!dados.mantra&&dados.mantra!==S.mantra&&(!S.mantra||S.mantra==='Eu sou batedor de meta.');
+  pendenteImport={novos,careNovos,mantra:mantraEntra?dados.mantra:'',fora};
+  importBox.innerHTML='<div class="stepbox"><b>⬆️ Trazer de volta desse arquivo?</b>'
+   +'<p class="muted" style="margin:6px 0">Entram '+novos.length+(novos.length===1?' registro novo':' registros novos')
+   +' e '+careNovos.length+(careNovos.length===1?' dia novo':' dias novos')+' de cuidado'
+   +(mantraEntra?'; sua frase forte vem do arquivo':'')
+   +'. O que já está neste aparelho fica — o arquivo só soma o que falta.'
+   +(fora?' Como o diário guarda 30, '+fora+(fora===1?' registro mais antigo fica':' registros mais antigos ficam')+' fora daqui (seguem no arquivo).':'')
+   +(!novos.length&&!careNovos.length&&!mantraEntra?' Na verdade já está tudo aqui — nada muda.':'')
+   +'</p><div class="row"><button type="button" class="btn" id="confirmImport">✅ Trazer de volta</button><button type="button" class="btn btn2" id="cancelImport">Cancelar</button></div></div>';
+  document.getElementById('cancelImport').onclick=()=>{fecharImport();st.textContent='Importação cancelada — nada foi mexido.';st.className='muted'};
+  document.getElementById('confirmImport').onclick=()=>{
+   if(!pendenteImport)return;const d=pendenteImport;fecharImport();hideUndo();
+   S.diary=[...S.diary,...d.novos].sort((a,b)=>entryDate(b)-entryDate(a)).slice(0,30);
+   S.careDays=[...new Set([...(S.careDays||[]),...d.careNovos])].sort().slice(-90);
+   if(d.mantra){S.mantra=d.mantra;document.getElementById('mantra').value=S.mantra;showMantra()}
+   saveState(S);renderDiary();renderStreak();
+   st.textContent='✅ Diário trazido de volta: '+S.diary.length+(S.diary.length===1?' registro':' registros')+' e '+careSet().size+(careSet().size===1?' dia':' dias')+' de cuidado neste aparelho.'
+    +(d.fora?' '+d.fora+(d.fora===1?' registro mais antigo ficou':' registros mais antigos ficaram')+' fora do limite de 30 (seguem no arquivo).':'');
+   st.className='muted ok'}};
+ let wipeArmed=false,wipeTimer=null;
+ document.getElementById('wipeDiary').onclick=()=>{
+  const st=document.getElementById('wipeStatus'),btn=document.getElementById('wipeDiary');
+  if(!S.diary.length&&!S.careDays.length&&!(S.draft.fact||S.draft.thought||S.draft.reframe)){
+   st.textContent='Seu diário já está vazio neste aparelho.';st.className='muted warn';return}
+  if(!wipeArmed){wipeArmed=true;btn.textContent='⚠️ Toque de novo pra apagar tudo';
+   st.textContent='Isso apaga os '+S.diary.length+' registros, o rascunho e a sequência de cuidado deste aparelho. Não tem volta — se quiser guardar, baixe o arquivo antes.';
+   st.className='muted warn';
+   clearTimeout(wipeTimer);wipeTimer=setTimeout(()=>{wipeArmed=false;btn.textContent='🗑️ Apagar tudo deste aparelho'},6000);return}
+  clearTimeout(wipeTimer);wipeArmed=false;btn.textContent='🗑️ Apagar tudo deste aparelho';
+  hideUndo();S.diary=[];S.draft={fact:'',thought:'',reframe:''};S.careDays=[];delete S.ultimaCopia;saveState(S);renderDiary();renderStreak();
+  ['fact','thought','reframe'].forEach(id=>document.getElementById(id).value='');
+  st.textContent='✅ Diário apagado deste aparelho. Ninguém viu, ninguém guarda.';st.className='muted ok'};
+ const ds=document.getElementById('diarySearch');
+ ds.addEventListener('input',()=>{diaryQuery=ds.value;renderDiary()});
+ document.getElementById('clearSearch').onclick=()=>{ds.value='';diaryQuery='';renderDiary();ds.focus()};
+ initSteps();
+ document.getElementById('startBreath').onclick=startBreath;
+ document.getElementById('stopBreath').onclick=()=>stopBreath(true);
+ document.getElementById('breath').onclick=()=>{breathing?stopBreath(true):startBreath()};
 }
+function dayKey(dt){const d=dt||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function careSet(){const set=new Set((S.careDays||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)));
+ (S.diary||[]).forEach(x=>{const m=String(x.d||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)set.add(m[3]+'-'+m[2]+'-'+m[1])});return set}
+function streakInfo(){const set=careSet(),hoje=new Date();let cur=new Date(hoje);
+ if(!set.has(dayKey(cur))){cur.setDate(cur.getDate()-1);if(!set.has(dayKey(cur)))return{streak:0,total:set.size,hoje:false}}
+ let n=0;while(set.has(dayKey(cur))){n++;cur.setDate(cur.getDate()-1)}
+ return{streak:n,total:set.size,hoje:set.has(dayKey(hoje))}}
+function copySnapshot(){return{em:new Date().toLocaleDateString('pt-BR'),registros:S.diary.map(x=>x.d+'|'+x.f+'|'+x.t+'|'+x.r),dias:[...careSet()],frase:S.mantra||''}}
+function renderCopyStatus(){const el=document.getElementById('copyStatus');if(!el)return;
+ const tem=S.diary.length||careSet().size;
+ if(!tem){el.textContent='';return}
+ const c=S.ultimaCopia;
+ if(!c||!Array.isArray(c.registros)){el.textContent='💾 Você ainda não baixou o arquivo neste aparelho. Baixar de vez em quando guarda seu diário, sua sequência e sua frase pra trocar de celular sem perder nada.';el.className='muted';return}
+ const guardados=new Set(c.registros),diasGuardados=new Set(c.dias||[]);
+ const novos=S.diary.filter(x=>!guardados.has(x.d+'|'+x.f+'|'+x.t+'|'+x.r)).length;
+ const diasNovos=[...careSet()].filter(x=>!diasGuardados.has(x)).length;
+ const fraseNova=(S.mantra||'')!==(c.frase||'');
+ if(!novos&&!diasNovos&&!fraseNova){el.textContent='✅ Cópia em dia: último arquivo baixado em '+c.em+' e nada novo desde então.';el.className='muted ok';return}
+ const partes=[];
+ if(novos)partes.push('+'+novos+(novos===1?' registro novo':' registros novos'));
+ if(diasNovos)partes.push('+'+diasNovos+(diasNovos===1?' dia de cuidado':' dias de cuidado'));
+ if(fraseNova)partes.push('frase forte nova');
+ el.textContent='💾 Último arquivo baixado em '+c.em+' — desde então: '+partes.join(', ')+'. Baixe de novo quando quiser atualizar a cópia.';
+ el.className='muted'}
+function markCare(){const k=dayKey();if(!S.careDays.includes(k)){S.careDays.push(k);S.careDays=S.careDays.slice(-90)}renderStreak()}
+const MILESTONES=[{d:7,msg:'Uma semana inteira cuidando da cabeça. Isso é constância de batedor de meta.'},{d:14,msg:'Duas semanas seguidas. O cuidado virou hábito, não esforço.'},{d:30,msg:'Um mês inteiro. Cabeça forte se constrói assim, um dia de cada vez.'},{d:60,msg:'Dois meses seguidos. Pouca gente sustenta isso — você sustentou.'},{d:90,msg:'Três meses seguidos cuidando da cabeça. Marco máximo daqui — parabéns.'}];
+function milestoneHtml(i){if(i.streak<1)return'';
+ const hit=MILESTONES.find(m=>m.d===i.streak);
+ const next=MILESTONES.find(m=>m.d>i.streak);
+ const prev=[...MILESTONES].reverse().find(m=>m.d<i.streak);
+ let h='';
+ if(hit&&i.hoje)h+='<span class="mile">🏅 <b>Marco de '+hit.d+' dias!</b> '+hit.msg+'</span>';
+ else if(prev)h+='<span class="mile">🏅 Marco de '+prev.d+' dias já conquistado nesta sequência.</span>';
+ if(next){const falta=next.d-i.streak,base=prev?prev.d:(hit?hit.d:0),pct=Math.max(4,Math.min(100,Math.round((i.streak-base)/(next.d-base)*100)));
+  h+='<span class="sub">'+(falta===1?(i.hoje?'Amanhã fecha o marco de '+next.d+' dias.':'Hoje fecha o marco de '+next.d+' dias — 1 linha no diário ou o roteiro.'):'Faltam '+falta+' dias pro marco de '+next.d+'.')+'</span><span class="bar" role="img" aria-label="Progresso pro marco de '+next.d+' dias: '+i.streak+' de '+next.d+'"><i style="width:'+pct+'%"></i></span>'}
+ return h}
+function renderStreak(){renderCopyStatus();const el=document.getElementById('careStreak');if(!el)return;const i=streakInfo();el.classList.remove('hidden');
+ if(!i.total){el.innerHTML='🌱 <b>Comece hoje sua sequência de cuidado</b><span class="sub">Faça o roteiro do “não” ou escreva 1 linha no diário. Fica só neste aparelho — ninguém vê, ninguém cobra.</span>';return}
+ if(i.hoje){el.innerHTML='🔥 <b>'+i.streak+(i.streak===1?' dia':' dias seguidos')+' cuidando da cabeça</b> — hoje já conta ✅<span class="sub">'+i.total+(i.total===1?' dia de cuidado':' dias de cuidado')+' neste aparelho. Amanhã, 1 linha no diário ou o roteiro mantém a sequência.</span>'+milestoneHtml(i);return}
+ if(i.streak>0){el.innerHTML='🔥 <b>'+i.streak+(i.streak===1?' dia':' dias seguidos')+' cuidando da cabeça</b> — hoje ainda dá tempo<span class="sub">Roteiro do “não” ou 1 linha no diário mantém a sequência. Só neste aparelho, ninguém vê.</span>'+milestoneHtml(i);return}
+ el.innerHTML='🌱 <b>Retome hoje</b> — você já cuidou da cabeça em '+i.total+(i.total===1?' dia':' dias')+'<span class="sub">Sem culpa pelo intervalo: roteiro do “não” ou 1 linha no diário recomeça a sequência.</span>'}
 function showMantra(){document.getElementById('mantraShow').textContent='“'+S.mantra+'”'}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function renderDiary(){document.getElementById('diary').innerHTML=S.diary.slice(0,5).map(x=>`<div class="check"><span><b>${x.d} · ${esc(x.f)}</b><br><span class="muted">Pensamento: ${esc(x.t)||'—'}<br>Olhar justo: ${esc(x.r)||'—'}</span></span></div>`).join('')||'<p class="muted">Nenhum registro ainda.</p>'}
-function phase(txt,cls,ms,next){const b=document.getElementById('breath');b.textContent=txt;b.className='breath '+cls;timer=setTimeout(next,ms)}
-function cycle(n){if(n<=0){stopBreath();document.getElementById('breath').textContent='✓ Calmo e pronto';return}
+function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+let lastDeleted=null;
+function hideUndo(){lastDeleted=null;const u=document.getElementById('undoBar');if(u){u.classList.add('hidden');u.innerHTML=''}}
+function renderDiary(){renderCopyStatus();
+ const n=S.diary.length;
+ const dc=document.getElementById('diaryCount');
+ if(n>=30){dc.textContent='⚠️ Diário cheio: '+n+' de 30 registros — só neste aparelho, ninguém vê. Salvar um novo tira o mais antigo daqui; se quiser guardar os antigos, toque em “⬇️ Baixar arquivo” aqui embaixo antes de salvar.';dc.className='muted warn'}
+ else if(n>=25){dc.textContent='⚠️ Você tem '+n+' de 30 registros — só neste aparelho, ninguém vê. Faltam '+(30-n)+' pra encher; quando encher, salvar um novo tira o mais antigo. Se quiser guardar, toque em “⬇️ Baixar arquivo” aqui embaixo.';dc.className='muted warn'}
+ else{dc.textContent=n?('Você tem '+n+(n===1?' registro':' registros')+' — só neste aparelho, ninguém vê.'):'Seu diário fica só neste aparelho, ninguém vê.';dc.className='muted'}
+ const q=norm(diaryQuery.trim());
+ const searching=q.length>0;
+ document.getElementById('diarySearchRow').classList.toggle('hidden',n<6&&!searching);
+ document.getElementById('clearSearch').classList.toggle('hidden',!searching);
+ const sc=document.getElementById('searchCount');
+ const indexed=S.diary.map((x,i)=>({x,i}));
+ const found=searching?indexed.filter(({x})=>norm(x.d+' '+x.f+' '+x.t+' '+x.r).includes(q)):indexed;
+ sc.classList.toggle('hidden',!searching);
+ if(searching)sc.textContent=found.length?('Achei '+found.length+' de '+n+' registros pra “'+diaryQuery.trim()+'”.'):('Nenhum registro com “'+diaryQuery.trim()+'”. Tente outra palavra ou limpe a busca.');
+ const list=searching?found:(showAllDiary?indexed:indexed.slice(0,5));
+ document.getElementById('diary').innerHTML=list.map(({x,i})=>`<div class="check"><span><b>${esc(x.d)} · ${esc(x.f)}</b><br><span class="muted">Pensamento: ${esc(x.t)||'—'}<br>Olhar justo: ${esc(x.r)||'—'}</span><br><button type="button" class="del" data-del="${i}">Apagar este registro</button></span></div>`).join('')||(searching?'<p class="muted">Nada por aqui com essa palavra. <button type="button" class="del" id="clearSearch2">Limpar busca e ver todos</button></p>':'<p class="muted">Nenhum registro ainda. O primeiro pode ser de hoje.</p>');
+ const cs2=document.getElementById('clearSearch2');
+ if(cs2)cs2.onclick=()=>{document.getElementById('diarySearch').value='';diaryQuery='';renderDiary()};
+ document.querySelectorAll('#diary [data-del]').forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.del);lastDeleted={x:S.diary[i],i};
+  S.diary.splice(i,1);saveState(S);renderDiary();
+  const st=document.getElementById('diaryStatus');st.textContent='Registro apagado deste aparelho.';st.className='muted ok';
+  const u=document.getElementById('undoBar');
+  u.innerHTML='🗑️ Registro apagado. Tocou sem querer? <button type="button" class="del" id="undoDel">↩️ Desfazer e trazer de volta</button> <button type="button" class="del" id="undoDismiss">Deixar apagado</button>';
+  u.classList.remove('hidden');
+  document.getElementById('undoDel').onclick=()=>{if(!lastDeleted)return;
+   S.diary.splice(Math.min(lastDeleted.i,S.diary.length),0,lastDeleted.x);
+   saveState(S);hideUndo();renderDiary();
+   const st2=document.getElementById('diaryStatus');st2.textContent='✅ Registro de volta no diário, no mesmo lugar.';st2.className='muted ok'};
+  document.getElementById('undoDismiss').onclick=()=>hideUndo()});
+ const tg=document.getElementById('toggleDiary');
+ tg.classList.toggle('hidden',n<=5||searching);
+ tg.textContent=showAllDiary?'Mostrar só os 5 recentes':'👀 Ver todos os '+n+' registros';
+}
+const STEPS=[
+ {t:'🦶 Pés firmes no chão, ombros soltos.',h:'Sinta o peso do corpo. Solta a mandíbula e as mãos.'},
+ {t:'🌬️ Respira fundo e solta devagar.',h:'Uma vez só, sem pressa. O ar saindo leva a tensão junto.'},
+ {t:'🙏 Agradece e deseja bom passeio.',h:'“Obrigado pelo tempo, bom passeio pra vocês!” — com sorriso de verdade.'},
+ {t:'💭 Não foi pessoal. Foi informação.',h:'Horário, bolso, momento ou confiança. Nada disso diz quem você é.'},
+ {t:'😊 Sorriso no rosto, próximo casal.',h:'Você só precisa começar a conversa. A mesma energia, do zero.'}];
+let stepIdx=-1,stepStart=0,stepTimer=null;
+function showStep(){
+ const box=document.getElementById('stepBox');
+ box.classList.remove('hidden');
+ document.getElementById('stepCount').textContent='Passo '+(stepIdx+1)+' de '+STEPS.length;
+ document.getElementById('stepBar').style.width=Math.round((stepIdx+1)/STEPS.length*100)+'%';
+ document.getElementById('stepText').textContent=STEPS[stepIdx].t;
+ document.getElementById('stepHint').textContent=STEPS[stepIdx].h;
+ document.getElementById('stepNext').textContent=stepIdx===STEPS.length-1?'✅ Pronto, próximo casal':'Feito, próximo →';
+ document.getElementById('stepBack').disabled=stepIdx===0;
+}
+function endSteps(done){
+ clearInterval(stepTimer);stepIdx=-1;
+ document.getElementById('stepBox').classList.add('hidden');
+ document.getElementById('startSteps').classList.remove('hidden');
+ const d=document.getElementById('stepDone');
+ if(done){const seg=Math.max(1,Math.round((Date.now()-stepStart)/1000));
+  markCare();saveState(S);const i=streakInfo();
+  d.innerHTML='✅ Roteiro feito em '+seg+'s. Cabeça no lugar — próxima conversa.'
+   +(i.streak>1?' 🔥 '+i.streak+' dias seguidos cuidando da cabeça.':'')
+   +(()=>{const hit=MILESTONES.find(m=>m.d===i.streak);return hit?'<br>🏅 <b>Marco de '+hit.d+' dias!</b> '+hit.msg:''})()
+   +'<br>💪 Sua frase forte: “'+esc(S.mantra)+'” <a href="#diario" id="stepDiary">Registrar no diário</a>';
+  d.className='muted ok';
+  const lk=document.getElementById('stepDiary');
+  if(lk)lk.onclick=()=>{const f=document.getElementById('fact');
+   if(!f.value.trim()){f.value='Recebi um “não” e fiz o roteiro de 30 segundos';
+    f.dispatchEvent(new Event('input',{bubbles:true}))}
+   setTimeout(()=>f.focus(),350)}}
+ else{d.textContent='';d.className='muted'}
+}
+function initSteps(){
+ document.getElementById('startSteps').onclick=()=>{
+  stepIdx=0;stepStart=Date.now();
+  document.getElementById('startSteps').classList.add('hidden');
+  document.getElementById('stepDone').textContent='';
+  showStep()};
+ document.getElementById('stepNext').onclick=()=>{
+  if(stepIdx>=STEPS.length-1){endSteps(true);return}
+  stepIdx++;showStep()};
+ document.getElementById('stepBack').onclick=()=>{if(stepIdx>0){stepIdx--;showStep()}};
+ document.getElementById('stepExit').onclick=()=>endSteps(false);
+}
+function dots(done,total){document.getElementById('breathDots').textContent='●'.repeat(done)+'○'.repeat(Math.max(0,total-done))}
+let countTimer=null;
+function phase(txt,cls,ms,next){const b=document.getElementById('breath');b.className='breath '+cls;
+ b.style.transitionDuration=(ms/1000)+'s';
+ try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}
+ let left=Math.round(ms/1000);b.textContent=txt+' '+left;
+ clearInterval(countTimer);
+ countTimer=setInterval(()=>{left--;if(left>=1)b.textContent=txt+' '+left;else clearInterval(countTimer)},1000);
+ timer=setTimeout(()=>{clearInterval(countTimer);next()},ms)}
+function cycle(n){const total=4,atual=total-n+1;
+ if(n<=0){breathing=false;clearTimeout(timer);clearInterval(countTimer);dots(total,total);
+  const b=document.getElementById('breath');b.className='breath';b.textContent='✓ Calmo e pronto';
+  document.getElementById('breathProgress').textContent='✅ 4 ciclos feitos. Cabeça no lugar — próxima conversa.';
+  document.getElementById('startBreath').disabled=false;document.getElementById('startBreath').textContent='▶ Respirar de novo';return}
+ dots(atual-1,total);
+ document.getElementById('breathProgress').textContent='Ciclo '+atual+' de '+total+' · inspira 4s, segura 4s, solta 6s. Toque no círculo pra parar.';
  phase('Inspira…','in',4000,()=>phase('Segura…','in',4000,()=>phase('Solta devagar…','out',6000,()=>cycle(n-1))))}
-function startBreath(){stopBreath();cycle(4)}
-function stopBreath(){clearTimeout(timer);const b=document.getElementById('breath');b.className='breath';if(b.textContent!=='✓ Calmo e pronto')b.textContent='Pronto?'}
+function startBreath(){clearTimeout(timer);breathing=true;
+ document.getElementById('startBreath').disabled=true;document.getElementById('startBreath').textContent='Respirando…';cycle(4)}
+function stopBreath(manual){clearTimeout(timer);clearInterval(countTimer);breathing=false;dots(0,0);
+ const b=document.getElementById('breath');b.className='breath';b.textContent='Pronto?';
+ document.getElementById('breathProgress').textContent='4 ciclos · inspira 4s, segura 4s, solta 6s. Toque no círculo pra começar ou parar.';
+ const sb=document.getElementById('startBreath');sb.disabled=false;sb.textContent='▶ Começar'}
 </script></body></html>

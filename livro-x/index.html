@@ -15,21 +15,28 @@ input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid 
 .breath{width:190px;height:190px;border-radius:50%;margin:18px auto;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:22px;background:radial-gradient(circle,#ffe1a1,#d2a35b 55%,#7c4a12);color:#111;transition:transform 4s ease-in-out,opacity 4s}.breath.in{transform:scale(1.18)}.breath.out{transform:scale(.82);opacity:.85}
 .quote{font-size:clamp(24px,4vw,38px);line-height:1.25;font-weight:800}.stat{font-size:38px;font-weight:900;color:#f5c86b}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
 #gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}.gatebox{max-width:520px;text-align:center;background:#141416;border:1px solid #d2a35b55;border-radius:24px;padding:30px}
-@media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:170px;padding:20px}.cover .big{font-size:50px}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:118px;padding:16px 18px}.cover .big{font-size:34px}.cover h1{font-size:34px;margin:2px 0}.cover p{font-size:15px}.top{align-items:center}.top .btn{padding:10px 13px;white-space:nowrap}}
+.week{display:flex;gap:6px;margin:10px 0}.day{flex:1;text-align:center;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:12px;padding:8px 2px;font-size:12px;color:#c9c2b4}.day b{display:block;font-size:15px;color:#fff}.day.hoje{border-color:#f5c86b;background:#f5c86b1f}
+.btn.done{background:linear-gradient(135deg,#4ade80,#16a34a);color:#06130a}.readwhen{display:block;font-size:13px;margin-top:4px}.ok{color:#4ade80;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{background:#1b1b1f;color:#fff;border:1px solid #ffffff33;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font:inherit;font-size:14px}.chip.on{background:linear-gradient(135deg,#f5c86b,#b8862f);color:#111;border-color:transparent}
+.bookdetail{background:#ffffff0a;border:1px solid #f5c86b44;border-radius:14px;padding:12px;margin:8px 0}.bookdetail h4{margin:0 0 6px;color:#f5c86b;font-size:15px}.bookdetail p{margin:0 0 10px}
+.nextbook{background:#f5c86b14;border:1px solid #f5c86b55;border-radius:14px;padding:12px;margin:10px 0}.nextbook b{color:#ffe1a1}
+.sharebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sharebtns .btn{flex:1;min-width:140px;text-align:center}
+.notehist{margin-top:14px;border-top:1px solid #ffffff1c;padding-top:10px}.notehist h3{margin:0 0 6px;color:#f5c86b;font-size:16px}.histitem{background:#ffffff0a;border:1px solid #ffffff1c;border-radius:12px;padding:10px;margin:8px 0}.histitem p{margin:4px 0 8px;white-space:pre-wrap;word-break:break-word}.histitem .row .chip{padding:7px 12px;font-size:13px}
 :root{--c1:#7c3aed;--c2:#f59e0b}</style></head>
-<body><div id="gate"><div class="gatebox"><div style="font-size:56px">📚</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a></div></div>
+<body><div id="gate"><div class="gatebox"><div style="font-size:56px">📚</div><h1 id="gateTitle">Carregando…</h1><p id="gateText" class="muted">Conferindo seu acesso da equipe aprovada.</p><a class="btn" href="../">← Abrir PORTAL X</a> <button class="btn btn2 hidden" id="gateRetry" type="button">↻ Tentar de novo</button></div></div>
 <main id="app" class="wrap hidden">
 <section class="cover"><div class="big">📚</div><h1>LIVRO X</h1><p>Livros que viram ação na sala</p></section>
 <div class="top"><div><b id="who"></b><div id="saved" class="muted">Progresso salvo neste aparelho.</div></div><a class="btn btn2" href="../">← PORTAL X</a></div>
 
 <section class="grid">
 <article class="card"><span class="pill">⭐ LIVRO DO MÊS</span><h2>Como Fazer Amigos e Influenciar Pessoas</h2><p class="muted"><b>Dale Carnegie.</b> Resumo próprio do LIVRO X: pessoas se conectam com quem escuta de verdade, lembra do nome, fala do interesse do outro e faz o outro se sentir importante — sem bajulação falsa.</p>
-<h3>📖 Lição do dia</h3><p id="lesson" class="quote" style="font-size:25px"></p><button class="btn" id="doneLesson">✓ Fiz a lição de hoje</button> <span class="pill" id="streak"></span>
+<h3>📖 Lição de hoje <span class="muted" id="lessonDate" style="font-weight:400"></span></h3><p id="lesson" class="quote" style="font-size:25px"></p><button class="btn" id="doneLesson">✓ Fiz a lição de hoje</button> <span class="pill" id="streak"></span>
 <h3>🎯 Desafio prático na sala</h3><p class="muted">Hoje, em cada abordagem, use o nome da pessoa 2 vezes e faça 1 pergunta sobre o sonho dela antes de falar do produto.</p>
 <label class="check"><input type="checkbox" id="challenge"><span><b>Desafio cumprido hoje</b><br><span class="muted">Marque quando fizer na prática.</span></span></label></article>
-<article class="card"><h2>📚 Biblioteca da equipe</h2><div id="books"></div></article>
-<article class="card"><h2>🏆 Seu ranking de leitura</h2><p><span class="stat" id="points">0</span> pontos</p><div class="progress"><i id="bar"></i></div><p class="muted" id="level"></p><p class="muted">Pontos: livro concluído 100 · lição do dia 10 · desafio 20. Ranking entre a equipe entra quando o servidor de leitura for ativado; por enquanto seu progresso fica salvo neste aparelho, sem fingir placar dos outros.</p></article>
-<article class="card"><h2>✍️ O que aprendi</h2><textarea id="note" rows="5" placeholder="Escreva 1 ideia do livro que você vai usar hoje..."></textarea><button class="btn" id="saveNote">Salvar anotação</button></article>
+<article class="card"><h2>📚 Biblioteca da equipe</h2><p class="muted" id="booksProgress"></p><div class="progress"><i id="booksBar"></i></div><div class="nextbook" id="nextBook"></div><div class="chips" id="bookFilters" role="group" aria-label="Filtrar livros"></div><div id="books"></div></article>
+<article class="card"><h2>🏆 Seu ranking de leitura</h2><p><span class="stat" id="points">0</span> pontos</p><div class="progress"><i id="bar"></i></div><p class="muted" id="level"></p><h3>🗓️ Sua semana</h3><div class="week" id="week"></div><p class="muted" style="font-size:13px">✓ lição feita · 🎯 desafio cumprido</p><p class="muted">Pontos: livro concluído 100 · lição do dia 10 · desafio 20. Ranking entre a equipe entra quando o servidor de leitura for ativado; por enquanto seu progresso fica salvo neste aparelho, sem fingir placar dos outros.</p></article>
+<article class="card" id="noteCard"><h2>✍️ O que aprendi</h2><label for="noteBook">Anotação de qual livro?</label><select id="noteBook"></select><p class="muted" id="noteHint" style="font-size:13px;margin:0 0 4px"></p><textarea id="note" rows="5" placeholder="Escreva 1 ideia do livro que você vai usar hoje..."></textarea><button class="btn" id="saveNote">Salvar anotação</button> <span class="muted" id="noteStatus"></span><div class="sharebtns"><button class="btn btn2" id="copyLearned" type="button">📋 Copiar o que aprendi</button><a class="btn btn2" id="whatsLearned" href="#" target="_blank" rel="noopener">💬 Mandar no WhatsApp</a></div><div class="sharebtns"><button class="btn btn2" id="copyAllNotes" type="button">🗂️ Copiar todas as anotações</button><button class="btn btn2" id="downloadNotes" type="button">⬇️ Baixar arquivo (.txt)</button><button class="btn btn2" id="importNotes" type="button">⬆️ Trazer de volta (.txt)</button><input id="importFile" type="file" accept=".txt,text/plain" hidden></div><p class="muted" id="backupStatus" style="font-size:13px"></p><div id="importBox"></div><p class="muted" style="font-size:13px">Compartilhar manda só o texto que você escreveu aqui, com a lição de hoje — você escolhe pra quem enviar. “Copiar todas” junta a anotação geral e a de cada livro, com as versões anteriores e as datas, pra colar onde quiser; “Baixar arquivo” guarda num .txt as anotações e também o seu progresso (livros lidos, lições e desafios, com as datas); “Trazer de volta” lê esse .txt (ex.: ao trocar de celular) e restaura anotações e progresso, com confirmação antes — progresso que já está neste aparelho nunca se perde, o arquivo só soma o que falta.</p><div class="notehist" id="noteHistory"></div></article>
 </section>
 </main><script>const APP_ID='livro-x';
 const API='https://veznreiamwstlulkpocz.supabase.co',APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',SESSION_KEY='portal-x-session-v1';
@@ -48,41 +55,241 @@ async function boot(){
   const owner=OWNER.includes(String(user.email||'').toLowerCase());
   let member=null;
   if(!owner){const rows=await api('/rest/v1/portal_members?select=display_name,active').catch(()=>[]);member=(rows||[]).find(m=>m.active)}
-  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre.');return}
+  if(!owner&&!member){gate('⏳ Aguardando aprovação','Seu acesso ainda não foi liberado pelo Raphael. Quando ele aprovar no CONTROL, este app abre. Se ele já liberou, toque em tentar de novo.',true);return}
   document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
   const who=document.getElementById('who');if(who)who.textContent='Olá, '+((user.user_metadata&&user.user_metadata.display_name)||String(user.email||'').split('@')[0])+' 👋';
   init();
- }catch(e){gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.')}
+ }catch(e){const st=String(e&&e.message||'');if(st==='401'||st==='403')gate('Sessão expirada','Entre de novo no PORTAL X pra abrir este app.');else gate('Sem conexão com o servidor','Confira sua internet e toque em tentar de novo. Seu progresso salvo neste aparelho continua aqui.',true)}
 }
-function gate(t,x){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x}
+function gate(t,x,retry){document.getElementById('gateTitle').textContent=t;document.getElementById('gateText').textContent=x;const b=document.getElementById('gateRetry');if(b)b.classList.toggle('hidden',!retry)}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('gateRetry');if(b)b.onclick=()=>location.reload()});
 document.addEventListener('DOMContentLoaded',boot);
 
 
 const BOOKS=[
- ['Como Fazer Amigos e Influenciar Pessoas','Dale Carnegie','Escuta, nome, interesse genuíno e reconhecimento.','🤝'],
- ['Os Segredos da Mente Milionária','T. Harv Eker','Crenças sobre dinheiro e hábitos de quem constrói patrimônio.','💰'],
- ['Hábitos Atômicos','James Clear','Pequenas melhorias diárias que viram resultado grande.','⚛️'],
- ['A Arte da Guerra','Sun Tzu','Estratégia, leitura do cenário e vitória sem desgaste.','♟️'],
- ['Pense e Enriqueça','Napoleon Hill','Desejo claro, plano, persistência e grupo de apoio.','🔥'],
- ['Inteligência Emocional','Daniel Goleman','Autocontrole, empatia e relação com pessoas.','💛']];
+ ['Como Fazer Amigos e Influenciar Pessoas','Dale Carnegie','Escuta, nome, interesse genuíno e reconhecimento.','🤝','Resumo do LIVRO X: ninguém gosta de ser criticado; as pessoas se abrem pra quem escuta de verdade, lembra do nome, fala do interesse do outro e reconhece o que ele tem de bom — sem bajulação falsa. Na sala, confiança vem antes da proposta.','Hoje: use o nome do casal 2 vezes, escute 2 minutos sem interromper e elogie algo verdadeiro e específico antes de falar do produto.'],
+ ['Os Segredos da Mente Milionária','T. Harv Eker','Crenças sobre dinheiro e hábitos de quem constrói patrimônio.','💰','Resumo do LIVRO X: o jeito que a gente pensa sobre dinheiro manda no resultado — quem só reclama e espera sobrar nunca constrói. Separar uma parte do que entra, pensar em crescer e agir apesar do medo muda o jogo aos poucos.','Hoje: anote quanto entrou na semana e separe um valor fixo, mesmo pequeno, numa conta ou envelope que você não mexe.'],
+ ['Hábitos Atômicos','James Clear','Pequenas melhorias diárias que viram resultado grande.','⚛️','Resumo do LIVRO X: resultado grande nasce de melhoria pequena repetida todo dia. Facilite o hábito bom (deixe visível, comece em 2 minutos) e dificulte o ruim; a sequência de dias vale mais que um dia perfeito.','Hoje: escolha 1 micro-hábito de 2 minutos antes da sala abrir — revisar a meta, arrumar a abordagem ou ler a lição do dia — e marque feito.'],
+ ['A Arte da Guerra','Sun Tzu','Estratégia, leitura do cenário e vitória sem desgaste.','♟️','Resumo do LIVRO X: quem conhece o cenário, o outro lado e a si mesmo entra em vantagem. Preparar antes, escolher onde agir e vencer sem desgaste vale mais que força bruta na hora errada.','Hoje: antes da sala abrir, revise o roteiro da rua/sala e escolha os 3 melhores pontos e horários em vez de abordar no impulso.'],
+ ['Pense e Enriqueça','Napoleon Hill','Desejo claro, plano, persistência e grupo de apoio.','🔥','Resumo do LIVRO X: desejo vago não move ninguém; meta clara com valor e prazo, plano escrito, repetição diária e gente boa por perto transformam intenção em ação. Persistir depois do primeiro “não” separa quem chega.','Hoje: escreva sua meta do mês com número e data, e leia em voz alta antes de sair pra captação.'],
+ ['Inteligência Emocional','Daniel Goleman','Autocontrole, empatia e relação com pessoas.','💛','Resumo do LIVRO X: perceber a própria emoção, segurar o impulso, entender o outro e lidar bem com pessoas pesa tanto quanto técnica. Quem se controla no “não” mantém a porta aberta pra próxima conversa.','Hoje: no primeiro “não”, respire, agradeça pelo tempo e pergunte o que faria sentido pra pessoa — sem discutir nem fechar a cara.']];
 const LESSONS=['Escute sem interromper por 2 minutos. Quem escuta, vende confiança.','Use o nome da pessoa. É o som mais bonito pra ela.','Fale do sonho dela, não só do produto.','Elogie algo verdadeiro e específico hoje.','Antes de responder uma objeção, repita o que entendeu.','Faça a pessoa se sentir importante — de verdade.','Troque crítica por pergunta: “como a gente resolve isso?”'];
 let S;
-function init(){S=loadState({read:{},lessons:{},challenges:{},note:''});
- const today=new Date().toISOString().slice(0,10);const day=Math.floor(Date.now()/864e5);
- document.getElementById('lesson').textContent=LESSONS[day%LESSONS.length];
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function shiftKey(key,days){const[y,m,d]=key.split('-').map(Number);return dateKey(new Date(y,m-1,d+days))}
+function fmtKey(key){const[y,m,d]=key.split('-');return d+'/'+m}
+function todayKey(){return dateKey(new Date())}
+let bookFilter='todos',openBook=-1;
+function renderBooks(){
+ const readCount=BOOKS.filter((b,i)=>S.read[i]).length;
+ const filters=[['todos','Todos ('+BOOKS.length+')'],['faltam','Faltam ler ('+(BOOKS.length-readCount)+')'],['lidos','Lidos ('+readCount+')']];
+ document.getElementById('bookFilters').innerHTML=filters.map(f=>`<button type="button" class="chip${bookFilter===f[0]?' on':''}" data-filter="${f[0]}" aria-pressed="${bookFilter===f[0]}">${f[1]}</button>`).join('');
+ document.querySelectorAll('[data-filter]').forEach(c=>c.onclick=()=>{bookFilter=c.dataset.filter;S.bookFilter=bookFilter;saveState(S);renderBooks()});
+ const nextIdx=BOOKS.findIndex((b,i)=>!S.read[i]);
+ document.getElementById('nextBook').innerHTML=nextIdx===-1
+  ?'🎉 <b>Biblioteca completa!</b> Você já leu os '+BOOKS.length+' livros. Releia o resumo do que mais te ajudou e compartilhe o que aprendeu.'
+  :'👉 <b>Próximo livro pra você:</b> '+BOOKS[nextIdx][0]+' — '+BOOKS[nextIdx][2]+' <button type="button" class="chip" id="openNext">Ver resumo e desafio</button>';
+ const openNext=document.getElementById('openNext');
+ if(openNext)openNext.onclick=()=>{bookFilter='todos';S.bookFilter='todos';openBook=nextIdx;S.lastBook=nextIdx;saveState(S);renderBooks();const el=document.querySelector('[data-bookrow="'+nextIdx+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})};
+ const shown=BOOKS.map((b,i)=>i).filter(i=>bookFilter==='todos'||(bookFilter==='lidos'?S.read[i]:!S.read[i]));
  const box=document.getElementById('books');
- box.innerHTML=BOOKS.map((b,i)=>`<div class="book"><div class="spine">${b[3]}</div><div><b>${b[0]}</b><div class="muted">${b[1]}<br>${b[2]}</div><label class="check"><input type="checkbox" data-book="${i}" ${S.read[i]?'checked':''}><span>Marcar como lido</span></label></div></div>`).join('');
- box.querySelectorAll('[data-book]').forEach(c=>c.onchange=()=>{S.read[c.dataset.book]=c.checked;saveState(S);render()});
- document.getElementById('challenge').checked=!!S.challenges[today];
- document.getElementById('challenge').onchange=e=>{S.challenges[today]=e.target.checked;saveState(S);render()};
- document.getElementById('doneLesson').onclick=()=>{S.lessons[today]=true;saveState(S);render()};
- document.getElementById('note').value=S.note||'';
- document.getElementById('saveNote').onclick=()=>{S.note=document.getElementById('note').value;saveState(S)};
+ box.innerHTML=shown.length?shown.map(i=>{const b=BOOKS[i];const lido=!!S.read[i];const quando=lido?(S.readDates&&S.readDates[i]?'✅ Lido em '+fmtKey(S.readDates[i]):'✅ Lido'):'';
+  const temNota=!!(S.notes&&String(S.notes[i]||'').trim());
+  const detail=openBook===i?`<div class="bookdetail"><h4>📖 Resumo</h4><p class="muted">${b[4]}</p><h4>🎯 Desafio prático deste livro</h4><p class="muted">${b[5]}</p>${temNota?'<p class="ok">✍️ Você já tem anotação deste livro.</p>':''}<button type="button" class="chip" data-notebook="${i}">${temNota?'✍️ Ver/editar minha anotação deste livro':'✍️ Anotar o que aprendi deste livro'}</button></div>`:'';
+  return `<div class="book" data-bookrow="${i}"><div class="spine">${b[3]}</div><div><b>${b[0]}</b><div class="muted">${b[1]}<br>${b[2]}</div><button type="button" class="chip" data-openbook="${i}" aria-expanded="${openBook===i}">${openBook===i?'Fechar resumo':'Ver resumo e desafio'}</button>${detail}<label class="check"><input type="checkbox" data-book="${i}" ${lido?'checked':''}><span>${lido?'Lido — desmarcar se marcou sem querer':'Marcar como lido'}<span class="readwhen ok">${quando}</span></span></label></div></div>`}).join('')
+  :'<p class="muted">'+(bookFilter==='lidos'?'Você ainda não marcou nenhum livro como lido. Toque em “Faltam ler” e comece pelo próximo livro acima.':'🎉 Nada faltando aqui — biblioteca completa!')+'</p>';
+ box.querySelectorAll('[data-book]').forEach(c=>c.onchange=()=>{const i=c.dataset.book;S.read[i]=c.checked;S.readDates=S.readDates||{};if(c.checked)S.readDates[i]=todayKey();else delete S.readDates[i];saveState(S);renderBooks();render()});
+ box.querySelectorAll('[data-openbook]').forEach(c=>c.onclick=()=>{const i=Number(c.dataset.openbook);openBook=openBook===i?-1:i;if(openBook===-1)delete S.lastBook;else S.lastBook=i;saveState(S);renderBooks()});
+ box.querySelectorAll('[data-notebook]').forEach(c=>c.onclick=()=>{const i=Number(c.dataset.notebook);if(window.__setNoteBook)window.__setNoteBook(String(i));document.getElementById('noteCard').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('note').focus()});
+}
+function init(){S=loadState({read:{},readDates:{},lessons:{},challenges:{},note:''});S.readDates=S.readDates||{};
+ if(!S.notes||typeof S.notes!=='object'){S.notes={};if(S.note)S.notes.geral=S.note}
+ if(S.noteBook===undefined||(S.noteBook!=='geral'&&!BOOKS[Number(S.noteBook)]))S.noteBook='geral';
+ if(!S.noteHistory||typeof S.noteHistory!=='object')S.noteHistory={};
+ if(!S.noteSavedDay||typeof S.noteSavedDay!=='object')S.noteSavedDay={};
+ bookFilter=['todos','faltam','lidos'].includes(S.bookFilter)?S.bookFilter:'todos';
+ openBook=(Number.isInteger(S.lastBook)&&BOOKS[S.lastBook])?S.lastBook:-1;
+ if(openBook!==-1&&bookFilter!=='todos'&&((bookFilter==='lidos')!==!!S.read[openBook]))bookFilter='todos';
+ const today=todayKey();const now=new Date();
+ const dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+ document.getElementById('lesson').textContent=LESSONS[dayNum%LESSONS.length];
+ document.getElementById('lessonDate').textContent='· '+now.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+ renderBooks();
+ const ch=document.getElementById('challenge');ch.checked=!!S.challenges[today];
+ ch.onchange=e=>{S.challenges[today]=e.target.checked;saveState(S);render()};
+ document.getElementById('doneLesson').onclick=()=>{if(S.lessons[today])delete S.lessons[today];else S.lessons[today]=true;saveState(S);render()};
+ const note=document.getElementById('note');
+ let timer=null;
+ const status=document.getElementById('noteStatus');
+ const sel=document.getElementById('noteBook'),hint=document.getElementById('noteHint');
+ const noteLabel=k=>k==='geral'?'Anotação geral':'“'+BOOKS[Number(k)][0]+'”';
+ const buildOptions=()=>{sel.innerHTML='<option value="geral">📝 Anotação geral'+(String(S.notes.geral||'').trim()?' ✍️':'')+'</option>'+BOOKS.map((b,i)=>'<option value="'+i+'">'+b[3]+' '+b[0]+(String(S.notes[i]||'').trim()?' ✍️':'')+'</option>').join('');sel.value=String(S.noteBook)};
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const histOf=k=>Array.isArray(S.noteHistory[k])?S.noteHistory[k]:[];
+ const snapshot=(k,text,day)=>{const t=String(text||'');if(!t.trim())return false;
+  const h=histOf(k);if(h.length&&h[0].t===t)return false;
+  h.unshift({d:day||S.noteSavedDay[k]||todayKey(),t});S.noteHistory[k]=h.slice(0,10);return true};
+ const fmtDay=d=>{const p=String(d||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d};
+ const noteKeys=()=>['geral',...BOOKS.map((b,i)=>String(i))];
+ const notesSummary=()=>{let textos=0,secoes=0;noteKeys().forEach(k=>{const atual=String(S.notes[k]||'').trim();const h=histOf(k).filter(v=>String(v&&v.t||'').trim());if(atual||h.length)secoes++;textos+=(atual?1:0)+h.length});return{textos,secoes}};
+ const progressSummary=()=>{const lidos=BOOKS.map((b,i)=>i).filter(i=>S.read[i]);
+  const licoes=Object.keys(S.lessons||{}).filter(k=>S.lessons[k]).sort();
+  const desafios=Object.keys(S.challenges||{}).filter(k=>S.challenges[k]).sort();
+  return{lidos,licoes,desafios,total:lidos.length+licoes.length+desafios.length,
+   pontos:lidos.length*100+licoes.length*10+desafios.length*20}};
+ const refreshBackup=()=>{const el=document.getElementById('backupStatus');if(!el)return;const r=notesSummary();const pg=progressSummary();const ld=S.lastDownload;
+  if(!r.textos&&!pg.total){el.textContent='';return}
+  if(!ld||!ld.day){el.textContent='💾 Você ainda não baixou o arquivo neste aparelho — se trocar de celular, baixe pra levar suas anotações e seu progresso.';return}
+  const novosPts=pg.pontos-(ld.pontos||0),novosTxt=r.textos-(ld.textos||0);
+  if(novosPts<=0&&novosTxt<=0){el.innerHTML='<span class="ok">✅ Cópia em dia: último arquivo baixado em '+fmtDay(ld.day)+' e nada novo desde então.</span>';return}
+  const partes=[];if(novosPts>0)partes.push('+'+novosPts+' pontos');if(novosTxt>0)partes.push('+'+novosTxt+(novosTxt===1?' texto de anotação':' textos de anotações'));
+  el.textContent='💾 Último arquivo baixado em '+fmtDay(ld.day)+' — desde então você ganhou '+partes.join(' e ')+'. Baixe de novo quando quiser atualizar a cópia.'};
+ window.__refreshBackup=refreshBackup;
+ const refreshCopyAll=()=>{refreshBackup();const btn=document.getElementById('copyAllNotes');if(!btn)return;const r=notesSummary();btn.textContent=r.textos?'🗂️ Copiar todas as anotações ('+r.textos+(r.textos===1?' texto':' textos')+' em '+r.secoes+(r.secoes===1?' anotação':' anotações')+')':'🗂️ Copiar todas as anotações';const dl=document.getElementById('downloadNotes');const pg=progressSummary();if(dl)dl.textContent=r.textos?'⬇️ Baixar arquivo (.txt) ('+r.textos+(r.textos===1?' texto':' textos')+' + progresso)':(pg.total?'⬇️ Baixar arquivo (.txt) (progresso)':'⬇️ Baixar arquivo (.txt)')};
+ const allNotesText=()=>{const partes=[];noteKeys().forEach(k=>{const atual=String(S.notes[k]||'').trim();const h=histOf(k).filter(v=>String(v&&v.t||'').trim());if(!atual&&!h.length)return;const titulo=k==='geral'?'📝 Anotação geral':BOOKS[Number(k)][3]+' “'+BOOKS[Number(k)][0]+'” — '+BOOKS[Number(k)][1];let bloco=titulo+'\n';if(atual)bloco+='Atual'+(S.noteSavedDay[k]?' (salva em '+fmtDay(S.noteSavedDay[k])+')':'')+': '+atual+'\n';if(h.length)bloco+='Versões anteriores:\n'+h.map(v=>'• '+fmtDay(v.d)+': '+String(v.t).trim()).join('\n')+'\n';partes.push(bloco.trim())});const pg=progressSummary();
+  let blocoPg='🏆 Meu progresso no LIVRO X\n';
+  blocoPg+='Livros lidos ('+pg.lidos.length+'): '+(pg.lidos.length?'':'nenhum ainda')+'\n';
+  pg.lidos.forEach(i=>{blocoPg+='• '+BOOKS[i][0]+(S.readDates&&S.readDates[i]?' (lido em '+fmtDay(S.readDates[i])+')':'')+'\n'});
+  blocoPg+='Lições feitas ('+pg.licoes.length+')'+(pg.licoes.length?': '+pg.licoes.map(fmtDay).join(', '):': nenhuma ainda')+'\n';
+  blocoPg+='Desafios cumpridos ('+pg.desafios.length+')'+(pg.desafios.length?': '+pg.desafios.map(fmtDay).join(', '):': nenhum ainda')+'\n';
+  blocoPg+='Pontos na exportação: '+pg.pontos+' (livro 100 · lição 10 · desafio 20)';
+  const cab='📚 Minhas anotações do LIVRO X\nExportado em '+fmtDay(todayKey())+'\n\n'+blocoPg;
+  if(!partes.length)return pg.total?cab+'\n\nSem anotações neste arquivo — só o progresso acima.':'';
+  return cab+'\n\n'+partes.join('\n\n')};
+ let confirmDel=-1;
+ const renderHistory=()=>{refreshCopyAll();const box=document.getElementById('noteHistory');const h=histOf(S.noteBook);
+  if(!h.length){box.innerHTML='<h3>🕘 Versões anteriores</h3><p class="muted" style="font-size:13px;margin:0">Quando você mudar esta anotação num outro dia (ou tocar em Salvar anotação), o texto anterior fica guardado aqui por data — nada se perde ao reescrever.</p>';return}
+  box.innerHTML='<h3>🕘 Versões anteriores de '+esc(noteLabel(S.noteBook))+' ('+h.length+')</h3>'+h.map((v,i)=>
+   '<div class="histitem"><b>'+esc(fmtDay(v.d))+'</b><p class="muted">'+esc(v.t)+'</p><div class="row">'
+   +'<button type="button" class="chip" data-restore="'+i+'">↩️ Restaurar esta versão</button>'
+   +'<button type="button" class="chip" data-delhist="'+i+'">'+(confirmDel===i?'Apagar mesmo?':'✕ Apagar versão')+'</button></div></div>').join('')
+   +'<p class="muted" style="font-size:13px">Restaurar não apaga o texto atual: ele entra aqui como versão de hoje.</p>';
+  box.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.restore);const v=histOf(S.noteBook)[i];if(!v)return;
+   clearTimeout(timer);const atual=note.value;S.noteHistory[S.noteBook]=histOf(S.noteBook).filter((_,j)=>j!==i);
+   if(atual.trim()&&atual!==v.t)snapshot(S.noteBook,atual,todayKey());
+   note.value=v.t;S.notes[S.noteBook]=v.t;S.note=S.notes.geral||'';S.noteSavedDay[S.noteBook]=todayKey();confirmDel=-1;
+   saveState(S);buildOptions();renderHistory();
+   status.innerHTML='<span class="ok">↩️ Versão de '+esc(fmtDay(v.d))+' restaurada em '+esc(noteLabel(S.noteBook))+'.</span>'});
+  box.querySelectorAll('[data-delhist]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.delhist);
+   if(confirmDel!==i){confirmDel=i;renderHistory();return}
+   S.noteHistory[S.noteBook]=histOf(S.noteBook).filter((_,j)=>j!==i);confirmDel=-1;saveState(S);renderHistory();
+   status.textContent='Versão antiga apagada deste aparelho.'})};
+ const loadNote=()=>{note.value=S.notes[S.noteBook]||'';confirmDel=-1;
+  note.placeholder=S.noteBook==='geral'?'Escreva 1 ideia que você vai usar hoje...':'Escreva 1 ideia de “'+BOOKS[Number(S.noteBook)][0]+'” que você vai usar hoje...';
+  hint.textContent=S.noteBook==='geral'?'Cada livro tem a própria anotação — trocar de livro aqui não apaga nem mistura o que você já escreveu.':'Esta anotação fica guardada só neste livro. O ✍️ na lista mostra onde você já anotou.';
+  renderHistory()};
+ const persistNote=force=>{const k=S.noteBook,antes=S.notes[k]||'',hoje=todayKey();
+  if(antes.trim()&&antes!==note.value&&(force||S.noteSavedDay[k]!==hoje))snapshot(k,antes,S.noteSavedDay[k]||hoje);
+  S.notes[k]=note.value;S.note=S.notes.geral||'';S.noteSavedDay[k]=hoje};
+ const saveNote=force=>{persistNote(force);saveState(S);buildOptions();renderHistory();status.innerHTML='<span class="ok">✓ Anotação de '+noteLabel(S.noteBook)+' salva neste aparelho · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</span>'};
+ window.__setNoteBook=k=>{clearTimeout(timer);persistNote(false);S.noteBook=k;saveState(S);buildOptions();loadNote();status.textContent='Mostrando a anotação de '+noteLabel(k)+'.'};
+ buildOptions();loadNote();
+ sel.onchange=()=>window.__setNoteBook(sel.value);
+ note.addEventListener('input',()=>{status.textContent='✍️ Salvando…';clearTimeout(timer);timer=setTimeout(saveNote,700)});
+ document.getElementById('saveNote').onclick=()=>{clearTimeout(timer);saveNote(true)};
+ const learnedText=()=>{const idea=note.value.trim();if(!idea)return '';
+  const livro=S.noteBook==='geral'?'':'Livro: '+BOOKS[Number(S.noteBook)][0]+'\n\n';
+  return '📚 O que aprendi no LIVRO X\n\n'+livro+'Lição de hoje: '+document.getElementById('lesson').textContent+'\n\nMinha ideia pra usar hoje: '+idea+'\n\n'+document.getElementById('streak').textContent};
+ const needIdea=()=>{status.textContent='✍️ Escreva 1 ideia aqui primeiro, depois compartilhe.';note.focus()};
+ document.getElementById('copyLearned').onclick=async e=>{const t=learnedText();if(!t){needIdea();return}
+  const btn=e.currentTarget;try{await navigator.clipboard.writeText(t);btn.textContent='✅ Copiado! Cole onde quiser'}catch(err){status.textContent='Não consegui copiar neste aparelho — selecione o texto e copie na mão.'}
+  setTimeout(()=>btn.textContent='📋 Copiar o que aprendi',2500)};
+ const flushNote=()=>{clearTimeout(timer);if(note.value!==(S.notes[S.noteBook]||'')){persistNote(false);saveState(S);buildOptions();renderHistory()}};
+ document.getElementById('copyAllNotes').onclick=async e=>{flushNote();const t=allNotesText();const btn=e.currentTarget;if(!t){status.textContent='✍️ Você ainda não tem anotação pra copiar — escreva 1 ideia aqui primeiro.';note.focus();return}const r=notesSummary();try{await navigator.clipboard.writeText(t);btn.textContent='✅ Todas copiadas! ('+r.textos+(r.textos===1?' texto':' textos')+') Cole onde quiser';status.innerHTML='<span class="ok">🗂️ Todas as anotações copiadas — geral, livros e versões anteriores, com as datas.</span>'}catch(err){status.textContent='Não consegui copiar neste aparelho — abra cada anotação e copie na mão.'}setTimeout(refreshCopyAll,2500)};
+ document.getElementById('downloadNotes').onclick=e=>{flushNote();const t=allNotesText();const btn=e.currentTarget;if(!t){status.textContent='✍️ Você ainda não tem anotação nem progresso pra baixar — marque uma lição ou escreva 1 ideia primeiro.';note.focus();return}const r=notesSummary();const pg=progressSummary();const nome='anotacoes-livro-x-'+todayKey()+'.txt';try{const url=URL.createObjectURL(new Blob(['\ufeff'+t+'\n'],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);S.lastDownload={day:todayKey(),pontos:pg.pontos,textos:r.textos};saveState(S);refreshBackup();btn.textContent='✅ Arquivo baixado!';status.innerHTML='<span class="ok">⬇️ Arquivo '+nome+' baixado — '+(r.textos?r.textos+(r.textos===1?' texto de anotação':' textos de anotações')+' e ':'')+'seu progresso ('+pg.lidos.length+(pg.lidos.length===1?' livro lido':' livros lidos')+', '+pg.licoes.length+(pg.licoes.length===1?' lição':' lições')+', '+pg.desafios.length+(pg.desafios.length===1?' desafio':' desafios')+'). Ao trocar de celular, use “Trazer de volta” com ele.</span>'}catch(err){status.textContent='Não consegui baixar neste aparelho — use “Copiar todas” e cole onde quiser.'}setTimeout(refreshCopyAll,2500)};
+ const parseImported=txt=>{const limpo=String(txt||'').replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');
+  if(!limpo.includes('Minhas anotações do LIVRO X'))return null;
+  const titulos={'📝 Anotação geral':'geral'};BOOKS.forEach((b,i)=>{titulos[b[3]+' “'+b[0]+'” — '+b[1]]=String(i)});
+  const secoes={};let atual=null;const progresso={lidos:{},licoes:[],desafios:[]};let emProgresso=false;
+  const datasDe=linha=>[...linha.matchAll(/(\d{2})\/(\d{2})\/(\d{4})/g)].map(m=>m[3]+'-'+m[2]+'-'+m[1]);
+  limpo.split('\n').forEach(linha=>{const t=linha.trim();
+   if(t==='🏆 Meu progresso no LIVRO X'){emProgresso=true;atual=null;return}
+   if(Object.prototype.hasOwnProperty.call(titulos,t)){emProgresso=false;atual=titulos[t];secoes[atual]={atual:'',dia:'',hist:[]};return}
+   if(emProgresso){
+    if(t.startsWith('• ')){const nome=t.slice(2).replace(/ \(lido em .*$/,'');
+     const i=BOOKS.findIndex(b=>b[0]===nome);
+     if(i>=0)progresso.lidos[i]=datasDe(t)[0]||''}
+    else if(t.startsWith('Lições feitas'))progresso.licoes=datasDe(t);
+    else if(t.startsWith('Desafios cumpridos'))progresso.desafios=datasDe(t);
+    return}
+   if(!atual)return;const sec=secoes[atual];
+   if(t==='Versões anteriores:'){sec._hist=true;return}
+   if(!sec._hist){const m=linha.match(/^Atual(?: \(salva em (\d{2})\/(\d{2})\/(\d{4})\))?: ?(.*)$/);
+    if(m){sec.dia=m[1]?m[3]+'-'+m[2]+'-'+m[1]:'';sec.atual=m[4]||'';sec._comecou=true}
+    else if(sec._comecou)sec.atual+='\n'+linha;return}
+   const h=linha.match(/^• (\d{2})\/(\d{2})\/(\d{4}): ?(.*)$/);
+   if(h)sec.hist.push({d:h[3]+'-'+h[2]+'-'+h[1],t:h[4]||''});
+   else if(sec.hist.length)sec.hist[sec.hist.length-1].t+='\n'+linha});
+  let textos=0;Object.values(secoes).forEach(sec=>{sec.atual=String(sec.atual||'').trim();
+   sec.hist=sec.hist.map(v=>({d:v.d,t:String(v.t||'').trim()})).filter(v=>v.t).slice(0,10);
+   delete sec._hist;delete sec._comecou;textos+=(sec.atual?1:0)+sec.hist.length});
+  const validas=Object.keys(secoes).filter(k=>secoes[k].atual||secoes[k].hist.length);
+  progresso.licoes=[...new Set(progresso.licoes)];progresso.desafios=[...new Set(progresso.desafios)];
+  const temProgresso=Object.keys(progresso.lidos).length||progresso.licoes.length||progresso.desafios.length;
+  return (validas.length||temProgresso)?{secoes,textos,secoesN:validas.length,progresso}:null};
+ let pendenteImport=null;
+ const importBox=document.getElementById('importBox');
+ const fecharImport=()=>{pendenteImport=null;importBox.innerHTML=''};
+ document.getElementById('importNotes').onclick=()=>{flushNote();document.getElementById('importFile').click()};
+ document.getElementById('importFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>1048576){status.textContent='Esse arquivo é grande demais pra ser o .txt do LIVRO X — confira e tente o arquivo baixado pelo LIVRO X.';return}
+  let dados=null;try{dados=parseImported(await f.text())}catch(err){}
+  if(!dados){fecharImport();status.textContent='Não achei anotações nem progresso do LIVRO X nesse arquivo — use o .txt baixado pelo botão “Baixar arquivo” (nada foi mexido).';return}
+  pendenteImport=dados;
+  const nomes=noteKeys().filter(k=>dados.secoes[k]&&(dados.secoes[k].atual||dados.secoes[k].hist.length)).map(k=>noteLabel(k)).join(', ');
+  const pg=dados.progresso||{lidos:{},licoes:[],desafios:[]};
+  const novosLivros=Object.keys(pg.lidos).filter(i=>!S.read[i]).length;
+  const novasLicoes=pg.licoes.filter(k=>!S.lessons[k]).length;
+  const novosDesafios=pg.desafios.filter(k=>!S.challenges[k]).length;
+  const temPg=Object.keys(pg.lidos).length||pg.licoes.length||pg.desafios.length;
+  const tituloPg=temPg?Object.keys(pg.lidos).length+(Object.keys(pg.lidos).length===1?' livro lido':' livros lidos')+', '+pg.licoes.length+(pg.licoes.length===1?' lição':' lições')+' e '+pg.desafios.length+(pg.desafios.length===1?' desafio':' desafios'):'';
+  importBox.innerHTML='<div class="histitem"><b>⬆️ Trazer de volta '+(dados.textos?dados.textos+(dados.textos===1?' texto':' textos')+' em '+dados.secoesN+(dados.secoesN===1?' anotação':' anotações'):'')+(dados.textos&&temPg?' + ':'')+(temPg?'progresso ('+tituloPg+')':'')+'?</b>'
+   +'<p class="muted">'+(nomes?'Anotações do arquivo: '+esc(nomes)+'. Essas anotações passam a valer neste aparelho; se o texto atual de alguma for diferente, ele entra nas versões anteriores. ':'')
+   +(temPg?'Progresso do arquivo soma com o daqui: entram '+novosLivros+(novosLivros===1?' livro novo':' livros novos')+', '+novasLicoes+(novasLicoes===1?' lição nova':' lições novas')+' e '+novosDesafios+(novosDesafios===1?' desafio novo':' desafios novos')+' — o que você já marcou neste aparelho continua, nada é desmarcado. ':'Arquivo antigo, sem progresso: só as anotações voltam, seu progresso daqui fica como está. ')
+   +'O que não está no arquivo fica como está.</p>'
+   +'<div class="row"><button type="button" class="chip" id="confirmImport">✅ Trazer de volta</button><button type="button" class="chip" id="cancelImport">Cancelar</button></div></div>';
+  document.getElementById('cancelImport').onclick=()=>{fecharImport();status.textContent='Importação cancelada — nada foi mexido.'};
+  document.getElementById('confirmImport').onclick=()=>{if(!pendenteImport)return;const d=pendenteImport;
+   Object.keys(d.secoes).forEach(k=>{const sec=d.secoes[k];if(!sec.atual&&!sec.hist.length)return;
+    const antes=String(S.notes[k]||'');
+    const hist=sec.hist.filter(v=>v.t!==sec.atual);
+    if(antes.trim()&&antes.trim()!==sec.atual&&!hist.some(v=>v.t===antes.trim()))
+     hist.unshift({d:S.noteSavedDay[k]||todayKey(),t:antes.trim()});
+    S.notes[k]=sec.atual;S.noteHistory[k]=hist.slice(0,10);
+    if(sec.atual)S.noteSavedDay[k]=sec.dia||todayKey();else delete S.noteSavedDay[k]});
+   const pg=d.progresso||{lidos:{},licoes:[],desafios:[]};let nLivros=0,nLicoes=0,nDesafios=0;
+   S.readDates=S.readDates||{};
+   Object.keys(pg.lidos).forEach(i=>{if(!S.read[i])nLivros++;S.read[i]=true;
+    const dia=pg.lidos[i];if(dia&&(!S.readDates[i]||dia<S.readDates[i]))S.readDates[i]=dia});
+   pg.licoes.forEach(k=>{if(!S.lessons[k])nLicoes++;S.lessons[k]=true});
+   pg.desafios.forEach(k=>{if(!S.challenges[k])nDesafios++;S.challenges[k]=true});
+   S.note=S.notes.geral||'';fecharImport();saveState(S);buildOptions();loadNote();renderBooks();render();
+   document.getElementById('challenge').checked=!!S.challenges[todayKey()];
+   status.innerHTML='<span class="ok">⬆️ Trazido de volta'+(d.textos?' — '+d.textos+(d.textos===1?' texto':' textos')+' em '+d.secoesN+(d.secoesN===1?' anotação':' anotações'):'')
+    +((nLivros||nLicoes||nDesafios)?' e progresso somado: +'+nLivros+(nLivros===1?' livro':' livros')+', +'+nLicoes+(nLicoes===1?' lição':' lições')+', +'+nDesafios+(nDesafios===1?' desafio':' desafios')+' (agora '+progressSummary().pontos+' pontos)':'')
+    +'. Nada que já estava neste aparelho se perdeu.</span>'}};
+ document.getElementById('whatsLearned').onclick=e=>{const t=learnedText();if(!t){e.preventDefault();needIdea();return}
+  e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(t)};
  render();
 }
-function render(){const read=Object.values(S.read).filter(Boolean).length,les=Object.values(S.lessons).filter(Boolean).length,ch=Object.values(S.challenges).filter(Boolean).length;
+function streak(){const today=todayKey();let k=S.lessons[today]?today:shiftKey(today,-1),n=0;while(S.lessons[k]){n++;k=shiftKey(k,-1)}return n}
+function render(){const today=todayKey();if(window.__refreshBackup)window.__refreshBackup();
+ const read=Object.values(S.read).filter(Boolean).length,les=Object.values(S.lessons).filter(Boolean).length,ch=Object.values(S.challenges).filter(Boolean).length;
  const pts=read*100+les*10+ch*20;document.getElementById('points').textContent=pts;
- document.getElementById('bar').style.width=Math.min(100,pts/6)+'%';
- document.getElementById('level').textContent=pts>=400?'🥇 Leitor de elite':pts>=200?'🥈 Leitor forte':pts>=80?'🥉 Começou bem':'🌱 Primeiro passo dado';
- document.getElementById('streak').textContent='🔥 '+les+' lições feitas';}
+ const levels=[[400,'🥇 Leitor de elite'],[200,'🥈 Leitor forte'],[80,'🥉 Começou bem'],[0,'🌱 Primeiro passo dado']];
+ const cur=levels.find(l=>pts>=l[0]);const next=levels.filter(l=>l[0]>pts).pop();
+ document.getElementById('bar').style.width=(next?Math.min(100,Math.round((pts-cur[0])/(next[0]-cur[0])*100)):100)+'%';
+ document.getElementById('level').textContent=cur[1]+(next?' · faltam '+(next[0]-pts)+' pontos pra '+next[1]:' · nível máximo, parabéns!');
+ document.getElementById('booksProgress').textContent='📖 Você já leu '+read+' de '+BOOKS.length+' livros'+(read===BOOKS.length?' — biblioteca completa! 🎉':'');
+ document.getElementById('booksBar').style.width=Math.round(read/BOOKS.length*100)+'%';
+ const done=!!S.lessons[today];const btn=document.getElementById('doneLesson');
+ btn.textContent=done?'✅ Lição de hoje feita — tocar pra desfazer':'✓ Fiz a lição de hoje';
+ btn.classList.toggle('done',done);
+ const seq=streak();
+ document.getElementById('streak').textContent='🔥 '+seq+(seq===1?' dia seguido':' dias seguidos')+' · '+les+(les===1?' lição no total':' lições no total');
+ const nomes=['dom','seg','ter','qua','qui','sex','sáb'];
+ document.getElementById('week').innerHTML=[6,5,4,3,2,1,0].map(back=>{const k=shiftKey(today,-back);const[y,m,d]=k.split('-').map(Number);const dt=new Date(y,m-1,d);
+  const marks=(S.lessons[k]?'✓':'·')+(S.challenges[k]?' 🎯':'');
+  return `<div class="day${back===0?' hoje':''}">${back===0?'hoje':nomes[dt.getDay()]}<b>${marks}</b>${fmtKey(k)}</div>`}).join('');
+}
 </script></body></html>

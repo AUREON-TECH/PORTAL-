@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MULTIPROPERTY — O Jogo dos Grandes Investidores</title>
+<title>MULTIPROPERTY X — O Jogo dos Grandes Investidores</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--gold:#d4af37;--gold2:#f3d97b;--teal:#241c0e;--teal2:#171208;--panel:#1d170c;--cream:#f7f3df;--ink:#17323a}
@@ -655,13 +655,41 @@ body.rollfocus .center .rollbtn{animation:rollpulse54 1s infinite}
 .tile .pr{background:rgba(5,8,16,.72);border-radius:4px;padding:0 3px 1px}
 .tile .bldg{bottom:13%}.rankrow{font-size:13.5px}.rankrow .rp{font-size:17px}
 @media(max-width:900px){#sidePlayers .pbox .pn{font-size:11.5px}#sidePlayers .pbox .cash{font-size:12.5px}#sidePlayers .pbox .pw{font-size:14px}}
+/* ===== MULTIPROPERTY X v56 — convite fácil, nome lembrado, volta ao Portal ===== */
+.portalback{position:absolute;top:14px;left:14px;color:var(--gold2);text-decoration:none;font-weight:900;border:1.5px solid rgba(212,175,55,.6);border-radius:999px;padding:8px 14px;background:rgba(23,18,8,.75);font-size:14px;z-index:5}
+#homeScreen{position:relative}
+.convite{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.convite button,.convite a{display:block;width:100%;padding:15px 10px;border-radius:14px;font-size:17px;font-weight:900;text-align:center;text-decoration:none}
+.convite .copiar{background:linear-gradient(180deg,#f3d97b,#d4af37);color:#241c0e}
+.convite .whats{background:linear-gradient(180deg,#2fce6e,#1da851);color:#fff}
+/* ===== MULTIPROPERTY X volta 2 — aviso de vez e conexão visível ===== */
+#connBanner{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;background:rgba(90,18,18,.94);color:#fff;border:2px solid #ffb3b3;border-radius:999px;padding:10px 18px;font-weight:900;font-size:15px;text-align:center;max-width:92vw;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#connBanner.on{display:block}
+/* ===== MULTIPROPERTY X volta 4 — outro jogador caiu/voltou ===== */
+#peerBanner{position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(92vw,520px);box-sizing:border-box;z-index:59;background:rgba(92,62,8,.96);color:#fff;border:2px solid #ffd97b;border-radius:18px;padding:10px 18px;font-weight:900;font-size:15px;text-align:center;max-width:92vw;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5);line-height:1.45}
+#peerBanner.on{display:block}
+#peerBanner.voltou{background:rgba(10,84,44,.96);border-color:#7dff9a}
+/* volta 5: ausente há 2 min — chamar de volta direto da faixa */
+#peerBanner .peerActions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+#peerBanner .peerActions button,#peerBanner .peerActions a{flex:1 1 150px;padding:13px 10px;border-radius:12px;font-size:15px;font-weight:900;text-align:center;text-decoration:none;border:0;cursor:pointer}
+#peerBanner .peerCopiar{background:linear-gradient(180deg,#f3d97b,#d4af37);color:#241c0e}
+#peerBanner .peerWhats{background:linear-gradient(180deg,#2fce6e,#1da851);color:#fff}
+.avisoVezBtn{margin-top:12px;width:100%;padding:12px 10px;border-radius:14px;font-size:15px;font-weight:900;background:rgba(23,18,8,.75);color:var(--gold2);border:1.5px solid rgba(212,175,55,.6);cursor:pointer}
+/* ===== MULTIPROPERTY X volta 7 — nome muito longo não quebra a tela =====
+   Lista de jogadores, vez, ranking e títulos dos painéis: uma linha só,
+   reticências no fim (nome guardado não muda; nome inteiro no title). */
+.pbox .pn,.rankrow .rn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.center .turninfo{max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpanel h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#peerBanner{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 
 <!-- TELA INICIAL -->
 <section class="screen on" id="homeScreen">
-  <div class="logo"><span class="box">MULTIPROPERTY</span><small>O JOGO DOS GRANDES INVESTIDORES</small></div>
+  <a class="portalback" href="../">← Portal X</a>
+  <div class="logo"><span class="box">MULTIPROPERTY X</span><small>O JOGO DOS GRANDES INVESTIDORES</small></div>
   <div class="host">🏨</div>
   <button class="bigbtn" onclick="show('setupScreen')">🎮 Jogar agora</button>
   <button class="redbtn" onclick="show('onlineScreen')">📱 Jogar online — cada um no seu celular</button>
@@ -670,7 +698,7 @@ body.rollfocus .center .rollbtn{animation:rollpulse54 1s infinite}
 
 <!-- SETUP -->
 <section class="screen" id="setupScreen">
-  <div class="logo"><span class="box">MULTIPROPERTY</span><small>NOVA PARTIDA</small></div>
+  <div class="logo"><span class="box">MULTIPROPERTY X</span><small>NOVA PARTIDA</small></div>
   <div class="setupwrap">
     <div class="players" id="playersSetup"></div>
     <div style="text-align:center;margin:4px 0 14px">
@@ -695,7 +723,7 @@ body.rollfocus .center .rollbtn{animation:rollpulse54 1s infinite}
 
 <!-- ONLINE -->
 <section class="screen" id="onlineScreen">
-  <div class="logo"><span class="box">MULTIPROPERTY</span><small>SALA PRIVADA ONLINE</small></div>
+  <div class="logo"><span class="box">MULTIPROPERTY X</span><small>SALA PRIVADA ONLINE</small></div>
   <div class="setupwrap" style="max-width:520px">
     <div class="pcard" style="width:100%">
       <div class="pawn" id="onPawn">🎩</div>
@@ -703,12 +731,13 @@ body.rollfocus .center .rollbtn{animation:rollpulse54 1s infinite}
       <div class="pawnrow" id="onPawns"></div>
       <button class="redbtn" style="width:100%" onclick="onlineCreate()">➕ CRIAR SALA</button>
       <p style="margin:14px 0 6px;color:#cfe8e4">Já tem o código da sala?</p>
-      <input id="onCode" placeholder="CÓDIGO (ex.: K7QX2M)" maxlength="6" style="text-transform:uppercase;text-align:center;font-weight:900;letter-spacing:3px">
+      <input id="onCode" placeholder="CÓDIGO ou link da sala (ex.: K7QX2M)" style="text-transform:uppercase;text-align:center;font-weight:900;letter-spacing:3px">
       <button class="bigbtn" style="width:100%;margin-top:10px" onclick="onlineJoin()">🚪 ENTRAR NA SALA</button>
       <div id="onStatus" style="margin-top:14px;color:var(--gold2);font-weight:700;line-height:1.5"></div>
     </div>
     <div class="setupbar" style="margin-top:14px"><button onclick="show('homeScreen')">⬅ VOLTAR</button></div>
-    <p class="hint">Um cria a sala e manda o código ou o link pro outro celular. Os dois veem o mesmo tabuleiro em tempo real. Se a página recarregar, volta pra partida.</p>
+    <button class="avisoVezBtn" onclick="alternarAvisoVez()">🔔 Aviso de vez (vibrar + som): ligado</button>
+    <p class="hint">Um cria a sala e manda o código ou o link pro outro celular. Quando chegar a sua vez, o celular vibra e toca um aviso — dá pra desligar no botão acima. Os dois veem o mesmo tabuleiro em tempo real. Se a página recarregar, volta pra partida.</p>
   </div>
 </section>
 
@@ -729,10 +758,12 @@ body.rollfocus .center .rollbtn{animation:rollpulse54 1s infinite}
     <button id="btnMort" onclick="openMortgage(false)"><span class="ai">🏦</span><span class="al">HIPOTECAR</span></button>
     <button id="btnUnmort" onclick="openMortgage(true)"><span class="ai">🔓</span><span class="al">RESGATAR</span></button>
     <button id="btnTrade" onclick="openTrade()"><span class="ai">🤝</span><span class="al">NEGOCIAR</span></button>
-    <button class="brand" onclick="toggleFS()" title="Tela cheia"><span class="ai">⛶</span><span class="al">MULTIPROPERTY</span></button>
+    <button class="brand" onclick="toggleFS()" title="Tela cheia"><span class="ai">⛶</span><span class="al">MULTIPROPERTY X</span></button>
   </div>
 </section>
 
+<div id="connBanner" role="alert"></div>
+<div id="peerBanner" role="status"></div>
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
 
 <script>
@@ -745,6 +776,59 @@ let AC=null;function sfx(f,d=0.12,type="sine",g=0.05){try{AC=AC||new(window.Audi
 const sfxRoll=()=>{sfx(220,.08,"square",.03);setTimeout(()=>sfx(330,.08,"square",.03),90)};
 const sfxBuy=()=>{sfx(660,.12);setTimeout(()=>sfx(990,.18),110)};
 const sfxPay=()=>sfx(440,.14,"triangle",.05);
+/* aviso de vez: vibra + toca quando chega a vez no online (desligável, lembrado) */
+function avisoVezLigado(){try{return localStorage.getItem("multiproperty-aviso-vez")!=="0"}catch(e){return true}}
+function atualizarBotoesAviso(){document.querySelectorAll(".avisoVezBtn").forEach(b=>b.textContent=avisoVezLigado()?"🔔 Avisos de vez, entrada e volta (vibrar + som): ligados — tocar pra desligar":"🔕 Avisos de vez, entrada e volta: desligados — tocar pra ligar")}
+function alternarAvisoVez(){try{localStorage.setItem("multiproperty-aviso-vez",avisoVezLigado()?"0":"1")}catch(e){}atualizarBotoesAviso();if(avisoVezLigado())avisarAgora()}
+let ultimoAviso=0;function avisarAgora(){if(!avisoVezLigado())return;const agora=Date.now();if(agora-ultimoAviso<1200)return;ultimoAviso=agora;try{if(navigator.vibrate)navigator.vibrate([180,90,180])}catch(e){}try{if(AC&&AC.state==="suspended")AC.resume()}catch(e){}sfx(880,.14,"sine",.07);setTimeout(()=>sfx(1174,.2,"sine",.07),170)}
+const TITULO_JOGO=document.title;let minhaVezAnterior=false,tituloPendente="";
+function atualizarTituloVez(minhaVez){document.title=(minhaVez&&document.hidden)?"🎲 Sua vez! — MULTIPROPERTY X":(tituloPendente&&document.hidden)?tituloPendente:TITULO_JOGO}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tituloPendente="";document.title=TITULO_JOGO}else if(minhaVezAnterior)document.title="🎲 Sua vez! — MULTIPROPERTY X";else if(tituloPendente)document.title=tituloPendente});
+/* aviso de entrada: o outro entrou na sala / a partida começou — vibra, toca e chama no título se a tela estiver em segundo plano */
+function avisarEntrada(textoTitulo){avisarAgora();tituloPendente=textoTitulo+" — MULTIPROPERTY X";if(document.hidden&&!minhaVezAnterior)document.title=tituloPendente}
+/* volta 4: presença do outro jogador — sinal a cada 5s; 15s sem sinal = caiu/saiu; sinal de novo = voltou */
+const PEER={vistoEm:0,ausente:false,nome:"",timer:null,check:null,conviteVolta:false};
+function escPeer(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+/* volta 6: nome/peão do outro jogador (e qualquer texto vindo dele) escapado em TODAS as telas — lista, vez, tabuleiro, histórico, modais, ranking — não só na faixa de ausência. Visual e fluxo iguais: nome normal aparece igual, nome com HTML aparece como texto. */
+const esc=escPeer;
+/* volta 7: nome muito longo (colado/hostil) encurta SÓ na exibição dos
+   lugares apertados, com reticências — o nome guardado/sincronizado não
+   muda. Conta por caractere visível (emoji não parte no meio). */
+function nomeCurto(nome,max){const t=String(nome==null?"":nome).trim();const ch=[...t];return ch.length>max?ch.slice(0,max-1).join("").trimEnd()+"…":t}
+/* histórico recebido do outro celular: só div/span.t/b/br sobrevivem, o resto vira texto (sem img/script/atributo) */
+function limparHist(html,nomes){const t=document.createElement("template");t.innerHTML=String(html||"");const ok=new Set(["DIV","SPAN","B","BR"]);
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType!==1)return;
+  if(!ok.has(c.tagName)){c.replaceWith(document.createTextNode(c.textContent));return}
+  [...c.attributes].forEach(a=>{if(!(c.tagName==="SPAN"&&a.name==="class"&&a.value==="t"))c.removeAttribute(a.name)});walk(c)})};
+ walk(t.content);
+ /* volta 9: histórico gravado por versão antiga (ou recebido do outro
+    celular) pode trazer o nome gigante já escrito na linha — encurta na
+    leitura, igual às linhas novas. Nome guardado não muda. */
+ const longos=(nomes||[]).map(n=>String(n||"").trim()).filter(n=>[...n].length>28);
+ if(longos.length){const tw=document.createTreeWalker(t.content,NodeFilter.SHOW_TEXT);const textos=[];while(tw.nextNode())textos.push(tw.currentNode);
+  textos.forEach(n=>{let v=n.nodeValue;longos.forEach(nome=>{v=v.split(nome).join(nomeCurto(nome,28))});n.nodeValue=v})}
+ return t.innerHTML}
+/* volta 5: outro fora há 2 min ou mais — oferece copiar o link / chamar no WhatsApp direto da faixa, sem sair da partida */
+function mostrarConviteVolta(){if(PEER.conviteVolta||!PEER.ausente)return;PEER.conviteVolta=true;const b=$("peerBanner");if(!b)return;
+ const link=location.origin+location.pathname+"?sala="+ONLINE.room;
+ const msg=encodeURIComponent("🎲 Volta pra nossa partida de MULTIPROPERTY X! Ela continua guardada na sala "+ONLINE.room+": "+link);
+ b.innerHTML="⏳ "+escPeer(nomeCurto(nomeDoOutro(),34))+" está fora há mais de 2 min — a partida continua guardada nesta sala"+(ONLINE.room?(" "+escPeer(ONLINE.room)):"")+". Chama de volta:<div class='peerActions'><button class='peerCopiar' onclick='copiarConvite(this)'>📋 Copiar link da sala</button><a class='peerWhats' target='_blank' rel='noopener' href='https://wa.me/?text="+msg+"'>💬 Chamar no WhatsApp</a></div>";
+ b.classList.remove("voltou");b.classList.add("on")}
+function nomeDoOutro(){if(PEER.nome)return PEER.nome;try{const o=state&&state.players.find(pl=>pl.id!==ONLINE.me);if(o)return o.pawn+" "+o.name}catch(e){}return "O outro jogador"}
+function marcarOutroPresente(nome){if(nome)PEER.nome=nome;PEER.vistoEm=Date.now();
+ if(PEER.ausente){PEER.ausente=false;PEER.conviteVolta=false;const b=$("peerBanner");if(b){b.textContent="🎉 "+nomeCurto(nomeDoOutro(),34)+" voltou! A partida continua de onde parou.";b.classList.add("on","voltou");setTimeout(()=>{if(!PEER.ausente)b.classList.remove("on","voltou")},4500)}avisarEntrada("🎉 "+nomeCurto(nomeDoOutro(),34)+" voltou!")}}
+function checarOutroAusente(){if(!ONLINE.on||!ONLINE.started||!PEER.vistoEm)return;
+ if(PEER.ausente){if(Date.now()-PEER.vistoEm>=120000)mostrarConviteVolta();return}
+ if(state&&state.over)return;
+ if(!ONLINE.ws||ONLINE.ws.readyState!==1)return; /* minha conexão caiu: o aviso é o da própria conexão, não culpar o outro */
+ if(Date.now()-PEER.vistoEm<15000)return;
+ PEER.ausente=true;const b=$("peerBanner");
+ if(b){b.textContent="⏳ "+nomeCurto(nomeDoOutro(),34)+" saiu ou caiu — esperando voltar… A partida fica guardada nesta sala"+(ONLINE.room?(" "+ONLINE.room):"")+". Quando voltar, o celular vibra e toca.";b.classList.remove("voltou");b.classList.add("on")}
+ avisarEntrada("⏳ "+nomeCurto(nomeDoOutro(),34)+" saiu — esperando voltar");
+ if(Date.now()-PEER.vistoEm>=120000)mostrarConviteVolta()}
+function iniciarPresenca(){if(PEER.timer)return;
+ PEER.timer=setInterval(()=>{if(ONLINE.on&&ONLINE.started)onlineSend("peer-alive",{from:ONLINE.me,name:myOnlineInfo().pawn+" "+myOnlineInfo().name})},5000);
+ PEER.check=setInterval(checarOutroAusente,2000)}
 function nivelInvestidor(p){const w=state?netWorth(p):p.cash;return w>=1500000?"👑 Magnata":w>=1100000?"💎 Investidor Premium":w>=800000?"📈 Investidor Sênior":w>=550000?"🏨 Investidor":"🌱 Investidor Iniciante"}
 function carreira(){try{return JSON.parse(localStorage.getItem("multiproperty-carreira")||'{"partidas":0,"vitorias":0}')}catch(e){return{partidas:0,vitorias:0}}}
 function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}}
@@ -846,8 +930,11 @@ const SB_URL="wss://veznreiamwstlulkpocz.supabase.co/realtime/v1/websocket";
 const SB_KEY="sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB";
 const ONLINE={on:false,host:false,room:null,me:null,myIdx:-1,ws:null,applying:false,guest:null,bidWait:null,started:false};
 function onStatus(t){const el=$("onStatus");if(el)el.innerHTML=t}
-function onlinePawnPick(){const w=$("onPawns");w.innerHTML=["🎩","🚗","🐶","⛵","✈️","🏨","🎲","👑"].map(pw=>`<button class="${pw===$("onPawn").textContent?"sel":""}" onclick="document.getElementById('onPawn').textContent='${pw}';onlinePawnPick()">${pw}</button>`).join("")}
-onlinePawnPick();
+function salvarPerfil(){try{localStorage.setItem("multiproperty-perfil",JSON.stringify({name:$("onName").value,pawn:$("onPawn").textContent}))}catch(e){}}
+function onlinePawnPick(){const w=$("onPawns");w.innerHTML=["🎩","🚗","🐶","⛵","✈️","🏨","🎲","👑"].map(pw=>`<button class="${pw===$("onPawn").textContent?"sel":""}" onclick="document.getElementById('onPawn').textContent='${pw}';onlinePawnPick();salvarPerfil()">${pw}</button>`).join("")}
+(function(){try{const pf=JSON.parse(localStorage.getItem("multiproperty-perfil")||"null");if(pf){if(pf.name)$("onName").value=pf.name;if(pf.pawn)$("onPawn").textContent=pf.pawn}}catch(e){}})();
+$("onName").addEventListener("change",salvarPerfil);
+onlinePawnPick();atualizarBotoesAviso();
 function myOnlineInfo(){return{id:ONLINE.me,name:($("onName").value||"Jogador").trim()||"Jogador",pawn:$("onPawn").textContent}}
 function onlineConnect(room,onJoined){
  ONLINE.room=room;ONLINE.on=true;
@@ -855,27 +942,38 @@ function onlineConnect(room,onJoined){
  ws.onopen=()=>{ws.send(JSON.stringify({topic:"realtime:multiproperty-"+room,event:"phx_join",payload:{config:{broadcast:{self:false,ack:false},presence:{key:ONLINE.me},private:false}},ref:"1"}));
   ONLINE.hb=setInterval(()=>{if(ws.readyState===1)ws.send(JSON.stringify({topic:"phoenix",event:"heartbeat",payload:{},ref:"hb"}))},20000)};
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
-  if(m.event==="phx_reply"&&m.payload&&m.payload.status==="ok"&&m.ref==="1"){onJoined&&onJoined()}
+  if(m.event==="phx_reply"&&m.payload&&m.payload.status==="ok"&&m.ref==="1"){const cb=$("connBanner");if(cb)cb.classList.remove("on");iniciarPresenca();if(ONLINE.started){PEER.vistoEm=Date.now();onlineSend("peer-alive",{from:ONLINE.me,name:myOnlineInfo().pawn+" "+myOnlineInfo().name})}onJoined&&onJoined()}
   if(m.event==="broadcast"&&m.payload)onlineRecv(m.payload.event,m.payload.payload)};
- ws.onclose=()=>{clearInterval(ONLINE.hb);if(ONLINE.on){onStatus("🔄 Conexão caiu — reconectando…<br>Sua sala continua: <b style='font-size:22px;letter-spacing:3px'>"+ONLINE.room+"</b>");setTimeout(()=>{if(ONLINE.on)onlineConnect(ONLINE.room,()=>{onlineSend("sync-request",{from:ONLINE.me})})},2500)}};
+ ws.onclose=()=>{clearInterval(ONLINE.hb);if(ONLINE.on){const cb=$("connBanner");if(cb){cb.textContent="🔄 Conexão caiu — reconectando… sua sala continua: "+ONLINE.room;cb.classList.add("on")}onStatus("🔄 Conexão caiu — reconectando…<br>Sua sala continua: <b style='font-size:22px;letter-spacing:3px'>"+esc(ONLINE.room)+"</b>");setTimeout(()=>{if(ONLINE.on)onlineConnect(ONLINE.room,()=>{onlineSend("sync-request",{from:ONLINE.me})})},2500)}};
 }
 function onlineSend(event,payload){const ws=ONLINE.ws;if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic:"realtime:multiproperty-"+ONLINE.room,event:"broadcast",payload:{type:"broadcast",event,payload},ref:String(Date.now())}))}
 function saveOnlineLocal(){try{localStorage.setItem("multiproperty-online",JSON.stringify({room:ONLINE.room,me:ONLINE.me,host:ONLINE.host,name:$("onName").value,pawn:$("onPawn").textContent,state:state?serializeState():null}))}catch(e){}}
+function copiarConvite(btn){const link=location.origin+location.pathname+"?sala="+ONLINE.room;
+ const ok=()=>{btn.textContent="✅ Link copiado!";const el=$("copiadoOk");if(el)el.innerHTML="Link copiado — cola onde quiser mandar.<br>"};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(ok).catch(()=>copiarConviteFallback(link,ok));
+ else copiarConviteFallback(link,ok)}
+function copiarConviteFallback(link,ok){const t=document.createElement("textarea");t.value=link;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){prompt("Copia o link da sala:",link)}t.remove()}
 function onlineCreate(){
+ salvarPerfil();
  ONLINE.me="p"+Math.random().toString(36).slice(2,9);ONLINE.host=true;
  const code=Array.from({length:6},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join("");
  onStatus("Criando sala…");
  onlineConnect(code,()=>{saveOnlineLocal();
   const link=location.origin+location.pathname+"?sala="+code;
-  onStatus("✅ Sala criada! Código: <b style='font-size:26px;letter-spacing:4px'>"+code+"</b><br>Manda esse código ou o link pro outro celular:<br><a href='"+link+"' style='color:#7dff9a;word-break:break-all'>"+link+"</a><br><br>⏳ Esperando o segundo jogador entrar…")});
+  const msg=encodeURIComponent("🎲 Vem jogar MULTIPROPERTY X comigo! Toca no link, escolhe seu nome e peão e entra na sala "+code+": "+link);
+  onStatus("✅ Sala criada! Código: <b style='font-size:30px;letter-spacing:5px'>"+code+"</b><br>Manda o convite pro outro celular:<div class='convite'><button class='copiar' onclick='copiarConvite(this)'>📋 Copiar link da sala</button><a class='whats' target='_blank' rel='noopener' href='https://wa.me/?text="+msg+"'>💬 Mandar no WhatsApp</a></div><span id='copiadoOk'></span>⏳ Esperando o segundo jogador entrar…<br><small>Pode deixar esta tela aberta e ir fazer outra coisa: quando o outro entrar, o celular vibra e toca pra avisar.</small>")});
 }
 function onlineJoin(){
- const code=($("onCode").value||"").trim().toUpperCase();
- if(code.length<4){onStatus("⚠️ Digita o código da sala.");return}
+ salvarPerfil();
+ let bruto=($("onCode").value||"").trim().toUpperCase();
+ const m=bruto.match(/SALA=([A-Z0-9]{4,8})/)||bruto.match(/\b([A-Z0-9]{6})\b/);
+ const code=m?m[1]:bruto.replace(/[^A-Z0-9]/g,"");
+ if(code.length<4){onStatus("⚠️ Digita o código da sala ou cola o link do convite.");return}
+ $("onCode").value=code;
  ONLINE.me=ONLINE.me||"p"+Math.random().toString(36).slice(2,9);ONLINE.host=false;
  onStatus("Entrando na sala "+code+"…");
  onlineConnect(code,()=>{saveOnlineLocal();onlineSend("hello",myOnlineInfo());
-  onStatus("✅ Você entrou na sala <b>"+code+"</b>!<br>⏳ Esperando o anfitrião começar a partida…");
+  onStatus("✅ Você entrou na sala <b>"+code+"</b>!<br>⏳ Esperando o anfitrião começar a partida…<br><small>Pode deixar esta tela aberta: quando a partida começar, o celular vibra e toca pra avisar.</small>");
   ONLINE.helloTimer=setInterval(()=>{if(ONLINE.started){clearInterval(ONLINE.helloTimer)}else onlineSend("hello",myOnlineInfo())},3000)});
 }
 function serializeState(){
@@ -893,20 +991,26 @@ function applyState(d){
  ONLINE.myIdx=state.players.findIndex(pl=>pl.id===ONLINE.me);
  if(!$("board").children.length)buildBoard();
  show("gameScreen");drawDie($("die1"),+d.dice[0]);
- $("hist").innerHTML=d.hist||"";$("hist").scrollTop=$("hist").scrollHeight;
+ $("hist").innerHTML=limparHist(d.hist,d.players.map(pl=>pl.name));$("hist").scrollTop=$("hist").scrollHeight;
  clearInterval(state.timer);state.timer=setInterval(tickClock,1000);tickClock();
- renderAll();ONLINE.applying=false;ONLINE.started=true;saveOnlineLocal();
+ renderAll();ONLINE.applying=false;ONLINE.started=true;if(!PEER.vistoEm)PEER.vistoEm=Date.now();iniciarPresenca();onlineSend("peer-alive",{from:ONLINE.me,name:myOnlineInfo().pawn+" "+myOnlineInfo().name});saveOnlineLocal();
 }
 function broadcastState(){if(!ONLINE.on||ONLINE.applying||!state)return;onlineSend("state",serializeState());saveOnlineLocal()}
 async function onlineRecv(event,d){
- if(event==="hello"&&ONLINE.host&&!ONLINE.started){
-  if(d.pawn===myOnlineInfo().pawn)d.pawn=["🚗","🐶","⛵","✈️","🏨","🎲","👑","🎩"].find(x=>x!==myOnlineInfo().pawn);ONLINE.guest=d;onStatus("🎉 <b>"+d.pawn+" "+d.name+"</b> entrou na sala!<br>Começando a partida…");
+ if(event==="peer-alive"&&d&&d.from!==ONLINE.me){marcarOutroPresente(d.name);return}
+ if(event==="state"||event==="sync-request"||event==="bid-request"||event==="bid-response"||event==="trade-request"||event==="trade-response")marcarOutroPresente();
+ if(event==="hello"&&ONLINE.started){marcarOutroPresente(d&&d.pawn?(d.pawn+" "+d.name):null);return}
+ else if(event==="hello"&&ONLINE.host&&!ONLINE.started){
+  if(ONLINE.guest&&ONLINE.guest.id===d.id)return;
+  avisarEntrada("🎉 "+nomeCurto(d.name||"O outro jogador",34)+" entrou!");
+  if(d.pawn===myOnlineInfo().pawn)d.pawn=["🚗","🐶","⛵","✈️","🏨","🎲","👑","🎩"].find(x=>x!==myOnlineInfo().pawn);ONLINE.guest=d;marcarOutroPresente(d.pawn+" "+d.name);onStatus("🎉 <b>"+esc(d.pawn)+" "+esc(nomeCurto(d.name,28))+"</b> entrou na sala!<br>Começando a partida…");
   setup=[{...myOnlineInfo(),type:"human",diff:"medio"},{id:d.id,name:d.name,pawn:d.pawn,type:"human",diff:"medio"}];
-  await sleep(600);startGame();ONLINE.started=true;broadcastState();
+  await sleep(600);startGame();ONLINE.started=true;PEER.vistoEm=Date.now();iniciarPresenca();broadcastState();
  }
- else if(event==="state"&&d){applyState(d)}
+ else if(event==="state"&&d){const comecouAgora=!ONLINE.started;applyState(d);if(comecouAgora&&!ONLINE.host)avisarEntrada("🎲 A partida começou!")}
  else if(event==="sync-request"&&state&&d.from!==ONLINE.me){onlineSend("state",serializeState())}
  else if(event==="bid-request"&&d.to===ONLINE.me){
+  avisarAgora();
   const tile=TILES[d.tile];
   const v=await modal(`<h2>🔨 Leilão — ${tile.n}</h2>${deedHTML(d.tile)}<p>Lance atual: <b>${d.bestBid?fmt(d.bestBid):"nenhum"}</b><br>Seu saldo: <b>${fmt(state.players[ONLINE.myIdx].cash)}</b></p><p><input id="bidIn" type="number" min="0" step="10000" value="${d.bestBid+10000}" style="width:140px;text-align:center"></p>`,
    [{t:"💰 DAR LANCE",cls:"ok"},{t:"PASSAR",cls:"no"}]);
@@ -915,7 +1019,8 @@ async function onlineRecv(event,d){
  }
  else if(event==="bid-response"&&ONLINE.bidWait){const w=ONLINE.bidWait;ONLINE.bidWait=null;w(d.bid||0)}
  else if(event==="trade-request"&&d.to===ONLINE.me){
-  const v=await modal(`<h2>🤝 Proposta de troca</h2><p>${d.fromPawn} ${d.fromName} oferece <b>${TILES[d.give].n}</b> pela sua cota <b>${TILES[d.want].n}</b>${d.diff>0?" e paga a diferença de "+fmt(d.diff):d.diff<0?" e você paga a diferença de "+fmt(-d.diff):""}. Aceita?</p>`,
+  avisarAgora();
+  const v=await modal(`<h2>🤝 Proposta de troca</h2><p>${esc(d.fromPawn)} ${esc(d.fromName)} oferece <b>${TILES[d.give].n}</b> pela sua cota <b>${TILES[d.want].n}</b>${d.diff>0?" e paga a diferença de "+fmt(d.diff):d.diff<0?" e você paga a diferença de "+fmt(-d.diff):""}. Aceita?</p>`,
    [{t:"✅ ACEITAR",cls:"ok"},{t:"❌ RECUSAR",cls:"no"}]);
   onlineSend("trade-response",{from:ONLINE.me,accept:v===0});
  }
@@ -927,10 +1032,10 @@ async function onlineRecv(event,d){
  let saved=null;try{saved=JSON.parse(localStorage.getItem("multiproperty-online")||"null")}catch(e){}
  if(sala){show("onlineScreen");$("onCode").value=sala.toUpperCase();
   if(saved&&saved.room===sala.toUpperCase()){ONLINE.me=saved.me;ONLINE.host=saved.host;$("onName").value=saved.name||"Você";$("onPawn").textContent=saved.pawn||"🎩";onlinePawnPick();
-   onStatus("🔄 Voltando pra sua sala "+sala.toUpperCase()+"…");
+   onStatus("🔄 Voltando pra sua sala "+esc(sala.toUpperCase())+"…");
    onlineConnect(sala.toUpperCase(),()=>{onlineSend("sync-request",{from:ONLINE.me});
     setTimeout(()=>{if(!ONLINE.started&&saved.state){applyState(saved.state);onStatus("")}},3500)});
-  }else{$("onPawn").textContent="🚗";onlinePawnPick();onStatus("Você foi convidado pra sala <b>"+sala.toUpperCase()+"</b>. Escolhe seu nome e peão e toca em ENTRAR NA SALA.")}
+  }else{$("onPawn").textContent="🚗";onlinePawnPick();onStatus("Você foi convidado pra sala <b>"+esc(sala.toUpperCase())+"</b>. Escolhe seu nome e peão e toca em ENTRAR NA SALA.")}
  }else if(saved&&saved.room&&saved.state){/* partida salva: botão na home volta */
   const b=document.createElement("button");b.className="bigbtn";b.textContent="🔄 Voltar pra partida online ("+saved.room+")";
   b.onclick=()=>{location.search="?sala="+saved.room};
@@ -945,16 +1050,22 @@ let setup=[
  {name:"Você",type:"human",diff:"medio",pawn:"🎩"},
  {name:"Computador",type:"cpu",diff:"medio",pawn:"🐶"}
 ];
+try{const sv=JSON.parse(localStorage.getItem("multiproperty-setup")||"null");
+ if(sv&&Array.isArray(sv.setup)&&sv.setup.length>=2)setup=sv.setup.slice(0,4);
+ if(sv&&sv.mode)$("modeSel").value=sv.mode;}catch(e){}
+function salvarSetup(){try{localStorage.setItem("multiproperty-setup",JSON.stringify({setup,mode:$("modeSel").value}))}catch(e){}}
+$("modeSel").addEventListener("change",salvarSetup);
 function renderSetup(){
+ salvarSetup();
  const w=$("playersSetup");w.innerHTML="";
  setup.forEach((s,i)=>{
   const d=document.createElement("div");d.className="pcard";d.style.borderColor=COLORS[i];
-  d.innerHTML=`<div class="pawn">${s.pawn}</div>
-   <input value="${s.name}" maxlength="16" onchange="setup[${i}].name=this.value">
+  d.innerHTML=`<div class="pawn">${esc(s.pawn)}</div>
+   <input value="${esc(s.name)}" maxlength="16" onchange="setup[${i}].name=this.value;salvarSetup()">
    <select onchange="setup[${i}].type=this.value;renderSetup()">
      <option value="human" ${s.type==="human"?"selected":""}>👤 Humano</option>
      <option value="cpu" ${s.type==="cpu"?"selected":""}>🤖 Computador</option></select>
-   ${s.type==="cpu"?`<select onchange="setup[${i}].diff=this.value">
+   ${s.type==="cpu"?`<select onchange="setup[${i}].diff=this.value;salvarSetup()">
      <option value="facil" ${s.diff==="facil"?"selected":""}>Iniciante</option>
      <option value="medio" ${s.diff==="medio"?"selected":""}>Empreendedor</option>
      <option value="dificil" ${s.diff==="dificil"?"selected":""}>Magnata</option></select>`:""}
@@ -978,17 +1089,17 @@ function startGame(){
  if(ONLINE.on)ONLINE.myIdx=state.players.findIndex(pl=>pl.id===ONLINE.me);
  if(state.mode==='treinamento')state.players.forEach(pl=>{if(pl.type==='cpu')pl.diff='facil'});
  buildBoard();show("gameScreen");applyCam();camReset();renderAll();
- log("🏁 Partida iniciada ("+state.mode+")! Ordem sorteada: "+state.players.map(pl=>pl.name).join(" → ")+".");
+ log("🏁 Partida iniciada ("+esc(state.mode)+")! Ordem sorteada: "+state.players.map(pl=>esc(nomeCurto(pl.name,28))).join(" → ")+".");
  if(state.mode==="treinamento")log("🎓 Treinamento: compre cotas do mesmo grupo de cor pra dobrar a taxa e liberar upgrades. Meta: R$ 900.000 de patrimônio.");
  if(state.mode==="rapida")log("⚡ Partida rápida: vence quem chegar a R$ 1.200.000 de patrimônio ou tiver mais aos 20 minutos.");
  clearInterval(state.timer);state.timer=setInterval(tickClock,1000);tickClock();
- modal(`<h2>${state.players[0].pawn} ${state.players[0].name} começa primeiro!</h2><p>Ordem sorteada: ${state.players.map(pl=>pl.pawn+" "+pl.name).join(" → ")}.<br>Todos com <b>R$ 500.000</b> na conta. Na sua vez, toque no dado pra rolar. Boa sorte, grandes investidores!</p>`,[{t:"▶ COMEÇAR",cls:"ok"}]).then(()=>maybeAI());
+ modal(`<h2>${esc(state.players[0].pawn)} ${esc(nomeCurto(state.players[0].name,28))} começa primeiro!</h2><p>Ordem sorteada: ${state.players.map(pl=>esc(pl.pawn)+" "+esc(nomeCurto(pl.name,28))).join(" → ")}.<br>Todos com <b>R$ 500.000</b> na conta. Na sua vez, toque no dado pra rolar. Boa sorte, grandes investidores!</p>`,[{t:"▶ COMEÇAR",cls:"ok"}]).then(()=>maybeAI());
 }
 function tickClock(){if(!state)return;const s=Math.floor((Date.now()-state.start)/1000);$("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
  if(!state.over&&state.mode==="rapida"&&s>=1200)endByGoal("⏰ 20 minutos! Vence o maior patrimônio.");}
 async function endByGoal(motivo){if(state.over)return;state.over=true;const rank=[...state.players].filter(pl=>!pl.dead).sort((a,b)=>netWorth(b)-netWorth(a));renderAll();
  if(state.mode==="carreira"){const c=carreira();c.partidas++;if(rank[0]&&rank[0].type==="human")c.vitorias++;try{localStorage.setItem("multiproperty-carreira",JSON.stringify(c))}catch(e){}}
- await info("🏆 "+rank[0].pawn+" "+rank[0].name+" VENCEU!",motivo+"<br>Patrimônio final: <b>"+fmt(netWorth(rank[0]))+"</b> · "+nivelInvestidor(rank[0]));}
+ await info("🏆 "+esc(rank[0].pawn)+" "+esc(nomeCurto(rank[0].name,28))+" VENCEU!",motivo+"<br>Patrimônio final: <b>"+fmt(netWorth(rank[0]))+"</b> · "+nivelInvestidor(rank[0]));}
 function checkGoal(){if(!state||state.over)return;const meta=state.mode==="rapida"?1200000:state.mode==="treinamento"?900000:0;if(!meta)return;
  const w=state.players.find(pl=>!pl.dead&&netWorth(pl)>=meta);if(w)endByGoal("🎯 Meta de patrimônio atingida!")}
 function cur(){return state.players[state.turn]}
@@ -1016,7 +1127,7 @@ function buildBoard(){
   b.appendChild(d);
  });
  const c=document.createElement("div");c.className="center";
- c.innerHTML=cityScene()+`<div class="clogo">MULTIPROPERTY</div>
+ c.innerHTML=cityScene()+`<div class="clogo">MULTIPROPERTY X</div>
   <div class="decks"><div class="deck sorte">❓</div><div class="deck reves">🧳</div></div>
   <div class="turninfo" id="turnInfo"></div>
   <div class="dice"><div class="die big" id="die1" title="Toque no dado pra rolar" onclick="humanRoll()"></div></div>
@@ -1069,13 +1180,13 @@ function renderAll(){
   ups.textContent=st.up===5?"⭐":"🏠".repeat(Math.min(st.up,4));
   const bg=$("bldg"+i);if(bg){bg.style.height=st.owner?(30+st.up*13)+"%":"12%";bg.style.opacity=st.owner?(st.mort?".45":".96"):".22"}
   el.classList.toggle("mort",!!st.mort);
-  $("pawns"+i).innerHTML=state.players.filter(p=>!p.dead&&p.pos===i).map(p=>`<span>${p.pawn}</span>`).join("");
+  $("pawns"+i).innerHTML=state.players.filter(p=>!p.dead&&p.pos===i).map(p=>`<span>${esc(p.pawn)}</span>`).join("");
  });
  const sp=$("sidePlayers");sp.innerHTML="";
  state.players.forEach((p,i)=>{
   const props=TILES.map((t,idx)=>({t,idx})).filter(x=>state.tiles[x.idx].owner===p);
   const d=document.createElement("div");d.className="pbox"+(i===state.turn&&!state.over?" active":"")+(p.dead?" dead":"");
-  d.innerHTML=`<div class="top"><span class="pw">${p.pawn}</span><span class="pn">${p.name}${p.type==="cpu"?" 🤖":""}</span><span class="cash">${p.dead?"FORA":fmt(p.cash)}</span></div>
+  d.innerHTML=`<div class="top"><span class="pw">${esc(p.pawn)}</span><span class="pn" title="${esc(p.name)}">${esc(nomeCurto(p.name,18))}${p.type==="cpu"?" 🤖":""}</span><span class="cash">${p.dead?"FORA":fmt(p.cash)}</span></div>
    <div class="props">${props.map(x=>`<span title="${x.t.n}" class="${state.tiles[x.idx].mort?"mort":""}" style="background:${GROUPS[x.t.g].cor}">${state.tiles[x.idx].up?`<b>${state.tiles[x.idx].up===5?"★":state.tiles[x.idx].up}</b>`:""}</span>`).join("")||'<span style="width:auto;height:auto;border:none;background:none;font-size:12px;color:#cfe8e4">sem cotas ainda</span>'}</div>
    <div class="meta">${nivelInvestidor(p)} · patrimônio ${fmt(netWorth(p))} · portfólio: ${props.length} cota(s)<br>${p.dead?"fora do jogo":(p.jail>0?"🔍 em Auditoria ("+p.jail+"/3)":"em "+TILES[p.pos].n)}${p.jailFree?" · 🎟️ saída grátis":""}</div>`;
   sp.appendChild(d);
@@ -1083,12 +1194,15 @@ function renderAll(){
  const livres=TILES.filter((t,i)=>t.p&&!state.tiles[i].owner).length;
  $("bankInfo").textContent=livres+" cotas à venda no banco";
  const p=cur();
- $("turnInfo").innerHTML=state.over?"🏆 Fim de jogo":`Vez de ${p.pawn} <b>${p.name}</b>${p.type==="cpu"?" (computador)":""}`;
+ const minhaVezOnline=ONLINE.on&&state.turn===ONLINE.myIdx&&!state.over;
+ $("turnInfo").innerHTML=state.over?"🏆 Fim de jogo":minhaVezOnline?`🎲 SUA VEZ, ${esc(p.pawn)} <b title="${esc(p.name)}">${esc(nomeCurto(p.name,20))}</b>!`:ONLINE.on?`⏳ Vez de ${esc(p.pawn)} <b title="${esc(p.name)}">${esc(nomeCurto(p.name,20))}</b>`:`Vez de ${esc(p.pawn)} <b title="${esc(p.name)}">${esc(nomeCurto(p.name,20))}</b>${p.type==="cpu"?" (computador)":""}`;
+ if(minhaVezOnline&&!minhaVezAnterior)avisarAgora();
+ minhaVezAnterior=minhaVezOnline;atualizarTituloVez(minhaVezOnline);
  const humanTurn=p.type==="human"&&!state.over&&!state.busy&&(!ONLINE.on||state.turn===ONLINE.myIdx);
  $("rollBtn").style.display=humanTurn&&!state.rolled?"":"none";
  const focus=humanTurn&&!state.rolled;
  document.body.classList.toggle("rollfocus",!!focus);
- const rh=$("rollHint");if(rh)rh.textContent=focus?"👆 Toque no dado ou no botão pra rolar":(p.type==="cpu"&&!state.over?"🤖 Computador jogando…":"");
+ const rh=$("rollHint");if(rh)rh.textContent=state.over?"":focus?"👆 Toque no dado ou no botão pra rolar":humanTurn&&state.rolled?"✔ Você já rolou — construa, negocie ou encerre a vez":p.type==="cpu"?"🤖 Computador jogando…":ONLINE.on&&state.turn!==ONLINE.myIdx?"⏳ Esperando "+nomeCurto(p.name,20)+" jogar no outro celular…":"";
  $("endBtn").style.display=humanTurn&&state.rolled?"":"none";
  ["btnBuild","btnSell","btnMort","btnUnmort","btnTrade"].forEach(id=>$(id).disabled=!(humanTurn));
  broadcastState();
@@ -1106,7 +1220,7 @@ function deedHTML(i){
  rows.push(["Hipoteca",fmt(tile.p/2)]);
  return `<div class="deed"><div class="dh" style="background:${GROUPS[tile.g].cor}">${tile.n}</div>
   <table><tr><td>Preço da cota</td><td>${fmt(tile.p)}</td></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>
-  <p>${st.owner?("Dono: "+st.owner.pawn+" "+st.owner.name+(st.mort?" · 🏦 hipotecada":"")+(st.up?" · "+UP_NAMES[st.up-1]:"")):"Livre no banco"}</p>`;
+  <p>${st.owner?("Dono: "+esc(st.owner.pawn)+" "+esc(nomeCurto(st.owner.name,28))+(st.mort?" · 🏦 hipotecada":"")+(st.up?" · "+UP_NAMES[st.up-1]:"")):"Livre no banco"}</p>`;
 }
 function showDeed(i){if(!state||state.busy)return;modal(`<h2>${TILES[i].n}</h2>${deedHTML(i)}`,[{t:"FECHAR",cls:"ok"}])}
 
@@ -1134,8 +1248,8 @@ function openRules(){
 }
 function openMenu(){
  modal(`<h2>☰ Menu</h2><p>Partida em andamento com ${state.players.length} jogadores.</p>`,[
-  {t:"▶ CONTINUAR",cls:"ok"},{t:"📜 REGRAS"},{t:"🔁 NOVA PARTIDA"},{t:"🏠 SAIR",cls:"no"}]).then(v=>{
-   if(v===1)openRules(); else if(v===2){show("setupScreen")} else if(v===3){show("homeScreen")}
+  {t:"▶ CONTINUAR",cls:"ok"},{t:"📜 REGRAS"},{t:avisoVezLigado()?"🔔 AVISO DE VEZ: LIGADO":"🔕 AVISO DE VEZ: DESLIGADO"},{t:"🔁 NOVA PARTIDA"},{t:"🏠 SAIR",cls:"no"}]).then(v=>{
+   if(v===1)openRules(); else if(v===2){alternarAvisoVez();openMenu()} else if(v===3){show("setupScreen")} else if(v===4){show("homeScreen")}
  });
 }
 
@@ -1152,9 +1266,9 @@ async function settleDebt(p,creditor,amount,label){
  let guard=0;
  while(p.cash<0&&guard++<60){
   const withUp=TILES.map((t,i)=>({t,i})).filter(x=>state.tiles[x.i].owner===p&&state.tiles[x.i].up>0);
-  if(withUp.length){const x=withUp[withUp.length-1];state.tiles[x.i].up--;const v=(HOUSE_COST[x.t.g]||50000)/2;p.cash+=v;log(`💸 ${p.name} vendeu um upgrade de ${x.t.n} por ${fmt(v)}.`);continue}
+  if(withUp.length){const x=withUp[withUp.length-1];state.tiles[x.i].up--;const v=(HOUSE_COST[x.t.g]||50000)/2;p.cash+=v;log(`💸 ${esc(nomeCurto(p.name,28))} vendeu um upgrade de ${x.t.n} por ${fmt(v)}.`);continue}
   const free=TILES.map((t,i)=>({t,i})).filter(x=>state.tiles[x.i].owner===p&&!state.tiles[x.i].mort);
-  if(free.length){const x=free[free.length-1];state.tiles[x.i].mort=true;p.cash+=x.t.p/2;log(`🏦 ${p.name} hipotecou ${x.t.n} por ${fmt(x.t.p/2)}.`);continue}
+  if(free.length){const x=free[free.length-1];state.tiles[x.i].mort=true;p.cash+=x.t.p/2;log(`🏦 ${esc(nomeCurto(p.name,28))} hipotecou ${x.t.n} por ${fmt(x.t.p/2)}.`);continue}
   break;
  }
  renderAll();
@@ -1163,16 +1277,16 @@ async function settleDebt(p,creditor,amount,label){
 async function bankrupt(p,creditor){
  p.dead=true;p.cash=0;
  TILES.forEach((t,i)=>{const st=state.tiles[i];if(st.owner===p){st.up=0;if(creditor){st.owner=creditor}else{st.owner=null;st.mort=false}}});
- log(`🏁 <b>${p.name} saiu da partida.</b>${creditor?" Suas cotas foram para "+creditor.name+".":" Suas cotas voltaram ao banco."}`);
+ log(`🏁 <b>${esc(nomeCurto(p.name,28))} saiu da partida.</b>${creditor?" Suas cotas foram para "+esc(nomeCurto(creditor.name,28))+".":" Suas cotas voltaram ao banco."}`);
  renderAll();
  const alive=state.players.filter(x=>!x.dead);
  if(alive.length===1){state.over=true;renderAll();
-  await info("🏆 "+alive[0].pawn+" "+alive[0].name+" VENCEU!","Os outros jogadores saíram da partida. Patrimônio final: <b>"+fmt(netWorth(alive[0]))+"</b>. Parabéns, multiproprietário!");
+  await info("🏆 "+esc(alive[0].pawn)+" "+esc(nomeCurto(alive[0].name,28))+" VENCEU!","Os outros jogadores saíram da partida. Patrimônio final: <b>"+fmt(netWorth(alive[0]))+"</b>. Parabéns, multiproprietário!");
  }
 }
 async function charge(p,creditor,amount,label){
  pay(p,creditor,amount);
- sfxPay();log(`💰 ${p.name} pagou ${fmt(amount)} ${creditor?"para "+creditor.name:"ao banco"} (${label}).`);
+ sfxPay();log(`💰 ${esc(nomeCurto(p.name,28))} pagou ${fmt(amount)} ${creditor?"para "+esc(nomeCurto(creditor.name,28)):"ao banco"} (${label}).`);
  if(p.cash<0)await settleDebt(p,creditor,amount,label);
  renderAll();
 }
@@ -1198,7 +1312,7 @@ async function moveBy(p,steps,bonus=true){
  const dir=steps>=0?1:-1;
  for(let s=0;s<Math.abs(steps);s++){
   p.pos=(p.pos+dir+40)%40;renderAll();camFollow(p.pos);await sleep(250);
-  if(dir>0&&p.pos===0&&bonus){pay(null,p,25000);log(`🏁 ${p.name} completou a volta e recebeu ${fmt(25000)}.`)}
+  if(dir>0&&p.pos===0&&bonus){pay(null,p,25000);log(`🏁 ${esc(nomeCurto(p.name,28))} completou a volta e recebeu ${fmt(25000)}.`)}
  }
  renderAll();await sleep(420);camReset();
 }
@@ -1206,7 +1320,7 @@ async function moveTo(p,target,bonus=true){
  let steps=(target-p.pos+40)%40;if(steps===0)steps=40;
  await moveBy(p,steps,bonus);
 }
-function sendJail(p){p.pos=10;p.jail=1;log(`🔍 ${p.name} foi para a AUDITORIA.`);renderAll()}
+function sendJail(p){p.pos=10;p.jail=1;log(`🔍 ${esc(nomeCurto(p.name,28))} foi para a AUDITORIA.`);renderAll()}
 
 /* ================= TURNO ================= */
 async function humanRoll(){if(state.busy||cur().type!=="human")return;if(ONLINE.on&&state.turn!==ONLINE.myIdx)return;await doRoll(cur())}
@@ -1232,9 +1346,9 @@ async function doRoll(p){
  $("die1").classList.add("rolling");sfxRoll();
  await sleep(480);$("die1").classList.remove("rolling");
  state.lastRoll=d1;
- log(`🎲 ${p.name} rolou <b>${d1}</b>${d1===6?" — tirou 6, rola de novo!":""}.`);
+ log(`🎲 ${esc(nomeCurto(p.name,28))} rolou <b>${d1}</b>${d1===6?" — tirou 6, rola de novo!":""}.`);
  if(d1===6){state.doubles++;
-  if(state.doubles>=3){log(`🚨 Três 6 seguidos! ${p.name} vai para a Auditoria.`);sendJail(p);state.rolled=true;state.busy=false;renderAll();return}
+  if(state.doubles>=3){log(`🚨 Três 6 seguidos! ${esc(nomeCurto(p.name,28))} vai para a Auditoria.`);sendJail(p);state.rolled=true;state.busy=false;renderAll();return}
  }else state.doubles=0;
  await moveBy(p,d1);
  await resolveTile(p);
@@ -1246,19 +1360,19 @@ async function jailAttempt(p){
  // retorna true se saiu e deve rolar normalmente
  if(p.jailFree>0){
   let use=true;
-  if(p.type==="human")use=(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, você tem uma carta de saída grátis. Usar?</p>`,[{t:"🎟️ USAR CARTA",cls:"ok"},{t:"🎲 TENTAR O DADO"}]))===0;
-  if(use){p.jailFree--;p.jail=0;log(`🎟️ ${p.name} usou a carta e saiu da Auditoria.`);renderAll();return true}
+  if(p.type==="human")use=(await modal(`<h2>🔍 Auditoria</h2><p>${esc(nomeCurto(p.name,28))}, você tem uma carta de saída grátis. Usar?</p>`,[{t:"🎟️ USAR CARTA",cls:"ok"},{t:"🎲 TENTAR O DADO"}]))===0;
+  if(use){p.jailFree--;p.jail=0;log(`🎟️ ${esc(nomeCurto(p.name,28))} usou a carta e saiu da Auditoria.`);renderAll();return true}
  }
- if(p.cash>=50000&&(p.type==="cpu"?p.cash>250000:(await modal(`<h2>🔍 Auditoria</h2><p>${p.name}, pagar ${fmt(50000)} pra sair e rolar o dado, ou tentar tirar 6 no dado? (tentativa ${p.jail}/3)</p>`,[{t:"💰 PAGAR R$ 50.000",cls:"ok"},{t:"🎲 TENTAR O DADO"}]))===0)){
+ if(p.cash>=50000&&(p.type==="cpu"?p.cash>250000:(await modal(`<h2>🔍 Auditoria</h2><p>${esc(nomeCurto(p.name,28))}, pagar ${fmt(50000)} pra sair e rolar o dado, ou tentar tirar 6 no dado? (tentativa ${p.jail}/3)</p>`,[{t:"💰 PAGAR R$ 50.000",cls:"ok"},{t:"🎲 TENTAR O DADO"}]))===0)){
   await charge(p,null,50000,"saída da Auditoria");p.jail=0;renderAll();return true;
  }
  const d1=1+Math.floor(Math.random()*6);
  drawDie($("die1"),d1);sfxRoll();await sleep(450);
- log(`🎲 ${p.name} tentou sair da Auditoria: tirou ${d1}.`);
- if(d1===6){p.jail=0;log(`🔓 Tirou 6! ${p.name} saiu.`);state.lastRoll=d1;await moveBy(p,d1);await resolveTile(p);state.rolled=true;return false}
+ log(`🎲 ${esc(nomeCurto(p.name,28))} tentou sair da Auditoria: tirou ${d1}.`);
+ if(d1===6){p.jail=0;log(`🔓 Tirou 6! ${esc(nomeCurto(p.name,28))} saiu.`);state.lastRoll=d1;await moveBy(p,d1);await resolveTile(p);state.rolled=true;return false}
  p.jail++;
- if(p.jail>3){await charge(p,null,50000,"saída obrigatória");p.jail=0;log(`🔓 ${p.name} pagou e saiu da Auditoria.`);return true}
- log(`🔍 ${p.name} continua bloqueado (${p.jail-1}/3 tentativas).`);
+ if(p.jail>3){await charge(p,null,50000,"saída obrigatória");p.jail=0;log(`🔓 ${esc(nomeCurto(p.name,28))} pagou e saiu da Auditoria.`);return true}
+ log(`🔍 ${esc(nomeCurto(p.name,28))} continua bloqueado (${p.jail-1}/3 tentativas).`);
  return false;
 }
 async function endTurn(){
@@ -1267,21 +1381,21 @@ async function endTurn(){
  checkGoal();if(state.over)return;
  state.doubles=0;state.rolled=false;
  do{state.turn=(state.turn+1)%state.players.length}while(cur().dead);
- renderAll();log(`➡️ Vez de ${cur().pawn} <b>${cur().name}</b>.`);
+ renderAll();log(`➡️ Vez de ${esc(cur().pawn)} <b>${esc(nomeCurto(cur().name,28))}</b>.`);
  maybeAI();
 }
 
 /* ================= RESOLVER CASA ================= */
 async function resolveTile(p){
  const i=p.pos,tile=TILES[i],st=state.tiles[i];
- log(`📍 ${p.name} caiu em <b>${tile.n}</b>.`);
+ log(`📍 ${esc(nomeCurto(p.name,28))} caiu em <b>${tile.n}</b>.`);
  if(tile.t==="go"||tile.t==="ferias"||tile.t==="jail"){renderAll();return}
  if(tile.t==="gojail"){sendJail(p);return}
  if(tile.t==="imposto"){await charge(p,null,tile.v,tile.n);return}
  if(tile.t==="sorte"||tile.t==="reves"){
   const deck=tile.t==="sorte"?SORTE:REVES;
   const card=deck[Math.floor(Math.random()*deck.length)];
-  log(`${tile.t==="sorte"?"❓":"🧳"} ${p.name} tirou carta: ${card.txt}`);
+  log(`${tile.t==="sorte"?"❓":"🧳"} ${esc(nomeCurto(p.name,28))} tirou carta: ${card.txt}`);
   if(p.type==="human"&&(!ONLINE.on||state.players.indexOf(p)===ONLINE.myIdx))await info(tile.t==="sorte"?"❓ Sorte":"🧳 Revés",card.txt);
   await card.fn(p);
   if(p.cash<0)await settleDebt(p,null,0,"carta");
@@ -1290,15 +1404,15 @@ async function resolveTile(p){
  if(tile.p){
   if(!st.owner){
    const wants=await decideBuy(p,i);
-   if(wants){pay(p,null,tile.p);st.owner=p;sfxBuy();renderAll();flashTile(i);log(`🏨 ${p.name} comprou a cota de <b>${tile.n}</b> por ${fmt(tile.p)}.`);if(p.cash<0)await settleDebt(p,null,tile.p,"compra")}
+   if(wants){pay(p,null,tile.p);st.owner=p;sfxBuy();renderAll();flashTile(i);log(`🏨 ${esc(nomeCurto(p.name,28))} comprou a cota de <b>${tile.n}</b> por ${fmt(tile.p)}.`);if(p.cash<0)await settleDebt(p,null,tile.p,"compra")}
    else await auction(i);
   }else if(st.owner===p){
-   log(`🏠 ${p.name} está na própria cota de ${tile.n}.`);
+   log(`🏠 ${esc(nomeCurto(p.name,28))} está na própria cota de ${tile.n}.`);
   }else if(st.mort){
    log(`🏦 ${tile.n} está hipotecada — sem taxa de uso.`);
   }else{
    const rent=rentOf(i);
-   if(p.type==="human"&&(!ONLINE.on||state.players.indexOf(p)===ONLINE.myIdx))await info("💸 Taxa de uso",`Você caiu em <b>${tile.n}</b>, cota de ${st.owner.pawn} ${st.owner.name}.<br>Taxa de uso: <b>${fmt(rent)}</b>`);
+   if(p.type==="human"&&(!ONLINE.on||state.players.indexOf(p)===ONLINE.myIdx))await info("💸 Taxa de uso",`Você caiu em <b>${tile.n}</b>, cota de ${esc(st.owner.pawn)} ${esc(nomeCurto(st.owner.name,28))}.<br>Taxa de uso: <b>${fmt(rent)}</b>`);
    await charge(p,st.owner,rent,"taxa de uso de "+tile.n);
   }
  }
@@ -1311,7 +1425,7 @@ async function decideBuy(p,i){
   const completaGrupo=TILES.some((x,j)=>x.g===tile.g&&j!==i)&&TILES.every((x,j)=>x.g!==tile.g||j===i||state.tiles[j].owner===p);
   const ok=p.cash-tile.p>=reserva||(completaGrupo&&p.cash>=tile.p);
   await sleep(500);
-  log(ok?`🤖 ${p.name} decidiu comprar ${tile.n}.`:`🤖 ${p.name} não quis ${tile.n} — vai a leilão!`);
+  log(ok?`🤖 ${esc(nomeCurto(p.name,28))} decidiu comprar ${tile.n}.`:`🤖 ${esc(nomeCurto(p.name,28))} não quis ${tile.n} — vai a leilão!`);
   return ok;
  }
  if(p.cash<tile.p){await info("🏨 "+tile.n,`Seu saldo é <b>${fmt(p.cash)}</b> e a cota custa <b>${fmt(tile.p)}</b> — não dá pra comprar agora. Ela vai a <b>leilão</b>, onde você pode dar um lance menor.`);return false}
@@ -1333,17 +1447,17 @@ async function auction(i){
   }else if(ONLINE.on&&state.players.indexOf(p)!==ONLINE.myIdx){
    bid=await new Promise(res=>{ONLINE.bidWait=res;onlineSend("bid-request",{to:p.id,tile:i,bestBid});setTimeout(()=>{if(ONLINE.bidWait){ONLINE.bidWait=null;res(0)}},45000)});
   }else{
-   const v=await modal(`<h2>🔨 Leilão — ${tile.n}</h2>${deedHTML(i)}<p>Lance atual: <b>${best?fmt(bestBid)+" ("+best.name+")":"nenhum"}</b><br>Seu saldo: <b>${fmt(p.cash)}</b></p>
+   const v=await modal(`<h2>🔨 Leilão — ${tile.n}</h2>${deedHTML(i)}<p>Lance atual: <b>${best?fmt(bestBid)+" ("+esc(nomeCurto(best.name,28))+")":"nenhum"}</b><br>Seu saldo: <b>${fmt(p.cash)}</b></p>
     <p><input id="bidIn" type="number" min="0" step="10000" value="${bestBid+10000}" style="width:140px;text-align:center"></p>`,
     [{t:"💰 DAR LANCE",cls:"ok"},{t:"PASSAR",cls:"no"}]);
    if(v===0)bid=parseInt(document.getElementById("bidIn")?.value||"0",10)||0;
    // o input some ao fechar; relê do valor guardado
    if(v===0&&bid<=0)bid=bestBid+10000;
   }
-  if(bid>bestBid&&bid<=p.cash){best=p;bestBid=bid;log(`🔨 ${p.name} deu lance de ${fmt(bid)} em ${tile.n}.`)}
-  else if(bid>0)log(`🔨 Lance de ${p.name} (${fmt(bid)}) não superou o atual.`);
+  if(bid>bestBid&&bid<=p.cash){best=p;bestBid=bid;log(`🔨 ${esc(nomeCurto(p.name,28))} deu lance de ${fmt(bid)} em ${tile.n}.`)}
+  else if(bid>0)log(`🔨 Lance de ${esc(nomeCurto(p.name,28))} (${fmt(bid)}) não superou o atual.`);
  }
- if(best){pay(best,null,bestBid);state.tiles[i].owner=best;sfxBuy();flashTile(i);log(`🏆 ${best.name} arrematou <b>${tile.n}</b> por ${fmt(bestBid)}!`);if(best.cash<0)await settleDebt(best,null,bestBid,"leilão")}
+ if(best){pay(best,null,bestBid);state.tiles[i].owner=best;sfxBuy();flashTile(i);log(`🏆 ${esc(nomeCurto(best.name,28))} arrematou <b>${tile.n}</b> por ${fmt(bestBid)}!`);if(best.cash<0)await settleDebt(best,null,bestBid,"leilão")}
  else log(`🔨 Ninguém quis ${tile.n}. Continua no banco.`);
  renderAll();
 }
@@ -1358,7 +1472,7 @@ async function openBuild(){
  const v=await modal(`<h2>🔨 Construir upgrade</h2><p>Saldo: <b>${fmt(p.cash)}</b></p>`+
   elig.map(x=>`<button class="listbtn" ${p.cash<HOUSE_COST[x.t.g]?"disabled":""} onclick="closeModal(${x.i})"><span style="background:${GROUPS[x.t.g].cor};padding:2px 9px;border-radius:4px">&nbsp;</span> ${x.t.n} — ${state.tiles[x.i].up<4?"upgrade p/ "+UP_NAMES[state.tiles[x.i].up]:"⭐ Cota Premium"} · ${fmt(HOUSE_COST[x.t.g])}</button>`).join(""),
   [{t:"FECHAR",cls:"no"}]);
- if(typeof v==="number"&&v>=0&&TILES[v]){const cost=HOUSE_COST[TILES[v].g];if(p.cash>=cost){pay(p,null,cost);state.tiles[v].up++;log(`🔨 ${p.name} construiu upgrade em <b>${TILES[v].n}</b> (${UP_NAMES[state.tiles[v].up-1]}) por ${fmt(cost)}.`);renderAll();flashTile(v)}}
+ if(typeof v==="number"&&v>=0&&TILES[v]){const cost=HOUSE_COST[TILES[v].g];if(p.cash>=cost){pay(p,null,cost);state.tiles[v].up++;log(`🔨 ${esc(nomeCurto(p.name,28))} construiu upgrade em <b>${TILES[v].n}</b> (${UP_NAMES[state.tiles[v].up-1]}) por ${fmt(cost)}.`);renderAll();flashTile(v)}}
 }
 async function openSell(){
  const p=cur();if(p.type!=="human"||state.busy)return;
@@ -1370,8 +1484,8 @@ async function openSell(){
   semUp.map(x=>`<button class="listbtn" onclick="closeModal(${100+x.i})">🏨 Cota de ${x.t.n} — vende ao banco por ${fmt(x.t.p/2)}</button>`).join(""),
   [{t:"FECHAR",cls:"no"}]);
  if(typeof v!=="number")return;
- if(v>=100){const i=v-100;pay(null,p,TILES[i].p/2);state.tiles[i].owner=null;state.tiles[i].mort=false;log(`💸 ${p.name} vendeu a cota de ${TILES[i].n} ao banco por ${fmt(TILES[i].p/2)}.`)}
- else if(TILES[v]){const val=(HOUSE_COST[TILES[v].g]||50)/2;state.tiles[v].up--;pay(null,p,val);log(`💸 ${p.name} vendeu um upgrade de ${TILES[v].n} por ${fmt(val)}.`)}
+ if(v>=100){const i=v-100;pay(null,p,TILES[i].p/2);state.tiles[i].owner=null;state.tiles[i].mort=false;log(`💸 ${esc(nomeCurto(p.name,28))} vendeu a cota de ${TILES[i].n} ao banco por ${fmt(TILES[i].p/2)}.`)}
+ else if(TILES[v]){const val=(HOUSE_COST[TILES[v].g]||50)/2;state.tiles[v].up--;pay(null,p,val);log(`💸 ${esc(nomeCurto(p.name,28))} vendeu um upgrade de ${TILES[v].n} por ${fmt(val)}.`)}
  renderAll();
 }
 async function openMortgage(un){
@@ -1382,8 +1496,8 @@ async function openMortgage(un){
   list.map(x=>{const val=un?Math.round(x.t.p/2*1.1):x.t.p/2;return `<button class="listbtn" ${un&&p.cash<val?"disabled":""} onclick="closeModal(${x.i})"><span style="background:${GROUPS[x.t.g].cor};padding:2px 9px;border-radius:4px">&nbsp;</span> ${x.t.n} — ${un?"paga":"recebe"} ${fmt(val)}</button>`}).join(""),
   [{t:"FECHAR",cls:"no"}]);
  if(typeof v!=="number"||!TILES[v])return;
- if(un){const val=Math.round(TILES[v].p/2*1.1);pay(p,null,val);state.tiles[v].mort=false;log(`🔓 ${p.name} desipotecou ${TILES[v].n} por ${fmt(val)}.`)}
- else{state.tiles[v].mort=true;pay(null,p,TILES[v].p/2);log(`🏦 ${p.name} hipotecou ${TILES[v].n} por ${fmt(TILES[v].p/2)}.`)}
+ if(un){const val=Math.round(TILES[v].p/2*1.1);pay(p,null,val);state.tiles[v].mort=false;log(`🔓 ${esc(nomeCurto(p.name,28))} desipotecou ${TILES[v].n} por ${fmt(val)}.`)}
+ else{state.tiles[v].mort=true;pay(null,p,TILES[v].p/2);log(`🏦 ${esc(nomeCurto(p.name,28))} hipotecou ${TILES[v].n} por ${fmt(TILES[v].p/2)}.`)}
  renderAll();
 }
 async function openTrade(){
@@ -1400,7 +1514,7 @@ async function openTrade(){
  others.forEach(o=>myProps(o).filter(x=>state.tiles[x.i].up===0).forEach(x=>targets.push({o,x})));
  if(!targets.length)return info("🤝 Negociar","Os outros jogadores não têm cotas pra trocar ainda.");
  const v2=await modal(`<h2>🤝 Trocar ${TILES[giveIdx].n}</h2><p>Quer trocar por qual cota?</p>`+
-  targets.map((tg,k)=>`<button class="listbtn" onclick="closeModal(${k})">${tg.o.pawn} ${tg.o.name}: <span style="background:${GROUPS[tg.x.t.g].cor};padding:2px 9px;border-radius:4px">&nbsp;</span> ${tg.x.t.n} (${fmt(tg.x.t.p)})</button>`).join(""),
+  targets.map((tg,k)=>`<button class="listbtn" onclick="closeModal(${k})">${esc(tg.o.pawn)} ${esc(nomeCurto(tg.o.name,28))}: <span style="background:${GROUPS[tg.x.t.g].cor};padding:2px 9px;border-radius:4px">&nbsp;</span> ${tg.x.t.n} (${fmt(tg.x.t.p)})</button>`).join(""),
   [{t:"CANCELAR",cls:"no"}]);
  if(typeof v2!=="number"||!targets[v2])return;
  const tg=targets[v2],diff=TILES[tg.x.i].p-TILES[giveIdx].p;
@@ -1412,14 +1526,14 @@ async function openTrade(){
  }else if(ONLINE.on&&state.players.indexOf(tg.o)!==ONLINE.myIdx){
   accept=await new Promise(res=>{ONLINE.bidWait=res;onlineSend("trade-request",{to:tg.o.id,fromName:p.name,fromPawn:p.pawn,give:giveIdx,want:tg.x.i,diff});setTimeout(()=>{if(ONLINE.bidWait){ONLINE.bidWait=null;res(false)}},45000)});
  }else{
-  accept=(await modal(`<h2>🤝 Proposta de troca</h2><p>${p.pawn} ${p.name} oferece <b>${TILES[giveIdx].n}</b> pela sua cota <b>${TILES[tg.x.i].n}</b>${diff>0?" e paga a diferença de "+fmt(diff):diff<0?" e você paga a diferença de "+fmt(-diff):""}. Aceita, ${tg.o.name}?</p>`,
+  accept=(await modal(`<h2>🤝 Proposta de troca</h2><p>${esc(p.pawn)} ${esc(nomeCurto(p.name,28))} oferece <b>${TILES[giveIdx].n}</b> pela sua cota <b>${TILES[tg.x.i].n}</b>${diff>0?" e paga a diferença de "+fmt(diff):diff<0?" e você paga a diferença de "+fmt(-diff):""}. Aceita, ${esc(nomeCurto(tg.o.name,28))}?</p>`,
    [{t:"✅ ACEITAR",cls:"ok"},{t:"❌ RECUSAR",cls:"no"}]))===0;
  }
  if(accept){
   if(diff>0)pay(p,tg.o,diff);else if(diff<0)pay(tg.o,p,-diff);
   state.tiles[giveIdx].owner=tg.o;state.tiles[tg.x.i].owner=p;
-  log(`🤝 Troca fechada: ${p.name} ficou com <b>${TILES[tg.x.i].n}</b>, ${tg.o.name} ficou com <b>${TILES[giveIdx].n}</b>${diff?" (diferença de "+fmt(Math.abs(diff))+")":""}.`);
- }else log(`🤝 ${tg.o.name} recusou a troca de ${TILES[giveIdx].n} por ${TILES[tg.x.i].n}.`);
+  log(`🤝 Troca fechada: ${esc(nomeCurto(p.name,28))} ficou com <b>${TILES[tg.x.i].n}</b>, ${esc(nomeCurto(tg.o.name,28))} ficou com <b>${TILES[giveIdx].n}</b>${diff?" (diferença de "+fmt(Math.abs(diff))+")":""}.`);
+ }else log(`🤝 ${esc(nomeCurto(tg.o.name,28))} recusou a troca de ${TILES[giveIdx].n} por ${TILES[tg.x.i].n}.`);
  renderAll();
 }
 
@@ -1433,7 +1547,7 @@ async function aiBuild(p){
   const cost=HOUSE_COST[x.t.g],reserva=p.diff==="facil"?400000:p.diff==="medio"?220000:100000;
   if(p.cash-cost<reserva)break;
   pay(p,null,cost);state.tiles[x.i].up++;
-  log(`🔨 ${p.name} construiu upgrade em <b>${x.t.n}</b> (${UP_NAMES[state.tiles[x.i].up-1]}).`);renderAll();flashTile(x.i);
+  log(`🔨 ${esc(nomeCurto(p.name,28))} construiu upgrade em <b>${x.t.n}</b> (${UP_NAMES[state.tiles[x.i].up-1]}).`);renderAll();flashTile(x.i);
   renderAll();await sleep(450);
  }
 }
@@ -1492,9 +1606,9 @@ endTurn=async function(){
   const me=state.players.find(p=>p.type==='human')||cur();
   const mine=TILES.map((t,i)=>({t,i})).filter(x=>state.tiles[x.i].owner===me);
   left.innerHTML=`<div class="xpanel"><h3>🏆 RANKING DE PATRIMÔNIO</h3>${rank.map((r,k)=>`
-   <div class="rankrow"><span>${k===0?'👑':(k+1)+'º'}</span><span class="rp">${r.p.pawn}</span><span class="rn">${r.p.name}</span><span class="rv">${r.p.dead?'FORA':fmt(r.w)}</span></div>
+   <div class="rankrow"><span>${k===0?'👑':(k+1)+'º'}</span><span class="rp">${esc(r.p.pawn)}</span><span class="rn" title="${esc(r.p.name)}">${esc(nomeCurto(r.p.name,18))}</span><span class="rv">${r.p.dead?'FORA':fmt(r.w)}</span></div>
    <div class="rankbar"><i style="width:${Math.max(3,Math.round(r.w/max*100))}%"></i></div>`).join('')}</div>
-  <div class="xpanel" style="flex:1;min-height:0;overflow-y:auto"><h3>🏨 PORTFÓLIO DE ${me.pawn} ${me.name.toUpperCase()}</h3>
+  <div class="xpanel" style="flex:1;min-height:0;overflow-y:auto"><h3 title="${esc(me.name)}">🏨 PORTFÓLIO DE ${esc(me.pawn)} ${esc(nomeCurto(me.name,20).toUpperCase())}</h3>
    ${mine.length?`<div class="portgrid">${mine.map(x=>`<div class="portmini" style="border-left-color:${GROUPS[x.t.g].cor}">${x.t.n}<small>${state.tiles[x.i].mort?'🏦 hipotecada':state.tiles[x.i].up?UP_NAMES[state.tiles[x.i].up-1]:'cota'} · taxa ${fmt(rentOf(x.i))}</small></div>`).join('')}</div>`
    :'<div class="xempty">Nenhuma cota ainda. Role o dado, caia num resort livre e compre sua primeira cota — ela aparece aqui com a taxa de uso.</div>'}</div>`;
   const p=cur();
@@ -1502,7 +1616,7 @@ endTurn=async function(){
    let v='';if(t.p)v=!st.owner?fmt(t.p):st.owner===p?'sua cota':st.mort?'hipotecada':'taxa '+fmt(rentOf(i));
    else if(t.v)v='-'+fmt(t.v);else v=t.t==='gojail'?'⚠️ auditoria':'';
    return `<div class="aheadrow"><span class="ad">${d}</span><span class="an">${t.n}</span><span class="av">${v}</span></div>`}).join('');
-  right.innerHTML=`<div class="xpanel" style="flex:1;min-height:0;overflow-y:auto"><h3>🎯 PRÓXIMAS CASAS DE ${p.pawn} ${p.name.toUpperCase()}</h3>
+  right.innerHTML=`<div class="xpanel" style="flex:1;min-height:0;overflow-y:auto"><h3 title="${esc(p.name)}">🎯 PRÓXIMAS CASAS DE ${esc(p.pawn)} ${esc(nomeCurto(p.name,20).toUpperCase())}</h3>
    <div class="xempty" style="margin-bottom:6px">Agora em <b>${TILES[p.pos].n}</b>. Se rolar o número da esquerda, cai em:</div>${ahead}</div>
   <div class="xpanel"><h3>⚡ ATALHOS</h3><div class="xbtns">
    <button onclick="toggleCam()">📷 Visão 3D/Cima</button>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<title>NEXUS | Centro da operação · Portal X</title>
+<title>NEXUS X | Centro da operação · Portal X</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#000;color:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100dvh;background-image:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(212,175,55,.16),transparent 70%)}
@@ -28,7 +28,60 @@ h2{margin:26px 0 10px;font-size:15px;letter-spacing:2px;text-transform:uppercase
 #gate a{display:block;background:linear-gradient(180deg,#e8c85a,#d4af37);border-radius:14px;padding:15px;color:#000;text-decoration:none;font-weight:800}
 .hidden{display:none!important}
 .note{color:#b8ab8d;font-size:13px;margin-top:18px}
-@media(max-width:560px){h1{font-size:26px}.kpis{grid-template-columns:1fr 1fr 1fr}.kpi b{font-size:18px}.kpi{padding:10px 6px}}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#151517;border:1px solid #3a3220;border-radius:999px;padding:9px 16px;color:#e8c87e;text-decoration:none;font-weight:800;font-size:14px}
+.back:hover{border-color:#d4af37}
+.topbar .sub{margin:0}
+.searchbox{position:relative;margin:16px 0 4px}
+.searchbox input{width:100%;background:#0a0a0a;border:1px solid #3a3220;border-radius:14px;padding:14px 44px 14px 16px;color:#fff;font-size:16px;outline:none}
+.searchbox input:focus{border-color:#d4af37}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:10px;background:#1c1a14;color:#e8c87e;font-size:16px;cursor:pointer}
+.count{color:#b8ab8d;font-size:13px;margin:8px 2px 0}
+.empty{border:1px dashed #3a3220;border-radius:16px;padding:22px 16px;text-align:center;color:#b8ab8d;margin-top:14px}
+.empty button{margin-top:10px;background:linear-gradient(180deg,#e8c85a,#d4af37);border:0;border-radius:12px;padding:11px 18px;color:#000;font-weight:800;cursor:pointer;font-size:15px}
+.kpi .ctx{display:block;color:#8fdc8f;font-size:12px;font-weight:700;margin-top:2px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.chips button{background:#151517;border:1px solid #3a3220;border-radius:999px;padding:9px 14px;color:#e8c87e;font-weight:700;font-size:13px;cursor:pointer}
+.chips button:active{border-color:#d4af37}
+.tag{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.tag.equipe{background:#12351c;color:#8fdc8f;border:1px solid #1f5c30}
+.tag.lider{background:#2a2410;color:#e8c87e;border:1px solid #574a1e}
+.tag.so{background:#2a1215;color:#f0a3a3;border:1px solid #5c1f28}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.atalho{display:block;background:linear-gradient(180deg,#171410,#0a0a0a);border:1px solid #574a1e;border-radius:16px;padding:14px;color:#fff;text-decoration:none}
+.atalho:hover{border-color:#d4af37}
+.atalho b{display:block;font-size:15px}.atalho span{color:#b8ab8d;font-size:12px}
+.atalho .vezes{color:#e8c87e;font-weight:800}
+.hint{border:1px dashed #3a3220;border-radius:16px;padding:14px 16px;color:#b8ab8d;font-size:13px}
+h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-size:12px;font-weight:700;cursor:pointer;text-transform:none;letter-spacing:0;text-decoration:underline}
+.quemve{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 2px}
+.quemve .rotulo{color:#b8ab8d;font-size:13px;font-weight:700}
+.quemve button{background:#151517;border:1px solid #3a3220;border-radius:999px;padding:9px 14px;color:#e8c87e;font-weight:700;font-size:13px;cursor:pointer}
+.quemve button[aria-pressed="true"]{background:linear-gradient(180deg,#e8c85a,#d4af37);color:#000;border-color:#d4af37}
+.card{position:relative;padding-right:54px}
+.fixar{position:absolute;top:10px;right:10px;width:36px;height:36px;border:1px solid #3a3220;border-radius:10px;background:#151517;font-size:16px;cursor:pointer;opacity:.45;filter:grayscale(1)}
+.fixar[aria-pressed="true"]{opacity:1;filter:none;border-color:#d4af37;background:#2a2410}
+.atalho{position:relative}
+.atalho .soltar{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:8px;background:#1c1a14;color:#e8c87e;font-size:14px;cursor:pointer}
+.atalho.fixado{padding-right:46px;padding-bottom:52px}
+.atalho .mover{position:absolute;bottom:8px;width:36px;height:36px;border:1px solid #574a1e;border-radius:10px;background:#1c1a14;color:#e8c87e;font-size:17px;font-weight:800;cursor:pointer}
+.atalho .mover.esq{right:52px}.atalho .mover.dir{right:8px}
+.atalho .mover:disabled{opacity:.22;cursor:default}
+.atalho .mover:focus-visible,.atalho .soltar:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+#fixados-status{color:#8fdc8f;font-weight:700}
+@media(max-width:560px){.atalhos{grid-template-columns:1fr 1fr}.chips button,.quemve button{padding:8px 11px;font-size:12px}}
+.falta{margin-top:12px;background:#1a1206;border:1px solid #8a6d1f;border-left:5px solid #e8c85a;border-radius:16px;padding:14px 16px}
+.falta b.titulo{display:block;color:#e8c85a;font-size:15px}
+.falta ul{margin:8px 0;padding-left:20px;color:#f3e5c3}
+.falta li{margin:4px 0}.falta .atual{color:#b8ab8d;font-size:13px}
+.falta button{background:linear-gradient(180deg,#e8c85a,#d4af37);border:0;border-radius:12px;padding:11px 18px;color:#000;font-weight:800;cursor:pointer;font-size:15px}
+.falta .status{color:#8fdc8f;font-weight:700;font-size:13px;margin:8px 0 0}
+.card .base{display:block;margin-top:6px;font-size:12px;font-weight:800}
+.card .base.ok{color:#8fdc8f}.card .base.atras{color:#e8c85a}
+.legenda-base{color:#b8ab8d;font-size:13px;margin:0 2px 10px}
+@media(max-width:560px){h1{font-size:26px}.kpis{grid-template-columns:1fr 1fr 1fr}.kpi b{font-size:18px}.kpi{padding:10px 6px}.wrap{padding-top:14px}.falta button{width:100%}}
 </style>
 </head>
 <body><!-- capa do app: mesma foto do card no PORTAL X --><style id="aureon-cover-style">
@@ -40,70 +93,330 @@ h2{margin:26px 0 10px;font-size:15px;letter-spacing:2px;text-transform:uppercase
 .aureon-cover .ac-name{color:#fff;font-weight:900;font-size:clamp(20px,3.4vw,32px);letter-spacing:.06em;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.8);white-space:normal;overflow-wrap:break-word}
 .aureon-cover .ac-sub{color:#e8cf9a;font-size:clamp(12px,1.6vw,15px);margin-top:4px;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.85)}
 @media(max-width:600px){.aureon-cover{gap:12px;padding:12px 14px}.aureon-cover img{width:58px;height:58px;border-radius:13px}}
-</style><div class="aureon-cover" style="--ac-img:url(../artes/nexus.svg?v=81)"><img src="../artes/nexus.svg?v=81" alt="Capa NEXUS"><div class="ac-txt"><div class="ac-name">NEXUS</div><div class="ac-sub">Centro da operação</div></div></div>
+</style><div class="aureon-cover" style="--ac-img:url(../artes/nexus.svg?v=81)"><img src="../artes/nexus.svg?v=81" alt="Capa NEXUS X"><div class="ac-txt"><div class="ac-name">NEXUS X</div><div class="ac-sub">Centro da operação</div></div></div>
 <div id="gate" class="hidden">
-  <h1>NEX<span>US</span></h1>
+  <h1>NEXUS <span>X</span></h1>
   <p class="sub">Centro da operação</p>
   <p>Este é o espaço pessoal do proprietário. A entrada é feita com a sua conta pelo <strong>PORTAL X</strong>.</p>
   <a href="https://aureon-tech.github.io/PORTAL-/?login=1">Entrar pelo Portal X</a>
 </div>
 <div id="app" class="hidden"><div class="wrap">
-  <h1>NEX<span>US</span></h1>
-  <p class="sub">Tudo da operação, num lugar só · versão oficial</p>
+  <div class="topbar">
+    <a class="back" href="https://aureon-tech.github.io/PORTAL-/">← Portal X</a>
+    <p class="sub">Tudo da operação, num lugar só · versão oficial</p>
+  </div>
 
   <div class="kpis">
-    <div class="kpi"><b>472</b><small>casais em dezembro</small></div>
-    <div class="kpi"><b>69</b><small>vendas até 21/12</small></div>
-    <div class="kpi"><b>R$ 5,99 mi</b><small>VGV de dezembro</small></div>
+    <div class="kpi"><b>670</b><small>casais em dezembro até 30/12 (parcial)</small></div>
+    <div class="kpi"><b>127</b><small>cotas até 30/12 (parcial)</small><span class="ctx">19,0 cotas a cada 100 casais</span></div>
+    <div class="kpi"><b>R$ 10,72 mi</b><small>VGV de dezembro até 30/12 (parcial)</small></div>
   </div>
 
-  <h2>🏠 As salas</h2>
+  <div class="falta" id="falta-arquivo">
+    <b class="titulo">⚠️ Falta arquivo pra fechar o número de dezembro</b>
+    <ul>
+      <li><b>ROMANTIC:</b> 24 e 25/12 <span class="atual">(número atual até 30/12, sem esses dias: 130 casais · 10 cotas)</span></li>
+      <li><b>31/12:</b> as 3 salas <span class="atual">(dia ainda não fechado — número atual até 30/12)</span></li>
+    </ul>
+    <button type="button" id="copiar-cobranca">📋 Copiar cobrança pronta</button>
+    <p class="status hidden" id="cobranca-status" aria-live="polite"></p>
+  </div>
+
+  <div class="searchbox">
+    <input id="busca" type="search" inputmode="search" autocomplete="off" placeholder="🔎 Achar um app ou sala" aria-label="Achar um app ou sala">
+    <button id="limpar" class="hidden" type="button" aria-label="Limpar busca">✕</button>
+  </div>
+  <p class="count hidden" id="contagem" aria-live="polite"></p>
+  <div class="empty hidden" id="vazio">Nenhum app ou sala com esse nome nesse filtro.<br><button id="limpar2" type="button">Limpar busca e filtro e ver tudo</button></div>
+
+  <div class="quemve" id="quemve" aria-label="Filtrar pelo que cada um vê"><span class="rotulo">👁 Quem vê:</span><button type="button" data-filtro="tudo" aria-pressed="true">Tudo (25)</button><button type="button" data-filtro="equipe" aria-pressed="false">🟢 Equipe (10)</button><button type="button" data-filtro="lider" aria-pressed="false">🟡 Líder pode receber (3)</button><button type="button" data-filtro="so" aria-pressed="false">🔴 Só você (7)</button></div>
+  <div class="chips" id="chips" aria-label="Ir direto pra uma parte do mapa"><button type="button" data-ir="sec-salas">🏠 As salas</button><button type="button" data-ir="sec-fluxo">🔁 Como a operação anda</button><button type="button" data-ir="sec-resultado">📊 Resultado e inteligência</button><button type="button" data-ir="sec-pessoas">👥 Pessoas e gestão</button><button type="button" data-ir="sec-dinheiro">💰 Dinheiro e controle</button><button type="button" data-ir="sec-equipe">💬 Equipe no dia a dia</button><button type="button" data-ir="sec-cuidado">🌱 Cuidado e evolução da equipe</button><button type="button" data-ir="sec-jogo">🎲 Jogo</button></div>
+  <h2 id="sec-fixados" class="hidden">📌 Fixados por você</h2><div class="atalhos hidden" id="fixados"></div><p class="count hidden" id="fixados-ordem-hint">↔️ Toque nas setas ◀ ▶ de um fixado pra mudar a ordem — o primeiro fica sempre na frente. A ordem fica salva só neste aparelho.</p><p class="count hidden" id="fixados-status" aria-live="polite"></p><p class="hint" id="fixados-hint">📌 Toque no alfinete de um app pra ele ficar fixado aqui no topo, do seu jeito. Fica salvo só neste aparelho.</p>
+  <h2 id="sec-atalhos">⭐ Mais abertos por você<button type="button" class="limpar-atalhos hidden" id="limpar-atalhos">limpar</button></h2><div class="atalhos" id="atalhos"></div><p class="hint" id="atalhos-hint">Os apps que você mais abrir por aqui aparecem nesta parte, pra chegar neles em um toque. Fica salvo só neste aparelho.</p>
+
+  <h2 id="sec-salas">🏠 As salas</h2>
   <div class="grid">
-    <a class="card" href="https://aureon-tech.github.io/RAIO-X/"><b>DREAMS HOUSE</b><span class="num">373 casais · 60 vendas · R$ 5.166.937</span><br><span>Líder: Felipe Ribeiro</span></a>
-    <a class="card" href="https://aureon-tech.github.io/RAIO-X/"><b>ROMANTIC</b><span class="num">87 casais · 8 vendas · R$ 735.900</span><br><span>Líder: Paulo Victor</span></a>
-    <a class="card" href="https://aureon-tech.github.io/RAIO-X/"><b>SALA CAPITAL</b><span class="num">12 casais · 1 venda · R$ 92.000</span><br><span>Conta só aqui, sem duplicar</span></a>
-    <a class="card" href="https://aureon-tech.github.io/LX-Strategic/"><b>SALA SAN SOSSI</b><span>Em formação · Adriano + 4</span><br><span>Ver no LX STRATEGIC</span></a>
+    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala dreams"><b>DREAMS HOUSE</b><span class="num">515 casais · 115 cotas até 30/12 (parcial)</span><br><span>Líder: Felipe Ribeiro</span></a>
+    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala romantic romantik"><b>ROMANTIC</b><span class="num">130 casais · 10 cotas até 30/12 (parcial)</span><br><span>Líder: Paulo Victor · 24 e 25/12 ainda sem arquivo</span></a>
+    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala capital"><b>SALA CAPITAL</b><span class="num">25 casais · 2 cotas até 30/12 (parcial)</span></a>
   </div>
 
-  <h2>🔁 Como a operação anda</h2>
-  <div class="flow"><span>Captação na rua</span><i>→</i><span>Qualificação do casal</span><i>→</i><span>Sala de vendas</span><i>→</i><span>Fechamento</span><i>→</i><span>Comissão</span><i>→</i><span>Ranking e ARENA X1</span></div>
+  <h2 id="sec-fluxo">🔁 Como a operação anda</h2>
+  <div class="flow"><span>Captação na rua</span><i>→</i><span>Qualificação do casal</span><i>→</i><span>Sala de vendas</span><i>→</i><span>Fechamento</span><i>→</i><span>Comissão</span><i>→</i><span>Ranking e ARENA X</span></div>
 
-  <h2>📊 Resultado e inteligência</h2>
+  <h2 id="sec-resultado">📊 Resultado e inteligência</h2>
+  <p class="legenda-base" id="legenda-base">🟢 base na data mais recente do mapa (30/12) · 🟡 base atrás dessa data — confira antes de comparar um app com o outro. Busque “desatualizado” pra ver só os de trás.</p>
   <div class="grid">
-    <a class="card" href="https://aureon-tech.github.io/RAIO-X/"><b>RAIO X</b><span>Resultado das salas, capitães e ranking</span></a>
-    <a class="card" href="https://aureon-tech.github.io/ATLAS/"><b>ATLAS</b><span>O ano inteiro: resultados, liners, closers e brindes</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/perfil-x/"><b>PERFIL X</b><span>Q × NQ, renda, carro, venda e cancelamento</span></a>
-    <a class="card" href="https://aureon-tech.github.io/ARENA-X1/"><b>ARENA X1 · BMW</b><span>Campanha BMW: pontuação e ranking até 31/12</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PULSADOR-/"><b>PULSADOR</b><span>Produtividade, VGV e financeiro da captação</span></a>
+    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="ranking resultado casais vendas capitaes base atualizado 30/12"><b>RAIO X<span class="tag equipe">equipe</span></b><span>Resultado das salas, capitães e ranking</span><span class="base ok">🟢 Base: dezembro até 30/12 (parcial)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/ATLAS/" data-busca="ano historico liners closers base atualizado 30/12"><b>ATLAS X<span class="tag so">só você</span></b><span>O ano inteiro: resultados, liners, closers e brindes</span><span class="base ok">🟢 Base: dezembro até 30/12 (parcial)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/perfil-x/" data-busca="qualificado q nq renda carro perfil base atualizado 30/12"><b>PERFIL X<span class="tag so">só você</span></b><span>Q × NQ, renda, carro, venda e cancelamento</span><span class="base ok">🟢 Base das salas até 30/12 (parcial, analisável)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/ARENA-X1/" data-busca="bmw campanha pontuacao ranking premio"><b>ARENA X<span class="tag equipe">equipe</span></b><span>Campanha BMW X1: pontuação e ranking até 31/12</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/fama-x/" data-busca="fama recorde hall destaques edson adriano capitaes premiacao base atualizado 30/12"><b>FAMA X<span class="tag equipe">equipe</span></b><span>Destaques e recordes: Edson Adriano, 18 cotas num dia (24/12)</span><span class="base ok">🟢 Base: dezembro até 30/12 (parcial)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/termometro-equipe/" data-busca="custo retorno temperatura frio quente base desatualizado atras 21/12"><b>TERMÔMETRO X<span class="tag so">só você</span></b><span>Custo × retorno de cada profissional da equipe</span><span class="base atras">🟡 Base: dezembro até 21/12 — atrás do RAIO X (30/12)</span></a>
   </div>
 
-  <h2>👥 Pessoas e gestão</h2>
+  <h2 id="sec-pessoas">👥 Pessoas e gestão</h2>
   <div class="grid">
-    <a class="card" href="https://aureon-tech.github.io/LX-Strategic/"><b>LX STRATEGIC</b><span>Líderes, planejamento, metas e reuniões</span></a>
-    <a class="card" href="https://aureon-tech.github.io/BOARD/"><b>BOARD</b><span>Suas anotações e quadro de gestão da captação</span></a>
-    <a class="card" href="https://aureon-tech.github.io/modulo-de-treinamentos/"><b>CAPTA EVOLVE</b><span>Treinamento da captação, seus vídeos por módulo</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/agenda-task/"><b>AGENDA TASK</b><span>Agenda, tarefas, registros e organização</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/"><b>DIÁRIO DE BORDO</b><span>Rotina, reuniões e ocorrências — abrir pelo PORTAL X</span></a>
+    <a class="card" href="https://aureon-tech.github.io/LX-Strategic/" data-busca="lideres metas planejamento reunioes meta final base atualizado 30/12"><b>LX X<span class="tag so">só você</span></b><span>Líderes, planejamento, metas e reuniões</span><span class="base ok">🟢 Meta final: realizado de 22 a 30/12 lançado</span></a>
+    <a class="card" href="https://aureon-tech.github.io/BOARD/" data-busca="anotacoes quadro canvas swot"><b>BOARD X<span class="tag lider">líder pode receber</span></b><span>Suas anotações e quadro de gestão da captação</span></a>
+    <a class="card" href="https://aureon-tech.github.io/modulo-de-treinamentos/" data-busca="treinamento videos capta evolve aulas"><b>CAPTA X<span class="tag equipe">equipe</span></b><span>Treinamento da captação (CAPTA EVOLVE), seus vídeos por módulo</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/agenda-task/" data-busca="agenda tarefas compromissos"><b>AGENDA X<span class="tag lider">líder pode receber</span></b><span>Agenda, tarefas, registros e organização</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/" data-busca="diario rotina ocorrencias logbook"><b>DIÁRIO X<span class="tag so">só você</span></b><span>Rotina, reuniões e ocorrências — abrir pelo PORTAL X</span></a>
   </div>
 
-  <h2>💰 Dinheiro e controle</h2>
+  <h2 id="sec-dinheiro">💰 Dinheiro e controle</h2>
   <div class="grid">
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/comissao-x/"><b>COMISSÃO X</b><span>Seu borderô e as comissões da equipe, mês a mês</span></a>
-    <a class="card" href="https://aureon-tech.github.io/CUSTO-DE-BRINDES/"><b>CUSTO DE BRINDES</b><span>Gasto com brindes por sala e por casal</span></a>
-    <a class="card" href="https://aureon-tech.github.io/AUREON-CONTROL/"><b>CONTROL</b><span>Painel técnico e administrativo AUREON TECH</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/comissao-x/" data-busca="bordero comissao dinheiro pagamento base desatualizado atras novembro"><b>COMISSÃO X<span class="tag so">só você</span></b><span>Seu borderô e as comissões da equipe, mês a mês</span><span class="base atras">🟡 Base: novembro/2026 — dezembro ainda não fechou</span></a>
+    <a class="card" href="https://aureon-tech.github.io/CUSTO-DE-BRINDES/" data-busca="brindes gasto custo casal"><b>CUSTO X<span class="tag lider">líder pode receber</span></b><span>Gasto com brindes por sala e por casal</span></a>
+    <a class="card" href="https://aureon-tech.github.io/AUREON-CONTROL/" data-busca="painel tecnico admin aprovacao acesso"><b>CONTROL<span class="tag so">só você</span></b><span>Painel técnico e administrativo AUREON TECH</span></a>
   </div>
 
-  <h2>🎲 Jogo</h2>
+  <h2 id="sec-equipe">💬 Equipe no dia a dia</h2>
   <div class="grid">
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/"><b>MULTIPROPERTY</b><span>O Jogo dos Grandes Investidores, online</span></a>
-    <a class="card" href="classico.html"><b>NEXUS clássico</b><span>Mapa e cadastros antigos, preservados</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/wetalk/" data-busca="chat conversa mensagem grupo whatsapp"><b>WETALK X<span class="tag equipe">equipe</span></b><span>Chat da equipe: grupos por sala e LÍDERES</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/pulso-x/" data-busca="emocional check-in humor termometro elogio"><b>PULSO X<span class="tag equipe">equipe</span></b><span>Check-in emocional da equipe, termômetro e elogios</span></a>
   </div>
 
-  <p class="note">Números de dezembro até 21/12/2026, os mesmos do RAIO X e do ATLAS. Esta é a versão oficial do NEXUS desde 22/12/2026; o endereço antigo aponta pra cá.</p>
+  <h2 id="sec-cuidado">🌱 Cuidado e evolução da equipe</h2>
+  <div class="grid">
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/livro-x/" data-busca="livro leitura resumo"><b>LIVRO X<span class="tag equipe">equipe</span></b><span>Livro do mês, resumos e lição do dia</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/mente-x/" data-busca="psicologico ansiedade respiracao nao"><b>MENTE X<span class="tag equipe">equipe</span></b><span>Respiração, diário de pensamentos e lidar com o “não”</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/estoico-x/" data-busca="estoicismo frase reflexao"><b>ESTOICO X<span class="tag equipe">equipe</span></b><span>Frase do dia, reflexões e desafio da semana</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/evolve-x/" data-busca="faixa meta casais evolucao"><b>EVOLVE X<span class="tag equipe">equipe</span></b><span>Faixas 22/35/50 casais e quanto falta pra próxima</span></a>
+  </div>
+
+  <h2 id="sec-jogo">🎲 Jogo</h2>
+  <div class="grid">
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/" data-busca="jogo tabuleiro online"><b>MULTIPROPERTY X</b><span>O Jogo dos Grandes Investidores, online</span></a>
+    <a class="card" href="classico.html" data-busca="classico antigo mapa cadastros"><b>NEXUS X clássico</b><span>Mapa e cadastros antigos, preservados</span></a>
+  </div>
+
+  <p class="note">Números de dezembro até 30/12/2026 (parcial), os mesmos do RAIO X: 670 casais · 127 cotas · VGV R$ 10.717.737. ROMANTIC está sem os arquivos de 24 e 25/12 e 31/12 ainda não fechou — quando chegarem, este mapa atualiza junto. São 3 salas: CAPITAL, DREAMS HOUSE e ROMANTIC. Esta é a versão oficial do NEXUS X desde 22/12/2026; o endereço antigo aponta pra cá.</p>
 </div></div>
 <script>
 (function(){'use strict';var s=null;try{for(var i=0;i<2;i++){var st=i?sessionStorage:localStorage;var v=JSON.parse(st.getItem('portal-x-session-v1')||'null');if(v&&v.access_token){s=v;break;}}}catch(e){}
-document.getElementById(s?'app':'gate').classList.remove('hidden');})();
+document.getElementById(s?'app':'gate').classList.remove('hidden');
+var inp=document.getElementById('busca'),btn=document.getElementById('limpar'),
+    cnt=document.getElementById('contagem'),vazio=document.getElementById('vazio');
+function norm(t){return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+var filtro='tudo';
+var FILTRO_TXT={equipe:'10 apps que a equipe vê',lider:'3 apps que o líder pode receber',so:'7 apps que só você vê'};
+function filtrar(){
+  var q=norm(inp.value.trim()),cards=document.querySelectorAll('#app .card'),vis=0,filtrando=!!q||filtro!=='tudo';
+  cards.forEach(function(c){
+    var sec='',el=c.closest('.grid');
+    if(el&&el.previousElementSibling&&el.previousElementSibling.tagName==='H2')
+      sec=el.previousElementSibling.textContent;
+    var okBusca=!q||norm(c.textContent+' '+(c.getAttribute('data-busca')||'')+' '+sec).indexOf(q)>-1;
+    var okFiltro=filtro==='tudo'||!!c.querySelector('.tag.'+filtro);
+    var ok=okBusca&&okFiltro;
+    c.classList.toggle('hidden',!ok);if(ok)vis++;
+  });
+  document.getElementById('chips').classList.toggle('hidden',filtrando);
+  document.getElementById('falta-arquivo').classList.toggle('hidden',filtrando);
+  document.getElementById('legenda-base').classList.toggle('hidden',filtrando);
+  ['sec-fixados','fixados','fixados-hint','fixados-ordem-hint','fixados-status','sec-atalhos','atalhos','atalhos-hint'].forEach(function(id){
+    var e=document.getElementById(id);
+    if(filtrando)e.classList.add('hidden');
+    else if(id==='sec-fixados'||id==='fixados'){if(temFixados)e.classList.remove('hidden');}
+    else if(id==='fixados-hint'){if(!temFixados)e.classList.remove('hidden');}
+    else if(id==='fixados-ordem-hint'){e.classList.toggle('hidden',qtdFixados<2);}
+    else if(id==='fixados-status'){e.classList.toggle('hidden',!e.textContent);}
+    else if(id!=='atalhos-hint'||!temAtalhos)e.classList.remove('hidden');
+  });
+  document.querySelectorAll('#app h2').forEach(function(h){
+    if(h.id==='sec-fixados'||h.id==='sec-atalhos')return;
+    var el=h.nextElementSibling,tem=false;
+    while(el&&el.tagName!=='H2'){
+      if(el.classList&&el.classList.contains('flow'))el.classList.toggle('hidden',filtrando);
+      if(el.classList&&el.classList.contains('grid')){
+        tem=!!el.querySelector('.card:not(.hidden)');
+        el.classList.toggle('hidden',!tem);
+      }
+      el=el.nextElementSibling;
+    }
+    h.classList.toggle('hidden',filtrando&&!tem);
+  });
+  btn.classList.toggle('hidden',!q);
+  cnt.classList.toggle('hidden',!filtrando);
+  if(q)cnt.textContent=(vis===1?'1 resultado pra “'+inp.value.trim()+'”':vis+' resultados pra “'+inp.value.trim()+'”')+(filtro!=='tudo'?' · '+FILTRO_TXT[filtro]:'');
+  else if(filtro!=='tudo')cnt.textContent=FILTRO_TXT[filtro]+' — toque em “Tudo” pra ver o mapa inteiro';
+  vazio.classList.toggle('hidden',!(filtrando&&vis===0));
+}
+function limpar(){inp.value='';filtro='tudo';
+  document.querySelectorAll('#quemve button').forEach(function(b){
+    b.setAttribute('aria-pressed',b.getAttribute('data-filtro')==='tudo'?'true':'false');});
+  filtrar();inp.focus();}
+document.getElementById('quemve').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-filtro]');if(!b)return;
+  filtro=b.getAttribute('data-filtro');
+  document.querySelectorAll('#quemve button').forEach(function(x){
+    x.setAttribute('aria-pressed',x===b?'true':'false');});
+  filtrar();
+});
+inp.addEventListener('input',filtrar);
+btn.addEventListener('click',limpar);
+document.getElementById('limpar2').addEventListener('click',limpar);
+// chips: ir direto pra seção
+document.getElementById('chips').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-ir]');if(!b)return;
+  var alvo=document.getElementById(b.getAttribute('data-ir'));
+  if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'start'});
+});
+// mais abertos por você (só neste aparelho)
+var CHAVE='nexus-x-aberturas-v1',temAtalhos=false;
+function lerAberturas(){try{return JSON.parse(localStorage.getItem(CHAVE)||'{}')||{};}catch(e){return {};}}
+function registrar(nome,href){
+  try{var d=lerAberturas();var a=d[nome]||{n:0,href:href};a.n++;a.href=href;a.ultima=Date.now();
+  d[nome]=a;localStorage.setItem(CHAVE,JSON.stringify(d));}catch(e){}
+}
+function nomeDoCard(c){var b=c.querySelector('b');if(!b)return '';
+  var t=b.cloneNode(true);var tag=t.querySelector('.tag');if(tag)tag.remove();
+  return t.textContent.trim();}
+document.querySelectorAll('#app .card').forEach(function(c){
+  c.addEventListener('click',function(){registrar(nomeDoCard(c),c.href);});
+});
+function quandoUltima(ts){
+  if(!ts)return '';
+  var agora=new Date(),d=new Date(ts);
+  var dia=function(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();};
+  var dias=Math.round((dia(agora)-dia(d))/86400000);
+  if(dias<=0)return 'última vez hoje';
+  if(dias===1)return 'última vez ontem';
+  if(dias<30)return 'última vez há '+dias+' dias';
+  return 'última vez em '+d.toLocaleDateString('pt-BR');
+}
+function montarAtalhos(){
+  var d=lerAberturas();
+  var lista=Object.keys(d).map(function(k){return {nome:k,n:d[k].n,href:d[k].href,ultima:d[k].ultima||0};})
+    .sort(function(a,b){return b.n-a.n||b.ultima-a.ultima;}).slice(0,4);
+  temAtalhos=lista.length>0;
+  var box=document.getElementById('atalhos');box.innerHTML='';
+  lista.forEach(function(a,idx){
+    var link=document.createElement('a');link.className='atalho';link.href=a.href;
+    link.innerHTML='<b></b><span class="vezes"></span>';
+    link.querySelector('b').textContent='⭐ '+a.nome;
+    var vezes=a.n===1?'aberto 1 vez por aqui':'aberto '+a.n+' vezes por aqui';
+    var quando=quandoUltima(a.ultima);
+    link.querySelector('.vezes').textContent=(idx+1)+'º mais aberto · '+vezes+(quando?' · '+quando:'');
+    link.addEventListener('click',function(){registrar(a.nome,a.href);});
+    box.appendChild(link);
+  });
+  document.getElementById('atalhos-hint').classList.toggle('hidden',temAtalhos);
+  document.getElementById('limpar-atalhos').classList.toggle('hidden',!temAtalhos);
+}
+document.getElementById('limpar-atalhos').addEventListener('click',function(){
+  try{localStorage.removeItem(CHAVE);}catch(e){}
+  montarAtalhos();
+});
+montarAtalhos();
+
+// fixados por você (alfinete no card, só neste aparelho)
+var CHAVE_FIX='nexus-x-fixados-v1',temFixados=false,qtdFixados=0;
+function lerFixados(){try{var v=JSON.parse(localStorage.getItem(CHAVE_FIX)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function salvarFixados(l){try{localStorage.setItem(CHAVE_FIX,JSON.stringify(l));}catch(e){}}
+var cardsPorNome={};
+document.querySelectorAll('#app .card').forEach(function(c){
+  var nome=nomeDoCard(c);cardsPorNome[nome]=c;
+  var pin=document.createElement('button');pin.type='button';pin.className='fixar';
+  pin.textContent='📌';pin.setAttribute('aria-pressed','false');
+  pin.setAttribute('aria-label','Fixar '+nome+' no topo');pin.title='Fixar no topo';
+  pin.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    var l=lerFixados(),i=l.indexOf(nome);
+    if(i>-1)l.splice(i,1);else l.push(nome);
+    salvarFixados(l);document.getElementById('fixados-status').textContent='';montarFixados();
+  });
+  c.appendChild(pin);
+});
+function montarFixados(){
+  var vistos={};
+  var l=lerFixados().filter(function(n){
+    if(!cardsPorNome[n]||vistos[n])return false;vistos[n]=true;return true;});
+  temFixados=l.length>0;qtdFixados=l.length;
+  document.querySelectorAll('#app .card .fixar').forEach(function(pin){
+    var nome=nomeDoCard(pin.closest('.card')),fixado=l.indexOf(nome)>-1;
+    pin.setAttribute('aria-pressed',fixado?'true':'false');
+    pin.setAttribute('aria-label',(fixado?'Soltar ':'Fixar ')+nome+(fixado?' dos fixados':' no topo'));
+    pin.title=fixado?'Soltar dos fixados':'Fixar no topo';
+  });
+  var box=document.getElementById('fixados');box.innerHTML='';
+  l.forEach(function(nome,idx){
+    var card=cardsPorNome[nome];
+    var link=document.createElement('a');link.className='atalho fixado';link.href=card.href;
+    link.innerHTML='<b></b><span></span>';
+    link.querySelector('b').textContent='📌 '+nome;
+    link.querySelector('span').textContent=l.length>1
+      ?'fixado por você · '+(idx+1)+'º de '+l.length:'fixado por você';
+    var soltar=document.createElement('button');soltar.type='button';soltar.className='soltar';
+    soltar.textContent='✕';soltar.setAttribute('aria-label','Soltar '+nome+' dos fixados');
+    soltar.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      salvarFixados(lerFixados().filter(function(n){return n!==nome;}));document.getElementById('fixados-status').textContent='';montarFixados();
+    });
+    link.appendChild(soltar);
+    if(l.length>1){
+      [['esq','◀',-1,'Mover '+nome+' pra frente nos fixados'],
+       ['dir','▶',1,'Mover '+nome+' pra trás nos fixados']].forEach(function(cfg){
+        var mover=document.createElement('button');mover.type='button';
+        mover.className='mover '+cfg[0];mover.textContent=cfg[1];
+        mover.setAttribute('aria-label',cfg[3]);mover.title=cfg[3];
+        mover.setAttribute('data-nome',nome);mover.setAttribute('data-dir',cfg[0]);
+        mover.disabled=(cfg[2]<0&&idx===0)||(cfg[2]>0&&idx===l.length-1);
+        mover.addEventListener('click',function(e){
+          e.preventDefault();e.stopPropagation();
+          var atual=lerFixados().filter(function(n){return cardsPorNome[n];});
+          var i=atual.indexOf(nome),j=i+cfg[2];
+          if(i<0||j<0||j>=atual.length)return;
+          atual[i]=atual[j];atual[j]=nome;
+          salvarFixados(atual);montarFixados();
+          var status=document.getElementById('fixados-status');
+          status.textContent='✅ '+nome+' agora é o '+(j+1)+'º fixado de '+atual.length+'.';
+          status.classList.remove('hidden');
+          var alvo=document.querySelector('#fixados .mover[data-nome="'+nome+'"][data-dir="'+cfg[0]+'"]');
+          if(!alvo||alvo.disabled)
+            alvo=document.querySelector('#fixados .mover[data-nome="'+nome+'"]:not(:disabled)');
+          if(alvo)alvo.focus();
+        });
+        link.appendChild(mover);
+      });
+    }
+    link.addEventListener('click',function(){registrar(nome,card.href);});
+    box.appendChild(link);
+  });
+  var filtrando=!!inp.value.trim()||filtro!=='tudo';
+  document.getElementById('sec-fixados').classList.toggle('hidden',!temFixados||filtrando);
+  box.classList.toggle('hidden',!temFixados||filtrando);
+  document.getElementById('fixados-hint').classList.toggle('hidden',temFixados||filtrando);
+  document.getElementById('fixados-ordem-hint').classList.toggle('hidden',l.length<2||filtrando);
+  var status=document.getElementById('fixados-status');
+  status.classList.toggle('hidden',!status.textContent||filtrando);
+}
+montarFixados();
+
+// cobrança dos arquivos que faltam (copia; quem envia é o Raphael)
+document.getElementById('copiar-cobranca').addEventListener('click',function(){
+  var texto='Fechamento de dezembro — arquivos que ainda faltam:\n'+
+    '• ROMANTIC: 24 e 25/12 (número atual até 30/12, sem esses dias: 130 casais · 10 cotas)\n'+'• 31/12: as 3 salas (dia ainda não fechado)\n'+
+    'Me manda esses arquivos pra eu fechar o RAIO X? Obrigado!';
+  var status=document.getElementById('cobranca-status');
+  function ok(){status.textContent='✅ Cobrança copiada — é só colar onde você quiser enviar.';
+    status.classList.remove('hidden');}
+  function falhou(){status.textContent='Não consegui copiar neste aparelho — os dias que faltam estão na lista acima.';
+    status.classList.remove('hidden');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(ok).catch(function(){copiaReserva();});
+  }else copiaReserva();
+  function copiaReserva(){
+    try{var ta=document.createElement('textarea');ta.value=texto;
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+      ta.select();var feito=document.execCommand('copy');ta.remove();
+      if(feito)ok();else falhou();
+    }catch(e){falhou();}
+  }
+});
+
+})();
 </script>
 </body>
 </html>
