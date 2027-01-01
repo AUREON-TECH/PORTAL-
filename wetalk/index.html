@@ -127,6 +127,10 @@ body.light #replyBar{background:#d9ecff;color:#0b2a4d}
 #queueBanner button{margin-left:8px}
 #queueBanner button:disabled{opacity:.55}
 #sendStatus{display:none;padding:7px 14px;background:#0a2a52;color:#dff1ff;font-size:14px;font-weight:700}
+#charStatus{display:none;padding:7px 14px;background:#2a210a;color:#ffe2b0;font-size:14px;font-weight:700;line-height:1.4}
+#charStatus.limite{background:#3a1010;color:#ffc9c9}
+body.light #charStatus{background:#fff3d6;color:#6b4e00}
+body.light #charStatus.limite{background:#ffe1e1;color:#7a1010}
 body.light #sendStatus{background:#d9ecff;color:#0b2a4d}
 body.sending #send{display:block;opacity:.65}
 body.sending #micBtn{display:none}
@@ -216,6 +220,7 @@ body.light .searchHit .shBody{color:#0b1526}
         <button id="backToReplyBtn" type="button">↩ voltar pra resposta</button>
         <div id="emojis"></div><div id="replyBar"><span style="flex:1" id="replyText"></span><button class="iconBtn" id="replyCancel" type="button">✕</button></div>
         <div id="sendStatus" role="status" aria-live="polite"></div>
+        <div id="charStatus" role="status" aria-live="polite"></div>
         <div id="composerWrap">
           <form id="composer">
             <button type="button" id="emojiBtn" aria-label="Emojis">😊</button><button type="button" class="iconBtn" id="attachBtn" aria-label="Enviar foto, arquivo ou áudio">📎</button><input type="file" id="fileInput" hidden>
@@ -353,10 +358,21 @@ function restoreReply(){
   if(replyTo){$('replyText').textContent='Respondendo a '+replyTo.author_name+': '+String(replyTo.body||'').slice(0,80);rb.style.display='flex'}
   else rb.style.display='none';
 }
+var pasteCut=false;
+function updateCharStatus(){
+  var el=$('charStatus');if(!el)return;
+  var n=$('text').value.length,lim=2000;
+  if(pasteCut&&n<lim)pasteCut=false;
+  if(pasteCut){el.textContent='⚠️ O texto colado era maior que o limite de 2.000 caracteres e o final foi cortado. Confere o fim da mensagem antes de enviar — se faltou algo, manda em outra mensagem.';el.className='limite';el.style.display='block';return}
+  if(n>=lim){el.textContent='⚠️ Limite de 2.000 caracteres atingido — o que passar não entra. Divide em duas mensagens.';el.className='limite';el.style.display='block';return}
+  if(n>=1600){el.textContent='Faltam '+(lim-n)+' caracteres (limite de 2.000 por mensagem).';el.className='';el.style.display='block';return}
+  el.textContent='';el.className='';el.style.display='none';
+}
 function syncComposer(){
   var t=$('text');t.value=drafts[current]||'';
   document.body.classList.toggle('typing',!!t.value.trim());
   t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px';
+  updateCharStatus();
 }
 function updateTitleBadge(){
   if(!me)return;
@@ -760,7 +776,13 @@ $('composer').addEventListener('submit',function(e){
   forceScroll=true;
   sendMessage(body).then(function(){sendingNow=false;setSending(false)}).catch(function(){sendingNow=false;setSending(false);drafts[current]=body;saveDrafts();syncComposer();renderGroups()});
 });
+$('text').addEventListener('paste',function(e){
+  var pasted=(e.clipboardData||window.clipboardData).getData('text')||'';
+  var sel=(e.target.selectionEnd||0)-(e.target.selectionStart||0);
+  if(e.target.value.length-sel+pasted.length>2000)pasteCut=true;
+});
 $('text').addEventListener('input',function(e){
+  updateCharStatus();
   document.body.classList.toggle('typing',!!e.target.value.trim());
   if(e.target.value)drafts[current]=e.target.value;else delete drafts[current];
   saveDrafts();
