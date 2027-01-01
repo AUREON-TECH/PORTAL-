@@ -309,6 +309,21 @@ function renderFavs(qi){renderCopyStatus();const keys=Object.keys(S.favs||{}).so
   catch(e){quoteNote.textContent='Não consegui copiar neste aparelho.'}});
  favList.querySelectorAll('[data-favdel]').forEach(b=>b.onclick=()=>{delete S.favs[b.dataset.favdel];saveState(S);renderFavs(qi);
   quoteNote.textContent='⭐ Frase tirada das guardadas.'})}
+function editDist(a,b){const dp=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);
+ for(let j=1;j<=b.length;j++)dp[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+  dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ return dp[a.length][b.length]}
+function histSuggestion(q,all){
+ if(q.length<4||/\s/.test(q))return'';
+ const max=q.length<=5?1:2,seen=new Map();
+ all.forEach(k=>{const h=S.history[k];
+  String((h.control||'')+' '+(h.nocontrol||'')+' '+(h.morning||'')+' '+(h.night||'')).split(/[^A-Za-zÀ-ÖØ-öø-ÿ]+/).forEach(w=>{
+   const n=norm(w);if(n.length<4||n===q)return;
+   const cur=seen.get(n);seen.set(n,{w:cur?cur.w:w,count:(cur?cur.count:0)+1,dist:editDist(q,n)})})});
+ let best=null;
+ seen.forEach(v=>{if(v.dist<=max&&(!best||v.dist<best.dist||(v.dist===best.dist&&v.count>best.count)))best=v});
+ return best?best.w:''}
 function renderHistory(){renderCopyStatus();const all=Object.keys(S.history||{}).filter(k=>k!==today).sort().reverse();
  const term=norm(histSearch.value.trim());
  const keys=term?all.filter(k=>{const h=S.history[k],p=k.split('-');
@@ -317,14 +332,24 @@ function renderHistory(){renderCopyStatus();const all=Object.keys(S.history||{})
  histSearchWrap.classList.toggle('hidden',all.length<4&&!term);
  histClear.classList.toggle('hidden',!term);
  histCount.classList.toggle('hidden',!term);
- if(term)histCount.textContent='Achei '+keys.length+' de '+all.length+' dia(s) com “'+histSearch.value.trim()+'”.';
+ const sug=(term&&!keys.length)?histSuggestion(term,all):'';
+ if(term){if(keys.length)histCount.textContent='Achei '+keys.length+' de '+all.length+' dia(s) com “'+histSearch.value.trim()+'”.';
+  else if(sug)histCount.innerHTML='Nenhum dia com “'+esc(histSearch.value.trim())+'”. Você quis dizer: <button class="btn btn2" type="button" id="histSuggest" data-suggest="'+esc(sug)+'" style="padding:8px 14px">'+esc(sug)+'</button>';
+  else histCount.textContent='Achei 0 de '+all.length+' dia(s) com “'+histSearch.value.trim()+'”.'}
  historyList.innerHTML=keys.length?keys.map(k=>{const h=S.history[k],p=k.split('-');
   return '<div class="hist"><b>'+p[2]+'/'+p[1]+'/'+p[0]+'</b>'+(h.control?'<p class="muted">✅ No meu controle: '+esc(h.control)+'</p>':'')+(h.nocontrol?'<p class="muted">🌧️ Fora do meu controle: '+esc(h.nocontrol)+'</p>':'')+(h.morning?'<p class="muted">🌅 '+esc(h.morning)+'</p>':'')+(h.night?'<p class="muted">🌙 '+esc(h.night)+'</p>':'')+'<button class="btn btn2" type="button" data-del="'+k+'" style="padding:8px 14px">🗑️ Apagar este dia</button></div>'}).join('')
-  :(term?'<p class="muted">Nenhuma reflexão com esse termo. Confira a palavra ou toque em ✕ Limpar pra ver todos os dias.</p>'
+  :(term?('<p class="muted">Nenhuma reflexão com esse termo. '+(sug?'Toque na sugestão acima ou em ✕ Limpar pra ver todos os dias.':'Confira a palavra ou toque em ✕ Limpar pra ver todos os dias.')+'</p>')
         :'<p class="muted">Ainda nada. Escreva hoje e amanhã o texto aparece aqui, guardado com a data — os campos de hoje começam limpos.</p>');
+ const sg=document.getElementById('histSuggest');
+ if(sg)sg.onclick=()=>{histSearch.value=sg.dataset.suggest;renderHistory();histSearch.focus()};
  historyList.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
-  if(b.dataset.armed){delete S.history[b.dataset.del];saveState(S);renderHistory();
-   historyNote.textContent='🗑️ Dia apagado deste aparelho.'}
+  if(b.dataset.armed){const chave=b.dataset.del, copia=JSON.parse(JSON.stringify(S.history[chave]||{}));
+   delete S.history[chave];saveState(S);renderHistory();
+   historyNote.innerHTML='🗑️ Dia '+fmtKey(chave)+' apagado deste aparelho. Apagou sem querer? '
+    +'<button class="btn btn2" type="button" id="undoDelDay" style="padding:8px 14px">↩️ Desfazer e trazer o dia de volta</button>';
+   document.getElementById('undoDelDay').onclick=()=>{S.history[chave]=copia;saveState(S);
+    histSearch.value='';renderHistory();
+    historyNote.textContent='↩️ Dia '+fmtKey(chave)+' de volta, com tudo que estava escrito nele.'}}
   else{b.dataset.armed='1';b.textContent='⚠️ Tocar de novo pra apagar de vez';
    setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='🗑️ Apagar este dia'}},4000)}})}
 function bestStreak(){const keys=Object.keys(S.days||{}).sort();let best=0,run=0,prev=null;
