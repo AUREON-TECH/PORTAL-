@@ -949,7 +949,11 @@
             }
         }
             .appicon .capta-brand-icon { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
-    body:not(.portal-owner) article.app .edit{display:none!important}</style>
+    body:not(.portal-owner) article.app .edit{display:none!important}
+    article.app.locked{opacity:.68;filter:saturate(.55)}
+    article.app.locked:hover{border-color:#d2a35b88!important}
+    .locked-badge{max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 8px;border:1px solid #d2a35b66;border-radius:999px;color:#e8c87e;background:#211a0d;font-size:10px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+    @media(max-width:640px){.locked-badge{font-size:9px;padding:2px 6px;margin-top:4px}}</style>
     <style id="compact-portal-v6">
         .wrap {
             max-width: 1280px;
@@ -2219,7 +2223,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             <div class="modalhead">
                 <h2 id="accessTitle">CONTROL · AUREONMAIL</h2><button id="accessClose" class="iconbtn" type="button" aria-label="Fechar acessos">×</button>
             </div>
-            <p>Você aprova aqui o <b>AUREONMAIL</b> de cada profissional e escolhe os aplicativos dele. Pacote captador (9 apps): RAIO X, ARENA X e CAPTA X padrão + PULSO X, WETALK X, LIVRO X, MENTE X, ESTOICO X e EVOLVE X marcados. Desativar corta o acesso; preencher uma nova senha redefine a senha dele.</p>
+            <p>Você aprova aqui o <b>AUREONMAIL</b> de cada profissional e escolhe os aplicativos dele. Pacote padrão já marcado (10 apps): RAIO X, PULSO X, WETALK X, CAPTA X, ARENA X, LIVRO X, MENTE X, ESTOICO X, EVOLVE X e FAMA X. Você aprova cada pessoa manualmente e pode marcar/desmarcar antes. Desativar corta o acesso; preencher uma nova senha redefine a senha dele.</p>
             <div id="accessSummary" class="access-summary" role="status">Carregando…</div>
             <div id="accessRequests"></div>
             <h3 style="margin:20px 0 4px">Pessoas com acesso <small id="accessMembersCount" style="color:#b8ab8d"></small></h3>
@@ -2407,7 +2411,7 @@ brandIcons['FAMA X']='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
                 SESSION_KEY = 'portal-x-session-v1',
                 CACHE_KEY = 'portal-x-catalog-cache-v2',
-                CATALOG_VERSION = 84,
+                CATALOG_VERSION = 85,
                 CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario','livro-x','mente-x','estoico-x','evolve-x'],
                 SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
             let stayConnected = false,
@@ -2439,17 +2443,17 @@ brandIcons['FAMA X']='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
                 for (const raw of (Array.isArray(list) ? list : [])) {
                     if (!raw || !raw.name) continue;
                     if (['TASK','AGENDA RX','CONTROL'].includes(foldName(raw.name))) continue;
-                    const a = {...raw, ...normalized(raw), public_access: raw.public_access};
+                    const a = {...raw, ...normalized(raw), public_access: raw.public_access, locked: !!raw.locked};
                     const key = DISPLAY_NAMES[a.id] ? 'core:' + a.id : foldName(a.name);
                     const prev = byKey.get(key);
                     if (!prev) { byKey.set(key, a); continue; }
                     const keep = (CORE_APP_IDS.includes(a.id) && !CORE_APP_IDS.includes(prev.id)) ? a : prev;
-                    byKey.set(key, {...keep, favorite: !!(prev.favorite || a.favorite), public_access: keep.public_access ?? prev.public_access ?? a.public_access});
+                    byKey.set(key, {...keep, favorite: !!(prev.favorite || a.favorite), public_access: keep.public_access ?? prev.public_access ?? a.public_access, locked: !!(keep.locked && prev.locked !== false && a.locked !== false)});
                 }
                 return [...byKey.values()];
             }
             function gridSignature(list, owner) {
-                return (owner ? 'owner|' : 'member|') + [...list].sort((a, b) => String(a.id).localeCompare(String(b.id))).map(a => [a.id, a.name, a.description, a.url, a.favorite ? 1 : 0, a.public_access ? 1 : 0].join('~')).join('|')
+                return (owner ? 'owner|' : 'member|') + [...list].sort((a, b) => String(a.id).localeCompare(String(b.id))).map(a => [a.id, a.name, a.description, a.url, a.favorite ? 1 : 0, a.public_access ? 1 : 0, a.locked ? 1 : 0].join('~')).join('|')
             }
             function saveSession(session) {
                 const payload = JSON.stringify({
@@ -2534,8 +2538,8 @@ brandIcons['FAMA X']='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
             // Ordem do Raphael (22/12/2026): estes 7 apps são só dele.
             // Equipe aprovada (inclusive líder) não vê na grade/busca/favoritos,
             // não recebe na aprovação e o link direto exige login de administrador.
-            const ADMIN_ONLY_IDS = ['lx-strategic', 'diario-de-bordo', 'atlas', 'perfil-x', 'termometro-equipe', 'nexus', 'comissao-x'];
-            const ADMIN_ONLY_NAMES = ['lx strategic', 'lx x', 'diario de bordo', 'diario x', 'atlas', 'atlas x', 'perfil x', 'termometro da equipe', 'termometro x', 'nexus', 'nexus x', 'comissao x'];
+            const ADMIN_ONLY_IDS = ['lx-strategic', 'diario-de-bordo', 'atlas', 'perfil-x', 'comissao-x', 'custo-de-brindes', 'termometro-equipe', 'nexus'];
+            const ADMIN_ONLY_NAMES = ['lx strategic', 'lx x', 'diario de bordo', 'diario x', 'atlas', 'atlas x', 'perfil x', 'comissao x', 'custo de brindes', 'custo x', 'termometro da equipe', 'termometro x', 'nexus', 'nexus x'];
             function isAdminOnlyApp(a) {
                 if (!a) return false;
                 if (ADMIN_ONLY_IDS.includes(String(a.id || '').toLowerCase())) return true;
@@ -2552,11 +2556,11 @@ brandIcons['FAMA X']='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
                     if (cached.owner && !CORE_APP_IDS.every(id => cached.apps.some(a => a.id === id))) { localStorage.removeItem(CACHE_KEY); return false; }
                     apps = cached.apps.map(a => ({
                         ...normalized(a),
-                        public_access: a.public_access
+                        public_access: a.public_access,
+                        locked: !!a.locked
                     }));
                     if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                     portalOwner = !!cached.owner || isOwnerSession(loadSavedSession());
-                    if (!portalOwner) apps = apps.filter(a => ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe','livro-x','mente-x','estoico-x','evolve-x','fama-x'].includes(a.id) || a.public_access);
                     apps = canonicalApps(apps);
                     if (portalOwner && !CORE_APP_IDS.every(id => apps.some(a => a.id === id))) { localStorage.removeItem(CACHE_KEY); apps = []; return false; }
                     usingCache = true;
@@ -2794,7 +2798,7 @@ on conflict do nothing;`;
                     // Banco/RLS não pode barrar o dono: grade completa embutida.
                     // Membro ativo aprovado recebe só os apps padrão da equipe.
                     if (isOwner) rows = OWNER_FALLBACK_APPS;
-                    else if (session && members?.some(m => m.active)) rows = OWNER_FALLBACK_APPS.filter(a => a.public_access);
+                    else if (session && members?.some(m => m.active)) rows = OWNER_FALLBACK_APPS;
                     else throw Error('Catálogo indisponível.');
                 }
                 if (request !== catalogRequest) return;
@@ -2806,14 +2810,18 @@ on conflict do nothing;`;
                     rows = [...byId.values()];
                 }
                 if (!isOwner) {
-                    const publicIds = ['raiox','bmw','repo-modulo-de-treinamentos','pulso-x','chat-equipe','livro-x','mente-x','estoico-x','evolve-x'];
+                    const publicIds = ['raiox','pulso-x','chat-equipe','repo-modulo-de-treinamentos','bmw','livro-x','mente-x','estoico-x','evolve-x','fama-x'];
                     const activeMemberIds = new Set((members || []).filter(m => m.active).map(m => m.id));
-                    const grantedIds = new Set((Array.isArray(grants) ? grants : []).filter(g => activeMemberIds.has(g.member_id)).map(g => g.app_id));
+                    const grantAliases = {'repo-board':'board','repo-aureon-task':'agenda-task','repo-anota-es-rbs':'agenda-task'};
+                    const grantedIds = new Set((Array.isArray(grants) ? grants : []).filter(g => activeMemberIds.has(g.member_id)).map(g => grantAliases[g.app_id] || g.app_id));
+                    const explicitPackage = grantedIds.has('pacote-padrao-v236');
                     const fallbackById = new Map(OWNER_FALLBACK_APPS.map(a => [a.id, a]));
                     const byId = new Map(rows.map(a => [a.id, a]));
-                    // Pacote padrão sempre presente; demais apps só com concessão explícita.
-                    for (const id of [...publicIds, ...grantedIds]) if (!byId.has(id) && fallbackById.has(id)) byId.set(id, fallbackById.get(id));
-                    rows = [...byId.values()].filter(a => !isAdminOnlyApp(a) && String(a.name || '').trim().toUpperCase() !== 'CONTROL' && (publicIds.includes(a.id) || a.public_access || grantedIds.has(a.id)));
+                    // Todos os cards aparecem pra equipe aprovada; abrir só o liberado.
+                    for (const a of OWNER_FALLBACK_APPS) if (!byId.has(a.id)) byId.set(a.id, a);
+                    rows = [...byId.values()]
+                        .filter(a => String(a.name || '').trim().toUpperCase() !== 'CONTROL')
+                        .map(a => ({...a, locked: isAdminOnlyApp(a) || !(explicitPackage ? grantedIds.has(a.id) : (publicIds.includes(a.id) || a.public_access || grantedIds.has(a.id)))}));
                 }
                 portalOwner = isOwner;
                 portalSession = session;
@@ -2832,7 +2840,8 @@ on conflict do nothing;`;
                             id: a.id
                         } : a),
                         favorite: !!saved.find(x => x.id === a.id)?.favorite,
-                        public_access: a.public_access
+                        public_access: a.public_access,
+                        locked: !!a.locked
                     }
                 });
                 if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
@@ -3249,7 +3258,8 @@ on conflict do nothing;`;
             const SONHOS_2027_URL = '';
             function cardMarkup(a) {
                 const sonhosCard = a.id === 'sonhos-2027';
-                return '<article class="app" data-id="' + esc(a.id) + '" tabindex="0" role="link" aria-label="Abrir ' + esc(a.name) + '" style="--c:' + esc(a.color) + '">' + (sonhosCard ? '' : '<button class="fav ' + (a.favorite ? 'on' : '') + '" type="button" aria-label="' + (a.favorite ? 'Remover dos' : 'Adicionar aos') + ' favoritos: ' + esc(a.name) + '" aria-pressed="' + !!a.favorite + '" data-fav="' + esc(a.id) + '">' + (a.favorite ? '★' : '☆') + '</button><button class="edit" type="button" title="Editar" aria-label="Editar ' + esc(a.name) + '" data-edit="' + esc(a.id) + '">✎</button>') + '<div class="appicon">' + svgIcon(a) + '</div><div class="appname">' + esc(a.name) + '</div><div class="appdesc">' + esc(a.description || '') + '</div></article>'
+                const locked = !!a.locked && !portalOwner;
+                return '<article class="app' + (locked ? ' locked' : '') + '" data-id="' + esc(a.id) + '" tabindex="0" role="link" aria-label="' + (locked ? 'Acesso restrito: ' : 'Abrir ') + esc(a.name) + '" style="--c:' + esc(a.color) + '">' + (sonhosCard || locked ? '' : '<button class="fav ' + (a.favorite ? 'on' : '') + '" type="button" aria-label="' + (a.favorite ? 'Remover dos' : 'Adicionar aos') + ' favoritos: ' + esc(a.name) + '" aria-pressed="' + !!a.favorite + '" data-fav="' + esc(a.id) + '">' + (a.favorite ? '★' : '☆') + '</button><button class="edit" type="button" title="Editar" aria-label="Editar ' + esc(a.name) + '" data-edit="' + esc(a.id) + '">✎</button>') + '<div class="appicon">' + svgIcon(a) + '</div><div class="appname">' + esc(a.name) + '</div><div class="appdesc">' + esc(a.description || '') + '</div>' + (locked ? '<div class="locked-badge">🔒 Restrito</div>' : '') + '</article>'
             }
 
             function launchApp(id) {
@@ -3261,7 +3271,7 @@ on conflict do nothing;`;
                 }
                 const app = apps.find(a => a.id === id) || (id === 'agenda-task' ? { id: 'agenda-task', name: 'AGENDA X', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/' } : null);
                 if (!app) return;
-                if (isAdminOnlyApp(app) && !portalOwner) { notify('Este aplicativo é só do administrador.'); return }
+                if ((app.locked || isAdminOnlyApp(app)) && !portalOwner) { notify('🔒 ' + app.name + ': acesso restrito. Peça a liberação ao Raphael no CONTROL.'); return }
                 if (!portalSession || !portalUserId) {
                     el('loginBackdrop').classList.remove('hidden');
                     el('loginEmail').focus();
@@ -3550,7 +3560,7 @@ on conflict do nothing;`;
                     }
                     return [...byKey.values()];
                 })();
-                let gridApps = mergedApps.filter(a => fold(a.name) !== 'control' && (portalOwner || !isAdminOnlyApp(a)));
+                let gridApps = mergedApps.filter(a => fold(a.name) !== 'control');
                 const evolveApp = gridApps.find(a => a.id === 'evolve-x') || null;
                 if (portalOwner && evolveApp) gridApps = gridApps.map(a => a.id === 'evolve-x' ? {id:'sonhos-2027', name:'SONHOS 2027', description: SONHOS_2027_URL ? 'Seus sonhos e metas de 2027 — só você vê' : 'Seus sonhos e metas de 2027 — só você vê · link público pendente', symbol:'🌟', color:'#f0c75e', category:'management', area:'people'} : a);
                 const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
@@ -3873,15 +3883,15 @@ on conflict do nothing;`;
 
             function drawAccess() {
                 el('accessMembers').innerHTML = membersForAccess.map(m => {
-                    const extras = grantableApps().filter(a => hasGrant(m.id, a.id)).length;
-                    const totalApps = m.active ? 3 + extras : 0;
+                    const explicitPackage = hasGrant(m.id, 'pacote-padrao-v236');
+                    const totalApps = m.active ? grantableApps().filter(a => hasGrant(m.id, a.id) || (!explicitPackage && CAPTADOR_PACKAGE.includes(a.id))).length : 0;
                     const aberto = openMemberIds.has(m.id || 'new');
                     return '<form data-member="' + esc(m.id || 'new') + '" data-active="' + (m.active ? '1' : '0') + '" data-search="' + esc((m.display_name || '') + ' ' + aureonmailDisplay(m.email || '')) + '" class="msg" style="margin:12px 0">' +
                     '<div class="member-head" data-member-head><b>' + esc(m.display_name || 'Nova pessoa') + '</b><small>' + esc(aureonmailDisplay(m.email || '')) + '</small><span data-member-status>' + (m.active ? '✅ ativo · ' + totalApps + ' apps' : '⏸ inativo') + '</span><span class="nao-salvo" data-nao-salvo hidden>⚠️ não salvo</span><button type="button" class="btn" data-toggle aria-expanded="' + aberto + '">' + (aberto ? 'Fechar' : 'Editar') + '</button></div>' +
                     '<div data-member-body' + (aberto ? '' : ' hidden') + '>' +
                     '<label class="field">Nome<input name="name" value="' + esc(m.display_name) + '" required maxlength="100"></label><label class="field">AUREONMAIL<input name="email" type="text" value="' + esc(aureonmailDisplay(m.email || '')) + '" autocomplete="off" placeholder="nome@aureonmail"></label><label class="field">Redefinir senha no CONTROL<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Preencha só para trocar a senha"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" ' + (m.active ? 'checked' : '') + '> AUREONMAIL ativo (desmarcar corta tudo)</label>' +
-                    '<div class="row" style="margin:10px 0"><button type="button" class="btn" data-pacote>Marcar pacote captador (9 apps)</button><button type="button" class="btn" data-padrao>Só padrão (3 apps)</button></div>' +
-                    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + grantableApps().map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + (hasGrant(m.id, a.id) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div>' +
+                    '<div class="row" style="margin:10px 0"><button type="button" class="btn" data-pacote>Marcar pacote padrão (10 apps)</button><button type="button" class="btn" data-padrao>Só RAIO/CAPTA/ARENA/FAMA (4 apps)</button></div>' +
+                    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + grantableApps().map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + ((hasGrant(m.id, a.id) || (!explicitPackage && CAPTADOR_PACKAGE.includes(a.id))) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div>' +
                     '<div class="row" style="margin-top:16px"><button type="submit" class="btn btn-primary">Salvar acesso</button><button type="button" class="btn" data-copy-liberado>📋 Copiar mensagem de acesso liberado</button><button type="button" class="btn" data-whats-liberado>💬 Mandar no WhatsApp</button></div><span data-save-message role="status" style="display:block;margin-top:8px"></span></div></form>';
                 }).join('') || '<p>Nenhuma pessoa ainda. Quando um profissional criar o AUREONMAIL, ele aparece nos pendentes acima pra você aprovar.</p>';
                 el('accessMembers').querySelectorAll('form').forEach(form => {
@@ -3896,7 +3906,7 @@ on conflict do nothing;`;
                         const ativo = form.querySelector('[name="active"]')?.checked;
                         const extras = form.querySelectorAll('input[name="app"]:checked').length;
                         const status = form.querySelector('[data-member-status]');
-                        if (status) status.textContent = ativo ? '✅ ativo · ' + (3 + extras) + ' apps' : '⏸ inativo';
+                        if (status) status.textContent = ativo ? '✅ ativo · ' + extras + ' apps' : '⏸ inativo';
                         form.querySelector('[data-save-message]').textContent = '⚠️ Você mexeu e ainda não salvou — toque em Salvar acesso pra valer.';
                     };
                     form.addEventListener('input', marcarNaoSalvo);
@@ -3913,8 +3923,7 @@ on conflict do nothing;`;
                         if (!form.querySelector('[name="active"]')?.checked) { msg.textContent = '⏸ Esta pessoa está inativa — ative e salve antes de mandar a mensagem de acesso liberado.'; return null; }
                         const nome = (form.querySelector('[name="name"]').value || '').trim().split(/\s+/)[0] || 'profissional';
                         const mail = form.querySelector('[name="email"]').value.trim();
-                        const extras = [...form.querySelectorAll('input[name="app"]:checked')].map(i => i.closest('label').textContent.trim());
-                        const apps = ['RAIO X','ARENA X','CAPTA X', ...extras];
+                        const apps = [...form.querySelectorAll('input[name="app"]:checked')].map(i => i.closest('label').textContent.trim());
                         const texto = 'Olá, ' + nome + '! ✅ Seu acesso ao PORTAL X está liberado.\n\n' +
                             '🔗 Entra aqui: https://aureon-tech.github.io/PORTAL-/\n' +
                             '📧 Seu AUREONMAIL: ' + mail + ' (a senha é a que você criou)\n' +
@@ -3937,9 +3946,9 @@ on conflict do nothing;`;
                         form.querySelector('[data-save-message]').textContent = '💬 Abri o WhatsApp com a mensagem pronta — escolha o contato da pessoa e confira antes de enviar. Nada foi enviado sozinho.';
                     };
                     form.querySelector('[data-padrao]').onclick = () => {
-                        form.querySelectorAll('input[name="app"]').forEach(i => i.checked = false);
+                        form.querySelectorAll('input[name="app"]').forEach(i => i.checked = ['raiox','repo-modulo-de-treinamentos','bmw','fama-x'].includes(i.value));
                         marcarNaoSalvo();
-                        form.querySelector('[data-save-message]').textContent = 'Só os 3 padrão marcados — ainda não salvou, toque em Salvar acesso pra valer.';
+                        form.querySelector('[data-save-message]').textContent = 'Só RAIO X, CAPTA X, ARENA X e FAMA X marcados — ainda não salvou, toque em Salvar acesso pra valer.';
                     };
                 });
                 applyAccessSearch(); updateAccessSummary();
@@ -3952,7 +3961,7 @@ on conflict do nothing;`;
                     button.disabled = true;
                     message.textContent = 'Salvando…';
                     try {
-                        const selectedApps = fields.getAll('app').filter(id => GRANTABLE_APPS.some(a => a.id === id));
+                        const selectedApps = [...fields.getAll('app').filter(id => GRANTABLE_APPS.some(a => a.id === id)), 'pacote-padrao-v236'];
                         const result = await manageMemberWithFallback({
                                 id: form.dataset.member === 'new' ? null : form.dataset.member,
                                 name: fields.get('name'),
@@ -3960,6 +3969,7 @@ on conflict do nothing;`;
                                 password: fields.get('password'),
                                 active: fields.has('active')
                         }, selectedApps);
+                        if (result.dropped?.length) await grantDroppedApps(loginIdentity(fields.get('email')), result.dropped);
                         const savedEmail = loginIdentity(fields.get('email'));
                         const trocouSenha = !!fields.get('password');
                         form.querySelector('[name="password"]').value = '';
@@ -3977,24 +3987,28 @@ on conflict do nothing;`;
                 });
             }
 
-            const CAPTADOR_PACKAGE = ['pulso-x','chat-equipe','livro-x','mente-x','estoico-x','evolve-x'];
+            const CAPTADOR_PACKAGE = ['raiox','pulso-x','chat-equipe','repo-modulo-de-treinamentos','bmw','livro-x','mente-x','estoico-x','evolve-x','fama-x'];
             // Caixas de concessão: SÓ apps canônicos atuais concedíveis.
             // Aliases antigos do servidor (PULSADOR, TASK, AGENDA RX...) nunca aparecem.
-            // RAIO X, ARENA X e CAPTA X são padrão de membro ativo, sem caixa.
-            // Os 7 só do Raphael nunca entram. MULTIPROPERTY X desmarcado por padrão.
+            // Pacote padrão de 10 já marcado; Raphael aprova a pessoa manualmente
+            // e pode desmarcar/marcar. Apps só dele nunca aparecem aqui.
+            // AGENDA X, BOARD X e MULTIPROPERTY X desmarcados por padrão.
             const GRANTABLE_APPS = [
-                {id:'agenda-task',name:'AGENDA X'},
+                {id:'raiox',name:'RAIO X'},
                 {id:'pulso-x',name:'PULSO X'},
                 {id:'chat-equipe',name:'WETALK X'},
+                {id:'repo-modulo-de-treinamentos',name:'CAPTA X'},
+                {id:'bmw',name:'ARENA X'},
                 {id:'livro-x',name:'LIVRO X'},
                 {id:'mente-x',name:'MENTE X'},
                 {id:'estoico-x',name:'ESTOICO X'},
                 {id:'evolve-x',name:'EVOLVE X'},
+                {id:'fama-x',name:'FAMA X'},
+                {id:'agenda-task',name:'AGENDA X'},
                 {id:'board',name:'BOARD X'},
-                {id:'custo-de-brindes',name:'CUSTO X'},
                 {id:'jogo-multiproprietario',name:'MULTIPROPERTY X'}
             ];
-            const GRANT_ALIASES = {'agenda-task':['agenda-task','repo-aureon-task','repo-anota-es-rbs'],'pulso-x':['pulso-x'],'chat-equipe':['chat-equipe'],'board':['board','repo-board'],'custo-de-brindes':['custo-de-brindes','repo-aureon-brindes'],'jogo-multiproprietario':['jogo-multiproprietario']};
+            const GRANT_ALIASES = {'agenda-task':['agenda-task','repo-aureon-task','repo-anota-es-rbs'],'board':['board','repo-board']};
             function grantableApps(){ return GRANTABLE_APPS; }
             function hasGrant(memberId, appId){
                 const ids = GRANT_ALIASES[appId] || [appId];
@@ -4005,7 +4019,7 @@ on conflict do nothing;`;
             // "Aplicativo invalido". PULSO X e WeTalk já são padrão de membro ativo
             // no portal, então não precisam ir no payload; BOARD/CUSTO vão pelo ID
             // antigo que o banco conhece. Assim aprovar nunca trava nesse erro.
-            const LEGACY_GRANT_ID = {'board':'repo-board','custo-de-brindes':'repo-aureon-brindes'};
+            const LEGACY_GRANT_ID = {'agenda-task':'repo-aureon-task','board':'repo-board'};
             function serverGrantIds(selected){
                 return selected.filter(id => LEGACY_GRANT_ID[id]).map(id => LEGACY_GRANT_ID[id]);
             }
@@ -4016,7 +4030,7 @@ on conflict do nothing;`;
                 }catch(err){
                     if(!/aplicativo inv/i.test(String(err.message||''))) throw err;
                     const legacy = serverGrantIds(selected);
-                    const dropped = selected.filter(id => !CAPTADOR_PACKAGE.includes(id) && !legacy.includes(id));
+                    const dropped = selected.filter(id => !legacy.includes(id));
                     try{
                         await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({...payload,apps:legacy})},portalSession.access_token);
                         return {dropped};
@@ -4025,7 +4039,7 @@ on conflict do nothing;`;
                         // Último recurso: aprova sem concessões extras; pacote padrão
                         // (RAIO X, ARENA, CAPTA, PULSO X, WeTalk) entra pelo portal.
                         await api('/functions/v1/portal-manage-member',{method:'POST',body:JSON.stringify({...payload,apps:[]})},portalSession.access_token);
-                        return {dropped:selected.filter(id => !CAPTADOR_PACKAGE.includes(id))};
+                        return {dropped:selected};
                     }
                 }
             }
@@ -4068,10 +4082,10 @@ on conflict do nothing;`;
                 }
                 pendingAccessCount = rows.length; pendingBadgeCount = rows.length; pendingOldCount = rows.filter(r => (diasPendente(r.created_at) ?? 0) >= 7).length; updateAccessSummary(); paintPendingBadge();
                 if(!rows.length){ box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><p>Nenhum AUREONMAIL pendente. Quando um profissional criar o dele, ele aparece aqui no CONTROL pra você aprovar.</p>'; return; }
-                box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes ('+rows.length+')'+(pendingOldCount ? ' · 🔴 '+pendingOldCount+' há 7+ dias' : '')+'</h3><p>Confira quem pediu e aprove ou recuse — o pacote captador já vem marcado (PULSO X, WETALK X, LIVRO X, MENTE X, ESTOICO X, EVOLVE X + RAIO X, ARENA X e CAPTA X, que são padrão); pra mudar, toque em “ajustar aplicativos” no card.'+(pendingOldCount ? ' <b style="color:#fca5a5">🔴 Quem está em vermelho espera há 7 dias ou mais — a pessoa está travada sem entrar, decide primeiro.</b>' : '')+'</p>'+rows.map((r,idx)=>
+                box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes ('+rows.length+')'+(pendingOldCount ? ' · 🔴 '+pendingOldCount+' há 7+ dias' : '')+'</h3><p>Confira quem pediu e aprove ou recuse — o pacote padrão de 10 apps já vem marcado (RAIO X, PULSO X, WETALK X, CAPTA X, ARENA X, LIVRO X, MENTE X, ESTOICO X, EVOLVE X e FAMA X); você aprova manualmente e pode desmarcar/marcar em “ajustar aplicativos”. AGENDA X, BOARD X e MULTIPROPERTY X vêm desmarcados.'+(pendingOldCount ? ' <b style="color:#fca5a5">🔴 Quem está em vermelho espera há 7 dias ou mais — a pessoa está travada sem entrar, decide primeiro.</b>' : '')+'</p>'+rows.map((r,idx)=>
                     '<form data-request="'+esc(r.id)+'" class="access-request'+((diasPendente(r.created_at) ?? 0) >= 7 ? ' atrasado' : '')+'"><h3>'+esc(r.display_name)+' <span class="fila">pedido '+(idx+1)+' de '+rows.length+(idx===0 && rows.length>1 ? ' · mais antigo' : '')+'</span></h3>'+
                     '<div class="meta"><b>'+esc(r.aureonmail || aureonmailDisplay(r.email))+'</b>'+(r.sala ? ' · '+esc(r.sala) : '')+(r.funcao ? ' · '+esc(r.funcao) : '')+'<br>Pedido em '+esc(new Date(r.created_at).toLocaleString('pt-BR'))+' · esperando '+((diasPendente(r.created_at) ?? 0) >= 7 ? '<span class="espera-atrasada">'+esc(esperaPedido(r.created_at))+' 🔴</span>' : esc(esperaPedido(r.created_at)))+'</div>'+
-                    '<details class="apps-details"><summary data-apps-summary>📱 '+grantableApps().filter(a=>CAPTADOR_PACKAGE.includes(a.id)).length+' aplicativos marcados (pacote captador) — toque pra ajustar</summary><div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(CAPTADOR_PACKAGE.includes(a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div></details>'+
+                    '<details class="apps-details"><summary data-apps-summary>📱 '+grantableApps().filter(a=>CAPTADOR_PACKAGE.includes(a.id)).length+' aplicativos marcados (pacote padrão) — toque pra ajustar</summary><div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(CAPTADOR_PACKAGE.includes(a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div></details>'+
                     '<div class="row"><button type="submit" class="btn btn-primary">✅ Aprovar acesso</button><button type="button" class="btn btn-danger" data-reject>Recusar</button><span data-req-message role="status"></span></div></form>'
                 ).join('');
                 box.querySelectorAll('form[data-request]').forEach(form=>{
@@ -4084,15 +4098,15 @@ on conflict do nothing;`;
                         const fields=new FormData(form); message.textContent='Aprovando…';
                         const botoes=form.querySelectorAll('button'); botoes.forEach(b=>b.disabled=true);
                         try{
-                            const selecionados=fields.getAll('app').filter(id => GRANTABLE_APPS.some(a => a.id === id));
+                            const selecionados=[...fields.getAll('app').filter(id => GRANTABLE_APPS.some(a => a.id === id)), 'pacote-padrao-v236'];
                             const approval = await manageMemberWithFallback({id:null,name:row.display_name,email:row.auth_email || row.email,password:'',active:true},selecionados);
                             const notGranted = await grantDroppedApps(row.auth_email || row.email, approval.dropped);
                             await api('/rest/v1/portal_access_requests?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'aprovado',decided_at:new Date().toISOString()})},portalSession.access_token);
-                            el('accessMessage').textContent='✅ '+(row.aureonmail || aureonmailDisplay(row.email))+' aprovado no CONTROL. Ele já pode entrar em tudo que você liberou.'+(notGranted.length ? ' Atenção: '+notGranted.map(id=>(GRANTABLE_APPS.find(a=>a.id===id)||{}).name||id).join(', ')+' não entrou na concessão do servidor; o pacote padrão está liberado.' : '');
+                            el('accessMessage').textContent='✅ '+(row.aureonmail || aureonmailDisplay(row.email))+' aprovado no CONTROL. Ele já pode entrar em tudo que você liberou.'+(notGranted.filter(id=>id!=='pacote-padrao-v236').length ? ' Atenção: '+notGranted.filter(id=>id!=='pacote-padrao-v236').map(id=>(GRANTABLE_APPS.find(a=>a.id===id)||{}).name||id).join(', ')+' não entrou na concessão do servidor.' : '');
                             await loadAccess(); await loadAccessRequests();
                             // Volta 10: já oferece avisar a pessoa aqui mesmo, sem caçar o card dela na lista.
                             // A mensagem lista só os apps que entraram (fora os que o servidor recusou).
-                            const appsLiberados=['RAIO X','ARENA X','CAPTA X',...selecionados.filter(id=>!notGranted.includes(id)).map(id=>(GRANTABLE_APPS.find(a=>a.id===id)||{}).name||id)];
+                            const appsLiberados=selecionados.filter(id=>id!=='pacote-padrao-v236' && !notGranted.includes(id)).map(id=>(GRANTABLE_APPS.find(a=>a.id===id)||{}).name||id);
                             const primeiroNome=String(row.display_name||'').trim().split(/\s+/)[0]||'profissional';
                             const mailLiberado=row.aureonmail || aureonmailDisplay(row.email);
                             const textoLiberado='Olá, '+primeiroNome+'! ✅ Seu acesso ao PORTAL X está liberado.\n\n'+
