@@ -74,6 +74,10 @@ input,select,textarea{width:100%;background:#0f0f13;color:var(--txt);border:1px 
 .editcancel{background:transparent;color:var(--mut);border:1px solid var(--line)}
 .editerr{color:#f2c94c;font-weight:700;font-size:15px;margin-top:8px}
 .item.novo{border:2px solid var(--gold);background:#241b0d}
+.eshare{display:none;margin-top:12px;background:#241b0d;border:1px solid var(--gold);border-radius:16px;padding:14px}
+.eshare.show{display:block}
+.eshare p{font-size:16px;font-weight:800;line-height:1.45}
+.eshare .ownbtns button,.eshare .ownbtns a{flex:1 1 138px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:52px}
 .keepnote{display:none;background:#0f2b1c;border:1px solid var(--green);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:16px;line-height:1.5}
 .keepnote.show{display:block}
 .keepnote button{display:block;width:100%;background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:800;cursor:pointer;min-height:52px;margin-top:10px}
@@ -184,10 +188,18 @@ footer a{color:var(--gold2);font-weight:800;text-decoration:none}
 <p class="hint" id="eDraftNote" style="margin:8px 0 0"></p>
 <p class="hint" id="eNote" style="color:#f2c94c;font-weight:700;margin:14px 0 0"></p>
 <button class="big" id="eSend">⭐ Publicar elogio</button>
+<div class="eshare" id="eShare">
+<p>💛 Quer que a pessoa receba agora? Manda o elogio pra ela — você escolhe o contato, nada sai sozinho.</p>
+<div class="ownbtns">
+<button type="button" class="editbtn" id="eShareNative" style="display:none">📤 Compartilhar elogio</button>
+<button type="button" class="editbtn" id="eShareCopy">📋 Copiar elogio</button>
+<a class="editbtn" id="eShareWhats" href="#" target="_blank" rel="noopener">💬 Mandar no WhatsApp</a>
+</div>
+</div>
 </div>
 <div class="card"><h2>💛 Mural de elogios</h2>
 <p class="hint" id="muralCount"></p>
-<input id="muralSearch" placeholder="🔎 Achar um elogio (nome ou motivo)" style="margin-bottom:8px">
+<input id="muralSearch" placeholder="🔎 Achar um elogio" style="margin-bottom:8px">
 <p class="hint" id="muralNote" style="font-weight:700"></p>
 <button class="ghost" id="muralUndo" style="display:none;margin:0 0 10px">↩️ Desfazer — voltar o elogio apagado</button>
 <div id="mural"></div>
@@ -331,7 +343,24 @@ $('breathBtn').onclick=async()=>{
  btn.textContent=breathStop?'Começar a respirar':'💛 Feito! Respirar de novo';
  breathing=false;
 };
-$('eSend').onclick=()=>{const de=$('eDe').value.trim().replace(/\s+/g,' '),para=$('ePara').value.trim().replace(/\s+/g,' '),motivo=$('eMotivo').value.trim();if(!de||!para||!motivo){$('eNote').textContent='✏️ Preenche seu nome, pra quem e o motivo. ⭐';return}PERFIL.nome=de;savePerfil();if(!$('nome').value)$('nome').value=de;const novo={id:Date.now(),de,para,motivo,dia:today()};DB.elogios.unshift(novo);save();window.__novoElogioId=novo.id;const buscaAtiva=$('muralSearch').value.trim();$('muralSearch').value='';$('ePara').value='';$('eMotivo').value='';DRAFT.ePara='';DRAFT.eMotivo='';saveDraft();$('eDraftNote').textContent='';render();$('eNote').textContent='💛 Elogio pra '+para+' publicado — ele está destacado em dourado no mural aqui embaixo.'+(buscaAtiva?' (limpei a busca do mural pra ele aparecer)':'');const el=document.querySelector('#mural .item.novo');if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),80)};
+function textoElogio(e){return '⭐ Elogio pra '+e.para+': '+e.motivo+'\n— de '+e.de+' 💛\n(PULSO X · cuidado com a equipe)'}
+function atualizarShareElogio(){
+ const box=$('eShare');if(!box)return;
+ const e=DB.elogios.find(x=>x.id&&x.id===window.__ultimoElogioId);
+ if(!e){box.classList.remove('show');return}
+ box.classList.add('show');
+ $('eShareNative').style.display=navigator.share?'flex':'none';
+ $('eShareWhats').href='https://wa.me/?text='+encodeURIComponent(textoElogio(e));
+}
+$('eShareNative').onclick=()=>{const e=DB.elogios.find(x=>x.id===window.__ultimoElogioId);if(!e||!navigator.share)return;
+ try{const r=navigator.share({title:'PULSO X — elogio',text:textoElogio(e)});if(r&&r.catch)r.catch(()=>{})}catch(err){}};
+$('eShareCopy').onclick=async()=>{const e=DB.elogios.find(x=>x.id===window.__ultimoElogioId);if(!e)return;
+ const texto=textoElogio(e);let ok=false;
+ try{await navigator.clipboard.writeText(texto);ok=true}catch(err){
+  const ta=document.createElement('textarea');ta.value=texto;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e2){}ta.remove();}
+ $('eNote').textContent=ok?'📋 Elogio copiado — cola onde quiser mandar pra '+e.para+'. 💛':'Não consegui copiar aqui — usa o WhatsApp ou o compartilhar pra mandar pra '+e.para+'.';};
+$('eSend').onclick=()=>{const de=$('eDe').value.trim().replace(/\s+/g,' '),para=$('ePara').value.trim().replace(/\s+/g,' '),motivo=$('eMotivo').value.trim();if(!de||!para||!motivo){$('eNote').textContent='✏️ Preenche seu nome, pra quem e o motivo. ⭐';return}PERFIL.nome=de;savePerfil();if(!$('nome').value)$('nome').value=de;const novo={id:Date.now(),de,para,motivo,dia:today()};DB.elogios.unshift(novo);save();window.__novoElogioId=novo.id;window.__ultimoElogioId=novo.id;const buscaAtiva=$('muralSearch').value.trim();$('muralSearch').value='';$('ePara').value='';$('eMotivo').value='';DRAFT.ePara='';DRAFT.eMotivo='';saveDraft();$('eDraftNote').textContent='';render();$('eNote').textContent='💛 Elogio pra '+para+' publicado — ele está destacado em dourado no mural aqui embaixo.'+(buscaAtiva?' (limpei a busca do mural pra ele aparecer)':'');const el=document.querySelector('#mural .item.novo');if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),80)};
 $('rSave').onclick=()=>{if(!rMood||!rEnergy||!rFocus){$('rNote').textContent='👆 Marca humor, energia e foco pra salvar.';return}DB.raphael=DB.raphael.filter(r=>r.dia!==today());DB.raphael.push({dia:today(),humor:rMood,energia:rEnergy,foco:rFocus});save();render();$('rNote').textContent='✅ Seu pulso de hoje foi salvo.'};
 $('leaderBtn').onclick=()=>{const a=$('leaderArea');a.style.display=a.style.display==='none'?'block':'none';renderLeader()};
 $('helpEdit').onclick=()=>{const f=$('helpForm');f.style.display=f.style.display==='none'?'block':'none';$('helpText').value=DB.help||''};
@@ -389,6 +418,7 @@ function render(){
  if(nome){const contaAte=off=>{let n=0;for(let i=off;i<off+60;i++){const d=new Date();d.setDate(d.getDate()-i);if(mine.some(x=>x.dia===isoOf(d)))n++;else break}return n};
  const streak=hojeRec?contaAte(0):0,ontem=hojeRec?0:contaAte(1);
  $('streak').innerHTML=streak>1?'🔥 <b>'+streak+' dias seguidos cuidando de você!</b><br>Dia bom ou dia pesado, você aparece. Isso inspira a equipe. 💛':hojeRec?'💛 Primeiro dia da sua sequência. Amanhã a gente continua junto.':ontem?'💛 Você vem de <b>'+ontem+' dia'+(ontem>1?'s':'')+'</b> cuidando de você.<br>Faz o pulso de hoje pra manter a sequência viva.':'Faça seu check-in de hoje pra começar sua sequência de cuidado. 💛';}
+ atualizarShareElogio();/* editar/apagar o elogio recem-publicado atualiza ou esconde o mandar pra pessoa */
 }
 function renderLeader(){
  const byName={};
