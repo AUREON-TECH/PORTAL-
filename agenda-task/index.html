@@ -85,8 +85,10 @@ h1{margin:0;font-size:26px;letter-spacing:2px;font-weight:800}h1 span{color:#d4a
 (function(){'use strict';
 var s=null,vencida=false;try{for(var i=0;i<2;i++){var st=i?sessionStorage:localStorage;var v=JSON.parse(st.getItem('portal-x-session-v1')||'null');if(v&&v.access_token){var velha=v.savedAt&&Date.now()-v.savedAt>30*24*3600*1000;var expirou=v.expires_at&&v.expires_at<Date.now()/1000&&!v.refresh_token;if(velha||expirou){vencida=true;}else{s=v;}break;}}}catch(e){}
 if(!s){if(vencida)document.getElementById('gateTxt').innerHTML='Sua sessão terminou neste aparelho. Entre de novo pelo <strong>PORTAL X</strong> — sua agenda e suas tarefas continuam salvas na sua conta.';document.getElementById('gate').classList.remove('hidden');return;}
-var ultimaCarga=null;
-function atualizarCapa(){try{var hoje=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});var sub=document.querySelector('.ac-sub');if(!sub)return;var txt='Hoje · '+hoje+' — agenda e tarefas num lugar só';if(ultimaCarga)txt+=' · atualizado às '+ultimaCarga.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});sub.textContent=txt;}catch(e){}}
+// "Atualizado às" é POR ABA: carregar a Agenda não pode dizer que as
+// Tarefas atualizaram (e vice-versa) — cada tela tem sua hora de carga.
+var ultimaCarga={},abaCapa='agenda';
+function atualizarCapa(){try{var hoje=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});var sub=document.querySelector('.ac-sub');if(!sub)return;var txt='Hoje · '+hoje+' — agenda e tarefas num lugar só';var quando=ultimaCarga[abaCapa];if(quando)txt+=' · '+(abaCapa==='agenda'?'Agenda atualizada':'Tarefas atualizadas')+' às '+quando.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});sub.textContent=txt;}catch(e){}}
 atualizarCapa();
 document.getElementById('app').classList.remove('hidden');
 var ta=document.getElementById('tabAgenda'),tt=document.getElementById('tabTask'),
@@ -117,7 +119,7 @@ function abrir(frame,nome,forcar){
   lento.classList.remove('on');direto.href=frame.getAttribute('data-src');
   load.classList.remove('hidden');
   armarLento();
-  frame.onload=function(){carregado[nome]=true;carregandoAgora[nome]=false;ultimaCarga=new Date();atualizarCapa();clearTimeout(timerLento);if(frame.classList.contains('on'))load.classList.add('hidden');};
+  frame.onload=function(){carregado[nome]=true;carregandoAgora[nome]=false;ultimaCarga[nome]=new Date();atualizarCapa();clearTimeout(timerLento);if(frame.classList.contains('on'))load.classList.add('hidden');};
   frame.src=frame.getAttribute('data-src');
 }
 // Enviar o link direto da aba aberta: no celular (e no app instalado) não
@@ -157,6 +159,7 @@ document.getElementById('recarregar').onclick=function(){
   pedirAtualizacao('↻ Recarregar esta tela? O que você estiver digitando nela pode se perder.');
 };
 function show(agenda){
+  abaCapa=agenda?'agenda':'tarefas';atualizarCapa();
   ta.classList.toggle('on',agenda);tt.classList.toggle('on',!agenda);ta.setAttribute('aria-selected',agenda);tt.setAttribute('aria-selected',!agenda);
   fa.classList.toggle('on',agenda);ft.classList.toggle('on',!agenda);
   try{localStorage.setItem('agenda-x-aba',agenda?'agenda':'tarefas');}catch(e){}
