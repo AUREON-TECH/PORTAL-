@@ -40,7 +40,7 @@ input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid 
 <div class="streak hidden" id="careStreak" aria-live="polite"></div>
 <section class="grid">
 <article class="card" id="respiracao"><h2>🌬️ Respiração guiada · 1 minuto</h2><div class="dots" id="breathDots"></div><button type="button" class="breath" id="breath" aria-label="Começar ou parar a respiração">Pronto?</button><p class="muted" id="breathProgress" style="text-align:center">4 ciclos · inspira 4s, segura 4s, solta 6s. Toque no círculo pra começar ou parar.</p><div class="row"><button class="btn" id="startBreath">▶ Começar</button><button class="btn btn2" id="stopBreath">Parar</button></div><p class="muted">Use antes da abordagem ou depois de um “não”.</p></article>
-<article class="card" id="diario"><h2>💭 Diário de pensamentos</h2><p class="muted" id="diaryCount"></p><label>O que aconteceu?</label><input id="fact" placeholder="Ex.: casal disse não na porta"><label>O que passou na minha cabeça?</label><input id="thought" placeholder="Ex.: não sirvo pra isso"><label>Um olhar mais justo</label><textarea id="reframe" rows="3" placeholder="Ex.: foi um não pro momento, não pra mim. Próximo casal, nova chance."></textarea><button class="btn" id="saveDiary">Salvar no diário</button> <span class="muted" id="diaryStatus"></span><div class="searchrow hidden" id="diarySearchRow"><input id="diarySearch" type="search" placeholder="🔎 Buscar nos meus registros (ex.: porta, casal, medo)" aria-label="Buscar nos registros do diário"><button type="button" class="del hidden" id="clearSearch" aria-label="Limpar busca">✕</button></div><p class="muted hidden" id="searchCount" style="margin:4px 0"></p><p class="muted hidden" id="undoBar" style="margin:8px 0" aria-live="polite"></p><div id="diary"></div><button class="btn btn2 hidden" id="toggleDiary" type="button"></button><div class="row" style="margin-top:10px"><button class="btn btn2" id="copyDiary" type="button">📋 Copiar meu diário</button><button class="btn btn2" id="downloadDiary" type="button">⬇️ Baixar arquivo (.txt)</button><button class="btn btn2" id="importDiary" type="button">⬆️ Trazer de volta (.txt)</button><input id="importFile" type="file" accept=".txt,text/plain" hidden><button class="btn btn2" id="wipeDiary" type="button">🗑️ Apagar tudo deste aparelho</button></div><p class="muted" id="copyStatus" style="margin:8px 0 0" aria-live="polite"></p><div id="importBox"></div><p class="muted" style="font-size:13px">Trocar de celular não precisa apagar sua história: “Baixar arquivo” guarda num .txt o diário, os dias da sua sequência de cuidado e sua frase forte; “Trazer de volta” lê esse arquivo no aparelho novo e soma com o que já estiver aqui — nada deste aparelho se perde, com confirmação antes. O arquivo é pessoal: guarde onde só você alcança.</p><p class="muted" id="wipeStatus"></p></article>
+<article class="card" id="diario"><h2>💭 Diário de pensamentos</h2><p class="muted" id="diaryCount"></p><label>O que aconteceu?</label><input id="fact" placeholder="Ex.: casal disse não na porta"><label>O que passou na minha cabeça?</label><input id="thought" placeholder="Ex.: não sirvo pra isso"><label>Um olhar mais justo</label><textarea id="reframe" rows="3" placeholder="Ex.: foi um não pro momento, não pra mim. Próximo casal, nova chance."></textarea><button class="btn" id="saveDiary">Salvar no diário</button> <button class="btn btn2 hidden" id="cancelEdit" type="button">Cancelar correção</button> <span class="muted" id="diaryStatus"></span><div class="searchrow hidden" id="diarySearchRow"><input id="diarySearch" type="search" placeholder="🔎 Buscar nos meus registros (ex.: porta, casal, medo)" aria-label="Buscar nos registros do diário"><button type="button" class="del hidden" id="clearSearch" aria-label="Limpar busca">✕</button></div><p class="muted hidden" id="searchCount" style="margin:4px 0"></p><p class="muted hidden" id="undoBar" style="margin:8px 0" aria-live="polite"></p><div id="diary"></div><button class="btn btn2 hidden" id="toggleDiary" type="button"></button><div class="row" style="margin-top:10px"><button class="btn btn2" id="copyDiary" type="button">📋 Copiar meu diário</button><button class="btn btn2" id="downloadDiary" type="button">⬇️ Baixar arquivo (.txt)</button><button class="btn btn2" id="importDiary" type="button">⬆️ Trazer de volta (.txt)</button><input id="importFile" type="file" accept=".txt,text/plain" hidden><button class="btn btn2" id="wipeDiary" type="button">🗑️ Apagar tudo deste aparelho</button></div><p class="muted" id="copyStatus" style="margin:8px 0 0" aria-live="polite"></p><div id="importBox"></div><p class="muted" style="font-size:13px">Trocar de celular não precisa apagar sua história: “Baixar arquivo” guarda num .txt o diário, os dias da sua sequência de cuidado e sua frase forte; “Trazer de volta” lê esse arquivo no aparelho novo e soma com o que já estiver aqui — nada deste aparelho se perde, com confirmação antes. O arquivo é pessoal: guarde onde só você alcança.</p><p class="muted" id="wipeStatus"></p></article>
 <article class="card" id="nao"><h2>🚪 Ansiedade antes da abordagem</h2><p class="muted">Roteiro de 30 segundos: pés firmes no chão, ombros soltos, respira, sorri e lembra: <b>você só precisa começar a conversa</b>. O casal decide depois.</p><h3>🙅 Lidar com o “não”</h3><p class="muted">Não é rejeição pessoal. É informação: horário, bolso, momento ou confiança. Agradeça, deseje bom passeio e vá pro próximo com a mesma energia.</p><button class="btn" id="startSteps" type="button">▶ Roteiro de 30 segundos, passo a passo</button>
 <div class="stepbox hidden" id="stepBox"><div class="muted" id="stepCount"></div><div class="progress" style="margin:8px 0"><i id="stepBar"></i></div><p class="passo" id="stepText"></p><p class="muted" id="stepHint" style="margin:0"></p><div class="row" style="margin-top:12px"><button class="btn" id="stepNext" type="button">Feito, próximo →</button><button class="btn btn2" id="stepBack" type="button">← Voltar</button><button class="btn btn2" id="stepExit" type="button">Sair</button></div></div>
 <p class="muted" id="stepDone"></p>
@@ -76,13 +76,14 @@ document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementByI
 document.addEventListener('DOMContentLoaded',boot);
 
 
-let S,timer=null,breathing=false,showAllDiary=false,draftTimer=null,diaryQuery='';
+let S,timer=null,breathing=false,showAllDiary=false,draftTimer=null,diaryQuery='',editingIdx=null,draftBeforeEdit=null;
 function init(){S=loadState({diary:[],mantra:'Eu sou batedor de meta.',draft:{fact:'',thought:'',reframe:''},careDays:[]});
  if(!Array.isArray(S.careDays))S.careDays=[];
  S.draft=S.draft||{fact:'',thought:'',reframe:''};
  document.getElementById('mantra').value=S.mantra;showMantra();renderDiary();renderStreak();
  ['fact','thought','reframe'].forEach(id=>{document.getElementById(id).value=S.draft[id]||'';
   document.getElementById(id).addEventListener('input',()=>{
+   if(editingIdx!==null)return;
    S.draft[id]=document.getElementById(id).value;
    clearTimeout(draftTimer);draftTimer=setTimeout(()=>{saveState(S);
     const st=document.getElementById('diaryStatus');
@@ -97,12 +98,24 @@ function init(){S=loadState({diary:[],mantra:'Eu sou batedor de meta.',draft:{fa
  document.getElementById('saveDiary').onclick=()=>{const f=document.getElementById('fact').value.trim();
   const st=document.getElementById('diaryStatus');
   if(!f){st.textContent='Conta o que aconteceu primeiro — só uma linha já ajuda.';st.className='muted warn';document.getElementById('fact').focus();return}
+  if(editingIdx!==null&&S.diary[editingIdx]){
+   const alvo=S.diary[editingIdx];
+   alvo.f=f;alvo.t=document.getElementById('thought').value.trim();alvo.r=document.getElementById('reframe').value.trim();
+   const dataAlvo=alvo.d,volta=draftBeforeEdit||{fact:'',thought:'',reframe:''};
+   editingIdx=null;draftBeforeEdit=null;saveState(S);renderDiary();
+   document.getElementById('saveDiary').textContent='Salvar no diário';
+   document.getElementById('cancelEdit').classList.add('hidden');
+   ['fact','thought','reframe'].forEach(id=>document.getElementById(id).value=volta[id]||'');
+   st.textContent='✅ Registro de '+dataAlvo+' corrigido, só neste aparelho — a data ficou a mesma.'
+    +((volta.fact||volta.thought||volta.reframe)?' Seu rascunho voltou pros campos.':'');
+   st.className='muted ok';return}
   hideUndo();const saiu=S.diary.length>=30?S.diary[S.diary.length-1]:null;
   S.diary.unshift({d:new Date().toLocaleDateString('pt-BR'),f,t:document.getElementById('thought').value.trim(),r:document.getElementById('reframe').value.trim()});
   S.diary=S.diary.slice(0,30);S.draft={fact:'',thought:'',reframe:''};const k=dayKey();if(!S.careDays.includes(k))S.careDays.push(k);saveState(S);renderDiary();renderStreak();
   ['fact','thought','reframe'].forEach(id=>document.getElementById(id).value='');
   if(saiu){st.textContent='✅ Salvo no diário, só neste aparelho. Como estava cheio (30 de 30), o registro mais antigo saiu daqui: “'+saiu.f+'”. Pra não perder os próximos, baixe o arquivo do diário aqui embaixo de vez em quando.';st.className='muted warn'}
   else{st.textContent='✅ Salvo no diário, só neste aparelho';st.className='muted ok'}};
+ document.getElementById('cancelEdit').onclick=()=>cancelDiaryEdit(true);
  document.getElementById('toggleDiary').onclick=()=>{showAllDiary=!showAllDiary;renderDiary()};
  const IDEAS=['Eu sou batedor de meta.','Um não de cada vez, sem perder a energia.','Hoje eu começo a conversa, o resto é consequência.','Meu trabalho é apresentar, a decisão é do casal.','Cabeça fria, sorriso no rosto, próximo casal.','Quem aborda mais, vende mais.','Eu não desisto no meio do dia.','Cada abordagem me deixa melhor que a anterior.','Foco no próximo casal, não no último não.','Eu represento meu time com orgulho.','Disciplina hoje, resultado amanhã.','Minha energia contagia a sala.','Eu mereço estar aqui — e vou provar trabalhando.','Calma na abordagem, firmeza na proposta.'];
  let ideaIdx=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000)%IDEAS.length;
@@ -185,7 +198,7 @@ function init(){S=loadState({diary:[],mantra:'Eu sou batedor de meta.',draft:{fa
    +'</p><div class="row"><button type="button" class="btn" id="confirmImport">✅ Trazer de volta</button><button type="button" class="btn btn2" id="cancelImport">Cancelar</button></div></div>';
   document.getElementById('cancelImport').onclick=()=>{fecharImport();st.textContent='Importação cancelada — nada foi mexido.';st.className='muted'};
   document.getElementById('confirmImport').onclick=()=>{
-   if(!pendenteImport)return;const d=pendenteImport;fecharImport();hideUndo();
+   if(!pendenteImport)return;const d=pendenteImport;fecharImport();cancelDiaryEdit(false);hideUndo();
    S.diary=[...S.diary,...d.novos].sort((a,b)=>entryDate(b)-entryDate(a)).slice(0,30);
    S.careDays=[...new Set([...(S.careDays||[]),...d.careNovos])].sort().slice(-90);
    if(d.mantra){S.mantra=d.mantra;document.getElementById('mantra').value=S.mantra;showMantra()}
@@ -203,7 +216,7 @@ function init(){S=loadState({diary:[],mantra:'Eu sou batedor de meta.',draft:{fa
    st.className='muted warn';
    clearTimeout(wipeTimer);wipeTimer=setTimeout(()=>{wipeArmed=false;btn.textContent='🗑️ Apagar tudo deste aparelho'},6000);return}
   clearTimeout(wipeTimer);wipeArmed=false;btn.textContent='🗑️ Apagar tudo deste aparelho';
-  hideUndo();S.diary=[];S.draft={fact:'',thought:'',reframe:''};S.careDays=[];delete S.ultimaCopia;saveState(S);renderDiary();renderStreak();
+  cancelDiaryEdit(false);hideUndo();S.diary=[];S.draft={fact:'',thought:'',reframe:''};S.careDays=[];delete S.ultimaCopia;saveState(S);renderDiary();renderStreak();
   ['fact','thought','reframe'].forEach(id=>document.getElementById(id).value='');
   st.textContent='✅ Diário apagado deste aparelho. Ninguém viu, ninguém guarda.';st.className='muted ok'};
  const ds=document.getElementById('diarySearch');
@@ -255,11 +268,36 @@ function renderStreak(){renderCopyStatus();const el=document.getElementById('car
  if(i.hoje){el.innerHTML='🔥 <b>'+i.streak+(i.streak===1?' dia':' dias seguidos')+' cuidando da cabeça</b> — hoje já conta ✅<span class="sub">'+i.total+(i.total===1?' dia de cuidado':' dias de cuidado')+' neste aparelho. Amanhã, 1 linha no diário ou o roteiro mantém a sequência.</span>'+milestoneHtml(i);return}
  if(i.streak>0){el.innerHTML='🔥 <b>'+i.streak+(i.streak===1?' dia':' dias seguidos')+' cuidando da cabeça</b> — hoje ainda dá tempo<span class="sub">Roteiro do “não” ou 1 linha no diário mantém a sequência. Só neste aparelho, ninguém vê.</span>'+milestoneHtml(i);return}
  el.innerHTML='🌱 <b>Retome hoje</b> — você já cuidou da cabeça em '+i.total+(i.total===1?' dia':' dias')+'<span class="sub">Sem culpa pelo intervalo: roteiro do “não” ou 1 linha no diário recomeça a sequência.</span>'}
+function cancelDiaryEdit(avisar){
+ if(editingIdx===null)return;
+ const volta=draftBeforeEdit||{fact:'',thought:'',reframe:''};
+ editingIdx=null;draftBeforeEdit=null;
+ document.getElementById('saveDiary').textContent='Salvar no diário';
+ document.getElementById('cancelEdit').classList.add('hidden');
+ ['fact','thought','reframe'].forEach(id=>document.getElementById(id).value=volta[id]||'');
+ if(avisar){const st=document.getElementById('diaryStatus');
+  st.textContent='Correção cancelada — o registro ficou como estava.'
+   +((volta.fact||volta.thought||volta.reframe)?' Seu rascunho voltou pros campos.':'');
+  st.className='muted'}}
 function showMantra(){document.getElementById('mantraShow').textContent='“'+S.mantra+'”'}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 let lastDeleted=null;
 function hideUndo(){lastDeleted=null;const u=document.getElementById('undoBar');if(u){u.classList.add('hidden');u.innerHTML=''}}
+function editDist(a,b){const dp=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);
+ for(let j=1;j<=b.length;j++)dp[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+  dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ return dp[a.length][b.length]}
+function diarySuggestion(q){
+ if(q.length<4||/\s/.test(q))return'';
+ const max=q.length<=5?1:2,seen=new Map();
+ S.diary.forEach(x=>String(x.f+' '+x.t+' '+x.r).split(/[^A-Za-zÀ-ÖØ-öø-ÿ]+/).forEach(w=>{
+  const n=norm(w);if(n.length<4||n===q)return;
+  const cur=seen.get(n);seen.set(n,{w:cur?cur.w:w,count:(cur?cur.count:0)+1,dist:editDist(q,n)})}));
+ let best=null;
+ seen.forEach(v=>{if(v.dist<=max&&(!best||v.dist<best.dist||(v.dist===best.dist&&v.count>best.count)))best=v});
+ return best?best.w:''}
 function renderDiary(){renderCopyStatus();
  const n=S.diary.length;
  const dc=document.getElementById('diaryCount');
@@ -274,12 +312,32 @@ function renderDiary(){renderCopyStatus();
  const indexed=S.diary.map((x,i)=>({x,i}));
  const found=searching?indexed.filter(({x})=>norm(x.d+' '+x.f+' '+x.t+' '+x.r).includes(q)):indexed;
  sc.classList.toggle('hidden',!searching);
- if(searching)sc.textContent=found.length?('Achei '+found.length+' de '+n+' registros pra “'+diaryQuery.trim()+'”.'):('Nenhum registro com “'+diaryQuery.trim()+'”. Tente outra palavra ou limpe a busca.');
+ if(searching){const sug=found.length?'':diarySuggestion(q);
+  if(found.length)sc.textContent='Achei '+found.length+' de '+n+' registros pra “'+diaryQuery.trim()+'”.';
+  else if(sug)sc.innerHTML='Nenhum registro com “'+esc(diaryQuery.trim())+'”. Você quis dizer: <button type="button" class="del" id="suggestSearch" data-suggest="'+esc(sug)+'">'+esc(sug)+'</button>';
+  else sc.textContent='Nenhum registro com “'+diaryQuery.trim()+'”. Tente outra palavra ou limpe a busca.'}
  const list=searching?found:(showAllDiary?indexed:indexed.slice(0,5));
- document.getElementById('diary').innerHTML=list.map(({x,i})=>`<div class="check"><span><b>${esc(x.d)} · ${esc(x.f)}</b><br><span class="muted">Pensamento: ${esc(x.t)||'—'}<br>Olhar justo: ${esc(x.r)||'—'}</span><br><button type="button" class="del" data-del="${i}">Apagar este registro</button></span></div>`).join('')||(searching?'<p class="muted">Nada por aqui com essa palavra. <button type="button" class="del" id="clearSearch2">Limpar busca e ver todos</button></p>':'<p class="muted">Nenhum registro ainda. O primeiro pode ser de hoje.</p>');
+ document.getElementById('diary').innerHTML=list.map(({x,i})=>`<div class="check"><span><b>${esc(x.d)} · ${esc(x.f)}</b><br><span class="muted">Pensamento: ${esc(x.t)||'—'}<br>Olhar justo: ${esc(x.r)||'—'}</span><br><button type="button" class="del" data-edit="${i}">✏️ Corrigir este registro</button> <button type="button" class="del" data-del="${i}">Apagar este registro</button></span></div>`).join('')||(searching?'<p class="muted">Nada por aqui com essa palavra. <button type="button" class="del" id="clearSearch2">Limpar busca e ver todos</button></p>':'<p class="muted">Nenhum registro ainda. O primeiro pode ser de hoje.</p>');
  const cs2=document.getElementById('clearSearch2');
  if(cs2)cs2.onclick=()=>{document.getElementById('diarySearch').value='';diaryQuery='';renderDiary()};
+ const sg=document.getElementById('suggestSearch');
+ if(sg)sg.onclick=()=>{const ds=document.getElementById('diarySearch');ds.value=sg.dataset.suggest;diaryQuery=sg.dataset.suggest;renderDiary();ds.focus()};
+ document.querySelectorAll('#diary [data-edit]').forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.edit);if(!S.diary[i])return;
+  if(editingIdx===null)draftBeforeEdit={...S.draft};
+  editingIdx=i;hideUndo();
+  document.getElementById('fact').value=S.diary[i].f;
+  document.getElementById('thought').value=S.diary[i].t||'';
+  document.getElementById('reframe').value=S.diary[i].r||'';
+  document.getElementById('saveDiary').textContent='✅ Salvar correção';
+  document.getElementById('cancelEdit').classList.remove('hidden');
+  const st=document.getElementById('diaryStatus');
+  st.textContent='✏️ Corrigindo o registro de '+S.diary[i].d+' — a data não muda. Toque em “Cancelar correção” pra voltar sem mexer.';
+  st.className='muted warn';
+  document.getElementById('diario').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>document.getElementById('fact').focus(),350)});
  document.querySelectorAll('#diary [data-del]').forEach(b=>b.onclick=()=>{
+  cancelDiaryEdit(false);
   const i=Number(b.dataset.del);lastDeleted={x:S.diary[i],i};
   S.diary.splice(i,1);saveState(S);renderDiary();
   const st=document.getElementById('diaryStatus');st.textContent='Registro apagado deste aparelho.';st.className='muted ok';
