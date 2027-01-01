@@ -16,8 +16,10 @@ h1{margin:0;font-size:26px;letter-spacing:2px;font-weight:800}h1 span{color:#d4a
 .bar{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}
 .voltar{display:flex;align-items:center;gap:6px;padding:0 16px;border-radius:13px;border:1px solid rgba(212,175,55,.55);background:#0a0a0a;color:#e8c85a;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}
 .tabs{display:flex;gap:8px;flex:1}
-.tabs button{flex:1;padding:13px;border-radius:13px;border:1px solid #2a2a2a;background:#0a0a0a;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.tabs button{position:relative;flex:1;padding:13px;border-radius:13px;border:1px solid #2a2a2a;background:#0a0a0a;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 .tabs button.on{background:linear-gradient(180deg,#e8c85a,#d4af37);color:#000;border-color:#d4af37}
+/* Pontinho verde: esta aba já carregou em segundo plano e abre na hora. */
+.tabs button.pronta:not(.on)::after{content:'';position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#37d67a;box-shadow:0 0 0 2px #0a0a0a}
 .stage{position:relative;flex:1;min-height:0}
 .frame{display:none;width:100%;height:100%;border:1px solid #2a2a2a;border-radius:16px;background:#0a0a0a}
 .frame.on{display:block}
@@ -114,13 +116,44 @@ function abrir(frame,nome,forcar){
     armarLento();
     return;
   }
-  carregado[nome]=false;carregandoAgora[nome]=true;
   loadTxt.textContent=nome==='agenda'?'Carregando sua agenda…':'Carregando suas tarefas…';
   lento.classList.remove('on');direto.href=frame.getAttribute('data-src');
   load.classList.remove('hidden');
   armarLento();
-  frame.onload=function(){carregado[nome]=true;carregandoAgora[nome]=false;ultimaCarga[nome]=new Date();atualizarCapa();clearTimeout(timerLento);if(frame.classList.contains('on'))load.classList.add('hidden');};
+  iniciarCarga(frame,nome);
+}
+// Carga de uma tela, sem mexer na aba aberta nem no aviso: serve pra aba
+// aberta (abrir) e pra pré-carga em segundo plano da outra aba.
+function iniciarCarga(frame,nome){
+  carregado[nome]=false;carregandoAgora[nome]=true;
+  (nome==='agenda'?ta:tt).classList.remove('pronta');
+  frame.onload=function(){carregado[nome]=true;carregandoAgora[nome]=false;ultimaCarga[nome]=new Date();atualizarCapa();(nome==='agenda'?ta:tt).classList.add('pronta');(nome==='agenda'?ta:tt).title=(nome==='agenda'?'Agenda':'Tarefas')+' já carregada — abre na hora';if(frame.classList.contains('on')){clearTimeout(timerLento);load.classList.add('hidden');}agendarPreCarga(nome);};
   frame.src=frame.getAttribute('data-src');
+}
+// A outra aba só começava a carregar no primeiro toque: trocar de Agenda
+// pra Tarefas (o corre do dia) era esperar a carga inteira olhando o
+// spinner. Depois que a primeira tela abre, a outra pré-carrega em
+// segundo plano — sem competir com a abertura, sem gastar dados de quem
+// está em economia de dados/sem internet, e o pontinho verde na aba avisa
+// que ela já abre na hora. Tocar antes de terminar reaproveita a carga
+// (guarda da volta 10), nada carrega duas vezes.
+var preCargaAgendada=false;
+function agendarPreCarga(jaCarregada){
+  if(preCargaAgendada)return;
+  var outra=jaCarregada==='agenda'?'tarefas':'agenda';
+  if(carregado[outra]||carregandoAgora[outra])return;
+  preCargaAgendada=true;
+  function preCarregar(){
+    preCargaAgendada=false;
+    if(carregado[outra]||carregandoAgora[outra])return;
+    if(navigator.onLine===false)return;
+    var conexao=navigator.connection;
+    if(conexao&&(conexao.saveData||/(^|-)2g$/.test(conexao.effectiveType||'')))return;
+    if(document.hidden){document.addEventListener('visibilitychange',function aoVoltar(){if(!document.hidden){document.removeEventListener('visibilitychange',aoVoltar);agendarPreCarga(jaCarregada);}});return;}
+    iniciarCarga(outra==='agenda'?fa:ft,outra);
+  }
+  if(window.requestIdleCallback)requestIdleCallback(preCarregar,{timeout:4000});
+  else setTimeout(preCarregar,1500);
 }
 // Enviar o link direto da aba aberta: no celular (e no app instalado) não
 // há barra de endereço pra copiar — o líder manda "abre suas tarefas" e a
