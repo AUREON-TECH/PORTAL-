@@ -239,6 +239,39 @@ function textoFriosSala(salaKey){
  var resto=f.frios.length-3;
  return '❄️ '+f.frios.length+(f.frios.length>1?' frios':' frio')+' de '+f.total+' profissionais da sala ('+pctFrios(f)+'% da sala): '+nomes+(resto>0?' +'+resto:'');
 }
+function textoFriosDaSala(salaKey,rotulo,subtitulo){
+ // lista pronta só de uma sala da ordem de entrada, na mesma leitura do
+ // bloco (calc forcado na sala) — sem precisar abrir o recorte dela nem
+ // perder o recorte atual. So sai daqui se ele copiar/mandar.
+ var f=friosDaSala(salaKey);if(!f.frios.length)return '';
+ var custoFrios=f.frios.reduce(function(a,x){return a+x.c.custoTotal},0);
+ var casaisFrios=f.frios.reduce(function(a,x){return a+x.c.pr.casais},0);
+ var vendasFrios=f.frios.reduce(function(a,x){return a+x.c.pr.vendas},0);
+ var linhas=['🌡️ TERMÔMETRO X — '+rotulo+': '+salaKey,
+  'Base: '+baseRotulo+' · '+subtitulo,
+  '❄️ '+f.frios.length+(f.frios.length>1?' frios':' frio')+' de '+f.total+' profissionais da sala ('+pctFrios(f)+'% da sala)','',
+  '❄️ Frios nesta sala — plano de desenvolvimento:'];
+ f.frios.forEach(function(x,i){
+  linhas.push((i+1)+'. '+x.nome+' — '+x.c.pr.casais+(x.c.pr.casais===1?' casal':' casais')+' nesta sala · '+x.c.pr.vendas+' vendas · cobertura '+x.c.cobertura.toFixed(2).replace('.',',')+'× · faltam '+brl(x.c.faltaFrio)+' de comissão pra sair do frio'+(x.c.faltaEq?' · faltam '+x.c.faltaEq+' casais pro equilíbrio':''));
+ });
+ linhas.push('','Custo estimado dos frios desta sala: '+brl(custoFrios)+' · '+casaisFrios+(casaisFrios===1?' casal':' casais')+' nesta sala · '+vendasFrios+' vendas',
+  'Temperatura é leitura pra cuidar e desenvolver — não é exposição.');
+ return linhas.join('\n');
+}
+function textoFriosPrioritaria(){
+ var prio=salaPrioritaria();if(!prio)return '';
+ return textoFriosDaSala(prio.sala,'sala prioritária','👉 entrar aqui primeiro (maior proporção de frios)');
+}
+function segundaSala(){
+ // 2a da ordem de entrada (depois da prioritaria), so se tiver frio
+ var ordem=salasPorPrioridade();
+ if(ordem.length<2||!ordem[1].qtdFrios)return null;
+ return {sala:ordem[1].sala,frios:ordem[1].qtdFrios,total:ordem[1].totalSala,pct:ordem[1].pct};
+}
+function textoFriosSegunda(){
+ var seg=segundaSala();if(!seg)return '';
+ return textoFriosDaSala(seg.sala,'2ª sala da ordem','entrar depois da sala prioritária (2ª maior proporção de frios)');
+}
 function linhasTendenciaSalas(){
  return Object.keys(salas).map(function(k){
   var t=resumoTendencia(k);
@@ -373,7 +406,17 @@ function blocoSalasTendencia(){
    :'guardando retratos neste aparelho ('+t.retratos+' de 3)')+' <span class="ir">'+(esta?'● você está aqui':'ver esta sala →')+'</span>'+linhaFrios+'</button>';
  }).join('');
  var todas=atual?'<button type="button" class="sala-tendencia" data-sala-tendencia="" aria-pressed="false" aria-label="Voltar para todas as salas">🏠 <b>Todas as salas</b> <span class="ir">voltar ao geral →</span></button>':'';
- return '<div class="note" style="margin-top:8px"><b>📊 Tendência por sala, lado a lado</b> (quem atende em 2 salas conta nas duas; retrato de cada sala acumula sozinho, sem precisar abrir o recorte dela). <b>❄️ em cada sala mostra quantos estão frios ali e a proporção da sala; as salas já vêm ordenadas da maior proporção pra menor (1ª = entrar primeiro, com o selo 👉). Toque numa sala pra abrir o recorte dela direto:</b>'+linhas+todas+'</div>';
+ var seg=segundaSala();
+ var botoesSalas='';
+ if(prio&&atual!==prio.sala)botoesSalas+='<button type="button" id="copiarFriosPrioritaria">📋 Copiar só os frios da '+prio.sala+' ('+prio.frios+')</button>'
+  +'<a id="whatsFriosPrioritaria" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosPrioritaria())+'">💬 WhatsApp: frios da '+prio.sala+'</a>';
+ if(seg&&atual!==seg.sala)botoesSalas+='<button type="button" id="copiarFriosSegunda">📋 Copiar só os frios da 2ª sala: '+seg.sala+' ('+seg.frios+')</button>'
+  +'<a id="whatsFriosSegunda" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosSegunda())+'">💬 WhatsApp: frios da 2ª sala '+seg.sala+'</a>';
+ var acoesPrio=botoesSalas
+  ?'<div class="atencao-acoes">'+botoesSalas+'</div>'
+   +'<p class="note" style="margin:6px 0 0">Sem abrir o recorte: a lista pronta dos frios da sala prioritária e da 2ª sala (com nomes), e você continua onde está. A sala em que você já está não repete o botão.</p>'
+  :'';
+ return '<div class="note" style="margin-top:8px"><b>📊 Tendência por sala, lado a lado</b> (quem atende em 2 salas conta nas duas; retrato de cada sala acumula sozinho, sem precisar abrir o recorte dela). <b>❄️ em cada sala mostra quantos estão frios ali e a proporção da sala; as salas já vêm ordenadas da maior proporção pra menor (1ª = entrar primeiro, com o selo 👉). Toque numa sala pra abrir o recorte dela direto:</b>'+linhas+todas+acoesPrio+'</div>';
 }
 function blocoTendencia(){
  var t=resumoTendencia();
@@ -413,6 +456,8 @@ function renderAtencao(){
   '<p class="note" style="margin:8px 0 0">A lista com nomes só sai daqui se você copiar ou mandar. Este app é só seu.</p>';
  $('copiarFrios').onclick=function(){copiarTexto(textoFrios(),this,'✅ Lista dos frios copiada!')};
  $('copiarResumo').onclick=function(){copiarTexto(textoResumo(),this,'✅ Resumo copiado!')};
+ var cfp=$('copiarFriosPrioritaria');if(cfp)cfp.onclick=function(){copiarTexto(textoFriosPrioritaria(),this,'✅ Frios da sala prioritária copiados!')};
+ var cfs=$('copiarFriosSegunda');if(cfs)cfs.onclick=function(){copiarTexto(textoFriosSegunda(),this,'✅ Frios da 2ª sala copiados!')};
  document.querySelectorAll('[data-sala-tendencia]').forEach(function(btn){
   btn.onclick=function(){
    var destino=btn.getAttribute('data-sala-tendencia');
