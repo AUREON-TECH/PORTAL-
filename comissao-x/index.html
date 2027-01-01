@@ -70,6 +70,11 @@ h2.sec{font-size:21px;margin:0 0 4px}
 .drop .t{font-size:17px;font-weight:800;margin:0 0 6px}
 .drop p{color:var(--muted);margin:0;font-size:14px;line-height:1.55}
 .drop input{display:none}
+.paste-box{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:16px;background:rgba(7,9,11,.45)}
+.paste-box summary{cursor:pointer;font-weight:850;color:var(--gold);font-size:15px}
+.paste-box textarea{width:100%;min-height:130px;margin-top:12px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#0a0e10;color:var(--text);font-size:14.5px;line-height:1.5;resize:vertical}
+.paste-box textarea:focus{border-color:var(--gold2);outline:none}
+.paste-box .btn{margin-top:10px}
 .btn{display:inline-block;margin-top:14px;background:linear-gradient(160deg,#f3d894,var(--gold2));color:#241a05;border:0;border-radius:12px;padding:12px 20px;font-weight:850;font-size:15px;cursor:pointer}
 .search{width:100%;margin:16px 0 4px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#0a0e10;color:var(--text);font-size:15px;outline:none}
 .search:focus{border-color:var(--gold2)}
@@ -240,6 +245,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <span class="btn">Selecionar arquivo</span>
   <input type="file" id="f" accept=".csv,.txt">
  </label>
+ <details class="paste-box" id="pasteBox">
+  <summary>📋 Recebeu a planilha como texto? Cole aqui e some na hora</summary>
+  <p class="small" style="margin:10px 0 0">Cole as linhas com nome e valor (do WhatsApp, e-mail ou Excel), separadas por ; , ou tabulação. A soma é a mesma do arquivo e fica <b>só neste aparelho</b>.</p>
+  <textarea id="pasteText" aria-label="Colar texto da planilha" placeholder="Nome;Total geral&#10;Ana Exemplo;1.000,00&#10;Bruno Branco;500,00"></textarea>
+  <button type="button" class="btn" id="pasteBtn">Somar texto colado</button>
+  <p class="conf-status" id="pasteStatus" aria-live="polite"></p>
+ </details>
  <div id="out"></div>
 </section>
 
@@ -476,6 +488,25 @@ function resumoTexto(){
   (neg||zer?'\nAtenção: '+neg+' negativo(s), '+zer+' zerado(s)':'')+
   conferenciaTexto()+comparacaoTexto()+'\nMaiores:\n'+top;
 }
+function editDist(a,b){
+ const m=a.length,n=b.length,d=[];
+ for(let i=0;i<=m;i++)d[i]=[i];
+ for(let j=0;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ return d[m][n];
+}
+function sugestoesBusca(q){
+ if(!q||q.length<3)return [];
+ const limit=q.length<=5?1:2,out=[];
+ items.forEach(i=>{
+  const full=norm(i.name);
+  const cands=q.includes(' ')?[full]:full.split(' ').concat([full]);
+  const best=Math.min(...cands.map(c=>editDist(q,c)));
+  if(best<=limit&&best<q.length-1)out.push({name:i.name,pos:i.pos,value:i.value,dist:best});
+ });
+ return out.sort((a,b)=>a.dist-b.dist||a.pos-b.pos).slice(0,3);
+}
 function render(filter){
  const out=document.getElementById('out');
  const q=norm(filter);
@@ -543,7 +574,10 @@ function render(filter){
     '<div class="mini-track"><div class="fill '+(i.value<0?'red':'gold')+'" style="width:'+Math.max(2,Math.abs(i.value)/max*100)+'%"></div></div></td>'+
     '<td class="num '+(i.value<0?'red':'')+'">'+brl(i.value)+'</td></tr>').join('')+'</table>'+
    (shown.length>200?'<p class="small">Mostrando os 200 primeiros — use a busca pra achar o resto.</p>':'')
-   :'<p class="small">Ninguém nessa combinação de busca/filtro. <button type="button" class="btn ghost" id="verTodos">Ver todos</button></p>');
+   :(()=>{const sug=q?sugestoesBusca(q):[];
+     return '<p class="small">Ninguém nessa combinação de busca/filtro.'+
+     (sug.length?' Você quis dizer: '+sug.map(s=>'<button type="button" class="btn ghost sug-busca" data-nome="'+esc(s.name)+'" title="Buscar '+esc(s.name)+' na planilha">👤 '+esc(s.name)+' · '+s.pos+'º · '+brl(s.value)+'</button>').join(' '):'')+
+     ' <button type="button" class="btn ghost" id="verTodos">Ver todos</button></p>';})());
  const qEl=document.getElementById('q');
  qEl.addEventListener('input',e=>{const v=e.target.value;render(v);const n=document.getElementById('q');n.focus();n.setSelectionRange(v.length,v.length);});
  const cs=document.getElementById('clearSearch');
@@ -581,9 +615,10 @@ function render(filter){
  });
  const vt=document.getElementById('verTodos');
  if(vt)vt.addEventListener('click',()=>{filtro='todos';render('');});
+ out.querySelectorAll('.sug-busca').forEach(b=>b.addEventListener('click',()=>{filtro='todos';render(b.dataset.nome);}));
  document.getElementById('clearBtn').addEventListener('click',()=>{
   rawRows=[];items=[];total=0;lancamentos=0;fileName='';filtro='todos';ordenar='maior';detalheNome='';ignoradas=[];totalDeclarado=null;linhasTotal=0;
-  document.getElementById('f').value='';
+  document.getElementById('f').value='';const pt=document.getElementById('pasteText');if(pt)pt.value='';const ps=document.getElementById('pasteStatus');if(ps)ps.textContent='';
   out.innerHTML='<p class="small" style="margin-top:16px">Planilha limpa. Suba outra quando quiser — continua tudo só neste aparelho.</p>';
  });
  document.getElementById('csvBtn').addEventListener('click',e=>baixarRankingCsv(e.target));
@@ -597,24 +632,13 @@ function render(filter){
   setTimeout(()=>{const b=document.getElementById('copyBtn');if(b)b.textContent='📋 Copiar resumo';},2500);
  });
 }
-async function handle(file){
- if(!file)return;
- fileName=file.name;
+function processText(text,nome){
+ fileName=nome;
  filtro='todos';ordenar='maior';detalheNome='';
- const out0=document.getElementById('out');
- if(/\.(xlsx|xls|ods)$/i.test(file.name)){
-  out0.innerHTML='<p class="small" style="margin-top:16px">Esse arquivo é planilha do Excel ('+esc(file.name)+'), não CSV. No Excel: <b>Arquivo → Salvar como → CSV</b> e suba o CSV aqui — a soma e o ranking aparecem na hora.</p>';
-  return;
- }
- let text=await file.text();
- if(text.includes('\uFFFD')){
-  const buf=await file.arrayBuffer();
-  text=new TextDecoder('windows-1252').decode(buf);
- }
  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
  const rows=lines.map(splitLine).filter(r=>r.length>=2);
  const out=document.getElementById('out');
- if(!rows.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei linhas com nome e valor nesse arquivo. Confira se é CSV com nome e valor por linha.</p>';return;}
+ if(!rows.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei linhas com nome e valor nesse arquivo. Confira se é CSV com nome e valor por linha.</p>';return false;}
  headers=null;nameCol=0;
  const first=rows[0];
  const headerLike=first.some(c=>isNaN(parseVal(c))&&/[a-zà-ÿ]/i.test(c))&&rows.length>1&&rows[1].some(c=>!isNaN(parseVal(c)));
@@ -631,14 +655,42 @@ async function handle(file){
   const numeric=data.filter(r=>!isNaN(parseVal(r[i]))).length;
   if(numeric>=Math.max(1,Math.ceil(data.length/2)))valueCols.push(i);
  }
- if(!valueCols.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei uma coluna de valores nesse arquivo. Confira se os valores estão como 1.234,56.</p>';return;}
+ if(!valueCols.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei uma coluna de valores nesse arquivo. Confira se os valores estão como 1.234,56.</p>';return false;}
  rawRows=data;
  const totalIdx=valueCols.find(i=>/total/.test(norm(colLabel(i))));
  valueCol=totalIdx!==undefined?totalIdx:valueCols[valueCols.length-1];
  compute();
- if(!items.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei valores nesse arquivo. Confira se é CSV com nome e valor por linha.</p>';return;}
+ if(!items.length){out.innerHTML='<p class="small" style="margin-top:16px">Não encontrei valores nesse arquivo. Confira se é CSV com nome e valor por linha.</p>';return false;}
  render('');
+ return true;
 }
+async function handle(file){
+ if(!file)return;
+ const out0=document.getElementById('out');
+ if(/\.(xlsx|xls|ods)$/i.test(file.name)){
+  out0.innerHTML='<p class="small" style="margin-top:16px">Esse arquivo é planilha do Excel ('+esc(file.name)+'), não CSV. No Excel: <b>Arquivo → Salvar como → CSV</b> e suba o CSV aqui — a soma e o ranking aparecem na hora.</p>';
+  return;
+ }
+ let text=await file.text();
+ if(text.includes('\uFFFD')){
+  const buf=await file.arrayBuffer();
+  text=new TextDecoder('windows-1252').decode(buf);
+ }
+ processText(text,file.name);
+}
+const pasteBtn=document.getElementById('pasteBtn');
+if(pasteBtn)pasteBtn.addEventListener('click',()=>{
+ const ta=document.getElementById('pasteText'),st=document.getElementById('pasteStatus');
+ const text=(ta.value||'').trim();
+ if(!text){st.innerHTML='<b class="red">⚠️ Cole o texto da planilha primeiro</b> — nome e valor por linha.';ta.focus();return;}
+ const ok=processText(text,'planilha colada');
+ if(ok&&items.length){
+  st.innerHTML='<b class="green">✅ Texto somado</b> — '+items.length+' pessoas, total '+brl(total)+' na coluna '+esc(colLabel(valueCol))+'. Confira abaixo.';
+  document.getElementById('out').scrollIntoView({block:'start'});
+ }else{
+  st.innerHTML='<b class="red">⚠️ Não achei nome e valor nesse texto.</b> Confira se cada linha tem nome e valor, separados por ; , ou tabulação.';
+ }
+});
 const drop=document.getElementById('drop'),input=document.getElementById('f');
 input.addEventListener('change',e=>{handle(e.target.files[0]);e.target.value='';});
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
