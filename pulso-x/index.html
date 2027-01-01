@@ -252,7 +252,16 @@ faces($('faces'),v=>mood=v);energies($('energy'),v=>energy=v);
 if(PERFIL.nome){$('nome').value=PERFIL.nome;$('eDe').value=PERFIL.nome}
 if(PERFIL.sala&&[...$('sala').options].some(o=>o.value===PERFIL.sala))$('sala').value=PERFIL.sala;
 faces($('rFaces'),v=>rMood=v);energies($('rEnergy'),v=>rEnergy=v);energies($('rFocus'),v=>rFocus=v);
-document.querySelectorAll('nav button').forEach(b=>{b.setAttribute('aria-selected',b.classList.contains('on')?'true':'false');b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');b.classList.add('on');document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$('tab-'+b.dataset.tab).classList.add('on');render()}});
+const ABAS_PULSO={checkin:'Como estou',salas:'Salas',elogios:'Elogios',ajuda:'Ajuda'};
+function ativarAba(tab,atualizarEndereco){
+ if(!ABAS_PULSO[tab])tab='checkin';
+ document.querySelectorAll('nav button').forEach(x=>{const on=x.dataset.tab===tab;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false')});
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));
+ document.title=ABAS_PULSO[tab]+' · PULSO X';
+ if(atualizarEndereco&&location.hash!=='#'+tab){try{history.pushState(null,'','#'+tab)}catch(e){location.hash=tab}}
+}
+document.querySelectorAll('nav button').forEach(b=>{b.onclick=()=>{ativarAba(b.dataset.tab,true);render()}});
+window.addEventListener('hashchange',()=>{ativarAba(location.hash.replace('#',''),false);render()});
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 const mesmoNome=(a,b)=>norm(a)===norm(b)&&!!norm(a);
 const uniqDia=list=>{const m=new Map();list.forEach(c=>{const k=norm(c.nome)+'|'+c.dia;const old=m.get(k);if(!old||(c.ts||0)>=(old.ts||0))m.set(k,c)});return[...m.values()]};
@@ -484,6 +493,7 @@ $('muralUndo').onclick=()=>{
  $('muralUndo').style.display='none';render();
  $('muralNote').textContent='💛 Elogio de volta no mural.';
 };
+ativarAba(location.hash.replace('#',''),false);/* link direto (#elogios/#ajuda) abre na aba certa */
 render();syncUI();
 if(pendingRecs().length)setTimeout(()=>syncPending(false),800);
 </script>
