@@ -108,6 +108,7 @@ body.rollfocus .die.big{cursor:pointer;animation:diepulse 1s infinite;outline:5p
 .modal{background:linear-gradient(180deg,#2b2110,#171208);border:3px solid var(--gold);border-radius:20px;padding:22px;width:min(520px,100%);max-height:92vh;overflow-y:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .modal h2{font-size:24px;margin-bottom:8px}
 .modal p{font-size:16px;line-height:1.5;color:#eaf6f2}
+.finalRank{text-align:left;margin:12px auto;max-width:420px}.finalRank div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.18);font-size:16px}.finalRank .pos{font-weight:900;color:#f3d97b;white-space:nowrap}.finalRank .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.finalRank .vl{font-weight:900;white-space:nowrap}.finalActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.finalActions button{flex:1 1 160px;padding:13px 10px;border-radius:12px;font-size:15px;font-weight:900;border:0;cursor:pointer;background:linear-gradient(180deg,#f3d97b,#d4af37);color:#241c0e}
 .modal .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .modal .btns button{padding:12px 24px;font-size:16px;background:linear-gradient(180deg,#8fa8c8,#5b7aa8);color:#fff}
 .modal .btns button.ok{background:linear-gradient(180deg,#43b581,#1e7a4c)}
@@ -805,8 +806,20 @@ function limparHist(html,nomes){const t=document.createElement("template");t.inn
     celular) pode trazer o nome gigante já escrito na linha — encurta na
     leitura, igual às linhas novas. Nome guardado não muda. */
  const longos=(nomes||[]).map(n=>String(n||"").trim()).filter(n=>[...n].length>28);
- if(longos.length){const tw=document.createTreeWalker(t.content,NodeFilter.SHOW_TEXT);const textos=[];while(tw.nextNode())textos.push(tw.currentNode);
-  textos.forEach(n=>{let v=n.nodeValue;longos.forEach(nome=>{v=v.split(nome).join(nomeCurto(nome,28))});n.nodeValue=v})}
+ const tw=document.createTreeWalker(t.content,NodeFilter.SHOW_TEXT);const textos=[];while(tw.nextNode())textos.push(tw.currentNode);
+ /* volta 10: quem já saiu da partida não está mais na lista de jogadores,
+    mas as linhas antigas dele continuam no histórico recebido. Encurta
+    pelo padrão das linhas do próprio jogo (nome + verbo conhecido,
+    "para <nome>", "→ <nome>.") e qualquer palavra única gigante.
+    Linha normal e nome guardado não mudam. */
+ const verbos="rolou|comprou|pagou|caiu|saiu|completou|hipotecou|desipotecou|vendeu|construiu|arrematou|recusou|ficou|deu lance|tirou|usou|tentou|continua|está|vai|foi|entrou|venceu|recebeu|decidiu";
+ textos.forEach(n=>{let v=n.nodeValue;
+  longos.forEach(nome=>{v=v.split(nome).join(nomeCurto(nome,28))});
+  v=v.replace(new RegExp("^(\\s*(?:\\S{1,3}\\s+|.*?!\\s+))([^!→:]{29,}?)\\s+("+verbos+")\\b","u"),(m,pre,nome,verbo)=>pre+nomeCurto(nome,28)+" "+verbo);
+  v=v.replace(/(para\s+|→\s*|:\s*)([^→:]{29,}?)(\s*→|\s*\(|\s*\.|\s*$)/u,(m,pre,nome,fim)=>pre+nomeCurto(nome,28)+fim);
+  if(n.parentNode&&n.parentNode.tagName==="B"&&[...v.trim()].length>28&&!v.includes(".")&&!v.includes("R$"))v=nomeCurto(v,28);
+  v=v.replace(/\S{41,}/gu,w=>nomeCurto(w,28));
+  n.nodeValue=v});
  return t.innerHTML}
 /* volta 5: outro fora há 2 min ou mais — oferece copiar o link / chamar no WhatsApp direto da faixa, sem sair da partida */
 function mostrarConviteVolta(){if(PEER.conviteVolta||!PEER.ausente)return;PEER.conviteVolta=true;const b=$("peerBanner");if(!b)return;
@@ -1097,9 +1110,25 @@ function startGame(){
 }
 function tickClock(){if(!state)return;const s=Math.floor((Date.now()-state.start)/1000);$("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
  if(!state.over&&state.mode==="rapida"&&s>=1200)endByGoal("⏰ 20 minutos! Vence o maior patrimônio.");}
+
+/* volta 11: fim de jogo mostra o ranking final inteiro (não só o vencedor)
+   e deixa copiar/compartilhar o resultado — sem mudar regra nem declarar
+   nada além do que a partida já decidiu. */
+function rankingFinal(){return [...state.players].sort((a,b)=>(a.dead-b.dead)||netWorth(b)-netWorth(a))}
+function tempoPartida(){const s=Math.max(0,Math.floor((Date.now()-state.start)/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function textoResultadoFinal(motivo){const rank=rankingFinal();const linhas=rank.map((pl,i)=>(i+1)+"º "+pl.pawn+" "+nomeCurto(pl.name,28)+" — "+(pl.dead?"fora da partida":fmt(netWorth(pl))+" de patrimônio"));
+ return "🏆 MULTIPROPERTY X — resultado final\n"+motivo+"\n"+linhas.join("\n")+"\n⏱️ Tempo de partida: "+tempoPartida()}
+function htmlResultadoFinal(motivo){const rank=rankingFinal();
+ const linhas=rank.map((pl,i)=>`<div><span class="pos">${["🥇","🥈","🥉"][i]||(i+1)+"º"}</span><span class="nm">${esc(pl.pawn)} ${esc(nomeCurto(pl.name,28))}</span><span class="vl">${pl.dead?"fora":fmt(netWorth(pl))}</span></div>`).join("");
+ return motivo+"<div class='finalRank'>"+linhas+"</div>⏱️ Tempo de partida: <b>"+tempoPartida()+"</b><div class='finalActions'><button onclick='copiarResultadoFinal(this)'>📋 Copiar resultado</button>"+(navigator.share?"<button onclick='compartilharResultadoFinal(this)'>📤 Compartilhar</button>":"")+"</div><span id='resultadoCopiado'></span>"}
+let ultimoMotivoFinal="";
+function copiarResultadoFinal(btn){const texto=textoResultadoFinal(ultimoMotivoFinal);const ok=()=>{btn.textContent="✅ Resultado copiado!";const el=$("resultadoCopiado");if(el)el.innerHTML="<br>Cola onde quiser guardar ou mandar."};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(ok).catch(()=>copiarConviteFallback(texto,ok));else copiarConviteFallback(texto,ok)}
+function compartilharResultadoFinal(btn){if(!navigator.share){copiarResultadoFinal(btn);return}navigator.share({title:"MULTIPROPERTY X — resultado final",text:textoResultadoFinal(ultimoMotivoFinal)}).catch(()=>{})}
+async function mostrarFimDeJogo(vencedor,motivo){ultimoMotivoFinal=motivo;await info("🏆 "+esc(vencedor.pawn)+" "+esc(nomeCurto(vencedor.name,28))+" VENCEU!",htmlResultadoFinal(motivo))}
 async function endByGoal(motivo){if(state.over)return;state.over=true;const rank=[...state.players].filter(pl=>!pl.dead).sort((a,b)=>netWorth(b)-netWorth(a));renderAll();
  if(state.mode==="carreira"){const c=carreira();c.partidas++;if(rank[0]&&rank[0].type==="human")c.vitorias++;try{localStorage.setItem("multiproperty-carreira",JSON.stringify(c))}catch(e){}}
- await info("🏆 "+esc(rank[0].pawn)+" "+esc(nomeCurto(rank[0].name,28))+" VENCEU!",motivo+"<br>Patrimônio final: <b>"+fmt(netWorth(rank[0]))+"</b> · "+nivelInvestidor(rank[0]));}
+ await mostrarFimDeJogo(rank[0],motivo+" "+nivelInvestidor(rank[0])+".");}
 function checkGoal(){if(!state||state.over)return;const meta=state.mode==="rapida"?1200000:state.mode==="treinamento"?900000:0;if(!meta)return;
  const w=state.players.find(pl=>!pl.dead&&netWorth(pl)>=meta);if(w)endByGoal("🎯 Meta de patrimônio atingida!")}
 function cur(){return state.players[state.turn]}
@@ -1281,7 +1310,7 @@ async function bankrupt(p,creditor){
  renderAll();
  const alive=state.players.filter(x=>!x.dead);
  if(alive.length===1){state.over=true;renderAll();
-  await info("🏆 "+esc(alive[0].pawn)+" "+esc(nomeCurto(alive[0].name,28))+" VENCEU!","Os outros jogadores saíram da partida. Patrimônio final: <b>"+fmt(netWorth(alive[0]))+"</b>. Parabéns, multiproprietário!");
+  await mostrarFimDeJogo(alive[0],"Os outros jogadores saíram da partida. Parabéns, multiproprietário!");
  }
 }
 async function charge(p,creditor,amount,label){
