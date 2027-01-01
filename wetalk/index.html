@@ -377,7 +377,8 @@ function syncComposer(){
 function updateTitleBadge(){
   if(!me)return;
   var n=visibleGroups().reduce(function(a,g){return a+(g.id===current&&document.body.classList.contains('inThread')?0:unread(g.id))},0);
-  document.title=(n?'('+n+') ':'')+'WETALK X · O mundo começa com uma conversa';
+  var gAtual=document.body.classList.contains('inThread')?findGroup(current):null;
+  document.title=(n?'('+n+') ':'')+(gAtual?gAtual.name+' · ':'')+'WETALK X · O mundo começa com uma conversa';
 }
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -534,7 +535,17 @@ function renderMessages(){
   $('text').placeholder=ok?'Mensagem':(groupCfg(current).silenciado?'🔕 Grupo silenciado pelo Raphael':'Só leitura neste grupo');
 }
 function render(){renderAviso();renderGroups();renderMessages()}
-function openGroup(id){
+function grupoDoEndereco(){
+  var id=decodeURIComponent((location.hash||'').replace(/^#/,''));
+  if(!id)return null;
+  return visibleGroups().some(function(g){return g.id===id})?id:null;
+}
+function showList(){
+  document.body.classList.remove('inThread');$('title').textContent='WETALK X';
+  var ha=$('headAvatar');ha.innerHTML='<svg width="34" height="34" viewBox="0 0 64 64" aria-label="WETALK X"><rect x="4" y="6" width="56" height="44" rx="16" fill="#0066ff"/><path d="M14 18l6 22 6-16 6 16 6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50l-4 10 16-10" fill="#0066ff"/></svg>';ha.style.background='#1d1d1d';
+  renderGroups();updateTitleBadge();
+}
+function openGroup(id,semHistorico){
   if(isDyn(id)&&!joined(id)){openExplore();return}
   unreadSince[id]=lastRead[id]||'';
   current=id;forceScroll=true;hideBackToReply();
@@ -547,6 +558,9 @@ function openGroup(id){
   var ha=$('headAvatar');ha.innerHTML=g.icon;ha.style.background=g.color;
   document.body.classList.add('inThread');
   markRead();render();syncComposer();updateTitleBadge();
+  if(!semHistorico&&location.hash!=='#'+id){
+    try{history.pushState({wetalkGrupo:id},'','#'+id)}catch(e){}
+  }
 }
 function markRead(){
   var list=messages.filter(function(m){return m.group_id===current});
@@ -733,9 +747,14 @@ function boot(){
       renderQueueBanner();
       loadRemote().then(function(){
         startRealtime();
-        if(window.innerWidth>760){
+        var doLink=grupoDoEndereco();
+        if(doLink){
+          try{history.replaceState({wetalkLista:true},'',location.pathname+location.search);
+              history.pushState({wetalkGrupo:doLink},'','#'+doLink)}catch(e){}
+          openGroup(doLink,true);
+        }else if(window.innerWidth>760){
           var ultimo=null;try{ultimo=localStorage.getItem('wetalk-ultimo-grupo')}catch(e){}
-          if(ultimo&&ultimo!==current&&visibleGroups().some(function(g){return g.id===ultimo}))openGroup(ultimo);
+          if(ultimo&&ultimo!==current&&visibleGroups().some(function(g){return g.id===ultimo}))openGroup(ultimo,true);
           else if(findGroup(current)){$('title').textContent=findGroup(current).name}
         }
       }).catch(function(){
@@ -748,7 +767,16 @@ function boot(){
   });
 }
 $('blockedRetry').onclick=function(){$('blocked').style.display='none';$('loading').style.display='flex';boot()};
-$('backBtn').onclick=function(){document.body.classList.remove('inThread');$('title').textContent='WETALK X';var ha=$('headAvatar');ha.innerHTML='<svg width="34" height="34" viewBox="0 0 64 64" aria-label="WETALK X"><rect x="4" y="6" width="56" height="44" rx="16" fill="#0066ff"/><path d="M14 18l6 22 6-16 6 16 6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50l-4 10 16-10" fill="#0066ff"/></svg>';ha.style.background='#1d1d1d';renderGroups();updateTitleBadge()};
+$('backBtn').onclick=function(){
+  if(location.hash){history.back()}
+  else showList();
+};
+window.addEventListener('popstate',function(){
+  if(!me)return;
+  var id=grupoDoEndereco();
+  if(id)openGroup(id,true);
+  else showList();
+});
 $('search').addEventListener('input',function(e){searchTerm=fold(e.target.value.trim());$('searchClear').style.display=e.target.value?'block':'none';render()});
 $('searchClear').onclick=function(){$('search').value='';searchTerm='';$('searchClear').style.display='none';render();$('search').focus()};
 $('newMsgsBtn').onclick=function(){var box=$('messages');box.scrollTop=box.scrollHeight;$('newMsgsBtn').classList.remove('show');markRead();renderGroups();updateTitleBadge()};
