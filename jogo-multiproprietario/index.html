@@ -732,8 +732,8 @@ body.rollfocus .center .rollbtn{animation:rollpulse54 1s infinite}
       <div class="pawnrow" id="onPawns"></div>
       <button class="redbtn" style="width:100%" onclick="onlineCreate()">➕ CRIAR SALA</button>
       <p style="margin:14px 0 6px;color:#cfe8e4">Já tem o código da sala?</p>
-      <input id="onCode" placeholder="CÓDIGO ou link da sala (ex.: K7QX2M)" style="text-transform:uppercase;text-align:center;font-weight:900;letter-spacing:3px">
-      <button class="bigbtn" style="width:100%;margin-top:10px" onclick="onlineJoin()">🚪 ENTRAR NA SALA</button>
+      <input id="onCode" placeholder="CÓDIGO ou link da sala (ex.: K7QX2M)" autocomplete="off" autocapitalize="characters" enterkeyhint="go" style="text-transform:uppercase;text-align:center;font-weight:900;letter-spacing:3px">
+      <button class="bigbtn" id="onJoinBtn" style="width:100%;margin-top:10px" onclick="onlineJoin()">🚪 ENTRAR NA SALA</button><div id="onCodeHint" aria-live="polite" style="margin-top:8px;color:var(--gold2);font-weight:700;line-height:1.5"></div>
       <div id="onStatus" style="margin-top:14px;color:var(--gold2);font-weight:700;line-height:1.5"></div>
     </div>
     <div class="setupbar" style="margin-top:14px"><button onclick="show('homeScreen')">⬅ VOLTAR</button></div>
@@ -976,12 +976,18 @@ function onlineCreate(){
   const msg=encodeURIComponent("🎲 Vem jogar MULTIPROPERTY X comigo! Toca no link, escolhe seu nome e peão e entra na sala "+code+": "+link);
   onStatus("✅ Sala criada! Código: <b style='font-size:30px;letter-spacing:5px'>"+code+"</b><br>Manda o convite pro outro celular:<div class='convite'><button class='copiar' onclick='copiarConvite(this)'>📋 Copiar link da sala</button><a class='whats' target='_blank' rel='noopener' href='https://wa.me/?text="+msg+"'>💬 Mandar no WhatsApp</a></div><span id='copiadoOk'></span>⏳ Esperando o segundo jogador entrar…<br><small>Pode deixar esta tela aberta e ir fazer outra coisa: quando o outro entrar, o celular vibra e toca pra avisar.</small>")});
 }
+function codigoDaSala(bruto){const b=String(bruto||"").trim().toUpperCase();const m=b.match(/SALA=([A-Z0-9]{4,8})/)||b.match(/\b([A-Z0-9]{6})\b/);return m?m[1]:b.replace(/[^A-Z0-9]/g,"")}
+function atualizarEntradaSala(){const code=codigoDaSala($("onCode").value);const btn=$("onJoinBtn"),hint=$("onCodeHint");if(!btn||!hint)return;
+ if(code.length>=6){btn.textContent="🚪 ENTRAR NA SALA "+code.slice(0,6);hint.textContent="✅ Código reconhecido: "+code.slice(0,6)+" — toca no botão verde ou aperta Enter."}
+ else if(code.length>0){btn.textContent="🚪 ENTRAR NA SALA";hint.textContent="✏️ Código da sala tem 6 letras/números — faltam "+(6-code.length)+"."}
+ else{btn.textContent="🚪 ENTRAR NA SALA";hint.textContent=""}}
+$("onCode").addEventListener("input",atualizarEntradaSala);
+$("onCode").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();onlineJoin()}});
+$("onName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(codigoDaSala($("onCode").value).length>=6)onlineJoin();else $("onCode").focus()}});
 function onlineJoin(){
  salvarPerfil();
- let bruto=($("onCode").value||"").trim().toUpperCase();
- const m=bruto.match(/SALA=([A-Z0-9]{4,8})/)||bruto.match(/\b([A-Z0-9]{6})\b/);
- const code=m?m[1]:bruto.replace(/[^A-Z0-9]/g,"");
- if(code.length<4){onStatus("⚠️ Digita o código da sala ou cola o link do convite.");return}
+ const code=codigoDaSala($("onCode").value).slice(0,6);
+ if(code.length<6){atualizarEntradaSala();onStatus(code.length?"⚠️ Código incompleto: faltam "+(6-code.length)+" letra(s)/número(s) — o código da sala tem 6.":"⚠️ Digita o código da sala ou cola o link do convite.");$("onCode").focus();return}
  $("onCode").value=code;
  ONLINE.me=ONLINE.me||"p"+Math.random().toString(36).slice(2,9);ONLINE.host=false;
  onStatus("Entrando na sala "+code+"…");
@@ -1048,7 +1054,7 @@ async function onlineRecv(event,d){
    onStatus("🔄 Voltando pra sua sala "+esc(sala.toUpperCase())+"…");
    onlineConnect(sala.toUpperCase(),()=>{onlineSend("sync-request",{from:ONLINE.me});
     setTimeout(()=>{if(!ONLINE.started&&saved.state){applyState(saved.state);onStatus("")}},3500)});
-  }else{$("onPawn").textContent="🚗";onlinePawnPick();onStatus("Você foi convidado pra sala <b>"+esc(sala.toUpperCase())+"</b>. Escolhe seu nome e peão e toca em ENTRAR NA SALA.")}
+  }else{$("onPawn").textContent="🚗";onlinePawnPick();atualizarEntradaSala();onStatus("Você foi convidado pra sala <b>"+esc(sala.toUpperCase())+"</b>. Escolhe seu nome e peão e toca em ENTRAR NA SALA.")}
  }else if(saved&&saved.room&&saved.state){/* partida salva: botão na home volta */
   const b=document.createElement("button");b.className="bigbtn";b.textContent="🔄 Voltar pra partida online ("+saved.room+")";
   b.onclick=()=>{location.search="?sala="+saved.room};

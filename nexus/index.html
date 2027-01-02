@@ -39,6 +39,7 @@ h2{margin:26px 0 10px;font-size:15px;letter-spacing:2px;text-transform:uppercase
 .searchbox button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:10px;background:#1c1a14;color:#e8c87e;font-size:16px;cursor:pointer}
 .count{color:#b8ab8d;font-size:13px;margin:8px 2px 0}
 .empty{border:1px dashed #3a3220;border-radius:16px;padding:22px 16px;text-align:center;color:#b8ab8d;margin-top:14px}
+.empty .sugestao{display:block;margin-top:10px}.empty button.sugestao-btn{background:#151517;border:1px solid #d4af37;color:#e8c87e}
 .empty button{margin-top:10px;background:linear-gradient(180deg,#e8c85a,#d4af37);border:0;border-radius:12px;padding:11px 18px;color:#000;font-weight:800;cursor:pointer;font-size:15px}
 .kpi .ctx{display:block;color:#8fdc8f;font-size:12px;font-weight:700;margin-top:2px}
 
@@ -77,6 +78,10 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
 .falta ul{margin:8px 0;padding-left:20px;color:#f3e5c3}
 .falta li{margin:4px 0}.falta .atual{color:#b8ab8d;font-size:13px}
 .falta button{background:linear-gradient(180deg,#e8c85a,#d4af37);border:0;border-radius:12px;padding:11px 18px;color:#000;font-weight:800;cursor:pointer;font-size:15px}
+.falta .acoes{display:flex;gap:8px;flex-wrap:wrap}
+.falta .acoes>*{flex:1 1 200px;text-align:center;min-height:48px}
+.falta a.wpp{display:inline-flex;align-items:center;justify-content:center;background:#1faa55;border-radius:12px;padding:11px 18px;color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.falta .dica{color:#b8ab8d;font-size:13px;margin:8px 0 0}
 .falta .status{color:#8fdc8f;font-weight:700;font-size:13px;margin:8px 0 0}
 .card .base{display:block;margin-top:6px;font-size:12px;font-weight:800}
 .card .base.ok{color:#8fdc8f}.card .base.atras{color:#e8c85a}
@@ -107,18 +112,19 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
   </div>
 
   <div class="kpis">
-    <div class="kpi"><b>670</b><small>casais em dezembro até 30/12 (parcial)</small></div>
-    <div class="kpi"><b>127</b><small>cotas até 30/12 (parcial)</small><span class="ctx">19,0 cotas a cada 100 casais</span></div>
-    <div class="kpi"><b>R$ 10,72 mi</b><small>VGV de dezembro até 30/12 (parcial)</small></div>
+    <div class="kpi"><b>687</b><small>casais em dezembro até 31/12 (conhecido)</small></div>
+    <div class="kpi"><b>130</b><small>cotas até 31/12 (conhecido)</small><span class="ctx">18,9 cotas a cada 100 casais</span></div>
+    <div class="kpi"><b>R$ 10,96 mi</b><small>VGV de dezembro até 31/12 (conhecido)</small></div>
   </div>
 
   <div class="falta" id="falta-arquivo">
     <b class="titulo">⚠️ Falta arquivo pra fechar o número de dezembro</b>
     <ul>
-      <li><b>ROMANTIC:</b> 24 e 25/12 <span class="atual">(número atual até 30/12, sem esses dias: 130 casais · 10 cotas)</span></li>
-      <li><b>31/12:</b> as 3 salas <span class="atual">(dia ainda não fechado — número atual até 30/12)</span></li>
+      <li><b>ROMANTIC:</b> 24 e 25/12 <span class="atual">(número atual, sem esses dias: 130 casais · 10 cotas)</span></li>
+      <li><b>31/12:</b> ROMANTIC e SALA CAPITAL <span class="atual">(DREAMS HOUSE já entrou — número atual até 31/12 conhecido)</span></li>
     </ul>
-    <button type="button" id="copiar-cobranca">📋 Copiar cobrança pronta</button>
+    <div class="acoes"><button type="button" id="copiar-cobranca">📋 Copiar cobrança pronta</button><a class="wpp" id="wpp-cobranca" href="#" target="_blank" rel="noopener">💬 Mandar no WhatsApp</a></div>
+    <p class="dica">O WhatsApp abre com a cobrança já escrita — você escolhe pra quem mandar. Nada é enviado sozinho.</p>
     <p class="status hidden" id="cobranca-status" aria-live="polite"></p>
   </div>
 
@@ -127,7 +133,7 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
     <button id="limpar" class="hidden" type="button" aria-label="Limpar busca">✕</button>
   </div>
   <p class="count hidden" id="contagem" aria-live="polite"></p>
-  <div class="empty hidden" id="vazio">Nenhum app ou sala com esse nome nesse filtro.<br><button id="limpar2" type="button">Limpar busca e filtro e ver tudo</button></div>
+  <div class="empty hidden" id="vazio">Nenhum app ou sala com esse nome nesse filtro.<span class="sugestao hidden" id="sugestao-busca">Você quis dizer: <button id="sugestao-btn" class="sugestao-btn" type="button"></button></span><br><button id="limpar2" type="button">Limpar busca e filtro e ver tudo</button></div>
 
   <div class="quemve" id="quemve" aria-label="Filtrar pelo que cada um vê"><span class="rotulo">👁 Quem vê:</span><button type="button" data-filtro="tudo" aria-pressed="true">Tudo (25)</button><button type="button" data-filtro="equipe" aria-pressed="false">🟢 Equipe (10)</button><button type="button" data-filtro="lider" aria-pressed="false">🟡 Líder pode receber (3)</button><button type="button" data-filtro="so" aria-pressed="false">🔴 Só você (7)</button></div>
   <div class="chips" id="chips" aria-label="Ir direto pra uma parte do mapa"><button type="button" data-ir="sec-salas">🏠 As salas</button><button type="button" data-ir="sec-fluxo">🔁 Como a operação anda</button><button type="button" data-ir="sec-resultado">📊 Resultado e inteligência</button><button type="button" data-ir="sec-pessoas">👥 Pessoas e gestão</button><button type="button" data-ir="sec-dinheiro">💰 Dinheiro e controle</button><button type="button" data-ir="sec-equipe">💬 Equipe no dia a dia</button><button type="button" data-ir="sec-cuidado">🌱 Cuidado e evolução da equipe</button><button type="button" data-ir="sec-jogo">🎲 Jogo</button></div>
@@ -136,28 +142,28 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
 
   <h2 id="sec-salas">🏠 As salas</h2>
   <div class="grid">
-    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala dreams"><b>DREAMS HOUSE</b><span class="num">515 casais · 115 cotas até 30/12 (parcial)</span><br><span>Líder: Felipe Ribeiro</span></a>
-    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala romantic romantik"><b>ROMANTIC</b><span class="num">130 casais · 10 cotas até 30/12 (parcial)</span><br><span>Líder: Paulo Victor · 24 e 25/12 ainda sem arquivo</span></a>
-    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala capital"><b>SALA CAPITAL</b><span class="num">25 casais · 2 cotas até 30/12 (parcial)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala dreams"><b>DREAMS HOUSE</b><span class="num">532 casais · 118 cotas até 31/12</span><br><span>Líder: Felipe Ribeiro</span></a>
+    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala romantic romantik"><b>ROMANTIC</b><span class="num">130 casais · 10 cotas (conhecido)</span><br><span>Líder: Paulo Victor · sem os arquivos de 24, 25 e 31/12</span></a>
+    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="sala capital"><b>SALA CAPITAL</b><span class="num">25 casais · 2 cotas (conhecido)</span><br><span>Sem o arquivo de 31/12</span></a>
   </div>
 
   <h2 id="sec-fluxo">🔁 Como a operação anda</h2>
   <div class="flow"><span>Captação na rua</span><i>→</i><span>Qualificação do casal</span><i>→</i><span>Sala de vendas</span><i>→</i><span>Fechamento</span><i>→</i><span>Comissão</span><i>→</i><span>Ranking e ARENA X</span></div>
 
   <h2 id="sec-resultado">📊 Resultado e inteligência</h2>
-  <p class="legenda-base" id="legenda-base">🟢 base na data mais recente do mapa (30/12) · 🟡 base atrás dessa data — confira antes de comparar um app com o outro. Busque “desatualizado” pra ver só os de trás.</p>
+  <p class="legenda-base" id="legenda-base">🟢 base na data mais recente do mapa (31/12) · 🟡 base atrás dessa data — confira antes de comparar um app com o outro. Busque “desatualizado” pra ver só os de trás.</p>
   <div class="grid">
-    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="ranking resultado casais vendas capitaes base atualizado 30/12"><b>RAIO X<span class="tag equipe">equipe</span></b><span>Resultado das salas, capitães e ranking</span><span class="base ok">🟢 Base: dezembro até 30/12 (parcial)</span></a>
-    <a class="card" href="https://aureon-tech.github.io/ATLAS/" data-busca="ano historico liners closers base atualizado 30/12"><b>ATLAS X<span class="tag so">só você</span></b><span>O ano inteiro: resultados, liners, closers e brindes</span><span class="base ok">🟢 Base: dezembro até 30/12 (parcial)</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/perfil-x/" data-busca="qualificado q nq renda carro perfil base atualizado 30/12"><b>PERFIL X<span class="tag so">só você</span></b><span>Q × NQ, renda, carro, venda e cancelamento</span><span class="base ok">🟢 Base das salas até 30/12 (parcial, analisável)</span></a>
-    <a class="card" href="https://aureon-tech.github.io/ARENA-X1/" data-busca="bmw campanha pontuacao ranking premio"><b>ARENA X<span class="tag equipe">equipe</span></b><span>Campanha BMW X1: pontuação e ranking até 31/12</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/fama-x/" data-busca="fama recorde hall destaques edson adriano capitaes premiacao base atualizado 30/12"><b>FAMA X<span class="tag equipe">equipe</span></b><span>Destaques e recordes: Edson Adriano, 18 cotas num dia (24/12)</span><span class="base ok">🟢 Base: dezembro até 30/12 (parcial)</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/termometro-equipe/" data-busca="custo retorno temperatura frio quente base desatualizado atras 21/12"><b>TERMÔMETRO X<span class="tag so">só você</span></b><span>Custo × retorno de cada profissional da equipe</span><span class="base atras">🟡 Base: dezembro até 21/12 — atrás do RAIO X (30/12)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="ranking resultado casais vendas capitaes base atualizado 31/12"><b>RAIO X<span class="tag equipe">equipe</span></b><span>Resultado das salas, capitães e ranking</span><span class="base ok">🟢 Base: dezembro até 31/12 (conhecido)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/ATLAS/" data-busca="ano historico liners closers base atualizado 31/12"><b>ATLAS X<span class="tag so">só você</span></b><span>O ano inteiro: resultados, liners, closers e brindes</span><span class="base ok">🟢 Base: dezembro até 31/12 (conhecido)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/perfil-x/" data-busca="qualificado q nq renda carro perfil base desatualizado atras 30/12"><b>PERFIL X<span class="tag so">só você</span></b><span>Q × NQ, renda, carro, venda e cancelamento</span><span class="base atras">🟡 Base das salas até 30/12 (analisável) — atrás do RAIO X (31/12)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/ARENA-X1/" data-busca="bmw campanha pontuacao ranking premio"><b>ARENA X<span class="tag equipe">equipe</span></b><span>Campanha BMW X1 encerrada em 31/12 — resultado oficial após a sua homologação</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/fama-x/" data-busca="fama recorde hall destaques edson adriano capitaes premiacao base atualizado 31/12"><b>FAMA X<span class="tag equipe">equipe</span></b><span>Destaques e recordes: Edson Adriano, 18 cotas num dia (24/12)</span><span class="base ok">🟢 Base: dezembro até 31/12 (conhecido)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/termometro-equipe/" data-busca="custo retorno temperatura frio quente base desatualizado atras 21/12"><b>TERMÔMETRO X<span class="tag so">só você</span></b><span>Custo × retorno de cada profissional da equipe</span><span class="base atras">🟡 Base: dezembro até 21/12 — atrás do RAIO X (31/12)</span></a>
   </div>
 
   <h2 id="sec-pessoas">👥 Pessoas e gestão</h2>
   <div class="grid">
-    <a class="card" href="https://aureon-tech.github.io/LX-Strategic/" data-busca="lideres metas planejamento reunioes meta final base atualizado 30/12"><b>LX X<span class="tag so">só você</span></b><span>Líderes, planejamento, metas e reuniões</span><span class="base ok">🟢 Meta final: realizado de 22 a 30/12 lançado</span></a>
+    <a class="card" href="https://aureon-tech.github.io/LX-Strategic/" data-busca="lideres metas planejamento reunioes meta final base desatualizado atras 30/12"><b>LX X<span class="tag so">só você</span></b><span>Líderes, planejamento, metas e reuniões</span><span class="base atras">🟡 Meta final: realizado lançado até 30/12 — falta lançar 31/12</span></a>
     <a class="card" href="https://aureon-tech.github.io/BOARD/" data-busca="anotacoes quadro canvas swot"><b>BOARD X<span class="tag lider">líder pode receber</span></b><span>Suas anotações e quadro de gestão da captação</span></a>
     <a class="card" href="https://aureon-tech.github.io/modulo-de-treinamentos/" data-busca="treinamento videos capta evolve aulas"><b>CAPTA X<span class="tag equipe">equipe</span></b><span>Treinamento da captação (CAPTA EVOLVE), seus vídeos por módulo</span></a>
     <a class="card" href="https://aureon-tech.github.io/PORTAL-/agenda-task/" data-busca="agenda tarefas compromissos"><b>AGENDA X<span class="tag lider">líder pode receber</span></b><span>Agenda, tarefas, registros e organização</span></a>
@@ -191,7 +197,7 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
     <a class="card" href="classico.html" data-busca="classico antigo mapa cadastros"><b>NEXUS X clássico</b><span>Mapa e cadastros antigos, preservados</span></a>
   </div>
 
-  <p class="note">Números de dezembro até 30/12/2026 (parcial), os mesmos do RAIO X: 670 casais · 127 cotas · VGV R$ 10.717.737. ROMANTIC está sem os arquivos de 24 e 25/12 e 31/12 ainda não fechou — quando chegarem, este mapa atualiza junto. São 3 salas: CAPITAL, DREAMS HOUSE e ROMANTIC. Esta é a versão oficial do NEXUS X desde 22/12/2026; o endereço antigo aponta pra cá.</p>
+  <p class="note">Números de dezembro até 31/12/2026 (conhecido, ainda não é o fechamento final), os mesmos do RAIO X: 687 casais · 130 cotas · VGV R$ 10.959.237. Faltam os arquivos da ROMANTIC de 24, 25 e 31/12 e da SALA CAPITAL de 31/12 — quando chegarem, este mapa atualiza junto. São 3 salas: CAPITAL, DREAMS HOUSE e ROMANTIC. Esta é a versão oficial do NEXUS X desde 22/12/2026; o endereço antigo aponta pra cá.</p>
 </div></div>
 <script>
 (function(){'use strict';var s=null;try{for(var i=0;i<2;i++){var st=i?sessionStorage:localStorage;var v=JSON.parse(st.getItem('portal-x-session-v1')||'null');if(v&&v.access_token){s=v;break;}}}catch(e){}
@@ -242,7 +248,46 @@ function filtrar(){
   if(q)cnt.textContent=(vis===1?'1 resultado pra “'+inp.value.trim()+'”':vis+' resultados pra “'+inp.value.trim()+'”')+(filtro!=='tudo'?' · '+FILTRO_TXT[filtro]:'');
   else if(filtro!=='tudo')cnt.textContent=FILTRO_TXT[filtro]+' — toque em “Tudo” pra ver o mapa inteiro';
   vazio.classList.toggle('hidden',!(filtrando&&vis===0));
+  atualizarSugestao(q,vis);
 }
+function distancia(a,b){
+  var m=a.length,n=b.length,d=[],i,j;
+  for(i=0;i<=m;i++){d[i]=[i];}
+  for(j=0;j<=n;j++){d[0][j]=j;}
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])
+      d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function atualizarSugestao(q,vis){
+  var box=document.getElementById('sugestao-busca'),btnS=document.getElementById('sugestao-btn');
+  var melhor=null,melhorD=99;
+  if(vis===0&&q.length>=3&&q.indexOf(' ')<0){
+    var vistos={};
+    document.querySelectorAll('#app .card').forEach(function(c){
+      if(filtro!=='tudo'&&!c.querySelector('.tag.'+filtro))return;
+      var nome=c.querySelector('b'),txtNome='';
+      if(nome){var clone=nome.cloneNode(true);var tag=clone.querySelector('.tag');
+        if(tag)tag.remove();txtNome=clone.textContent;}
+      (txtNome+' '+(c.getAttribute('data-busca')||'')).split(/[^\p{L}\p{N}]+/u).forEach(function(palavra){
+        var termo=norm(palavra);
+        if(termo.length<3||vistos[termo])return;vistos[termo]=true;
+        var dist=distancia(q,termo);
+        var limite=q.length>=6?2:1;
+        if(dist>0&&dist<=limite&&(dist===1||q[0]===termo[0])&&dist<melhorD){
+          melhorD=dist;melhor=palavra;
+        }
+      });
+    });
+  }
+  if(melhor){btnS.textContent=melhor;box.classList.remove('hidden');}
+  else box.classList.add('hidden');
+}
+document.getElementById('sugestao-btn').addEventListener('click',function(){
+  inp.value=this.textContent;filtrar();inp.focus();
+});
 function limpar(){inp.value='';filtro='tudo';
   document.querySelectorAll('#quemve button').forEach(function(b){
     b.setAttribute('aria-pressed',b.getAttribute('data-filtro')==='tudo'?'true':'false');});
@@ -394,11 +439,16 @@ function montarFixados(){
 }
 montarFixados();
 
-// cobrança dos arquivos que faltam (copia; quem envia é o Raphael)
-document.getElementById('copiar-cobranca').addEventListener('click',function(){
-  var texto='Fechamento de dezembro — arquivos que ainda faltam:\n'+
-    '• ROMANTIC: 24 e 25/12 (número atual até 30/12, sem esses dias: 130 casais · 10 cotas)\n'+'• 31/12: as 3 salas (dia ainda não fechado)\n'+
+// cobrança dos arquivos que faltam (copia ou abre o WhatsApp; quem envia é o Raphael)
+function textoCobranca(){
+  return 'Fechamento de dezembro — arquivos que ainda faltam:\n'+
+    '• ROMANTIC: 24, 25 e 31/12 (número atual, sem esses dias: 130 casais · 10 cotas)\n'+'• SALA CAPITAL: 31/12 (número atual: 25 casais · 2 cotas)\n'+
     'Me manda esses arquivos pra eu fechar o RAIO X? Obrigado!';
+}
+document.getElementById('wpp-cobranca').href=
+  'https://wa.me/?text='+encodeURIComponent(textoCobranca());
+document.getElementById('copiar-cobranca').addEventListener('click',function(){
+  var texto=textoCobranca();
   var status=document.getElementById('cobranca-status');
   function ok(){status.textContent='✅ Cobrança copiada — é só colar onde você quiser enviar.';
     status.classList.remove('hidden');}
