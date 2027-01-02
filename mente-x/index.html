@@ -16,7 +16,10 @@ input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid 
 .quote{font-size:clamp(24px,4vw,38px);line-height:1.25;font-weight:800}.stat{font-size:38px;font-weight:900;color:#f5c86b}.row{display:flex;gap:10px;flex-wrap:wrap}.hidden{display:none!important}
 #gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}.gatebox{max-width:520px;text-align:center;background:#141416;border:1px solid #d2a35b55;border-radius:24px;padding:30px}
 @media(max-width:720px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.cover{min-height:118px;padding:16px 18px}.cover .big{font-size:34px}.cover h1{font-size:34px;margin:2px 0}.cover p{font-size:15px}.top{align-items:center}.top .btn{padding:10px 13px;white-space:nowrap}.breath{width:170px;height:170px}}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.quick a{flex:1;min-width:0;white-space:nowrap;font-size:14px;text-align:center;background:#ffffff0d;border:1px solid #f5c86b55;color:#ffe1a1;border-radius:14px;padding:13px 8px;font-weight:800;text-decoration:none}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.quick a.on{background:linear-gradient(135deg,#f5c86b,#b8862f);color:#111;border-color:#f5c86b}
+.card{scroll-margin-top:12px}
+@media(max-width:640px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}.quick a{flex:1;min-width:0;white-space:nowrap;font-size:14px;text-align:center;background:#ffffff0d;border:1px solid #f5c86b55;color:#ffe1a1;border-radius:14px;padding:13px 8px;font-weight:800;text-decoration:none}
 .breath{cursor:pointer;border:0;font-family:inherit}.btn:disabled{opacity:.45;cursor:default}.ok{color:#4ade80;font-weight:700}.warn{color:#fbbf24;font-weight:700}
 .del{background:none;border:1px solid #ffffff33;color:#c9c2b4;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;margin-top:8px}
 .dots{font-size:18px;letter-spacing:6px;text-align:center;color:#f5c86b;min-height:24px}
@@ -36,7 +39,7 @@ input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid 
 <section class="cover"><div class="big">🧠</div><h1>MENTE X</h1><p>Cabeça forte, sem ser terapia</p></section>
 <div class="top"><div><b id="who"></b><div id="saved" class="muted">Progresso salvo neste aparelho.</div></div><a class="btn btn2" href="../">← PORTAL X</a></div>
 
-<nav class="quick"><a href="#respiracao">🌬️ Respirar</a><a href="#nao">🙅 Recebi um “não”</a><a href="#diario">💭 Diário</a></nav>
+<nav class="quick" aria-label="Partes do MENTE X"><a href="#respiracao" data-sec="respiracao">🌬️ Respirar</a><a href="#nao" data-sec="nao">🙅 Recebi um “não”</a><a href="#diario" data-sec="diario">💭 Diário</a><a href="#foco" data-sec="foco">🎯 Foco</a></nav>
 <div class="streak hidden" id="careStreak" aria-live="polite"></div>
 <section class="grid">
 <article class="card" id="respiracao"><h2>🌬️ Respiração guiada · 1 minuto</h2><div class="dots" id="breathDots"></div><button type="button" class="breath" id="breath" aria-label="Começar ou parar a respiração">Pronto?</button><p class="muted" id="breathProgress" style="text-align:center">4 ciclos · inspira 4s, segura 4s, solta 6s. Toque no círculo pra começar ou parar.</p><div class="row"><button class="btn" id="startBreath">▶ Começar</button><button class="btn btn2" id="stopBreath">Parar</button></div><p class="muted">Use antes da abordagem ou depois de um “não”.</p></article>
@@ -45,7 +48,7 @@ input,textarea,select{width:100%;background:#0c0c0e;color:#fff;border:1px solid 
 <div class="stepbox hidden" id="stepBox"><div class="muted" id="stepCount"></div><div class="progress" style="margin:8px 0"><i id="stepBar"></i></div><p class="passo" id="stepText"></p><p class="muted" id="stepHint" style="margin:0"></p><div class="row" style="margin-top:12px"><button class="btn" id="stepNext" type="button">Feito, próximo →</button><button class="btn btn2" id="stepBack" type="button">← Voltar</button><button class="btn btn2" id="stepExit" type="button">Sair</button></div></div>
 <p class="muted" id="stepDone"></p>
 <div class="row"><a class="btn btn2" href="../pulso-x/">💛 Fazer check-in no PULSO X</a></div></article>
-<article class="card"><h2>🎯 Foco e autoestima</h2><p class="muted" style="margin-top:0">💡 Sem ideia pra frase de hoje? Sugestão do dia:</p><p class="quote" id="mantraIdea" style="font-size:22px;margin:6px 0"></p><div class="row" style="margin-bottom:12px"><button class="btn btn2" id="useIdea" type="button">Usar esta frase</button><button class="btn btn2" id="nextIdea" type="button">↻ Outra ideia</button></div><label>Minha frase forte de hoje</label><input id="mantra" placeholder="Ex.: eu sou batedor de meta"><button class="btn" id="saveMantra">Salvar frase</button> <span class="muted" id="mantraStatus"></span><p class="quote" id="mantraShow" style="font-size:26px"></p>
+<article class="card" id="foco"><h2>🎯 Foco e autoestima</h2><p class="muted" style="margin-top:0">💡 Sem ideia pra frase de hoje? Sugestão do dia:</p><p class="quote" id="mantraIdea" style="font-size:22px;margin:6px 0"></p><div class="row" style="margin-bottom:12px"><button class="btn btn2" id="useIdea" type="button">Usar esta frase</button><button class="btn btn2" id="nextIdea" type="button">↻ Outra ideia</button></div><label>Minha frase forte de hoje</label><input id="mantra" placeholder="Ex.: eu sou batedor de meta"><button class="btn" id="saveMantra">Salvar frase</button> <span class="muted" id="mantraStatus"></span><p class="quote" id="mantraShow" style="font-size:26px"></p>
 <div class="card" style="background:#3b1111;border-color:#ff8a8a66"><b>⚠️ Importante</b><p class="muted" style="color:#ffd7d7">O MENTE X ajuda no dia a dia, mas <b>não é terapia</b> e não substitui psicólogo ou médico. Se a tristeza, ansiedade ou vontade de se machucar apertar, procure um profissional de saúde ou ligue pro CVV — gratuito, sigiloso, 24h.</p><a class="btn" href="tel:188" style="background:linear-gradient(135deg,#fca5a5,#dc2626);color:#fff">📞 Ligar agora · CVV 188</a></div></article>
 </section>
 </main><script>const APP_ID='mente-x';
@@ -424,4 +427,23 @@ function stopBreath(manual){clearTimeout(timer);clearInterval(countTimer);breath
  const b=document.getElementById('breath');b.className='breath';b.textContent='Pronto?';
  document.getElementById('breathProgress').textContent='4 ciclos · inspira 4s, segura 4s, solta 6s. Toque no círculo pra começar ou parar.';
  const sb=document.getElementById('startBreath');sb.disabled=false;sb.textContent='▶ Começar'}
-</script></body></html>
+</script><script>
+/* Volta 12: atalhos completos e link direto por parte do app */
+(function(){
+ const TIT={respiracao:'Respiração',nao:'Recebi um \u201cnão\u201d',diario:'Diário',foco:'Foco'};
+ function atual(){return (location.hash||'').replace('#','')}
+ function marcar(){const a=atual();document.querySelectorAll('.quick a').forEach(x=>x.classList.toggle('on',x.dataset.sec===a));document.title=(TIT[a]?TIT[a]+' \u00b7 ':'')+'MENTE X \u00b7 PORTAL X'}
+ function ir(suave){const a=atual();marcar();const el=TIT[a]?document.getElementById(a):null;
+  if(el)el.scrollIntoView({behavior:suave?'smooth':'auto',block:'start'});
+  else if(!a)window.scrollTo({top:0,behavior:suave?'smooth':'auto'});}
+ document.querySelectorAll('.quick a').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();const sec=x.dataset.sec;
+  if(atual()!==sec)history.pushState(null,'','#'+sec);ir(true);}));
+ window.addEventListener('hashchange',()=>ir(true));
+ /* link direto: espera o gate liberar e o app aparecer, depois vai pra parte pedida */
+ let tentou=0;const t=setInterval(()=>{tentou++;
+  const app=document.getElementById('app');
+  if(app&&!app.classList.contains('hidden')){clearInterval(t);if(TIT[atual()])setTimeout(()=>ir(false),60);else marcar();}
+  else if(tentou>100)clearInterval(t);},100);
+})();
+</script>
+</body></html>
