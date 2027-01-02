@@ -3879,7 +3879,7 @@ on conflict do nothing;`;
                 if (e.key === 'Escape') {
                     closeEditor();
                     closeSettings();
-                    ['loginBackdrop', 'accessBackdrop', 'resetBackdrop'].forEach(id => el(id)?.classList.add('hidden'))
+                    ['loginBackdrop', 'resetBackdrop'].forEach(id => el(id)?.classList.add('hidden')); if (typeof closeControl === 'function') closeControl(); else el('accessBackdrop')?.classList.add('hidden')
                 }
             });
             el('search').addEventListener('keydown', e => {
@@ -4048,7 +4048,7 @@ on conflict do nothing;`;
                 if (btn) { btn.textContent = n ? 'CONTROL (' + n + (velhos ? ' 🔴' + velhos : '') + ')' : 'CONTROL'; btn.title = velhos ? velhos + ' pedido(s) de AUREONMAIL esperando há 7 dias ou mais' : ''; btn.setAttribute('aria-label', 'CONTROL' + (n ? ', ' + n + ' pedido(s) pendente(s)' + (velhos ? ', ' + velhos + ' esperando há 7 dias ou mais' : '') : '')); }
                 const approvals = el('controlApprovals');
                 if (approvals) approvals.textContent = 'Aprovar AUREONMAIL' + (n ? ' (' + n + ' pendente' + (n === 1 ? '' : 's') + (velhos ? ' · 🔴 ' + velhos + ' há 7+ dias' : '') + ')' : '');
-                document.title = (n ? '(' + n + ') ' + (velhos ? '🔴 ' : '') : '') + 'PORTAL X | Sua operação conectada';
+                const controlAbertoAgora = el('accessBackdrop') && !el('accessBackdrop').classList.contains('hidden'); document.title = (n ? '(' + n + ') ' + (velhos ? '🔴 ' : '') : '') + (controlAbertoAgora ? 'CONTROL · PORTAL X' : 'PORTAL X | Sua operação conectada');
                 try { if (n && navigator.setAppBadge) navigator.setAppBadge(n).catch(()=>{}); else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(()=>{}); } catch {}
             }
             async function refreshPendingBadge() {
@@ -4362,9 +4362,11 @@ on conflict do nothing;`;
             if (copyFullSql) copyFullSql.onclick = async () => { try { await navigator.clipboard.writeText(FULL_ACCESS_SQL); copyFullSql.textContent = 'Código de acesso completo copiado ✓'; } catch { copyFullSql.textContent = 'Não consegui copiar'; } };
             const copyWetalkSql = el('copyWetalkLideresSql');
             if (copyWetalkSql) copyWetalkSql.onclick = async () => { try { await navigator.clipboard.writeText(WETALK_LIDERES_SQL); copyWetalkSql.textContent = 'Código do WETALK LÍDERES copiado ✓'; } catch { copyWetalkSql.textContent = 'Não consegui copiar'; } };
-            el('manageAccess').onclick = async () => {
+            async function openControl() {
                 if (!portalOwner) return;
                 el('accessBackdrop').classList.remove('hidden');
+                paintPendingBadge();
+                setTimeout(() => el('accessClose').focus(), 60);
                 el('accessMessage').textContent = 'Carregando pessoas…';
                 try {
                     await loadAccess();
@@ -4375,7 +4377,31 @@ on conflict do nothing;`;
                     el('accessMessage').textContent = 'Não consegui carregar as pessoas agora. Confira a conexão e toque em CONTROL de novo.';
                 }
             };
-            el('accessClose').onclick = () => el('accessBackdrop').classList.add('hidden');
+            function closeControl() {
+                if (el('accessBackdrop').classList.contains('hidden')) return;
+                el('accessBackdrop').classList.add('hidden');
+                if (location.hash === '#control') history.replaceState(null, '', location.pathname + location.search);
+                paintPendingBadge();
+                el('manageAccess').focus();
+            }
+            el('manageAccess').onclick = () => {
+                if (!portalOwner) return;
+                if (location.hash !== '#control') history.pushState(null, '', '#control');
+                openControl();
+            };
+            el('accessClose').onclick = closeControl;
+            el('accessBackdrop').addEventListener('click', e => { if (e.target === el('accessBackdrop')) closeControl(); });
+            window.addEventListener('hashchange', () => {
+                if (location.hash === '#control') { if (portalOwner && el('accessBackdrop').classList.contains('hidden')) openControl(); }
+                else if (!el('accessBackdrop').classList.contains('hidden')) { el('accessBackdrop').classList.add('hidden'); paintPendingBadge(); }
+            });
+            if (location.hash === '#control') {
+                const esperaDono = setInterval(() => {
+                    if (location.hash !== '#control') { clearInterval(esperaDono); return; }
+                    if (portalOwner) { clearInterval(esperaDono); openControl(); }
+                }, 400);
+                setTimeout(() => clearInterval(esperaDono), 30000);
+            }
             el('accessSearch').addEventListener('input', applyAccessSearch);
             el('accessSearchClear').onclick = () => { el('accessSearch').value = ''; applyAccessSearch(); el('accessSearch').focus(); };
             async function loadAccessHistory() {
