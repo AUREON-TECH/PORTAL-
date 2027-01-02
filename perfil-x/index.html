@@ -54,6 +54,13 @@ button{min-height:44px;border-radius:11px;border:1px solid var(--gold);backgroun
 #count{font-weight:800;color:var(--gold2)}
 #filtros-lembrados{margin-top:12px;border:1px solid rgba(245,166,35,.55);background:rgba(245,166,35,.10);border-radius:12px;padding:10px 12px;line-height:1.45;font-weight:700}
 #filtros-lembrados[hidden]{display:none}
+#recortes-rapidos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+#recortes-rapidos .rotulo{font-weight:800;color:var(--gold2)}
+#recortes-rapidos button{padding:10px 12px}
+#recortes-rapidos button.ativo{background:var(--gold);color:#111;border-color:var(--gold)}
+#recortes-rapidos .desfixar-recorte{padding:10px 10px}
+#recortes-rapidos .fixado-par{display:inline-flex;gap:6px;align-items:center}
+#fixar-status{font-weight:700;color:var(--green)}
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 .kpi b{font-family:Archivo;font-size:30px;display:block;line-height:1.05;overflow-wrap:anywhere}
@@ -123,6 +130,7 @@ svg{width:100%;height:auto;display:block}
 <section class="filters">
 <h2>Explorar e cruzar</h2>
 <p>Os filtros abaixo recalculam os números e todos os gráficos desta parte. A resposta direta lá em cima fica fixa na base completa.</p>
+<div id="recortes-rapidos" aria-label="Recortes rápidos"></div>
 <div class="fgrid" id="fgrid"></div>
 <div class="frow"><button id="reset" type="button">Limpar filtros</button><button id="copiar-recorte" type="button">📋 Copiar resumo do recorte</button><span id="count"></span><span id="copiar-recorte-status" aria-live="polite"></span></div><div id="filtros-lembrados" hidden></div>
 </section>
@@ -196,6 +204,7 @@ function filtrosAtivos(){return FILTERS.filter(function(f){return document.getEl
 function salvarFiltros(){try{var o={};FILTERS.forEach(function(f){var v=document.getElementById("f-"+f.id).value;if(v)o[f.id]=v;});
  if(Object.keys(o).length)localStorage.setItem(FILTROS_KEY,JSON.stringify(o));else localStorage.removeItem(FILTROS_KEY);}catch(e){}}
 function mostrarAvisoFiltros(restaurados){var el=document.getElementById("filtros-lembrados");var ativos=filtrosAtivos();
+ if(window.sincronizarRecortesRapidos)sincronizarRecortesRapidos();
  if(!ativos.length){el.hidden=true;el.textContent="";return;}
  el.hidden=false;
  el.textContent=(restaurados?"↩ Filtros restaurados deste aparelho: ":"Filtros ativos: ")+ativos.join(" · ")
@@ -205,6 +214,121 @@ function mostrarAvisoFiltros(restaurados){var el=document.getElementById("filtro
   FILTERS.forEach(function(f){var sel=document.getElementById("f-"+f.id);var v=o&&o[f.id];
    if(v&&Array.prototype.some.call(sel.options,function(op){return op.value===v;})){sel.value=v;restaurados=true;}});}catch(e){}
  mostrarAvisoFiltros(restaurados);})();
+var RECORTES_RAPIDOS=[
+ {id:"dreams-fora",label:"DREAMS fora",filtros:{room:"DREAMS",profile:"Fora"}},
+ {id:"romantik-fora",label:"ROMANTIK fora",filtros:{room:"ROMANTIK",profile:"Fora"}},
+ {id:"capital-fora",label:"CAPITAL fora",filtros:{room:"CAPITAL",profile:"Fora"}},
+ {id:"fora-comprou",label:"Fora que comprou",filtros:{profile:"Fora",buyer:"Compraram"}}
+];
+var RECORTES_FIXADOS_KEY="perfil-x-recortes-fixados-v2";
+var RECORTE_FIXADO_KEY_ANTIGA="perfil-x-recorte-fixado-v1";
+var MAX_FIXADOS=3;
+function filtrosAtuais(){var o={};FILTERS.forEach(function(f){var v=document.getElementById("f-"+f.id).value;if(v)o[f.id]=v;});return o;}
+function mesmoRecorte(a,b){var ka=Object.keys(a),kb=Object.keys(b);
+ return ka.length===kb.length&&ka.every(function(k){return a[k]===b[k];});}
+function contaRecorteFiltros(filtros){return DATA.filter(function(r){
+ return Object.keys(filtros).every(function(id){
+  var f=FILTERS.filter(function(x){return x.id===id;})[0];
+  return f&&f.get(r)===filtros[id];});}).length;}
+function limparFiltrosFixado(o){
+ if(!o||typeof o!=="object")return null;
+ var limpo={};
+ Object.keys(o).forEach(function(id){
+  var sel=document.getElementById("f-"+id);
+  if(sel&&Array.prototype.some.call(sel.options,function(op){return op.value===o[id]&&op.value;}))
+   limpo[id]=o[id];});
+ if(!Object.keys(limpo).length)return null;
+ return {filtros:limpo,label:FILTERS.filter(function(f){return limpo[f.id];})
+  .map(function(f){return limpo[f.id];}).join(" \u00b7 ")};}
+function lerRecortesFixados(){
+ try{
+  var lista=JSON.parse(localStorage.getItem(RECORTES_FIXADOS_KEY)||"null");
+  if(!Array.isArray(lista)){
+   lista=[];
+   var antigo=JSON.parse(localStorage.getItem(RECORTE_FIXADO_KEY_ANTIGA)||"null");
+   if(antigo&&antigo.filtros)lista=[antigo];
+   if(lista.length){localStorage.setItem(RECORTES_FIXADOS_KEY,JSON.stringify(lista));
+    localStorage.removeItem(RECORTE_FIXADO_KEY_ANTIGA);}}
+  var out=[];
+  lista.forEach(function(item){
+   var limpo=limparFiltrosFixado(item&&item.filtros);
+   if(limpo&&out.length<MAX_FIXADOS&&!out.some(function(x){return mesmoRecorte(x.filtros,limpo.filtros);}))
+    out.push(limpo);});
+  return out;}catch(e){return [];}}
+function salvarRecortesFixados(lista){
+ try{localStorage.setItem(RECORTES_FIXADOS_KEY,
+  JSON.stringify(lista.map(function(x){return {filtros:x.filtros};})));}catch(e){}}
+function aplicarRecorte(filtros){
+ FILTERS.forEach(function(f){document.getElementById("f-"+f.id).value=filtros[f.id]||"";});
+ salvarFiltros();mostrarAvisoFiltros(false);render();}
+function montarRecortesFixados(){
+ document.querySelectorAll(".fixado-par").forEach(function(el){el.remove();});
+ var el=document.getElementById("recortes-rapidos");
+ var fixar=document.getElementById("fixar-recorte");
+ lerRecortesFixados().forEach(function(fixado,i){
+  var btn=document.createElement("button");btn.type="button";
+  btn.id="rapido-fixado-"+i;btn.className="rapido-fixado";
+  btn.setAttribute("aria-pressed","false");
+  btn.textContent="📌 "+fixado.label+" \u00b7 "+contaRecorteFiltros(fixado.filtros)+" casais";
+  btn.addEventListener("click",function(){aplicarRecorte(fixado.filtros);});
+  var x=document.createElement("button");x.type="button";
+  x.id="desfixar-recorte-"+i;x.className="desfixar-recorte";
+  x.title="Desfixar "+fixado.label;
+  x.setAttribute("aria-label","Desfixar "+fixado.label);
+  x.textContent="\u2715";
+  x.addEventListener("click",function(){
+   var lista=lerRecortesFixados().filter(function(y){return !mesmoRecorte(y.filtros,fixado.filtros);});
+   salvarRecortesFixados(lista);
+   montarRecortesFixados();sincronizarRecortesRapidos();
+   var st=document.getElementById("fixar-status");
+   if(st)st.textContent="Recorte desfixado ("+lista.length+" de "+MAX_FIXADOS+" fixados).";});
+  var par=document.createElement("span");par.className="fixado-par";
+  par.appendChild(btn);par.appendChild(x);el.insertBefore(par,fixar);});}
+function sincronizarRecortesRapidos(){
+ if(typeof RECORTES_RAPIDOS==="undefined"||!RECORTES_RAPIDOS)return;
+ var atuais=filtrosAtuais();
+ RECORTES_RAPIDOS.forEach(function(rec){
+  var btn=document.getElementById("rapido-"+rec.id);if(!btn)return;
+  var exato=mesmoRecorte(atuais,rec.filtros);
+  btn.classList.toggle("ativo",exato);
+  btn.setAttribute("aria-pressed",exato?"true":"false");});
+ var fixados=lerRecortesFixados();
+ fixados.forEach(function(fixado,i){
+  var btnFixado=document.getElementById("rapido-fixado-"+i);if(!btnFixado)return;
+  var exatoFixado=mesmoRecorte(atuais,fixado.filtros);
+  btnFixado.classList.toggle("ativo",exatoFixado);
+  btnFixado.setAttribute("aria-pressed",exatoFixado?"true":"false");});
+ var btnFixar=document.getElementById("fixar-recorte");
+ if(btnFixar){
+  var jaTemAtalho=RECORTES_RAPIDOS.some(function(rec){return mesmoRecorte(atuais,rec.filtros);})
+   ||fixados.some(function(fx){return mesmoRecorte(atuais,fx.filtros);});
+  btnFixar.hidden=!Object.keys(atuais).length||jaTemAtalho;
+  btnFixar.disabled=fixados.length>=MAX_FIXADOS;
+  btnFixar.textContent=fixados.length>=MAX_FIXADOS
+   ?"📌 Fixados cheios ("+MAX_FIXADOS+" de "+MAX_FIXADOS+") \u2014 desfixe um pra trocar"
+   :"📌 Fixar este recorte ("+fixados.length+" de "+MAX_FIXADOS+")";}}
+(function montarRecortesRapidos(){
+ var el=document.getElementById("recortes-rapidos");
+ el.innerHTML='<span class="rotulo">⚡ Recorte rápido:</span>'+RECORTES_RAPIDOS.map(function(rec){
+  return '<button type="button" id="rapido-'+rec.id+'" aria-pressed="false">'
+   +rec.label+' · '+contaRecorteFiltros(rec.filtros)+' casais</button>';}).join("")
+  +'<button type="button" id="fixar-recorte" hidden>📌 Fixar este recorte</button>'
+  +'<span id="fixar-status" aria-live="polite"></span>';
+ RECORTES_RAPIDOS.forEach(function(rec){
+  document.getElementById("rapido-"+rec.id).addEventListener("click",function(){
+   aplicarRecorte(rec.filtros);});});
+ document.getElementById("fixar-recorte").addEventListener("click",function(){
+  var atuais=filtrosAtuais();if(!Object.keys(atuais).length)return;
+  var lista=lerRecortesFixados();
+  if(lista.length>=MAX_FIXADOS||lista.some(function(x){return mesmoRecorte(x.filtros,atuais);}))return;
+  lista.push({filtros:atuais,label:""});
+  salvarRecortesFixados(lista);
+  montarRecortesFixados();sincronizarRecortesRapidos();
+  document.getElementById("fixar-status").textContent=
+   "\u2705 Recorte fixado neste aparelho ("+lista.length+" de "+MAX_FIXADOS+") \u2014 um toque volta pra ele.";});
+ montarRecortesFixados();
+ sincronizarRecortesRapidos();
+})();
 FILTERS.forEach(function(f){document.getElementById("f-"+f.id).addEventListener("change",function(){salvarFiltros();mostrarAvisoFiltros(false);render();});});
 document.getElementById("reset").addEventListener("click",function(){FILTERS.forEach(function(f){document.getElementById("f-"+f.id).value="";});
  try{localStorage.removeItem(FILTROS_KEY);}catch(e){} mostrarAvisoFiltros(false);render();});
