@@ -272,6 +272,16 @@ function textoFriosSegunda(){
  var seg=segundaSala();if(!seg)return '';
  return textoFriosDaSala(seg.sala,'2ª sala da ordem','entrar depois da sala prioritária (2ª maior proporção de frios)');
 }
+function terceiraSala(){
+ // 3a da ordem de entrada (depois da prioritaria e da 2a), so se tiver frio
+ var ordem=salasPorPrioridade();
+ if(ordem.length<3||!ordem[2].qtdFrios)return null;
+ return {sala:ordem[2].sala,frios:ordem[2].qtdFrios,total:ordem[2].totalSala,pct:ordem[2].pct};
+}
+function textoFriosTerceira(){
+ var ter=terceiraSala();if(!ter)return '';
+ return textoFriosDaSala(ter.sala,'3ª sala da ordem','entrar depois da sala prioritária e da 2ª sala (3ª maior proporção de frios)');
+}
 function linhasTendenciaSalas(){
  return Object.keys(salas).map(function(k){
   var t=resumoTendencia(k);
@@ -406,15 +416,17 @@ function blocoSalasTendencia(){
    :'guardando retratos neste aparelho ('+t.retratos+' de 3)')+' <span class="ir">'+(esta?'● você está aqui':'ver esta sala →')+'</span>'+linhaFrios+'</button>';
  }).join('');
  var todas=atual?'<button type="button" class="sala-tendencia" data-sala-tendencia="" aria-pressed="false" aria-label="Voltar para todas as salas">🏠 <b>Todas as salas</b> <span class="ir">voltar ao geral →</span></button>':'';
- var seg=segundaSala();
+ var seg=segundaSala();var ter=terceiraSala();
  var botoesSalas='';
  if(prio&&atual!==prio.sala)botoesSalas+='<button type="button" id="copiarFriosPrioritaria">📋 Copiar só os frios da '+prio.sala+' ('+prio.frios+')</button>'
   +'<a id="whatsFriosPrioritaria" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosPrioritaria())+'">💬 WhatsApp: frios da '+prio.sala+'</a>';
  if(seg&&atual!==seg.sala)botoesSalas+='<button type="button" id="copiarFriosSegunda">📋 Copiar só os frios da 2ª sala: '+seg.sala+' ('+seg.frios+')</button>'
   +'<a id="whatsFriosSegunda" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosSegunda())+'">💬 WhatsApp: frios da 2ª sala '+seg.sala+'</a>';
+ if(ter&&atual!==ter.sala)botoesSalas+='<button type="button" id="copiarFriosTerceira">📋 Copiar só os frios da 3ª sala: '+ter.sala+' ('+ter.frios+')</button>'
+  +'<a id="whatsFriosTerceira" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosTerceira())+'">💬 WhatsApp: frios da 3ª sala '+ter.sala+'</a>';
  var acoesPrio=botoesSalas
   ?'<div class="atencao-acoes">'+botoesSalas+'</div>'
-   +'<p class="note" style="margin:6px 0 0">Sem abrir o recorte: a lista pronta dos frios da sala prioritária e da 2ª sala (com nomes), e você continua onde está. A sala em que você já está não repete o botão.</p>'
+   +'<p class="note" style="margin:6px 0 0">Sem abrir o recorte: a lista pronta dos frios da sala prioritária, da 2ª e da 3ª sala (com nomes), e você continua onde está. A sala em que você já está não repete o botão.</p>'
   :'';
  return '<div class="note" style="margin-top:8px"><b>📊 Tendência por sala, lado a lado</b> (quem atende em 2 salas conta nas duas; retrato de cada sala acumula sozinho, sem precisar abrir o recorte dela). <b>❄️ em cada sala mostra quantos estão frios ali e a proporção da sala; as salas já vêm ordenadas da maior proporção pra menor (1ª = entrar primeiro, com o selo 👉). Toque numa sala pra abrir o recorte dela direto:</b>'+linhas+todas+acoesPrio+'</div>';
 }
@@ -458,6 +470,7 @@ function renderAtencao(){
  $('copiarResumo').onclick=function(){copiarTexto(textoResumo(),this,'✅ Resumo copiado!')};
  var cfp=$('copiarFriosPrioritaria');if(cfp)cfp.onclick=function(){copiarTexto(textoFriosPrioritaria(),this,'✅ Frios da sala prioritária copiados!')};
  var cfs=$('copiarFriosSegunda');if(cfs)cfs.onclick=function(){copiarTexto(textoFriosSegunda(),this,'✅ Frios da 2ª sala copiados!')};
+ var cft=$('copiarFriosTerceira');if(cft)cft.onclick=function(){copiarTexto(textoFriosTerceira(),this,'✅ Frios da 3ª sala copiados!')};
  document.querySelectorAll('[data-sala-tendencia]').forEach(function(btn){
   btn.onclick=function(){
    var destino=btn.getAttribute('data-sala-tendencia');
