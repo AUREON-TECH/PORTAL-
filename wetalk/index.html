@@ -62,9 +62,9 @@ main{flex:1;display:flex;min-height:0}
 #text:focus{outline:none}
 #emojiBtn{background:transparent;border:0;width:44px;height:44px}
 #micBtn{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#1e90ff;color:#111;border:0;font-size:22px}
-#send{display:none}
-body.typing #send{display:block}
-body.typing #micBtn{display:none}
+#send{display:block}
+#micBtn{flex:0 0 46px;width:46px;height:46px;font-size:20px}
+#micBtn.rec{background:#e5484d;color:#fff}
 @media(max-width:760px){header .sub{display:none}header .lbl{display:none}header .ghost{flex:0 0 auto}header h1{font-size:17px;white-space:nowrap}header{gap:6px;padding:10px}header .ghost{padding:7px 9px;font-size:13px}body.inThread #searchRow{display:none}body.inThread #portalLink{display:none}header h1{overflow:hidden;text-overflow:ellipsis}}
 .day{align-self:center;background:#1a1a1a;color:#d8d8d8;border-radius:999px;padding:4px 14px;font-size:13px;margin:8px 0}
 .msg{max-width:78%;padding:9px 12px 6px;border-radius:14px;background:#1c1c1c;align-self:flex-start;line-height:1.45;word-wrap:break-word}
@@ -117,7 +117,14 @@ body.light .ghost{background:#eef5ff;color:#0b1526;border-color:#c9dcf2}body.lig
 .msgLink{color:#4db2ff;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 body.light .msgLink{color:#0b5cad}
 .quote{border-left:3px solid #1e90ff;background:#1e90ff22;border-radius:8px;padding:6px 9px;margin-bottom:6px;font-size:13px;opacity:.92;cursor:pointer}.quote .verOriginal{display:block;margin-top:3px;color:#4db2ff;font-size:12px;font-weight:700}body.light .quote .verOriginal{color:#0b5cad}.quote .semOriginal{display:block;margin-top:3px;color:#ffb84d;font-size:12px;font-weight:700}.msg.flash{outline:3px solid #ffd98a;outline-offset:2px;transition:outline-color .4s}
-.msg img.att{max-width:min(320px,70vw);border-radius:10px;display:block}.msg audio{max-width:260px}
+.msg img.att{max-width:min(320px,70vw);max-height:420px;object-fit:cover;border-radius:10px;display:block}.msg video.att{max-width:min(340px,74vw);max-height:460px;border-radius:10px;display:block;background:#000}.msg audio{max-width:260px;width:260px}
+.msg .who .ini{overflow:hidden;flex:0 0 22px}.msg .who .ini img{width:100%;height:100%;object-fit:cover;display:block}
+#mediaBar{display:none;align-items:center;gap:10px;padding:10px 12px;background:#101820;border-top:1px solid #1e90ff66}
+#mediaBar.show{display:flex}#mediaThumb{flex:0 0 64px;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;font-size:28px}
+#mediaThumb img,#mediaThumb video{width:100%;height:100%;object-fit:cover;display:block}
+#mediaCaption{flex:1;min-width:0;background:#1b1b1b;border:1px solid #333;color:#fff;border-radius:999px;padding:12px 14px;font-size:16px}
+#mediaSend{flex:0 0 auto}#mediaCancel{flex:0 0 auto}
+@media(max-width:760px){#mediaCaption{padding:11px 10px}#mediaSend{padding:11px 13px}}
 #replyBar{display:none;align-items:center;gap:8px;padding:8px 14px;background:#0a2a52;color:#dff1ff;font-size:14px}
 body.light #replyBar{background:#d9ecff;color:#0b2a4d}
 .iconBtn{background:transparent;border:0;width:44px;height:44px;font-size:21px;color:inherit}
@@ -222,9 +229,10 @@ body.light .searchHit .shBody{color:#0b1526}
         <div id="emojis"></div><div id="replyBar"><span style="flex:1" id="replyText"></span><button class="iconBtn" id="replyCancel" type="button">✕</button></div>
         <div id="sendStatus" role="status" aria-live="polite"></div>
         <div id="charStatus" role="status" aria-live="polite"></div>
+        <div id="mediaBar" role="status"><div id="mediaThumb">📎</div><input id="mediaCaption" maxlength="300" placeholder="Legenda (opcional)" aria-label="Legenda da mídia"><button class="ghost" id="mediaCancel" type="button">Cancelar</button><button class="gold" id="mediaSend" type="button">Enviar ➤</button></div>
         <div id="composerWrap">
           <form id="composer">
-            <button type="button" id="emojiBtn" aria-label="Emojis">😊</button><button type="button" class="iconBtn" id="attachBtn" aria-label="Enviar foto, arquivo ou áudio">📎</button><input type="file" id="fileInput" hidden>
+            <button type="button" id="emojiBtn" aria-label="Emojis">😊</button><button type="button" class="iconBtn" id="attachBtn" aria-label="Enviar foto, arquivo ou áudio">📎</button><input type="file" id="fileInput" accept="image/*,video/*,audio/*" hidden>
             <textarea id="text" rows="1" maxlength="2000" placeholder="Mensagem"></textarea>
           </form>
           <button id="micBtn" type="button" aria-label="Falar mensagem">🎤</button>
@@ -287,7 +295,7 @@ body.light .searchHit .shBody{color:#0b1526}
 <dialog id="profileDlg"><h2 style="margin:0">👤 Meu perfil WETALK X</h2>
 <label>Nome</label><input id="profName" maxlength="60">
 <label>@username</label><input id="profUser" maxlength="30" placeholder="seu.nome">
-<label>Bio</label><input id="profBio" maxlength="120" placeholder="O mundo começa com uma conversa">
+<label>Bio</label><input id="profBio" maxlength="120" placeholder="O mundo começa com uma conversa"><label>Foto do perfil</label><input id="profPhoto" type="file" accept="image/*">
 <p style="opacity:.75;line-height:1.5" id="profInfo"></p>
 <div class="row"><button class="ghost" id="profCancel" type="button">Cancelar</button><button class="gold" id="profSave" type="button">Salvar perfil</button></div></dialog>
 <dialog id="panelDlg"><h2 style="margin:0">📊 Painel WETALK X</h2>
@@ -311,6 +319,11 @@ var FIXED_IDS=['geral','dreams-house','romantic','capital','san-sossi','lideres'
 function isFixed(id){return FIXED_IDS.indexOf(id)>-1}
 var EMOJIS=['😀','😂','😍','🙏','👏','🔥','💪','🎯','🏆','❤️','👍','✅','🚀','💰','📞','🤝','😅','😴','☕','⭐'];
 var me=null, session=null, isOwner=false, isLeader=false, online=false;
+var LIDERES_ID='lideres-equipe';
+var LIDERES_GROUP={id:LIDERES_ID,name:'LÍDERES',icon:'👑',color:'linear-gradient(135deg,#f0cd8a,#b9822e)',description:'Raphael, Josyene, Felipe e Paulo',archived:false};
+var LEADER_PEOPLE=[{emails:['pauloportal@gmail.com'],usernames:['paulo.victor','paulovictor','paulo'],names:['paulo victor']},{emails:['felipeportal@gmail.com'],usernames:['felipe.ribeiro','feliperibeiro','felipe'],names:['felipe ribeiro']},{emails:['josyeneportal@gmail.com'],usernames:['josyene','josyene.freitas','josyenefreitas','josyene.aparecida','josi'],names:['josyene freitas','josyene aparecida de freitas','josyene aparecida','josiane freitas']}];
+var profilesById={}, lideresServerOk=false, lideresSqlNeeded=false;
+var WETALK_LIDERES_SQL="-- WETALK X \u2014 grupo L\u00cdDERES (Raphael, Josyene, Felipe e Paulo) + foto/v\u00eddeo/\u00e1udio.\n-- Rodar 1x no Supabase do PORTAL X (projeto captaPro) -> SQL Editor -> colar -> Run.\n-- Nao apaga mensagens nem grupos. Grupos fixos antigos continuam fora.\ncreate extension if not exists pgcrypto;\ncreate table if not exists public.portal_chat_messages(\n  id uuid primary key default gen_random_uuid(),\n  group_id text not null,\n  user_id uuid not null,\n  author_name text not null,\n  sala text,\n  funcao text,\n  body text not null check (char_length(body) between 1 and 2000),\n  created_at timestamptz not null default now()\n);\nalter table public.portal_chat_messages drop constraint if exists portal_chat_messages_group_id_check;\ncreate index if not exists portal_chat_messages_group_time\n  on public.portal_chat_messages(group_id, created_at desc);\ncreate table if not exists public.portal_chat_settings(\n  group_id text primary key,\n  aviso text,\n  silenciado boolean not null default false,\n  quem_posta text not null default 'todos' check (quem_posta in ('todos','lideres','raphael')),\n  updated_at timestamptz not null default now()\n);\ncreate table if not exists public.portal_chat_groups(\n  id text primary key,\n  name text not null check (char_length(name) between 2 and 60),\n  icon text not null default '\ud83d\udcac',\n  color text not null default 'linear-gradient(135deg,#f0cd8a,#b9822e)',\n  description text,\n  archived boolean not null default false,\n  created_by uuid,\n  created_at timestamptz not null default now(),\n  updated_at timestamptz not null default now()\n);\ncreate table if not exists public.portal_chat_members(\n  group_id text not null references public.portal_chat_groups(id) on delete cascade,\n  user_id uuid not null,\n  joined_at timestamptz not null default now(),\n  primary key(group_id,user_id)\n);\ncreate table if not exists public.portal_chat_profiles(\n  user_id uuid primary key,\n  display_name text,\n  username text unique,\n  bio text,\n  avatar_url text,\n  updated_at timestamptz not null default now()\n);\nalter table public.portal_chat_messages enable row level security;\nalter table public.portal_chat_settings enable row level security;\nalter table public.portal_chat_groups enable row level security;\nalter table public.portal_chat_members enable row level security;\nalter table public.portal_chat_profiles enable row level security;\ngrant select, insert, delete on public.portal_chat_messages to authenticated;\ngrant select, insert, update on public.portal_chat_settings to authenticated;\ngrant select, insert, update, delete on public.portal_chat_groups to authenticated;\ngrant select, insert, delete on public.portal_chat_members to authenticated;\ngrant select, insert, update on public.portal_chat_profiles to authenticated;\n\ncreate or replace function public.portal_chat_is_member()\nreturns boolean language sql stable security definer set search_path=public as $$\n  select exists(select 1 from public.portal_owners o where o.user_id=auth.uid())\n      or exists(select 1 from public.portal_members m where m.user_id=auth.uid() and m.active);\n$$;\ncreate or replace function public.portal_chat_is_owner()\nreturns boolean language sql stable security definer set search_path=public as $$\n  select exists(select 1 from public.portal_owners o where o.user_id=auth.uid());\n$$;\n-- Somente Raphael + Josyene + Felipe + Paulo (conta aprovada/ativa).\ncreate or replace function public.portal_chat_is_lideres4()\nreturns boolean language sql stable security definer set search_path=public as $$\n  select public.portal_chat_is_owner()\n      or exists(select 1 from public.portal_members m\n                where m.user_id=auth.uid() and m.active and (\n                  lower(coalesce(m.email,'')) in ('pauloportal@gmail.com','felipeportal@gmail.com','josyeneportal@gmail.com')\n                  or split_part(lower(coalesce(m.email,'')),'@',1) in ('paulo.victor','paulovictor','paulo','felipe.ribeiro','feliperibeiro','felipe','josyene','josyene.freitas','josyenefreitas','josyene.aparecida','josi')\n                  or lower(coalesce(m.display_name,'')) like 'paulo victor%'\n                  or lower(coalesce(m.display_name,'')) like 'felipe ribeiro%'\n                  or lower(coalesce(m.display_name,'')) like 'josyene%freitas%'\n                  or lower(coalesce(m.display_name,'')) like 'josyene aparecida%'\n                  or lower(coalesce(m.display_name,'')) like 'josiane%freitas%'\n                ))\n      or exists(select 1 from public.portal_access_requests r\n                where r.user_id=auth.uid() and r.status='aprovado' and (\n                  lower(coalesce(r.display_name,'')) like 'paulo victor%'\n                  or lower(coalesce(r.display_name,'')) like 'felipe ribeiro%'\n                  or lower(coalesce(r.display_name,'')) like 'josyene%freitas%'\n                  or lower(coalesce(r.display_name,'')) like 'josyene aparecida%'\n                  or lower(coalesce(r.display_name,'')) like 'josiane%freitas%'\n                ));\n$$;\ncreate or replace function public.portal_chat_can_access_group(gid text)\nreturns boolean language sql stable security definer set search_path=public as $$\n  select public.portal_chat_is_owner()\n    or (gid='lideres-equipe' and public.portal_chat_is_lideres4())\n    or (gid<>'lideres-equipe' and exists(\n          select 1 from public.portal_chat_members m\n          where m.group_id=gid and m.user_id=auth.uid()\n            and public.portal_chat_is_member()));\n$$;\n\ninsert into public.portal_chat_groups(id,name,icon,color,description,archived)\nvalues('lideres-equipe','L\u00cdDERES','\ud83d\udc51','linear-gradient(135deg,#f0cd8a,#b9822e)',\n       'Raphael, Josyene, Felipe e Paulo',false)\non conflict(id) do update set name=excluded.name, icon=excluded.icon,\n  color=excluded.color, description=excluded.description, archived=false, updated_at=now();\ninsert into public.portal_chat_members(group_id,user_id)\nselect 'lideres-equipe', m.user_id from public.portal_members m\nwhere m.active and m.user_id is not null and (\n  lower(coalesce(m.email,'')) in ('pauloportal@gmail.com','felipeportal@gmail.com','josyeneportal@gmail.com')\n  or split_part(lower(coalesce(m.email,'')),'@',1) in ('paulo.victor','paulovictor','paulo','felipe.ribeiro','feliperibeiro','felipe','josyene','josyene.freitas','josyenefreitas','josyene.aparecida','josi')\n  or lower(coalesce(m.display_name,'')) like 'paulo victor%'\n  or lower(coalesce(m.display_name,'')) like 'felipe ribeiro%'\n  or lower(coalesce(m.display_name,'')) like 'josyene%freitas%'\n  or lower(coalesce(m.display_name,'')) like 'josyene aparecida%'\n  or lower(coalesce(m.display_name,'')) like 'josiane%freitas%')\non conflict do nothing;\ninsert into public.portal_chat_members(group_id,user_id)\nselect 'lideres-equipe', o.user_id from public.portal_owners o\non conflict do nothing;\n\ndrop policy if exists \"grupos ler equipe aprovada\" on public.portal_chat_groups;\ncreate policy \"grupos ler equipe aprovada\" on public.portal_chat_groups\n  for select to authenticated\n  using (public.portal_chat_is_member()\n         and (id<>'lideres-equipe' or public.portal_chat_is_lideres4()));\ndrop policy if exists \"grupos dono cria e edita\" on public.portal_chat_groups;\ncreate policy \"grupos dono cria e edita\" on public.portal_chat_groups\n  for all to authenticated\n  using (public.portal_chat_is_owner()) with check (public.portal_chat_is_owner());\ndrop policy if exists \"membros ler equipe aprovada\" on public.portal_chat_members;\ncreate policy \"membros ler equipe aprovada\" on public.portal_chat_members\n  for select to authenticated\n  using (public.portal_chat_is_member()\n         and (group_id<>'lideres-equipe' or public.portal_chat_is_lideres4()));\ndrop policy if exists \"membro entra se quiser\" on public.portal_chat_members;\ncreate policy \"membro entra se quiser\" on public.portal_chat_members\n  for insert to authenticated\n  with check (auth.uid()=user_id and group_id<>'lideres-equipe'\n              and public.portal_chat_is_member());\ndrop policy if exists \"membro sai quando quiser\" on public.portal_chat_members;\ncreate policy \"membro sai quando quiser\" on public.portal_chat_members\n  for delete to authenticated\n  using ((auth.uid()=user_id and group_id<>'lideres-equipe')\n         or public.portal_chat_is_owner());\ndrop policy if exists \"chat ler equipe aprovada\" on public.portal_chat_messages;\ncreate policy \"chat ler equipe aprovada\" on public.portal_chat_messages\n  for select to authenticated using (public.portal_chat_can_access_group(group_id));\ndrop policy if exists \"chat postar equipe aprovada\" on public.portal_chat_messages;\ncreate policy \"chat postar equipe aprovada\" on public.portal_chat_messages\n  for insert to authenticated\n  with check (auth.uid()=user_id and public.portal_chat_can_access_group(group_id));\ndrop policy if exists \"chat apagar dono ou autor\" on public.portal_chat_messages;\ncreate policy \"chat apagar dono ou autor\" on public.portal_chat_messages\n  for delete to authenticated\n  using (public.portal_chat_is_owner() or auth.uid()=user_id);\ndrop policy if exists \"chat config ler equipe\" on public.portal_chat_settings;\ncreate policy \"chat config ler equipe\" on public.portal_chat_settings\n  for select to authenticated\n  using (public.portal_chat_is_member()\n         and (group_id<>'lideres-equipe' or public.portal_chat_is_lideres4()));\ndrop policy if exists \"chat config dono edita\" on public.portal_chat_settings;\ncreate policy \"chat config dono edita\" on public.portal_chat_settings\n  for all to authenticated\n  using (public.portal_chat_is_owner()) with check (public.portal_chat_is_owner());\ndrop policy if exists \"perfis ler equipe\" on public.portal_chat_profiles;\ncreate policy \"perfis ler equipe\" on public.portal_chat_profiles\n  for select to authenticated using (public.portal_chat_is_member());\ndrop policy if exists \"perfil proprio escreve\" on public.portal_chat_profiles;\ncreate policy \"perfil proprio escreve\" on public.portal_chat_profiles\n  for all to authenticated\n  using (auth.uid()=user_id)\n  with check (auth.uid()=user_id and public.portal_chat_is_member());\n\n-- Arquivos privados: foto/video/audio abrem por link assinado de 1h.\n-- Midia do grupo LIDERES fica na pasta lideres-equipe/ e so os quatro acessam.\ninsert into storage.buckets(id,name,public,file_size_limit)\nvalues('wetalk-files','wetalk-files',false,15728640)\non conflict(id) do update set public=false, file_size_limit=15728640;\ndrop policy if exists \"wetalk arquivos enviar equipe\" on storage.objects;\ncreate policy \"wetalk arquivos enviar equipe\" on storage.objects\n  for insert to authenticated\n  with check (bucket_id='wetalk-files' and public.portal_chat_is_member()\n              and (name not like 'lideres-equipe/%' or public.portal_chat_is_lideres4()));\ndrop policy if exists \"wetalk arquivos ler\" on storage.objects;\ncreate policy \"wetalk arquivos ler\" on storage.objects\n  for select to authenticated\n  using (bucket_id='wetalk-files' and public.portal_chat_is_member()\n         and (name not like 'lideres-equipe/%' or public.portal_chat_is_lideres4()));\ndrop policy if exists \"wetalk arquivos atualizar\" on storage.objects;\ncreate policy \"wetalk arquivos atualizar\" on storage.objects\n  for update to authenticated\n  using (bucket_id='wetalk-files' and public.portal_chat_is_member()\n         and (name not like 'lideres-equipe/%' or public.portal_chat_is_lideres4()))\n  with check (bucket_id='wetalk-files' and public.portal_chat_is_member()\n         and (name not like 'lideres-equipe/%' or public.portal_chat_is_lideres4()));\n\ndo $$ begin\n  alter publication supabase_realtime add table public.portal_chat_messages;\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter publication supabase_realtime add table public.portal_chat_settings;\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter publication supabase_realtime add table public.portal_chat_groups;\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter publication supabase_realtime add table public.portal_chat_members;\nexception when duplicate_object then null; end $$;\n";
 var messages=[], settings={}, current=null, searchTerm='';
 var dynGroups=[], memberships=[], groupsOnline=false, newColor='linear-gradient(135deg,#ffb08a,#b5522e)';
 var COLORS=['linear-gradient(135deg,#7cc4ff,#0057d9)','linear-gradient(135deg,#ffb08a,#b5522e)','linear-gradient(135deg,#7ee2c0,#1d7a5f)','linear-gradient(135deg,#9ec9ff,#3a5f9e)','linear-gradient(135deg,#e6c8ff,#7a3aa0)','linear-gradient(135deg,#ff9ec4,#a03a5f)'];
@@ -406,18 +419,33 @@ function block(title,text,retry){
   $('blockedRetry').style.display=retry?'inline-block':'none';
   $('blocked').style.display='flex';
 }
-function allGroups(){return dynGroups.filter(function(g){return !isFixed(g.id)})}
+function isLideresPerson(){
+  if(isOwner)return true;
+  if(!me)return false;
+  var email=String(me.email||'').toLowerCase(), username=email.split('@')[0];
+  var isAureonmail=/@aureonmail(\.invalid)?$/.test(email);
+  var name=fold(me.name||'').trim().replace(/\s+/g,' ');
+  return LEADER_PEOPLE.some(function(p){return p.emails.indexOf(email)>-1||(isAureonmail&&p.usernames.indexOf(username)>-1)||p.names.indexOf(name)>-1});
+}
+function allGroups(){
+  var list=dynGroups.filter(function(g){return !isFixed(g.id)&&g.id!==LIDERES_ID});
+  if(isLideresPerson()){
+    var srv=dynGroups.filter(function(g){return g.id===LIDERES_ID})[0];
+    list.unshift(Object.assign({},LIDERES_GROUP,srv||{}));
+  }
+  return list;
+}
 function findGroup(id){return allGroups().filter(function(g){return g.id===id})[0]}
-function isDyn(id){return !isFixed(id)&&dynGroups.some(function(g){return g.id===id})}
-function joined(id){return isOwner||memberships.some(function(m){return m.group_id===id&&m.user_id===me.id})}
-function memberCount(id){return memberships.filter(function(m){return m.group_id===id}).length}
+function isDyn(id){return id===LIDERES_ID?!isFixed(id):(!isFixed(id)&&dynGroups.some(function(g){return g.id===id}))}
+function joined(id){if(id===LIDERES_ID)return isLideresPerson();return isOwner||memberships.some(function(m){return m.group_id===id&&m.user_id===me.id})}
+function memberCount(id){if(id===LIDERES_ID)return 4;return memberships.filter(function(m){return m.group_id===id}).length}
 function visibleGroups(){
-  return allGroups().filter(function(g){return isOwner||(!g.archived&&joined(g.id))});
+  return allGroups().filter(function(g){return g.id===LIDERES_ID?isLideresPerson():(isOwner||(!g.archived&&joined(g.id)))});
 }
 function emptyStateHtml(compact){
   if(compact)return isOwner?'💬<br><b>Nenhum grupo ainda.</b>':'💬<br><b>Nenhum grupo ainda.</b>';
   if(isOwner)return '💬<br><b>Nenhum grupo ainda.</b><br>Cria o primeiro grupo pra equipe conversar aqui.<br><button class="emptyCreateGroup" type="button">➕ Criar grupo</button>';
-  var temPraEntrar=allGroups().some(function(g){return !g.archived});
+  var temPraEntrar=allGroups().some(function(g){return !g.archived&&g.id!==LIDERES_ID});
   if(temPraEntrar)return '💬<br><b>Você ainda não entrou em nenhum grupo.</b><br>Toca em <b>Explorar grupos</b> ali em cima pra entrar num grupo criado pelo Raphael.';
   return '💬<br><b>Nenhum grupo ainda.</b><br>Aguardando o Raphael criar um grupo. Quando ele criar, ele aparece aqui pra você entrar.';
 }
@@ -427,6 +455,7 @@ function wireEmptyState(root){
 }
 function groupCfg(id){return settings[id]||{aviso:null,silenciado:false,quem_posta:'todos'}}
 function canPost(id){
+  if(id===LIDERES_ID)return isLideresPerson();
   if(!id||!findGroup(id)||!joined(id))return false;
   if(isOwner)return true;
   var c=groupCfg(id);
@@ -480,7 +509,7 @@ function renderGroups(){
     b.className='group'+(g.id===current?' active':'');
     b.innerHTML='<span class="avatar" style="background:'+g.color+'">'+g.icon+'</span><span style="flex:1;min-width:0">'+
       '<span class="gname">'+esc(g.name)+(cfg.silenciado?' <span class="mutedIcon">🔕</span>':'')+'</span>'+
-      '<span class="gprev" style="display:block">'+(draft?'<span class="draftPrev">'+(replies[g.id]?'Rascunho (resposta):':'Rascunho:')+'</span> '+esc(draft):replies[g.id]?'<span class="draftPrev">↩ Respondendo a '+esc(replies[g.id].author_name)+':</span> '+esc(String(replies[g.id].body||'').slice(0,60)):pendNewer?'<span class="pendingTag">⏳ Você (esperando conexão):</span> '+esc(pendLast.body):last?esc((last.user_id===me.id?'Você: ':last.author_name.split(' ')[0]+': ')+last.body):esc(g.description||'Nenhuma mensagem ainda'))+(isDyn(g.id)?' · 👥 '+memberCount(g.id):'')+(g.archived?' · 🗄️ arquivado':'')+'</span></span>'+
+      '<span class="gprev" style="display:block">'+(draft?'<span class="draftPrev">'+(replies[g.id]?'Rascunho (resposta):':'Rascunho:')+'</span> '+esc(draft):replies[g.id]?'<span class="draftPrev">↩ Respondendo a '+esc(replies[g.id].author_name)+':</span> '+esc(String(replies[g.id].body||'').slice(0,60)):pendNewer?'<span class="pendingTag">⏳ Você (esperando conexão):</span> '+esc(pendLast.body):last?esc((last.user_id===me.id?'Você: ':last.author_name.split(' ')[0]+': ')+previewBody(last.body)):esc(g.description||'Nenhuma mensagem ainda'))+(isDyn(g.id)?' · 👥 '+memberCount(g.id):'')+(g.archived?' · 🗄️ arquivado':'')+'</span></span>'+
       '<span class="meta">'+((pendNewer||last)?'<span class="gtime'+(n?' hot':'')+'">'+(fmtDay((pendNewer?pendLast:last).created_at)==='Hoje'?fmtTime((pendNewer?pendLast:last).created_at):fmtDay((pendNewer?pendLast:last).created_at))+'</span>':'')+
       (n?'<span class="badge">'+n+'</span>':'')+'</span>';
     b.onclick=function(){openGroup(g.id)};
@@ -498,6 +527,14 @@ function renderGroups(){
       wireEmptyState(em);
     }
   }
+}
+function avatarHtml(m){
+  var pr=profilesById[m.user_id];
+  if(pr&&pr.avatar_url){
+    if(String(pr.avatar_url).indexOf('wetalk:')===0)return '<img class="attMedia" data-media-path="'+esc(String(pr.avatar_url).slice(7))+'" alt="Foto de '+esc(m.author_name)+'">';
+    return '<img src="'+esc(pr.avatar_url)+'" alt="Foto de '+esc(m.author_name)+'">';
+  }
+  return esc(initials(m.author_name));
 }
 function renderMessages(){
   document.body.classList.toggle('noGroup',!current||!findGroup(current));
@@ -527,7 +564,7 @@ function renderMessages(){
     if(day!==lastDay){lastDay=day;var d=document.createElement('div');d.className='day';d.textContent=day;box.appendChild(d)}
     var mine=m.user_id===me.id;
     var el=document.createElement('div');el.className='msg'+(mine?' mine':'');
-    el.innerHTML=(mine?'':'<div class="who"><span class="ini">'+esc(initials(m.author_name))+'</span>'+esc(m.author_name)+
+    el.innerHTML=(mine?'':'<div class="who"><span class="ini">'+avatarHtml(m)+'</span>'+esc(m.author_name)+
         (m.sala?' <span style="color:#999;font-weight:400">· '+esc(m.sala)+'</span>':'')+'</div>')+
       '<div>'+esc(m.body).replace(/\n/g,'<br>')+'</div>'+
       '<div class="when">'+fmtTime(m.created_at)+(mine?' <span class="ticks" title="'+(online?'Entregue':'Neste aparelho')+'">'+(online?'✓✓':'✓')+'</span>':'')+
@@ -625,19 +662,39 @@ function showLocalBanner(){
     }).then(function(){b.textContent='SQL copiado ✓'}).catch(function(){b.textContent='Não consegui copiar'});
   };
 }
+function showLideresBanner(){
+  var el=$('localBanner');
+  el.innerHTML='👑 <b>Grupo LÍDERES pronto aqui.</b> Pra Josyene, Felipe e Paulo entrarem e foto/vídeo/áudio funcionar entre aparelhos, '+
+    (isOwner?'roda uma vez o SQL no Supabase: SQL Editor → cola → Run. <button class="gold" id="copyLideresSql" type="button">Copiar SQL WETALK LÍDERES</button>'
+            :'o Raphael precisa rodar uma vez o SQL WETALK LÍDERES no CONTROL.');
+  el.style.display='block';
+  var b=$('copyLideresSql');
+  if(b)b.onclick=function(){navigator.clipboard.writeText(WETALK_LIDERES_SQL).then(function(){b.textContent='SQL copiado ✓'}).catch(function(){b.textContent='Não consegui copiar'})};
+}
+function ensureLideresGroup(){
+  if(!isOwner||lideresSqlNeeded)return;
+  api('/rest/v1/portal_chat_groups?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(LIDERES_GROUP)})
+  .then(function(){lideresServerOk=true;dynGroups.push(Object.assign({},LIDERES_GROUP));$('localBanner').style.display='none';render()})
+  .catch(function(){lideresSqlNeeded=true;showLideresBanner()});
+}
 function loadRemote(){
   return Promise.all([
     api('/rest/v1/portal_chat_messages?select=*&order=created_at.asc&limit=1000'),
     api('/rest/v1/portal_chat_settings?select=*').catch(function(){return[]}),
     api('/rest/v1/portal_chat_groups?select=*&order=created_at.asc').then(function(r){groupsOnline=true;return r}).catch(function(){groupsOnline=false;return null}),
-    api('/rest/v1/portal_chat_members?select=*').catch(function(){return null})
+    api('/rest/v1/portal_chat_members?select=*').catch(function(){return null}),
+    api('/rest/v1/portal_chat_profiles?select=user_id,display_name,username,bio,avatar_url').catch(function(){return[]})
   ]).then(function(res){
-    messages=res[0]||[];settings={};
+    messages=(res[0]||[]).filter(function(m){return !isFixed(m.group_id)&&(m.group_id!==LIDERES_ID||isLideresPerson())});settings={};
+    profilesById={};(res[4]||[]).forEach(function(pr){profilesById[pr.user_id]=pr});
     (res[1]||[]).forEach(function(s){settings[s.group_id]=s});
-    if(res[2]){dynGroups=(res[2]||[]).filter(function(g){return g&&!isFixed(g.id)});memberships=res[3]||[]}
+    if(res[2]){dynGroups=(res[2]||[]).filter(function(g){return g&&!isFixed(g.id)});memberships=res[3]||[];
+      lideresServerOk=dynGroups.some(function(g){return g.id===LIDERES_ID});
+      if(isOwner&&!lideresServerOk)ensureLideresGroup();
+      if(isLideresPerson()&&!lideresServerOk)showLideresBanner();}
     else{localGroupsLoad();showGroupsBanner()}
     online=true;if(groupsOnline)$('localBanner').style.display='none';
-    var sig=JSON.stringify([messages.map(function(m){return m.id+':'+m.body}),settings,dynGroups,memberships]);
+    var sig=JSON.stringify([messages.map(function(m){return m.id+':'+m.body}),settings,dynGroups,memberships,profilesById,lideresServerOk]);
     if(sig===lastSignature)return;
     lastSignature=sig;
     if(current&&!visibleGroups().some(function(g){return g.id===current})){
@@ -670,7 +727,7 @@ function startRealtime(){
       .on('postgres_changes',{event:'*',schema:'public',table:'portal_chat_members'},function(){loadRemote().catch(function(){})})
       .subscribe();
   }catch(e){}
-  setInterval(function(){if(online&&!document.hidden)loadRemote().catch(function(){})},15000);
+  setInterval(function(){if(online&&!document.hidden)loadRemote().catch(function(){})},8000);
 }
 function deleteMessage(id){
   if(!confirm('Apagar esta mensagem pra todo mundo?'))return;
@@ -707,20 +764,20 @@ function openExplore(){
     var inside=joined(g.id);
     d.innerHTML='<span class="avatar" style="background:'+esc(g.color)+'">'+esc(g.icon)+'</span>'+
       '<span class="info"><b>'+esc(g.name)+'</b>'+(g.archived?' 🗄️':'')+'<div class="desc">'+esc(g.description||'Grupo da equipe')+'<br>👥 '+memberCount(g.id)+' pessoa(s) dentro</div></span>'+
-      (isOwner?'<button class="joinBtn" type="button">Abrir</button>':inside?'<button class="leaveBtn" type="button">Sair</button>':'<button class="joinBtn" type="button">Entrar</button>');
-    d.querySelector('button').onclick=function(){if(isOwner){$('exploreDlg').close();openGroup(g.id)}else if(inside)leaveGroup(g);else joinGroup(g)};
+      ((isOwner||g.id===LIDERES_ID)?'<button class="joinBtn" type="button">Abrir</button>':inside?'<button class="leaveBtn" type="button">Sair</button>':'<button class="joinBtn" type="button">Entrar</button>');
+    d.querySelector('button').onclick=function(){if(isOwner||g.id===LIDERES_ID){$('exploreDlg').close();openGroup(g.id)}else if(inside)leaveGroup(g);else joinGroup(g)};
     box.appendChild(d);
   });
   if(!$('exploreDlg').open)$('exploreDlg').showModal();
 }
-function joinGroup(g){
+function joinGroup(g){if(g.id===LIDERES_ID){openGroup(g.id);return}
   memberships.push({group_id:g.id,user_id:me.id});
   render();openExplore();
   if(groupsOnline)api('/rest/v1/portal_chat_members',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({group_id:g.id,user_id:me.id})})
     .then(function(){loadRemote()}).catch(function(){alert('Não consegui entrar no servidor. Tenta de novo.');loadRemote()});
   else localGroupsSave();
 }
-function leaveGroup(g){
+function leaveGroup(g){if(g.id===LIDERES_ID)return;
   if(!confirm('Sair do grupo '+g.name+'? Você para de ver as mensagens dele.'))return;
   memberships=memberships.filter(function(m){return !(m.group_id===g.id&&m.user_id===me.id)});
   if(current===g.id&&!isOwner){current=null;document.body.classList.remove('inThread');$('title').textContent='WETALK X';restoreReply();syncComposer()}
@@ -866,22 +923,39 @@ $('text').addEventListener('input',function(e){
   saveDrafts();
   e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,120)+'px';
 });
+var mediaRecorder=null,recordChunks=[],recordStream=null;
 $('micBtn').onclick=function(){
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){alert('Seu aparelho não tem ditado por voz aqui. Toca no campo e escreve a mensagem.');$('text').focus();return}
-  var rec=new SR();rec.lang='pt-BR';rec.interimResults=false;
-  $('micBtn').textContent='🔴';
-  rec.onresult=function(ev){var t=ev.results[0][0].transcript;$('text').value=($('text').value+' '+t).trim();$('text').dispatchEvent(new Event('input',{bubbles:true}));$('text').focus()};
-  rec.onend=function(){$('micBtn').textContent='🎤'};
-  rec.onerror=function(){$('micBtn').textContent='🎤'};
-  rec.start();
+  if(!current||!canPost(current))return;
+  if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){alert('Seu aparelho não grava áudio aqui. Toca no campo e escreve a mensagem.');$('text').focus();return}
+    var rec=new SR();rec.lang='pt-BR';rec.interimResults=false;$('micBtn').textContent='🔴';
+    rec.onresult=function(ev){var t=ev.results[0][0].transcript;$('text').value=($('text').value+' '+t).trim();$('text').dispatchEvent(new Event('input',{bubbles:true}));$('text').focus()};
+    rec.onend=function(){$('micBtn').textContent='🎤'};rec.onerror=function(){$('micBtn').textContent='🎤'};rec.start();return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recordStream=stream;recordChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=function(ev){if(ev.data&&ev.data.size)recordChunks.push(ev.data)};
+    mediaRecorder.onstop=function(){
+      $('micBtn').textContent='🎤';$('micBtn').classList.remove('rec');
+      if(recordStream)recordStream.getTracks().forEach(function(t){t.stop()});
+      var type=mediaRecorder.mimeType||'audio/webm';
+      var ext=type.indexOf('mp4')>-1?'m4a':type.indexOf('ogg')>-1?'ogg':'webm';
+      var blob=new Blob(recordChunks,{type:type});
+      if(blob.size>15*1024*1024){alert('Áudio maior que 15 MB. Grava um mais curto.');return}
+      showMediaPreview(new File([blob],'audio-'+Date.now()+'.'+ext,{type:type}));
+    };
+    mediaRecorder.start();$('micBtn').textContent='⏹';$('micBtn').classList.add('rec');
+  }).catch(function(){alert('Não consegui abrir o microfone. Libera o microfone pro WETALK X e tenta de novo.')});
 };
 $('text').addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('composer').requestSubmit()}
 });
 function fillAdmin(){
   var sel=$('cfgGroup');sel.innerHTML='';
-  allGroups().forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.icon+' '+g.name+(g.archived?' (arquivado)':'');sel.appendChild(o)});
+  allGroups().forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.icon+' '+g.name+(g.id===LIDERES_ID?' (só os 4)':'')+(g.archived?' (arquivado)':'');sel.appendChild(o)});
   if(!allGroups().length){var o0=document.createElement('option');o0.value='';o0.textContent='Nenhum grupo ainda — crie um acima';sel.appendChild(o0)}
   sel.value=(current&&findGroup(current))?current:(allGroups().length?allGroups()[0].id:'');syncAdminGroup();
   var box=$('newColors');box.innerHTML='';
@@ -912,11 +986,11 @@ $('adminCancel').onclick=function(){$('adminDlg').close()};
 $('createGroup').onclick=createGroup;
 $('exploreClose').onclick=function(){$('exploreDlg').close()};
 $('archiveGroup').onclick=function(){
-  var g=findGroup($('cfgGroup').value);if(!g)return;
+  var g=findGroup($('cfgGroup').value);if(!g||g.id===LIDERES_ID){alert('O grupo LÍDERES fica sempre ativo pros quatro.');return}
   g.archived=!g.archived;saveDynGroup(g);fillAdmin();render();
 };
 $('deleteGroup').onclick=function(){
-  var g=findGroup($('cfgGroup').value);if(!g)return;
+  var g=findGroup($('cfgGroup').value);if(!g||g.id===LIDERES_ID){alert('O grupo LÍDERES é fixo dos quatro e não apaga por aqui.');return}
   if(!confirm('Apagar o grupo '+g.name+' pra todo mundo? As mensagens dele somem.'))return;
   dynGroups=dynGroups.filter(function(x){return x.id!==g.id});
   memberships=memberships.filter(function(m){return m.group_id!==g.id});
@@ -971,14 +1045,18 @@ function linkify(text){
 function bodyHtml(body){
   var q='';
   if(body.indexOf('↪ ')===0){var i=body.indexOf('\n');if(i>0){q='<div class="quote" role="button" tabindex="0" title="Tocar pra ver a mensagem original">'+linkify(body.slice(2,i))+'<span class="verOriginal">↩ tocar pra ver a mensagem original</span></div>';body=body.slice(i+1)}}
-  var m=body.match(/^\[arquivo:([^\]]+)\]\((https?:[^)]+)\)$/);
-  if(m){var url=m[2],name=m[1];
-    if(/\.(png|jpe?g|webp|gif)(\?|$)/i.test(url))return q+'<a href="'+esc(url)+'" target="_blank" rel="noopener"><img class="att" src="'+esc(url)+'" alt="'+esc(name)+'"></a><div>'+esc(name)+'</div>';
-    if(/\.(webm|mp3|ogg|m4a|wav)(\?|$)/i.test(url))return q+'<audio controls src="'+esc(url)+'"></audio><div>🎧 '+esc(name)+'</div>';
-    return q+'<a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:#4db2ff">📎 '+esc(name)+'</a>';}
+  var m=body.match(/^\[arquivo:([^\]]+)\]\((wetalk:[^)]+|https?:[^)]+)\)(?:\n([\s\S]*))?$/);
+  if(m){var url=m[2],name=m[1],cap=m[3]?'<div>'+linkify(m[3]).replace(/\n/g,'<br>')+'</div>':'';
+    var path=url.indexOf('wetalk:')===0?url.slice(7):null;
+    var srcAttr=path?' data-media-path="'+esc(path)+'"':' src="'+esc(url)+'"';
+    if(/\.(png|jpe?g|webp|gif|heic|heif)$/i.test(name)||/\.(png|jpe?g|webp|gif)(\?|$)/i.test(url))return q+'<img class="att attMedia"'+srcAttr+' alt="'+esc(name)+'">'+cap;
+    if(/\.(mp4|mov|m4v|3gp|webm)$/i.test(name)||/\.(mp4|mov|m4v|3gp)(\?|$)/i.test(url))return q+'<video class="att attMedia" controls playsinline preload="metadata"'+srcAttr+'></video>'+cap;
+    if(/\.(mp3|ogg|m4a|wav|aac)$/i.test(name)||/\.(mp3|ogg|m4a|wav)(\?|$)/i.test(url))return q+'<audio class="attMedia" controls preload="metadata"'+srcAttr+'></audio><div>🎧 Áudio</div>'+cap;
+    return q+'<a class="attMedia" data-media-link="1"'+(path?' data-media-path="'+esc(path)+'"':' href="'+esc(url)+'"')+' target="_blank" rel="noopener" style="color:#4db2ff">📎 '+esc(name)+'</a>'+cap;}
   return q+linkify(body).replace(/\n/g,'<br>');
 }
 function flatBody(b){return String(b||'').replace(/\n/g,' ')}
+function previewBody(b){var m=String(b||'').match(/^\[arquivo:([^\]]+)\]/);if(!m)return b;var n=m[1];if(/\.(png|jpe?g|webp|gif|heic|heif)$/i.test(n))return '📷 Foto';if(/\.(mp4|mov|m4v|3gp|webm)$/i.test(n))return '🎥 Vídeo';if(/\.(mp3|ogg|m4a|wav|aac)$/i.test(n))return '🎧 Áudio';return '📎 '+n}
 var backToReplyId=null;
 function msgElById(id){try{return $('messages').querySelector('[data-msg-id="'+(window.CSS&&CSS.escape?CSS.escape(String(id)):String(id))+'"]')}catch(e){return null}}
 function centerMsg(el){
@@ -1075,24 +1153,70 @@ renderMessages=function(){
       when.appendChild(mb);}
   });
 };
-render=function(){renderAviso();renderGroups();renderMessages();updateTitleBadge()};
+var signedCache={};
+function signMedia(){
+  document.querySelectorAll('[data-media-path]').forEach(function(el){
+    var path=el.getAttribute('data-media-path');
+    var apply=function(url){if(el.getAttribute('data-media-link'))el.href=url;else if(el.src!==url)el.src=url};
+    if(signedCache[path]&&signedCache[path].exp>Date.now()){apply(signedCache[path].url);return}
+    if(el.getAttribute('data-signing'))return;el.setAttribute('data-signing','1');
+    fetch(API+'/storage/v1/object/sign/wetalk-files/'+path.split('/').map(encodeURIComponent).join('/'),{method:'POST',headers:{apikey:APIKEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(j){var u=API+'/storage/v1'+j.signedURL;signedCache[path]={url:u,exp:Date.now()+55*60000};apply(u)})
+    .catch(function(){el.removeAttribute('data-signing')});
+  });
+}
+render=function(){renderAviso();renderGroups();renderMessages();updateTitleBadge();signMedia()};
 $('replyCancel').onclick=function(){if(current)delete replies[current];saveReplies();restoreReply();renderGroups()};
 var _sendMessage=sendMessage;
 sendMessage=function(body){
   if(replyTo&&body.indexOf('[arquivo:')!==0){body='↪ '+replyTo.author_name+': '+String(replyTo.body||'').replace(/\n/g,' ').slice(0,90)+'\n'+body;delete replies[current];saveReplies();restoreReply();}
   return _sendMessage(body);
 };
+var pendingMedia=null,pendingMediaUrl=null;
+function clearMediaPreview(){
+  pendingMedia=null;
+  if(pendingMediaUrl){URL.revokeObjectURL(pendingMediaUrl);pendingMediaUrl=null}
+  $('mediaBar').classList.remove('show');$('mediaCaption').value='';$('mediaThumb').innerHTML='📎';
+  $('mediaSend').disabled=false;$('mediaSend').textContent='Enviar ➤';
+}
+function showMediaPreview(f){
+  clearMediaPreview();pendingMedia=f;pendingMediaUrl=URL.createObjectURL(f);
+  var t=$('mediaThumb');
+  if(/^image\//.test(f.type))t.innerHTML='<img src="'+pendingMediaUrl+'" alt="Prévia da foto">';
+  else if(/^video\//.test(f.type))t.innerHTML='<video src="'+pendingMediaUrl+'" muted playsinline></video>';
+  else if(/^audio\//.test(f.type))t.innerHTML='🎧';
+  else t.innerHTML='📎';
+  $('mediaBar').classList.add('show');$('mediaCaption').focus();
+}
+function uploadMedia(f,groupId){
+  var safe=f.name.replace(/[^\w.\-]+/g,'_');
+  var path=groupId+'/'+me.id+'/'+Date.now()+'-'+safe;
+  return fetch(API+'/storage/v1/object/wetalk-files/'+path.split('/').map(encodeURIComponent).join('/'),
+    {method:'POST',headers:{apikey:APIKEY,Authorization:'Bearer '+session.access_token,'Content-Type':f.type||'application/octet-stream','x-upsert':'true'},body:f})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return path});
+}
 $('attachBtn').onclick=function(){if(!current||!canPost(current))return;$('fileInput').click()};
 $('fileInput').addEventListener('change',function(e){
   var f=e.target.files[0];e.target.value='';if(!f)return;
-  if(f.size>15*1024*1024){alert('Arquivo maior que 15 MB.');return}
-  var path=me.id+'/'+Date.now()+'-'+f.name.replace(/[^\w.\-]+/g,'_');
-  fetch(API+'/storage/v1/object/wetalk-files/'+path,{method:'POST',headers:{apikey:APIKEY,Authorization:'Bearer '+session.access_token,'Content-Type':f.type||'application/octet-stream','x-upsert':'true'},body:f})
-  .then(function(r){if(!r.ok)throw new Error(r.status);
-    var url=API+'/storage/v1/object/public/wetalk-files/'+path;
-    return sendMessage('[arquivo:'+f.name+']('+url+')');})
-  .catch(function(){alert('Envio de arquivo ainda não ativado no servidor. Raphael: rode o SQL do WETALK X (cria o espaço de arquivos) e tente de novo.')});
+  if(f.size>15*1024*1024){alert('Mídia maior que 15 MB. Manda um vídeo mais curto ou comprimido.');return}
+  showMediaPreview(f);
 });
+$('mediaCancel').onclick=clearMediaPreview;
+$('mediaSend').onclick=function(){
+  if(!pendingMedia||!current||!canPost(current))return;
+  var f=pendingMedia,cap=$('mediaCaption').value.trim(),gid=current;
+  $('mediaSend').disabled=true;$('mediaSend').textContent='⏳ Enviando…';
+  uploadMedia(f,gid).then(function(path){
+    var body='[arquivo:'+f.name+'](wetalk:'+path+')'+(cap?'\n'+cap:'');
+    clearMediaPreview();forceScroll=true;
+    return sendMessage(body);
+  }).catch(function(){
+    $('mediaSend').disabled=false;$('mediaSend').textContent='Enviar ➤';
+    alert(isOwner?'Foto/vídeo ainda não ativado no servidor. Roda o SQL WETALK LÍDERES no CONTROL (uma vez) e tenta de novo.':'Foto/vídeo ainda não ativado no servidor. Avise o Raphael pra rodar o SQL WETALK LÍDERES no CONTROL.');
+    if(isOwner)showLideresBanner();
+  });
+};
 $('profileBtn').onclick=function(){
   $('profName').value=profile.name||me.name||'';
   $('profUser').value=profile.username||String(me.email||'').split('@')[0];
@@ -1102,12 +1226,21 @@ $('profileBtn').onclick=function(){
 };
 $('profCancel').onclick=function(){$('profileDlg').close()};
 $('profSave').onclick=function(){
-  profile={name:$('profName').value.trim()||me.name,username:$('profUser').value.trim().replace(/^@/,'').toLowerCase(),bio:$('profBio').value.trim()};
+  profile={name:$('profName').value.trim()||me.name,username:$('profUser').value.trim().replace(/^@/,'').toLowerCase(),bio:$('profBio').value.trim(),avatar_url:profile.avatar_url||null};
   me.name=profile.name;
-  try{localStorage.setItem('wetalk-profile',JSON.stringify(profile))}catch(e){}
-  $('subtitle').textContent=me.name+' · @'+profile.username+(profile.bio?' · '+profile.bio:'');
-  $('profileDlg').close();
-  if(online)api('/rest/v1/portal_chat_profiles',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:me.id,display_name:profile.name,username:profile.username,bio:profile.bio,updated_at:new Date().toISOString()})}).catch(function(){});
+  var photo=$('profPhoto').files[0];
+  var finish=function(){
+    try{localStorage.setItem('wetalk-profile',JSON.stringify(profile))}catch(e){}
+    profilesById[me.id]={user_id:me.id,display_name:profile.name,username:profile.username,bio:profile.bio,avatar_url:profile.avatar_url};
+    $('subtitle').textContent=me.name+' · @'+profile.username+(profile.bio?' · '+profile.bio:'');
+    $('profileDlg').close();render();
+    if(online)api('/rest/v1/portal_chat_profiles',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:me.id,display_name:profile.name,username:profile.username,bio:profile.bio,avatar_url:profile.avatar_url,updated_at:new Date().toISOString()})}).catch(function(){});
+  };
+  if(photo){
+    if(photo.size>15*1024*1024){alert('Foto maior que 15 MB.');return}
+    uploadMedia(photo,'avatars').then(function(path){profile.avatar_url='wetalk:'+path;finish()})
+    .catch(function(){alert('Não consegui enviar a foto. O servidor de arquivos precisa do SQL WETALK LÍDERES.');finish()});
+  }else finish();
 };
 $('panelBtn').onclick=function(){
   var today=new Date().toDateString();
