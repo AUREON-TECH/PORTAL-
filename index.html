@@ -2237,7 +2237,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             <div class="access-filters" role="group" aria-label="Filtrar pessoas"><button type="button" data-access-filter="all" aria-pressed="true">Todos</button><button type="button" data-access-filter="active" aria-pressed="false">✅ Ativos</button><button type="button" data-access-filter="inactive" aria-pressed="false">⏸ Inativos</button></div>
             <div id="accessMembers"></div>
             <p id="accessMessage" role="status"></p><button id="newMember" class="btn" type="button">+ Pessoa</button>
-            <details class="base-status" aria-label="Aureon Base" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">✦ AUREON BASE e proteção de dados — tocar pra abrir</summary><p id="aureonBaseStatus">Identidade preparada para a Aureon Base. Hoje o login aprovado roda no servidor atual do PORTAL X; a conta da equipe será ligada ao projeto da Aureon Base quando Raphael ativar o projeto e o CORS dela.</p><p id="privateDataStatus">🔒 Proteção dos dados: aguardando conferência do administrador.</p><div class="row"><button type="button" class="btn" id="protectPrivateData">Proteger dados agora</button><button type="button" class="btn" id="copyAureonmailSql">Copiar SQL AUREONMAIL</button><a class="btn" href="https://aureonbase.vercel.app/health" target="_blank" rel="noopener">Ver Aureon Base no ar</a></div></details>
+            <details class="base-status" aria-label="Aureon Base" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">✦ AUREON BASE e proteção de dados — tocar pra abrir</summary><p id="aureonBaseStatus">Identidade preparada para a Aureon Base. Hoje o login aprovado roda no servidor atual do PORTAL X; a conta da equipe será ligada ao projeto da Aureon Base quando Raphael ativar o projeto e o CORS dela.</p><p id="privateDataStatus">🔒 Proteção dos dados: aguardando conferência do administrador.</p><div class="row"><button type="button" class="btn" id="protectPrivateData">Proteger dados agora</button><button type="button" class="btn" id="copyAureonmailSql">Copiar SQL AUREONMAIL</button><button type="button" class="btn" id="copyFullAccessSql">Copiar SQL acesso completo (LX/DIÁRIO/CUSTO)</button><a class="btn" href="https://aureonbase.vercel.app/health" target="_blank" rel="noopener">Ver Aureon Base no ar</a></div></details>
         </section>
     </div>
     <div id="toast" role="status" class="toast hidden"></div>
@@ -2449,7 +2449,7 @@ brandIcons['FAMA X']='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
                 APIKEY = 'sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB',
                 SESSION_KEY = 'portal-x-session-v1',
                 CACHE_KEY = 'portal-x-catalog-cache-v2',
-                CATALOG_VERSION = 85,
+                CATALOG_VERSION = 86,
                 CORE_APP_IDS = ['raiox','lx-strategic','agenda-task','pulso-x','chat-equipe','board','diario-de-bordo','repo-modulo-de-treinamentos','atlas','perfil-x','comissao-x','custo-de-brindes','termometro-equipe','bmw','nexus','jogo-multiproprietario','livro-x','mente-x','estoico-x','evolve-x'],
                 SESSION_MAX_AGE = 30 * 24 * 3600 * 1000;
             let stayConnected = false,
@@ -2546,6 +2546,47 @@ brandIcons['FAMA X']='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
                 } catch { return null }
             }
             function isOwnerSession(session) { return OWNER_EMAILS.includes(sessionEmail(session)) }
+            // Ordem do Raphael (02/01/2027): Paulo Victor, Felipe Ribeiro e
+            // Josyene Freitas com acesso completo a todos os 21 aplicativos,
+            // incluindo os que eram só dele. CONTROL continua só do Raphael.
+            // Vale só com a conta aprovada/ativa no CONTROL; cadastro novo
+            // continua pendente até ele aprovar manualmente.
+            const FULL_ACCESS_PEOPLE = [
+                {name:'Paulo Victor', emails:['pauloportal@gmail.com'], usernames:['paulo.victor','paulovictor','paulo'], names:['paulo victor']},
+                {name:'Felipe Ribeiro', emails:['felipeportal@gmail.com'], usernames:['felipe.ribeiro','feliperibeiro','felipe'], names:['felipe ribeiro']},
+                {name:'Josyene Freitas', emails:['josyeneportal@gmail.com'], usernames:['josyene','josyene.freitas','josyenefreitas','josyene.aparecida','josi'], names:['josyene freitas','josyene aparecida de freitas','josyene aparecida','josiane freitas']}
+            ];
+            const foldPerson = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
+            function fullAccessPerson(identity) {
+                if (!identity) return null;
+                const email = String(identity.email || identity.aureonmail || identity.auth_email || '').trim().toLowerCase();
+                const name = foldPerson(identity.display_name || identity.name || '');
+                const username = email.split('@')[0];
+                const isAureonmail = /@aureonmail(\.invalid)?$/.test(email);
+                return FULL_ACCESS_PEOPLE.find(p =>
+                    p.emails.includes(email) ||
+                    (isAureonmail && p.usernames.includes(username)) ||
+                    (name && p.names.includes(name))
+                ) || null;
+            }
+            const FULL_ACCESS_SQL = `-- Acesso completo (Paulo Victor, Felipe Ribeiro e Josyene Freitas):
+-- LX X, DIÁRIO X e CUSTO X leem o conteúdo de portal_pages, hoje só do dono.
+-- Rodar 1x no Supabase do PORTAL X > SQL Editor. CONTROL continua só do Raphael.
+drop policy if exists "acesso completo le paginas" on public.portal_pages;
+create policy "acesso completo le paginas" on public.portal_pages
+  for select to authenticated using (
+    exists (
+      select 1 from public.portal_members m
+      where m.user_id = auth.uid() and m.active and (
+        lower(m.email) in ('pauloportal@gmail.com','felipeportal@gmail.com','josyeneportal@gmail.com')
+        or split_part(lower(m.email),'@',1) in ('paulo.victor','paulovictor','paulo','felipe.ribeiro','feliperibeiro','felipe','josyene','josyene.freitas','josyenefreitas','josyene.aparecida','josi')
+        or lower(m.display_name) like 'paulo victor%'
+        or lower(m.display_name) like 'felipe ribeiro%'
+        or lower(m.display_name) like 'josyene%freitas%'
+        or lower(m.display_name) like 'josyene aparecida%'
+      )
+    )
+  );`;
             // AUREONMAIL: identidade interna da equipe. A pessoa vê nome@aureonmail;
             // o servidor de autenticação guarda um alias interno equivalente.
             const AUREONMAIL_AUTH_DOMAIN = 'aureonmail.invalid';
@@ -2597,8 +2638,9 @@ brandIcons['FAMA X']='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
                         public_access: a.public_access,
                         locked: !!a.locked
                     }));
-                    if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
+                    if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if ((portalOwner || portalFullAccess) && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if ((portalOwner || portalFullAccess) && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if ((portalOwner || portalFullAccess) && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                     portalOwner = !!cached.owner || isOwnerSession(loadSavedSession());
+                    portalFullAccess = !!cached.fullAccess && !portalOwner;
                     apps = canonicalApps(apps);
                     if (portalOwner && !CORE_APP_IDS.every(id => apps.some(a => a.id === id))) { localStorage.removeItem(CACHE_KEY); apps = []; return false; }
                     usingCache = true;
@@ -2611,6 +2653,7 @@ brandIcons['FAMA X']='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
                 }
             }
             let portalOwner = false,
+                portalFullAccess = false,
                 pendingBadgeCount = null,
                 pendingOldCount = 0,
                 portalSession = null,
@@ -2799,7 +2842,7 @@ on conflict do nothing;`;
             }
             async function catalog(session) {
                 const request = ++catalogRequest;
-                const previousSignature = apps.length ? gridSignature(apps, portalOwner) : null;
+                const previousSignature = apps.length ? gridSignature(apps, portalOwner || portalFullAccess) : null;
                 let token = session?.access_token;
                 if (session && session.expires_at < Date.now() / 1000 + 30) {
                     const fresh = await api('/auth/v1/token?grant_type=refresh_token', {
@@ -2824,12 +2867,15 @@ on conflict do nothing;`;
                 if (session) {
                     [owners, members, grants, prefs] = await Promise.all([
                         api('/rest/v1/portal_owners?select=user_id', {}, token).catch(() => null),
-                        api('/rest/v1/portal_members?select=id,active,user_id', {}, token).catch(() => null),
+                        api('/rest/v1/portal_members?select=id,active,user_id,display_name,email', {}, token).catch(() => null),
                         api('/rest/v1/portal_app_grants?select=member_id,app_id', {}, token).catch(() => null),
                         portalUserId ? api('/rest/v1/portal_user_preferences?select=apps&user_id=eq.' + encodeURIComponent(portalUserId), {}, token).catch(() => null) : Promise.resolve(null)
                     ]);
                     isOwner = !!owners?.length || isOwnerSession(session);
                     if (!isOwner && !members?.some(m => m.active)) throw Error('Seu acesso ainda não foi liberado por Raphael.');
+                    // Acesso completo: só a própria conta aprovada/ativa dos três.
+                    const ownMember = (members || []).find(m => m.active && (!portalUserId || m.user_id === portalUserId));
+                    portalFullAccess = !isOwner && !!ownMember && !!fullAccessPerson({...ownMember, email: ownMember.email || sessionEmail(session)});
                 }
                 let rows = await appsRequest.catch(() => null);
                 if (!Array.isArray(rows) || !rows.length) {
@@ -2859,7 +2905,7 @@ on conflict do nothing;`;
                     for (const a of OWNER_FALLBACK_APPS) if (!byId.has(a.id)) byId.set(a.id, a);
                     rows = [...byId.values()]
                         .filter(a => String(a.name || '').trim().toUpperCase() !== 'CONTROL')
-                        .map(a => ({...a, locked: isAdminOnlyApp(a) || !(explicitPackage ? grantedIds.has(a.id) : (publicIds.includes(a.id) || a.public_access || grantedIds.has(a.id)))}));
+                        .map(a => ({...a, locked: portalFullAccess ? false : (isAdminOnlyApp(a) || !(explicitPackage ? grantedIds.has(a.id) : (publicIds.includes(a.id) || a.public_access || grantedIds.has(a.id))))}));
                 }
                 portalOwner = isOwner;
                 portalSession = session;
@@ -2882,7 +2928,7 @@ on conflict do nothing;`;
                         locked: !!a.locked
                     }
                 });
-                if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if (portalOwner && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if (portalOwner && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
+                if (!apps.some(a => a.id === 'pulso-x')) apps.push(normalized({id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',area:'people'})); if (!apps.some(a => a.id === 'chat-equipe')) apps.push(normalized({id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'})); if ((portalOwner || portalFullAccess) && !apps.some(a => a.id === 'perfil-x')) apps.push(normalized({id:'perfil-x',name:'PERFIL X',description:'Onde acertamos e erramos no perfil: Q × NQ, venda e cancelamento',url:'https://aureon-tech.github.io/PORTAL-/perfil-x/',symbol:'PX',color:'#e8c766',category:'management',area:'strategy'})); if ((portalOwner || portalFullAccess) && !apps.some(a => a.id === 'comissao-x')) apps.push(normalized({id:'comissao-x',name:'COMISSÃO X',description:'Seu borderô e as comissões da equipe, mês a mês',url:'https://aureon-tech.github.io/PORTAL-/comissao-x/',symbol:'CX',color:'#2fbf71',category:'management',area:'strategy'})); if ((portalOwner || portalFullAccess) && !apps.some(a => a.id === 'jogo-multiproprietario')) apps.push(normalized({id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management',area:'people'}));
                 if (isOwner) {
                     for (const custom of saved) {
                         if (!rows.some(a => a.id === custom.id) && custom.id && valid(custom.url)) apps.push(normalized(custom));
@@ -2902,10 +2948,11 @@ on conflict do nothing;`;
                         apps,
                         userId: portalUserId,
                         owner: isOwner,
+                        fullAccess: portalFullAccess,
                         savedAt: Date.now()
                     })); else localStorage.removeItem(CACHE_KEY);
                 } catch {}
-                if (!previousSignature || previousSignature !== gridSignature(apps, portalOwner)) render();
+                if (!previousSignature || previousSignature !== gridSignature(apps, portalOwner || portalFullAccess)) render();
                 markGridReady();
                 if (isOwner) { setTimeout(()=>seedPrivatePages(false),800); refreshPendingBadge(); loadCommands(); }
                 else {
@@ -2920,6 +2967,7 @@ on conflict do nothing;`;
                     const token = portalSession?.access_token;
                     catalogRequest++;
                     portalOwner = false;
+                    portalFullAccess = false;
                     portalSession = null;
                     portalUserId = null;
                     clearSavedSession();
@@ -3110,6 +3158,7 @@ on conflict do nothing;`;
                     const saved = loadSavedSession();
                     if (!saved) {
                         portalOwner = false;
+                    portalFullAccess = false;
                         portalSession = null;
                         portalUserId = null;
                         apps = [];
@@ -3143,6 +3192,7 @@ on conflict do nothing;`;
                     }
                     clearSavedSession();
                     portalOwner = false;
+                    portalFullAccess = false;
                     portalSession = null;
                     portalUserId = null;
                     apps = [];
@@ -3296,20 +3346,20 @@ on conflict do nothing;`;
             const SONHOS_2027_URL = '';
             function cardMarkup(a) {
                 const sonhosCard = a.id === 'sonhos-2027';
-                const locked = !!a.locked && !portalOwner;
+                const locked = !!a.locked && !portalOwner && !portalFullAccess;
                 return '<article class="app' + (locked ? ' locked' : '') + '" data-id="' + esc(a.id) + '" tabindex="0" role="link" aria-label="' + (locked ? 'Acesso restrito: ' : 'Abrir ') + esc(a.name) + '" style="--c:' + esc(a.color) + '">' + (sonhosCard || locked ? '' : '<button class="fav ' + (a.favorite ? 'on' : '') + '" type="button" aria-label="' + (a.favorite ? 'Remover dos' : 'Adicionar aos') + ' favoritos: ' + esc(a.name) + '" aria-pressed="' + !!a.favorite + '" data-fav="' + esc(a.id) + '">' + (a.favorite ? '★' : '☆') + '</button><button class="edit" type="button" title="Editar" aria-label="Editar ' + esc(a.name) + '" data-edit="' + esc(a.id) + '">✎</button>') + '<div class="appicon">' + svgIcon(a) + '</div><div class="appname">' + esc(a.name) + '</div><div class="appdesc">' + esc(a.description || '') + '</div>' + (locked ? '<div class="locked-badge">🔒 Restrito</div>' : '') + '</article>'
             }
 
             function launchApp(id) {
                 if (id === 'sonhos-2027') {
-                    if (!portalOwner) return;
+                    if (!portalOwner && !portalFullAccess) return;
                     if (SONHOS_2027_URL) { window.open(SONHOS_2027_URL, '_blank', 'noopener'); return }
                     notify('🌟 SONHOS 2027: o App dos Sonhos ainda não tem link público — abra ele no Muse e publique o Share link pra este card abrir direto. O EVOLVE X continua na busca por “evolve”.');
                     return
                 }
                 const app = apps.find(a => a.id === id) || (id === 'agenda-task' ? { id: 'agenda-task', name: 'AGENDA X', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/' } : null);
                 if (!app) return;
-                if ((app.locked || isAdminOnlyApp(app)) && !portalOwner) { notify('🔒 ' + app.name + ': acesso restrito. Peça a liberação ao Raphael no CONTROL.'); return }
+                if ((app.locked || isAdminOnlyApp(app)) && !portalOwner && !portalFullAccess) { notify('🔒 ' + app.name + ': acesso restrito. Peça a liberação ao Raphael no CONTROL.'); return }
                 if (!portalSession || !portalUserId) {
                     el('loginBackdrop').classList.remove('hidden');
                     el('loginEmail').focus();
@@ -3600,12 +3650,12 @@ on conflict do nothing;`;
                 })();
                 let gridApps = mergedApps.filter(a => fold(a.name) !== 'control');
                 const evolveApp = gridApps.find(a => a.id === 'evolve-x') || null;
-                if (portalOwner && evolveApp) gridApps = gridApps.map(a => a.id === 'evolve-x' ? {id:'sonhos-2027', name:'SONHOS 2027', description: SONHOS_2027_URL ? 'Seus sonhos e metas de 2027 — só você vê' : 'Seus sonhos e metas de 2027 — só você vê · link público pendente', symbol:'🌟', color:'#f0c75e', category:'management', area:'people'} : a);
+                if ((portalOwner || portalFullAccess) && evolveApp) gridApps = gridApps.map(a => a.id === 'evolve-x' ? {id:'sonhos-2027', name:'SONHOS 2027', description: SONHOS_2027_URL ? 'Seus sonhos e metas de 2027' : 'Seus sonhos e metas de 2027 · link público pendente', symbol:'🌟', color:'#f0c75e', category:'management', area:'people'} : a);
                 const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
                 const searchAliases = {'lx-strategic':'lx strategic','agenda-task':'agenda task','chat-equipe':'wetalk zapou chat equipe','diario-de-bordo':'diario bordo','repo-modulo-de-treinamentos':'capta evolve','custo-de-brindes':'custo brindes','termometro-equipe':'termometro equipe pulsador','bmw':'arena x1 bmw','jogo-multiproprietario':'multiproperty jogo','sonhos-2027':'sonhos metas 2027 evolve app dos sonhos'};
                 const exactNameApps = q ? ordered.filter(a => fold(a.name) === q) : [];
                 const found = (exactNameApps.length ? exactNameApps : ordered).filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (searchAliases[a.id] || '') + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
-                if (portalOwner && evolveApp && q && 'evolve x'.includes(q) && found.some(a => a.id === 'sonhos-2027') && !found.some(a => a.id === 'evolve-x')) found.push(evolveApp);
+                if ((portalOwner || portalFullAccess) && evolveApp && q && 'evolve x'.includes(q) && found.some(a => a.id === 'sonhos-2027') && !found.some(a => a.id === 'evolve-x')) found.push(evolveApp);
                 el('count').textContent = found.length === gridApps.length ? String(gridApps.length) : found.length + ' de ' + gridApps.length;
                 document.querySelectorAll('[data-filter]').forEach(b => {
                     b.hidden = !['all','favorite'].includes(b.dataset.filter) && !gridApps.some(a => areaFor(a) === b.dataset.filter);
@@ -3870,7 +3920,8 @@ on conflict do nothing;`;
                 const box = el('accessSummary'); if (!box) return;
                 const ativos = membersForAccess.filter(m => m.active).length;
                 const inativos = membersForAccess.length - ativos;
-                box.innerHTML = '<span class="warn">⏳ ' + (pendingAccessCount === null ? '…' : pendingAccessCount) + ' pendente' + (pendingAccessCount === 1 ? '' : 's') + ' de aprovação</span>' + (pendingOldCount ? '<span class="old">🔴 ' + pendingOldCount + ' há 7+ dias esperando</span>' : '') + '<span class="ok">✅ ' + ativos + ' ativo' + (ativos === 1 ? '' : 's') + '</span><span class="off">⏸ ' + inativos + ' inativo' + (inativos === 1 ? '' : 's') + '</span>';
+                const completos = membersForAccess.filter(m => m.active && fullAccessPerson(m)).length;
+                box.innerHTML = '<span class="warn">⏳ ' + (pendingAccessCount === null ? '…' : pendingAccessCount) + ' pendente' + (pendingAccessCount === 1 ? '' : 's') + ' de aprovação</span>' + (completos ? '<span class="ok">👑 ' + completos + ' com acesso completo (todos os 21 apps)</span>' : '') + (pendingOldCount ? '<span class="old">🔴 ' + pendingOldCount + ' há 7+ dias esperando</span>' : '') + '<span class="ok">✅ ' + ativos + ' ativo' + (ativos === 1 ? '' : 's') + '</span><span class="off">⏸ ' + inativos + ' inativo' + (inativos === 1 ? '' : 's') + '</span>';
             }
             let accessFilter = 'all';
             function applyAccessSearch() {
@@ -3922,12 +3973,14 @@ on conflict do nothing;`;
             function drawAccess() {
                 el('accessMembers').innerHTML = membersForAccess.map(m => {
                     const explicitPackage = hasGrant(m.id, 'pacote-padrao-v236');
-                    const totalApps = m.active ? grantableApps().filter(a => hasGrant(m.id, a.id) || (!explicitPackage && CAPTADOR_PACKAGE.includes(a.id))).length : 0;
+                    const acessoCompleto = m.active && !!fullAccessPerson(m);
+                    const totalApps = acessoCompleto ? 21 : (m.active ? grantableApps().filter(a => hasGrant(m.id, a.id) || (!explicitPackage && CAPTADOR_PACKAGE.includes(a.id))).length : 0);
                     const aberto = openMemberIds.has(m.id || 'new');
                     return '<form data-member="' + esc(m.id || 'new') + '" data-active="' + (m.active ? '1' : '0') + '" data-search="' + esc((m.display_name || '') + ' ' + aureonmailDisplay(m.email || '')) + '" class="msg" style="margin:12px 0">' +
-                    '<div class="member-head" data-member-head><b>' + esc(m.display_name || 'Nova pessoa') + '</b><small>' + esc(aureonmailDisplay(m.email || '')) + '</small><span data-member-status>' + (m.active ? '✅ ativo · ' + totalApps + ' apps' : '⏸ inativo') + '</span><span class="nao-salvo" data-nao-salvo hidden>⚠️ não salvo</span><button type="button" class="btn" data-toggle aria-expanded="' + aberto + '">' + (aberto ? 'Fechar' : 'Editar') + '</button></div>' +
+                    '<div class="member-head" data-member-head><b>' + esc(m.display_name || 'Nova pessoa') + '</b><small>' + esc(aureonmailDisplay(m.email || '')) + '</small><span data-member-status>' + (m.active ? '✅ ativo · ' + totalApps + ' apps' : '⏸ inativo') + '</span>' + (acessoCompleto ? '<span style="background:#d2a35b;color:#111;font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px">👑 ACESSO COMPLETO · todos os 21 apps</span>' : '') + '<span class="nao-salvo" data-nao-salvo hidden>⚠️ não salvo</span><button type="button" class="btn" data-toggle aria-expanded="' + aberto + '">' + (aberto ? 'Fechar' : 'Editar') + '</button></div>' +
                     '<div data-member-body' + (aberto ? '' : ' hidden') + '>' +
                     '<label class="field">Nome<input name="name" value="' + esc(m.display_name) + '" required maxlength="100"></label><label class="field">AUREONMAIL<input name="email" type="text" value="' + esc(aureonmailDisplay(m.email || '')) + '" autocomplete="off" placeholder="nome@aureonmail"></label><label class="field">Redefinir senha no CONTROL<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Preencha só para trocar a senha"></label><label style="display:block;margin:14px 0"><input name="active" type="checkbox" ' + (m.active ? 'checked' : '') + '> AUREONMAIL ativo (desmarcar corta tudo)</label>' +
+                    (acessoCompleto ? '<p style="margin:10px 0;color:#e8c87e"><b>👑 Acesso completo liberado pelo Raphael:</b> abre todos os 21 aplicativos, incluindo LX X, ATLAS X, PERFIL X, COMISSÃO X, TERMÔMETRO X, NEXUS X, DIÁRIO X, CUSTO X e SONHOS 2027. O CONTROL continua só do Raphael.</p>' : '') +
                     '<div class="row" style="margin:10px 0"><button type="button" class="btn" data-pacote>Marcar pacote padrão (10 apps)</button><button type="button" class="btn" data-padrao>Só RAIO/CAPTA/ARENA/FAMA (4 apps)</button></div>' +
                     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + grantableApps().map(a => '<label><input type="checkbox" name="app" value="' + esc(a.id) + '" ' + ((hasGrant(m.id, a.id) || (!explicitPackage && CAPTADOR_PACKAGE.includes(a.id))) ? 'checked' : '') + '> ' + esc(a.name) + '</label>').join('') + '</div>' +
                     '<div class="row" style="margin-top:16px"><button type="submit" class="btn btn-primary">Salvar acesso</button><button type="button" class="btn" data-copy-liberado>📋 Copiar mensagem de acesso liberado</button><button type="button" class="btn" data-whats-liberado>💬 Mandar no WhatsApp</button></div><span data-save-message role="status" style="display:block;margin-top:8px"></span></div></form>';
@@ -4121,9 +4174,9 @@ on conflict do nothing;`;
                 pendingAccessCount = rows.length; pendingBadgeCount = rows.length; pendingOldCount = rows.filter(r => (diasPendente(r.created_at) ?? 0) >= 7).length; updateAccessSummary(); paintPendingBadge();
                 if(!rows.length){ box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><p>Nenhum AUREONMAIL pendente. Quando um profissional criar o dele, ele aparece aqui no CONTROL pra você aprovar.</p>'; return; }
                 box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes ('+rows.length+')'+(pendingOldCount ? ' · 🔴 '+pendingOldCount+' há 7+ dias' : '')+'</h3><p>Confira quem pediu e aprove ou recuse — o pacote padrão de 10 apps já vem marcado (RAIO X, PULSO X, WETALK X, CAPTA X, ARENA X, LIVRO X, MENTE X, ESTOICO X, EVOLVE X e FAMA X); você aprova manualmente e pode desmarcar/marcar em “ajustar aplicativos”. AGENDA X, BOARD X e MULTIPROPERTY X vêm desmarcados.'+(pendingOldCount ? ' <b style="color:#fca5a5">🔴 Quem está em vermelho espera há 7 dias ou mais — a pessoa está travada sem entrar, decide primeiro.</b>' : '')+'</p>'+rows.map((r,idx)=>
-                    '<form data-request="'+esc(r.id)+'" class="access-request'+((diasPendente(r.created_at) ?? 0) >= 7 ? ' atrasado' : '')+'"><h3>'+esc(r.display_name)+' <span class="fila">pedido '+(idx+1)+' de '+rows.length+(idx===0 && rows.length>1 ? ' · mais antigo' : '')+'</span></h3>'+
+                    '<form data-request="'+esc(r.id)+'" class="access-request'+((diasPendente(r.created_at) ?? 0) >= 7 ? ' atrasado' : '')+'"><h3>'+esc(r.display_name)+' <span class="fila">pedido '+(idx+1)+' de '+rows.length+(idx===0 && rows.length>1 ? ' · mais antigo' : '')+'</span>'+(fullAccessPerson(r) ? ' <span style="background:#d2a35b;color:#111;font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px">👑 ACESSO COMPLETO ao aprovar</span>' : '')+'</h3>'+(fullAccessPerson(r) ? '<p style="margin:6px 0;color:#e8c87e">Ao aprovar, esta conta abre <b>todos os 21 aplicativos</b> (acesso completo do Paulo, Felipe e Josyene). Confira se é a pessoa certa antes de aprovar. CONTROL continua só seu.</p>' : '')+
                     '<div class="meta"><b>'+esc(r.aureonmail || aureonmailDisplay(r.email))+'</b>'+(r.sala ? ' · '+esc(r.sala) : '')+(r.funcao ? ' · '+esc(r.funcao) : '')+'<br>Pedido em '+esc(new Date(r.created_at).toLocaleString('pt-BR'))+' · esperando '+((diasPendente(r.created_at) ?? 0) >= 7 ? '<span class="espera-atrasada">'+esc(esperaPedido(r.created_at))+' 🔴</span>' : esc(esperaPedido(r.created_at)))+'</div>'+
-                    '<details class="apps-details"><summary data-apps-summary>📱 '+grantableApps().filter(a=>CAPTADOR_PACKAGE.includes(a.id)).length+' aplicativos marcados (pacote padrão) — toque pra ajustar</summary><div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+(CAPTADOR_PACKAGE.includes(a.id)?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div></details>'+
+                    '<details class="apps-details"><summary data-apps-summary>📱 '+(fullAccessPerson(r) ? grantableApps().length : grantableApps().filter(a=>CAPTADOR_PACKAGE.includes(a.id)).length)+' aplicativos marcados'+(fullAccessPerson(r) ? ' (acesso completo)' : ' (pacote padrão)')+' — toque pra ajustar</summary><div class="apps">'+grantableApps().map(a=>'<label><input type="checkbox" name="app" value="'+esc(a.id)+'" '+((fullAccessPerson(r) || CAPTADOR_PACKAGE.includes(a.id))?'checked':'')+'> '+esc(a.name)+'</label>').join('')+'</div></details>'+
                     '<div class="row"><button type="submit" class="btn btn-primary">✅ Aprovar acesso</button><button type="button" class="btn btn-danger" data-reject>Recusar</button><span data-req-message role="status"></span></div></form>'
                 ).join('');
                 box.querySelectorAll('form[data-request]').forEach(form=>{
@@ -4203,6 +4256,8 @@ on conflict do nothing;`;
             const protectBtn = el('protectPrivateData'); if(protectBtn) protectBtn.onclick=()=>seedPrivatePages(true);
             const copyBaseSql = el('copyAureonmailSql');
             if (copyBaseSql) copyBaseSql.onclick = async () => { try { await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); copyBaseSql.textContent = 'SQL copiado ✓'; } catch { copyBaseSql.textContent = 'Não consegui copiar'; } };
+            const copyFullSql = el('copyFullAccessSql');
+            if (copyFullSql) copyFullSql.onclick = async () => { try { await navigator.clipboard.writeText(FULL_ACCESS_SQL); copyFullSql.textContent = 'SQL acesso completo copiado ✓'; } catch { copyFullSql.textContent = 'Não consegui copiar'; } };
             el('manageAccess').onclick = async () => {
                 if (!portalOwner) return;
                 el('accessBackdrop').classList.remove('hidden');
@@ -4254,6 +4309,7 @@ on conflict do nothing;`;
                 if (e.key === 'portal-x-logout' && portalSession) {
                     catalogRequest++;
                     portalOwner = false;
+                    portalFullAccess = false;
                     portalSession = null;
                     portalUserId = null;
                     apps = [];
