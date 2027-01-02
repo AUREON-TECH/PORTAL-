@@ -617,9 +617,19 @@ function render(filter){
  if(vt)vt.addEventListener('click',()=>{filtro='todos';render('');});
  out.querySelectorAll('.sug-busca').forEach(b=>b.addEventListener('click',()=>{filtro='todos';render(b.dataset.nome);}));
  document.getElementById('clearBtn').addEventListener('click',()=>{
+  const pt0=document.getElementById('pasteText');
+  const salva={rawRows:rawRows,headers:headers,nameCol:nameCol,valueCols:valueCols,valueCol:valueCol,fileName:fileName,filtro:filtro,ordenar:ordenar,detalheNome:detalheNome,total:total,pessoas:items.length,colada:pt0?pt0.value:''};
   rawRows=[];items=[];total=0;lancamentos=0;fileName='';filtro='todos';ordenar='maior';detalheNome='';ignoradas=[];totalDeclarado=null;linhasTotal=0;
   document.getElementById('f').value='';const pt=document.getElementById('pasteText');if(pt)pt.value='';const ps=document.getElementById('pasteStatus');if(ps)ps.textContent='';
-  out.innerHTML='<p class="small" style="margin-top:16px">Planilha limpa. Suba outra quando quiser — continua tudo só neste aparelho.</p>';
+  out.innerHTML='<p class="small" style="margin-top:16px">Planilha limpa ('+esc(salva.fileName||'planilha')+' · '+salva.pessoas+' pessoas · total '+brl(salva.total)+'). Suba outra quando quiser — continua tudo só neste aparelho.</p>'+
+   '<p style="margin-top:10px"><button type="button" class="btn" id="undoClearBtn">↩️ Desfazer e trazer a planilha de volta</button></p>';
+  document.getElementById('undoClearBtn').addEventListener('click',()=>{
+   rawRows=salva.rawRows;headers=salva.headers;nameCol=salva.nameCol;valueCols=salva.valueCols;valueCol=salva.valueCol;fileName=salva.fileName;filtro=salva.filtro;ordenar=salva.ordenar;detalheNome=salva.detalheNome;
+   const pt2=document.getElementById('pasteText');if(pt2)pt2.value=salva.colada;
+   compute();render('');
+   const ps2=document.getElementById('pasteStatus');
+   if(ps2&&salva.colada)ps2.innerHTML='<b class="green">✅ Planilha restaurada</b> — '+items.length+' pessoas, total '+brl(total)+' na coluna '+esc(colLabel(valueCol))+'.';
+  });
  });
  document.getElementById('csvBtn').addEventListener('click',e=>baixarRankingCsv(e.target));
  const confBtn=document.getElementById('confCsvBtn');if(confBtn)confBtn.addEventListener('click',e=>baixarConferenciaCsv(e.target));
