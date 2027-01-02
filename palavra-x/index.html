@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PALAVRA X · Mensagem do dia pra você</title>
+<meta name="description" content="Uma palavra da Bíblia feita pra você, todos os dias: versículo, aplicação pro seu dia e um carinho pra começar bem.">
+<meta name="theme-color" content="#0a0a0c">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 480px at 50% -120px,rgba(255,179,71,.20),transparent 62%),
+      radial-gradient(700px 420px at 88% 108%,rgba(240,199,94,.10),transparent 60%),
+      #0a0a0c;
+    color:#f7f2e7;min-height:100dvh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{width:44px;height:44px;flex:0 0 auto;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,rgba(255,179,71,.30),#171410 58%,#0c0c0e);
+    border:1px solid rgba(255,179,71,.62);color:#ffb347;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 16px rgba(255,179,71,.16)}
+  .brand-mark svg{width:26px;height:26px}
+  .brand-name{font-weight:900;letter-spacing:.14em;font-size:17px;white-space:nowrap}
+  .brand-name b{color:#ffb347}
+  .brand-sub{font-size:11.5px;color:#cbbd9d;letter-spacing:.06em;margin-top:1px;white-space:nowrap}
+  .back{color:#e8c87e;text-decoration:none;font-weight:700;font-size:13.5px;border:1px solid rgba(232,200,126,.42);
+    padding:9px 14px;border-radius:999px;white-space:nowrap;background:rgba(232,200,126,.06)}
+  .back:active{transform:scale(.98)}
+  .card{border:1px solid rgba(255,179,71,.34);border-radius:24px;padding:30px 26px 26px;text-align:center;
+    background:linear-gradient(165deg,rgba(255,179,71,.10),rgba(20,18,14,.92) 42%,#101012);
+    box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+  .dove{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 32%,rgba(255,214,150,.34),rgba(255,179,71,.10) 58%,rgba(0,0,0,.24));
+    border:1px solid rgba(255,179,71,.55);color:#ffb347;box-shadow:0 0 34px rgba(255,179,71,.24)}
+  .dove svg{width:42px;height:42px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.22em;color:#ffb347;text-transform:uppercase}
+  h1{font-size:clamp(25px,5.6vw,36px);line-height:1.16;margin:10px 0 6px;font-weight:900}
+  h1 .nome{color:#ffd98a}
+  .date{color:#cbbd9d;font-size:14px}
+  .date::first-letter{text-transform:uppercase}
+  .extra-tag{display:none;margin:14px auto 0;width:fit-content;max-width:100%;font-size:12.5px;font-weight:700;color:#0d0b07;
+    background:linear-gradient(90deg,#ffb347,#f0c75e);border-radius:999px;padding:6px 14px}
+  .extra-tag.on{display:block}
+  blockquote{margin:24px 0 0;padding:0}
+  .verse{font-family:Georgia,"Times New Roman",serif;font-size:clamp(21px,4.8vw,29px);line-height:1.45;font-style:italic;color:#fffaf0}
+  .verse::before{content:"“";color:#ffb347}
+  .verse::after{content:"”";color:#ffb347}
+  .ref{margin-top:14px;font-weight:800;letter-spacing:.08em;color:#e8c87e;font-size:14.5px;text-transform:uppercase}
+  .apply{margin:24px auto 0;max-width:560px;text-align:left;border:1px solid rgba(232,200,126,.30);border-radius:16px;
+    background:rgba(232,200,126,.07);padding:16px 18px}
+  .apply b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffb347;margin-bottom:7px}
+  .apply p{margin:0;font-size:16.5px;line-height:1.55;color:#f3ead6}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+  button{font:inherit;cursor:pointer;border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px;border:1px solid transparent}
+  button:active{transform:scale(.98)}
+  .btn-main{background:linear-gradient(90deg,#ffb347,#f0c75e);color:#171106;box-shadow:0 10px 26px rgba(255,179,71,.28)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:#f7f2e7;border-color:rgba(232,200,126,.42)}
+  .btn-today{display:none;background:transparent;color:#ffd98a;border-color:rgba(255,179,71,.55)}
+  .btn-today.on{display:inline-block}
+  .status{min-height:22px;margin:14px 0 0;color:#ffd98a;font-size:14px;font-weight:700}
+  .ask{display:none;margin-top:8px}
+  .ask.on{display:block}
+  .ask p{color:#e9dfc9;line-height:1.55;font-size:16px;margin:6px auto 16px;max-width:480px}
+  .ask-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .ask input{font:inherit;font-size:16px;padding:13px 16px;border-radius:999px;border:1px solid rgba(232,200,126,.5);
+    background:#14120e;color:#fffaf0;min-width:min(280px,82vw);text-align:center;outline:none}
+  .ask input:focus{border-color:#ffb347;box-shadow:0 0 0 3px rgba(255,179,71,.22)}
+  .foot{margin-top:22px;text-align:center;color:#b8ab8d;font-size:13.5px;line-height:1.6;padding:0 8px}
+  .trocar{background:none;border:0;color:#cbbd9d;font-size:13px;font-weight:700;text-decoration:underline;
+    text-underline-offset:3px;padding:6px 8px;margin-top:6px}
+  @media(max-width:520px){
+    .wrap{padding:14px 12px 34px}
+    .card{padding:24px 18px 22px;border-radius:20px}
+    .actions button{flex:1 1 42%;padding:13px 10px}
+    .btn-main{flex-basis:100%}
+    .brand-sub{display:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C9.5 5 5.5 4.6 3 5.5v13c2.5-.9 6.5-.5 9 1.5 2.5-2 6.5-2.4 9-1.5v-13c-2.5-.9-6.5-.5-9 1.5Zm0 0v13"/><path d="M12 2.2v1.7M5.4 3.2l1.1 1.4M18.6 3.2l-1.1 1.4"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">PALAVRA <b>X</b></span>
+        <span class="brand-sub" style="display:block">PORTAL X · mensagem do dia</span>
+      </span>
+    </div>
+    <a class="back" href="../">← Voltar ao portal</a>
+  </header>
+
+  <section class="card" aria-label="Sua mensagem de hoje">
+    <div class="dove" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C9.5 5 5.5 4.6 3 5.5v13c2.5-.9 6.5-.5 9 1.5 2.5-2 6.5-2.4 9-1.5v-13c-2.5-.9-6.5-.5-9 1.5Zm0 0v13"/><path d="M12 2.2v1.7M5.4 3.2l1.1 1.4M18.6 3.2l-1.1 1.4"/><path d="M7.2 10.2c1.4-.5 3.1-.3 4.3.6M16.8 10.2c-1.4-.5-3.1-.3-4.3.6"/></svg>
+    </div>
+
+    <div id="askBox" class="ask">
+      <div class="kicker">Uma palavra pra você</div>
+      <h1>Que bom te ver por aqui!</h1>
+      <p>Todo dia tem uma mensagem da Bíblia feita pra você — diferente pra cada pessoa. Como posso te chamar?</p>
+      <form class="ask-row" id="askForm">
+        <input id="askName" type="text" autocomplete="name" maxlength="60" placeholder="Seu nome" aria-label="Seu nome">
+        <button class="btn-main" type="submit">Receber minha mensagem</button>
+      </form>
+      <p class="status" id="askStatus" role="status"></p>
+    </div>
+
+    <div id="msgBox" hidden>
+      <div class="kicker">Sua mensagem de hoje</div>
+      <h1 id="greeting">Bom dia!</h1>
+      <div class="date" id="todayLabel"></div>
+      <div class="extra-tag" id="extraTag">✦ Uma palavra extra pra você — a sua de hoje continua guardada</div>
+      <blockquote>
+        <p class="verse" id="verseText"></p>
+        <footer class="ref" id="verseRef"></footer>
+      </blockquote>
+      <div class="apply">
+        <b>Pra viver hoje</b>
+        <p id="applyText"></p>
+      </div>
+      <div class="actions">
+        <button class="btn-main" id="btnCopy" type="button">📋 Copiar mensagem</button>
+        <button class="btn-ghost" id="btnShare" type="button">💬 Compartilhar</button>
+        <button class="btn-ghost" id="btnAnother" type="button">🕊️ Ver outra palavra</button>
+        <button class="btn-today" id="btnToday" type="button">↩ Voltar à minha de hoje</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <button class="trocar" id="btnTrocar" type="button">Não é você? Trocar o nome</button>
+    </div>
+  </section>
+
+  <p class="foot">Sua mensagem é só sua: cada pessoa recebe uma palavra diferente, e amanhã tem uma nova esperando por você.<br>
+  Que o seu dia seja leve, com fé, coragem e um coração em paz. 🙏</p>
+</main>
+
+<script>
+(function(){
+'use strict';
+/* PALAVRA X — mensagem do dia por pessoa.
+   Sorteio estável: hash(nome/e-mail da pessoa + data de hoje em America/Sao_Paulo)
+   sobre o banco de versículos. Mesma pessoa + mesmo dia = mesma mensagem,
+   mesmo reabrindo. Outra pessoa = outra mensagem. Amanhã = mensagem nova. */
+var VERSICULOS=[
+['Salmos 118:24','Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.','Antes de correr, agradeça por uma coisa boa de hoje. Gratidão muda o jeito de enxergar o dia inteiro.'],
+['Lamentações 3:22-23','As misericórdias do Senhor são a causa de não sermos consumidos; novas são cada manhã; grande é a tua fidelidade.','Hoje é um recomeço de verdade. Não carregue ontem nas costas: receba o dia novo com o coração leve.'],
+['Isaías 41:10','Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus; eu te fortaleço, e te ajudo, e te sustento com a destra da minha justiça.','Você não está sozinho na luta de hoje. Respire fundo e dê o próximo passo com coragem.'],
+['Josué 1:9','Sê forte e corajoso; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo por onde quer que andares.','Coragem não é ausência de medo: é andar mesmo com medo, sabendo que Deus vai com você.'],
+['Salmos 46:1','Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.','Se o dia apertar, pare um minuto e descanse em Deus antes de reagir. Ele é socorro presente, não distante.'],
+['Provérbios 3:5','Confia no Senhor de todo o teu coração e não te apoies no teu próprio entendimento.','Nem tudo precisa fazer sentido agora. Faça a sua parte com honestidade e confie o resto a Deus.'],
+['Salmos 37:5','Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.','Entregue hoje aquela preocupação que você fica remoendo. Soltar também é um ato de fé.'],
+['Mateus 11:28','Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.','Você não precisa dar conta de tudo sozinho. Descanse um pouco: descanso também é cuidado de Deus.'],
+['João 14:27','Deixo-vos a paz, a minha paz vos dou; não se turbe o vosso coração, nem se atemorize.','Guarde a paz no coração mesmo se o dia for corrido. Quem tem paz por dentro decide melhor por fora.'],
+['Salmos 23:4','Ainda que eu andasse pelo vale da sombra da morte, não temeria mal algum, porque tu estás comigo.','Mesmo no trecho difícil do caminho, você está acompanhado. Continue andando, um passo de cada vez.'],
+['Isaías 40:31','Os que esperam no Senhor renovarão as suas forças e subirão com asas como águias; correrão, e não se cansarão; caminharão, e não se fatigarão.','Esperar em Deus não é ficar parado: é renovar as forças pra continuar. Hoje, não desista no meio do caminho.'],
+['Neemias 8:10','A alegria do Senhor é a vossa força.','Procure um motivo simples pra sorrir hoje e compartilhe esse ânimo com alguém da equipe.'],
+['Provérbios 16:9','O coração do homem traça o seu caminho, mas o Senhor lhe dirige os passos.','Planeje com capricho, mas fique flexível: Deus pode ajustar a rota pro seu bem.'],
+['Mateus 6:34','Não vos inquieteis, pois, pelo dia de amanhã, porque o dia de amanhã cuidará de si mesmo. Basta a cada dia o seu mal.','Cuide do que está na sua mão hoje. Amanhã a gente resolve amanhã, com a força de amanhã.'],
+['Filipenses 4:6-7','Não andeis ansiosos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus, pela oração e súplica, com ação de graças. E a paz de Deus guardará os vossos corações.','Troque a ansiedade por uma oração sincera e uma lista de gratidão. A paz guarda a mente melhor que a preocupação.'],
+['1 Pedro 5:7','Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.','Deus se importa com o que pesa em você. Fale com Ele com sinceridade, sem discurso pronto.'],
+['Hebreus 11:1','Ora, a fé é o firme fundamento das coisas que se esperam e a prova das coisas que se não veem.','Continue crendo mesmo sem ver tudo pronto. Fé é confiar no caminho enquanto ele ainda está sendo feito.'],
+['Tiago 1:5','Se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente e não lança em rosto; e ser-lhe-á dada.','Antes de uma decisão difícil hoje, peça sabedoria. Pedir ajuda — a Deus e a quem sabe — é sinal de força.'],
+['Salmos 90:12','Ensina-nos a contar os nossos dias, de tal maneira que alcancemos corações sábios.','Seu tempo vale muito. Use bem as horas de hoje com quem e com o que realmente importa.'],
+['Eclesiastes 3:1','Tudo tem o seu tempo determinado, e há tempo para todo o propósito debaixo do céu.','Nem tudo é pra agora — e tudo bem. Respeite o tempo das coisas sem perder a esperança.'],
+['Miqueias 6:8','Ele te declarou, ó homem, o que é bom; e que é o que o Senhor pede de ti, senão que pratiques a justiça, e ames a misericórdia, e andes humildemente com o teu Deus?','Hoje, seja justo, gentil e humilde nas pequenas coisas. É assim que a fé aparece no dia a dia.'],
+['Sofonias 3:17','O Senhor, teu Deus, está no meio de ti, poderoso para te salvar; ele se deleitará em ti com alegria.','Você é amado por Deus do jeito que é. Deixe essa certeza te dar segurança pra viver o dia.'],
+['Salmos 121:1-2','Elevo os meus olhos para os montes; de onde me virá o socorro? O meu socorro vem do Senhor, que fez o céu e a terra.','Levante a cabeça hoje. O socorro vem de quem fez o céu e a terra — maior que qualquer problema.'],
+['Deuteronômio 31:8','O Senhor é aquele que vai adiante de ti; ele será contigo, não te deixará, nem te desamparará; não temas, nem te espantes.','Deus já foi na frente do seu dia. Entre nas conversas de hoje com calma e confiança.'],
+['Salmos 27:1','O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?','Com Deus como luz, o medo perde força. Encare hoje aquilo que você vem adiando.'],
+['Isaías 43:2','Quando passares pelas águas, estarei contigo; e, quando pelos rios, eles não te submergirão; quando passares pelo fogo, não te queimarás.','A dificuldade pode vir, mas ela não é o fim da sua história. Você vai atravessar.'],
+['Jeremias 29:11','Eu é que sei que pensamentos tenho a vosso respeito, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais.','Deus tem bons planos pra sua vida. Continue fazendo o bem hoje, mesmo sem ver o resultado ainda.'],
+['Romanos 12:12','Alegrai-vos na esperança, sede pacientes na tribulação, perseverai na oração.','Três atitudes pra hoje: esperança no olhar, paciência no processo e oração no coração.'],
+['Romanos 15:13','O Deus de esperança vos encha de todo o gozo e paz em crença, para que abundeis em esperança pela virtude do Espírito Santo.','Peça a Deus pra encher seu coração de alegria e paz — e leve essa esperança pra quem cruzar seu caminho.'],
+['Gálatas 6:9','E não nos cansemos de fazer o bem, porque a seu tempo ceifaremos, se não houvermos desfalecido.','Continue fazendo o bem mesmo quando ninguém vê. O bem plantado sempre floresce no tempo certo.'],
+['2 Timóteo 1:7','Deus não nos deu o espírito de temor, mas de fortaleza, e de amor, e de moderação.','Hoje, troque o medo por coragem com amor: firme nas decisões e gentil com as pessoas.'],
+['Hebreus 13:5','Não te deixarei, nem te desampararei.','Nos dias em que você se sentir esquecido, lembre: Deus não abandona os seus. Nunca.'],
+['João 16:33','No mundo tereis aflições, mas tende bom ânimo; eu venci o mundo.','Problema não é sinal de abandono. Tenha bom ânimo: a vitória de Jesus sustenta o seu dia.'],
+['Mateus 5:16','Assim resplandeça a vossa luz diante dos homens, para que vejam as vossas boas obras e glorifiquem a vosso Pai, que está nos céus.','Seja luz hoje: um elogio sincero, uma ajuda pequena, um sorriso. Isso muda ambientes.'],
+['Salmos 34:8','Provai e vede que o Senhor é bom; bem-aventurado o homem que nele confia.','Experimente confiar em Deus nas pequenas coisas de hoje e veja como Ele cuida dos detalhes.'],
+['Salmos 55:22','Lança o teu cuidado sobre o Senhor, e ele te susterá; nunca permitirá que o justo seja abalado.','Você não foi feito pra carregar tudo sozinho. Entregue o peso e siga mais leve.'],
+['Provérbios 18:10','Torre forte é o nome do Senhor; para ela correrá o justo e estará em alto retiro.','Quando bater a insegurança, corra pra Deus em oração. Nele você encontra proteção e calma.'],
+['Isaías 26:3','Tu conservarás em paz aquele cuja mente está firme em ti; porque ele confia em ti.','Foque a mente no que é bom e verdadeiro hoje. Mente firme em Deus vive em paz.'],
+['Salmos 73:26','A minha carne e o meu coração desfalecem; mas Deus é a fortaleza do meu coração e a minha porção para sempre.','Mesmo quando o corpo e o ânimo cansam, Deus continua sendo sua força. Apoie-se nele.'],
+['Salmos 94:19','Multiplicando-se dentro de mim os meus cuidados, as tuas consolações recrearam a minha alma.','Quando os pensamentos apertarem, lembre das consolações de Deus: Ele já te sustentou antes.'],
+['Salmos 103:8','Misericordioso e piedoso é o Senhor; longânimo e grande em benignidade.','Deus é paciente com você. Seja paciente também com você mesmo e com os outros hoje.'],
+['Salmos 139:14','Eu te louvarei, porque de um modo assombroso e tão maravilhoso fui feito.','Você foi feito com capricho por Deus. Cuide-se e valorize quem você é, sem se comparar.'],
+['Salmos 143:8','Faze-me ouvir a tua benignidade pela manhã, pois em ti confio; faze-me saber o caminho que devo seguir.','Comece o dia ouvindo a Deus antes de ouvir o barulho do mundo. Ele mostra o caminho.'],
+['Provérbios 15:1','A resposta branda desvia o furor, mas a palavra dura suscita a ira.','Hoje, escolha palavras macias. Uma resposta calma desarma conflitos e abre portas.'],
+['Provérbios 17:22','O coração alegre serve de bom remédio, mas o espírito abatido vem a secar os ossos.','Cultive alegria hoje: ria, agradeça, esteja com gente boa. Coração alegre é remédio.'],
+['Eclesiastes 4:9-10','Melhor é serem dois do que um, porque têm melhor paga do seu trabalho. Porque, se caírem, um levanta o companheiro.','Valorize quem caminha com você. Peça ajuda quando precisar e levante quem caiu ao seu lado.'],
+['Mateus 7:7','Pedi, e dar-se-vos-á; buscai, e encontrareis; batei, e abrir-se-vos-á.','Ore com confiança e continue buscando com honestidade. Deus ouve quem bate à porta com fé.'],
+['Mateus 22:39','Amarás o teu próximo como a ti mesmo.','Trate hoje cada pessoa como você gostaria de ser tratado — inclusive quem discorda de você.'],
+['João 8:12','Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.','Siga a luz de Jesus nas escolhas de hoje: verdade, amor e justiça clareiam qualquer caminho.'],
+['Atos 20:35','Mais bem-aventurada coisa é dar do que receber.','Doe um pouco do seu tempo ou atenção hoje. Generosidade enriquece quem dá.'],
+['Romanos 12:2','Não vos conformeis com este mundo, mas transformai-vos pela renovação do vosso entendimento.','Não copie o que não presta. Renove a mente com o que é bom e viva a sua melhor versão.'],
+['1 Coríntios 13:4','O amor é paciente, é benigno; o amor não é invejoso.','Exercite paciência e bondade hoje, principalmente com quem é difícil. Isso é amor na prática.'],
+['1 Coríntios 16:14','Todas as vossas coisas sejam feitas com amor.','Faça o trabalho de hoje com amor: capricho e carinho aparecem em tudo que a gente entrega.'],
+['Gálatas 5:22-23','O fruto do Espírito é: amor, alegria, paz, longanimidade, benignidade, bondade, fé, mansidão, temperança.','Escolha um fruto pra viver hoje — paz, alegria ou paciência — e pratique ele o dia todo.'],
+['Efésios 4:32','Sede uns para com os outros benignos, misericordiosos, perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.','Perdoar liberta primeiro quem perdoa. Solte hoje aquela mágoa que só pesa em você.'],
+['Filipenses 2:4','Não atente cada um para o que é propriamente seu, mas cada qual também para o que é dos outros.','Olhe ao redor: alguém perto de você precisa de atenção hoje. Seja essa pessoa que enxerga.'],
+['Colossenses 3:23','E tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor, e não aos homens.','Trabalhe com excelência mesmo sem plateia. Deus vê o capricho que ninguém mais vê.'],
+['1 Tessalonicenses 5:16-18','Regozijai-vos sempre. Orai sem cessar. Em tudo dai graças.','Alegria, oração e gratidão: um trio simples que transforma qualquer dia comum.'],
+['2 Tessalonicenses 3:16','O Senhor da paz vos dê sempre paz de toda maneira. O Senhor seja com todos vós.','Receba a paz de Deus pra hoje e espalhe calma por onde você passar.'],
+['Hebreus 10:24','Consideremo-nos uns aos outros, para nos estimularmos ao amor e às boas obras.','Incentive alguém hoje com uma palavra boa. Às vezes é só isso que a pessoa precisava pra continuar.'],
+['Tiago 1:17','Toda a boa dádiva e todo o dom perfeito vêm do alto, descendo do Pai das luzes.','Reconheça as bênçãos simples de hoje: saúde, família, trabalho, um café quente. Tudo é dom.'],
+['1 João 4:19','Nós o amamos porque ele nos amou primeiro.','Você já é amado antes de fazer qualquer coisa. Viva hoje a partir desse amor, não pra merecê-lo.'],
+['Salmos 30:5','O choro pode durar uma noite, mas a alegria vem pela manhã.','A noite difícil não dura pra sempre. Aguenta firme: a manhã de Deus sempre chega.'],
+['Salmos 31:24','Esforçai-vos, e ele fortalecerá o vosso coração, vós todos que esperais no Senhor.','Faça a sua parte com esforço e deixe Deus fortalecer o seu coração no caminho.'],
+['Isaías 12:2','Eis que Deus é a minha salvação; confiarei e não temerei, porque o Senhor é a minha força e o meu cântico.','Confiança espanta o medo. Hoje, cante por dentro: Deus é a sua força.'],
+['Habacuque 3:18','Todavia, eu me alegrarei no Senhor; exultarei no Deus da minha salvação.','A alegria de verdade não depende das circunstâncias. Escolha se alegrar em Deus hoje.'],
+['Salmos 16:11','Far-me-ás ver a vereda da vida; na tua presença há abundância de alegrias.','Perto de Deus há alegria de sobra. Separe uns minutos hoje pra estar com Ele.'],
+['Provérbios 4:23','Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as fontes da vida.','Cuide do que entra no seu coração hoje: notícias, conversas e pensamentos moldam o seu dia.'],
+['Mateus 5:9','Bem-aventurados os pacificadores, porque eles serão chamados filhos de Deus.','Seja ponte, não muro: ajude a resolver um conflito com calma e respeito hoje.'],
+['João 13:34','Um novo mandamento vos dou: que vos ameis uns aos outros; como eu vos amei a vós, que também vós uns aos outros vos ameis.','Amar como Jesus amou é o resumo de tudo. Comece por quem está mais perto de você.'],
+['Salmos 19:14','Sejam agradáveis as palavras da minha boca e a meditação do meu coração perante a tua face, Senhor.','Cuide das palavras e dos pensamentos de hoje: eles constroem o ambiente ao seu redor.'],
+['Romanos 8:28','Todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.','Mesmo o que parece confuso hoje pode virar bem amanhã. Deus trabalha nos bastidores.']
+];
+
+var $=function(id){return document.getElementById(id)};
+function storeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function storeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function readSession(){
+  var stores=[]; try{stores.push(localStorage)}catch(e){} try{stores.push(sessionStorage)}catch(e){}
+  for(var i=0;i<stores.length;i++){
+    try{var s=JSON.parse(stores[i].getItem('portal-x-session-v1')||'null');
+      if(s&&s.access_token)return s;}catch(e){}
+  }
+  return null;
+}
+function sessionEmail(s){
+  if(s&&s.user&&s.user.email)return String(s.user.email).trim().toLowerCase();
+  try{
+    var part=String(s.access_token||'').split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+    return String(JSON.parse(atob(part+'='.repeat((4-part.length%4)%4))).email||'').trim().toLowerCase()||null;
+  }catch(e){return null}
+}
+function prettyFromEmail(email){
+  if(!email)return '';
+  var first=email.split('@')[0].split(/[._-]/)[0];
+  if(!first||first.length<2)return '';
+  return first.charAt(0).toUpperCase()+first.slice(1);
+}
+function identity(){
+  var s=readSession(), email=s?sessionEmail(s):null;
+  var meta=s&&s.user&&s.user.user_metadata?s.user.user_metadata:{};
+  var saved=null;
+  try{saved=JSON.parse(storeGet('palavra-x-nome')||'null')}catch(e){}
+  /* Nome escolhido aqui vale, mas só pra mesma pessoa (mesmo e-mail da sessão). */
+  if(saved&&saved.nome&&(!saved.email||!email||saved.email===email))
+    return {nome:saved.nome,email:email||saved.email||null};
+  var nome=meta.display_name||meta.name||storeGet('portal-x-display-name-v1')||'';
+  if(!nome&&email)nome=prettyFromEmail(email);
+  return {nome:String(nome||'').trim(),email:email};
+}
+function firstName(full){
+  var n=String(full||'').trim().split(/\s+/)[0]||'';
+  return n?n.charAt(0).toUpperCase()+n.slice(1):'';
+}
+function fold(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()}
+function todayKey(){
+  try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+  catch(e){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+}
+function todayLabel(){
+  try{return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'numeric',month:'long'}).format(new Date())}
+  catch(e){return new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+}
+function hash53(str,seed){
+  var h1=0xdeadbeef^(seed||0),h2=0x41c6ce57^(seed||0);
+  for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);
+    h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return 4294967296*(2097151&h2)+(h1>>>0);
+}
+
+var pessoa=identity(), extra=0, atual=null;
+function indiceDoDia(){
+  var seed=fold(pessoa.email||pessoa.nome)+'|palavra-x|'+todayKey();
+  return hash53(seed,7)%VERSICULOS.length;
+}
+function saudacao(){
+  var h=new Date().getHours();
+  return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+}
+function mostrar(){
+  var idx=(indiceDoDia()+extra)%VERSICULOS.length;
+  atual=VERSICULOS[idx];
+  var nome=firstName(pessoa.nome);
+  $('greeting').innerHTML=saudacao()+(nome?', <span class="nome">'+nome.replace(/[<>&"]/g,'')+'</span>':'')+'! 🙏';
+  $('todayLabel').textContent=todayLabel();
+  $('verseText').textContent=atual[1];
+  $('verseRef').textContent=atual[0];
+  $('applyText').textContent=atual[2];
+  $('extraTag').classList.toggle('on',extra>0);
+  $('btnToday').classList.toggle('on',extra>0);
+  $('status').textContent='';
+}
+function textoMensagem(){
+  var nome=firstName(pessoa.nome);
+  return '🕊️ PALAVRA X — mensagem de hoje pra você'+(nome?', '+nome:'')+'\n\n“'+atual[1]+'”\n— '+atual[0]+'\n\nPra viver hoje: '+atual[2]+'\n\nQue o seu dia seja leve e abençoado. 🙏';
+}
+function copiar(texto){
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=texto;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false; try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    return navigator.clipboard.writeText(texto).then(function(){return true},function(){return fallback()});
+  return Promise.resolve(fallback());
+}
+$('btnCopy').onclick=function(){
+  copiar(textoMensagem()).then(function(ok){
+    $('status').textContent=ok?'✅ Mensagem copiada! Agora é só colar onde quiser.':'Não consegui copiar agora — tente de novo em instantes.';
+  });
+};
+$('btnShare').onclick=function(){
+  var texto=textoMensagem();
+  if(navigator.share){
+    navigator.share({title:'PALAVRA X · Mensagem do dia',text:texto}).then(function(){
+      $('status').textContent='💬 Mensagem compartilhada. Que ela abençoe quem receber!';
+    },function(){});
+  }else{
+    copiar(texto).then(function(ok){
+      $('status').textContent=ok?'✅ Mensagem copiada! Cole no WhatsApp ou onde quiser compartilhar.':'Não consegui compartilhar agora — tente copiar a mensagem.';
+    });
+  }
+};
+$('btnAnother').onclick=function(){extra+=1;mostrar();
+  $('status').textContent='🕊️ Outra palavra pra você. A sua de hoje continua a mesma quando reabrir.';};
+$('btnToday').onclick=function(){extra=0;mostrar();};
+$('btnTrocar').onclick=function(){
+  $('msgBox').hidden=true;$('askBox').classList.add('on');
+  $('askName').value=pessoa.nome||'';$('askName').focus();
+};
+$('askForm').onsubmit=function(e){
+  e.preventDefault();
+  var nome=$('askName').value.trim().replace(/\s+/g,' ');
+  if(nome.length<2){$('askStatus').textContent='Me conta seu nome pra eu preparar sua mensagem 🙂';$('askName').focus();return}
+  var s=readSession();
+  pessoa={nome:nome,email:s?sessionEmail(s):null};
+  storeSet('palavra-x-nome',JSON.stringify({nome:nome,email:pessoa.email}));
+  extra=0;
+  $('askBox').classList.remove('on');$('msgBox').hidden=false;mostrar();
+};
+
+if(pessoa.nome){$('msgBox').hidden=false;mostrar()}
+else{$('askBox').classList.add('on')}
+/* exposto só pra teste local automatizado */
+window.__palavraX={versiculos:VERSICULOS.length,indiceDoDia:indiceDoDia,hoje:todayKey};
+})();
+</script>
+</body>
+</html>
