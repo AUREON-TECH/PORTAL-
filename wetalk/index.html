@@ -145,6 +145,7 @@ body.sending #micBtn{display:none}
 .empty button{background:#1e90ff;color:#111;border:0;border-radius:999px;padding:10px 18px;font-weight:800;margin-top:10px}
 body.light .unreadBar{background:#d9ecff;color:#0b2a4d}
 #threadSearchBtn{display:none}
+body.noGroup #threadSearchBtn{display:none!important}
 body.inThread #threadSearchBtn{display:block}
 @media(max-width:760px){body.inThread #themeBtn{display:none}}
 @media(min-width:761px){#threadSearchBtn{display:block}}
@@ -302,17 +303,15 @@ var API='https://veznreiamwstlulkpocz.supabase.co';
 var APIKEY='sb_publishable_7ukoyUiZh73XRZxzBDhqjw_OsvJ8_JB';
 var SESSION_KEY='portal-x-session-v1';
 var OWNER_EMAILS=['raphaelbueno@gmail.com','raphaelbueno.captacao@gmail.com','aureonsaassuporte@gmail.com'];
-var GROUPS=[
- {id:'geral',name:'GERAL DA EQUIPE',icon:'💬',color:'linear-gradient(135deg,#7cc4ff,#0057d9)'},
- {id:'dreams-house',name:'DREAMS HOUSE',icon:'🏠',color:'linear-gradient(135deg,#7ee2c0,#1d7a5f)'},
- {id:'romantic',name:'ROMANTIC',icon:'💛',color:'linear-gradient(135deg,#ffd98a,#d98a2e)'},
- {id:'capital',name:'CAPITAL',icon:'🏙️',color:'linear-gradient(135deg,#9ec9ff,#3a5f9e)'},
- {id:'san-sossi',name:'SAN SOSSI',icon:'🌄',color:'linear-gradient(135deg,#ffb08a,#b5522e)'},
- {id:'lideres',name:'LÍDERES',icon:'👑',color:'linear-gradient(135deg,#e6c8ff,#7a3aa0)',leadersOnly:true}
-];
+// Sem grupos fixos (pedido do Raphael, 2027-01-02): só aparecem grupos
+// dinâmicos criados por ele. Os ids antigos ficam aqui só pra filtrar
+// mensagens/rascunhos/pendentes velhos da experiência — nada é apagado
+// do servidor.
+var FIXED_IDS=['geral','dreams-house','romantic','capital','san-sossi','lideres'];
+function isFixed(id){return FIXED_IDS.indexOf(id)>-1}
 var EMOJIS=['😀','😂','😍','🙏','👏','🔥','💪','🎯','🏆','❤️','👍','✅','🚀','💰','📞','🤝','😅','😴','☕','⭐'];
 var me=null, session=null, isOwner=false, isLeader=false, online=false;
-var messages=[], settings={}, current='geral', searchTerm='';
+var messages=[], settings={}, current=null, searchTerm='';
 var dynGroups=[], memberships=[], groupsOnline=false, newColor='linear-gradient(135deg,#ffb08a,#b5522e)';
 var COLORS=['linear-gradient(135deg,#7cc4ff,#0057d9)','linear-gradient(135deg,#ffb08a,#b5522e)','linear-gradient(135deg,#7ee2c0,#1d7a5f)','linear-gradient(135deg,#9ec9ff,#3a5f9e)','linear-gradient(135deg,#e6c8ff,#7a3aa0)','linear-gradient(135deg,#ff9ec4,#a03a5f)'];
 var lastRead={}; try{lastRead=JSON.parse(localStorage.getItem('chat-equipe-lido')||'{}')}catch(e){}
@@ -320,12 +319,14 @@ var drafts={}; try{drafts=JSON.parse(localStorage.getItem('wetalk-rascunhos')||'
 var replies={}; try{replies=JSON.parse(localStorage.getItem('wetalk-respostas')||'{}')}catch(e){}
 var forceScroll=true, lastMsgCount={}, lastSignature='';
 var pending=[]; try{pending=JSON.parse(localStorage.getItem('wetalk-pendentes')||'[]')}catch(e){}
-var unreadSince={geral:lastRead.geral||''}, flushing=false, sendingNow=false;
+var unreadSince={}, flushing=false, sendingNow=false;
 function savePending(){try{localStorage.setItem('wetalk-pendentes',JSON.stringify(pending))}catch(e){}}
+function activePending(){return pending.filter(function(x){return !isFixed(x.group_id)})}
 function renderQueueBanner(){
   var el=$('queueBanner'); if(!el)return;
-  if(!pending.length){el.style.display='none';el.innerHTML='';return}
-  el.innerHTML='⏳ <b>'+pending.length+(pending.length===1?' mensagem esperando':' mensagens esperando')+' conexão.</b> '+
+  var act=activePending();
+  if(!act.length){el.style.display='none';el.innerHTML='';return}
+  el.innerHTML='⏳ <b>'+act.length+(act.length===1?' mensagem esperando':' mensagens esperando')+' conexão.</b> '+
     'Ela fica guardada neste aparelho e tenta enviar sozinha quando a internet voltar. '+
     '<button class="gold" id="queueRetry" type="button"'+(flushing?' disabled aria-busy="true"':'')+'>'+(flushing?'⏳ Tentando enviar…':'↻ Tentar enviar agora')+'</button>';
   el.style.display='block';
@@ -337,23 +338,24 @@ function queuePending(msg){
   savePending(); renderQueueBanner(); render();
 }
 function flushPending(manual){
-  if(flushing||!pending.length||!me||!online)return Promise.resolve();
+  var act=activePending().filter(function(x){return isDyn(x.group_id)});
+  if(flushing||!act.length||!me||!online)return Promise.resolve();
   flushing=true; renderQueueBanner(); render();
-  var item=pending[0];
+  var item=act[0];
   return api('/rest/v1/portal_chat_messages',{method:'POST',timeoutMs:15000,headers:{Prefer:'return=representation'},
     body:JSON.stringify({group_id:item.group_id,user_id:me.id,author_name:me.name,sala:me.sala||null,funcao:me.funcao||null,body:item.body})})
   .then(function(rows){
     pending=pending.filter(function(x){return x.id!==item.id}); savePending();
     if(rows&&rows[0]&&!messages.some(function(m){return m.id===rows[0].id}))messages.push(rows[0]);
     flushing=false; renderQueueBanner(); render();
-    if(pending.length)return flushPending(manual);
+    if(activePending().length)return flushPending(manual);
   }).catch(function(){flushing=false; renderQueueBanner(); render()});
 }
 window.addEventListener('online',function(){flushPending(false)});
 function saveDrafts(){try{localStorage.setItem('wetalk-rascunhos',JSON.stringify(drafts))}catch(e){}}
 function saveReplies(){try{localStorage.setItem('wetalk-respostas',JSON.stringify(replies))}catch(e){}}
 function restoreReply(){
-  replyTo=replies[current]||null;
+  replyTo=(current&&replies[current])||null;
   var rb=$('replyBar');if(!rb)return;
   if(replyTo){$('replyText').textContent='Respondendo a '+replyTo.author_name+': '+String(replyTo.body||'').slice(0,80);rb.style.display='flex'}
   else rb.style.display='none';
@@ -369,7 +371,7 @@ function updateCharStatus(){
   el.textContent='';el.className='';el.style.display='none';
 }
 function syncComposer(){
-  var t=$('text');t.value=drafts[current]||'';
+  var t=$('text');t.value=(current&&drafts[current])||'';
   document.body.classList.toggle('typing',!!t.value.trim());
   t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px';
   updateCharStatus();
@@ -404,19 +406,28 @@ function block(title,text,retry){
   $('blockedRetry').style.display=retry?'inline-block':'none';
   $('blocked').style.display='flex';
 }
-function allGroups(){return GROUPS.concat(dynGroups)}
+function allGroups(){return dynGroups.filter(function(g){return !isFixed(g.id)})}
 function findGroup(id){return allGroups().filter(function(g){return g.id===id})[0]}
-function isDyn(id){return dynGroups.some(function(g){return g.id===id})}
+function isDyn(id){return !isFixed(id)&&dynGroups.some(function(g){return g.id===id})}
 function joined(id){return isOwner||memberships.some(function(m){return m.group_id===id&&m.user_id===me.id})}
 function memberCount(id){return memberships.filter(function(m){return m.group_id===id}).length}
 function visibleGroups(){
-  var fixed=GROUPS.filter(function(g){return !g.leadersOnly||isLeader||isOwner});
-  var dyn=dynGroups.filter(function(g){return isOwner||(!g.archived&&joined(g.id))});
-  return fixed.concat(dyn);
+  return allGroups().filter(function(g){return isOwner||(!g.archived&&joined(g.id))});
+}
+function emptyStateHtml(compact){
+  if(compact)return isOwner?'💬<br><b>Nenhum grupo ainda.</b>':'💬<br><b>Nenhum grupo ainda.</b>';
+  if(isOwner)return '💬<br><b>Nenhum grupo ainda.</b><br>Cria o primeiro grupo pra equipe conversar aqui.<br><button class="emptyCreateGroup" type="button">➕ Criar grupo</button>';
+  var temPraEntrar=allGroups().some(function(g){return !g.archived});
+  if(temPraEntrar)return '💬<br><b>Você ainda não entrou em nenhum grupo.</b><br>Toca em <b>Explorar grupos</b> ali em cima pra entrar num grupo criado pelo Raphael.';
+  return '💬<br><b>Nenhum grupo ainda.</b><br>Aguardando o Raphael criar um grupo. Quando ele criar, ele aparece aqui pra você entrar.';
+}
+function wireEmptyState(root){
+  var b=root.querySelector('.emptyCreateGroup');
+  if(b)b.onclick=function(){fillAdmin();$('adminDlg').showModal()};
 }
 function groupCfg(id){return settings[id]||{aviso:null,silenciado:false,quem_posta:'todos'}}
 function canPost(id){
-  if(isDyn(id)&&!joined(id))return false;
+  if(!id||!findGroup(id)||!joined(id))return false;
   if(isOwner)return true;
   var c=groupCfg(id);
   if(c.silenciado)return false;
@@ -435,7 +446,7 @@ function unread(gid){
   return messages.filter(function(m){return m.group_id===gid&&m.user_id!==me.id&&m.created_at>since}).length;
 }
 function renderAviso(){
-  var aviso=(settings[current]&&settings[current].aviso)||(settings.geral&&settings.geral.aviso)||'';
+  var aviso=(current&&settings[current]&&settings[current].aviso)||'';
   var el=$('aviso');
   if(aviso){el.innerHTML='📌 <b>Aviso do Raphael:</b> '+linkify(aviso);el.style.display='block'}
   else el.style.display='none';
@@ -477,16 +488,32 @@ function renderGroups(){
   });
   if(nav.querySelectorAll('.group').length===0){
     var em=document.createElement('div');em.className='empty';
-    em.innerHTML='Nada encontrado na busca.<br><button id="searchEmptyClear" type="button">Limpar busca e ver todos os grupos</button>';
-    nav.appendChild(em);
-    $('searchEmptyClear').onclick=function(){$('search').value='';searchTerm='';$('searchClear').style.display='none';render();$('search').focus()};
+    if(searchTerm){
+      em.innerHTML='Nada encontrado na busca.<br><button id="searchEmptyClear" type="button">Limpar busca e ver todos os grupos</button>';
+      nav.appendChild(em);
+      $('searchEmptyClear').onclick=function(){$('search').value='';searchTerm='';$('searchClear').style.display='none';render();$('search').focus()};
+    }else{
+      em.innerHTML=emptyStateHtml(window.innerWidth>760);
+      nav.appendChild(em);
+      wireEmptyState(em);
+    }
   }
 }
 function renderMessages(){
+  document.body.classList.toggle('noGroup',!current||!findGroup(current));
   var box=$('messages');
   var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<140;
   var prevCount=lastMsgCount[current]||0;
   box.innerHTML='<div class="notice">🔒 Conversa só da equipe aprovada no PORTAL X. Quem sai da equipe perde o acesso.</div>';
+  if(!current||!findGroup(current)){
+    var em2=document.createElement('div');em2.className='empty';
+    em2.innerHTML=visibleGroups().length?'💬<br><b>Escolhe um grupo</b> na lista pra abrir a conversa.':emptyStateHtml();
+    box.appendChild(em2);wireEmptyState(em2);
+    var ok0=false;
+    $('text').disabled=!ok0;$('send').disabled=!ok0||sendingNow;$('emojiBtn').disabled=!ok0;$('attachBtn').disabled=!ok0;$('micBtn').disabled=!ok0;
+    $('text').placeholder=visibleGroups().length?'Escolhe um grupo pra conversar':'Nenhum grupo ainda';
+    return;
+  }
   var list=messages.filter(function(m){return m.group_id===current});
   if(searchTerm)list=list.filter(function(m){return fold(m.body).indexOf(searchTerm)>-1||fold(m.author_name).indexOf(searchTerm)>-1});
   if(!list.length){box.innerHTML+='<div class="empty">💬<br>'+(searchTerm?'Nada encontrado na busca aqui.':'Nenhuma mensagem aqui ainda.<br>Seja o primeiro a falar com a equipe!')+'</div>'}
@@ -543,10 +570,11 @@ function grupoDoEndereco(){
 function showList(){
   document.body.classList.remove('inThread');$('title').textContent='WETALK X';
   var ha=$('headAvatar');ha.innerHTML='<svg width="34" height="34" viewBox="0 0 64 64" aria-label="WETALK X"><rect x="4" y="6" width="56" height="44" rx="16" fill="#0066ff"/><path d="M14 18l6 22 6-16 6 16 6-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 50l-4 10 16-10" fill="#0066ff"/></svg>';ha.style.background='#1d1d1d';
-  renderGroups();updateTitleBadge();
+  renderAviso();renderGroups();renderMessages();syncComposer();restoreReply();updateTitleBadge();
 }
 function openGroup(id,semHistorico){
-  if(isDyn(id)&&!joined(id)){openExplore();return}
+  if(!id||isFixed(id)||!findGroup(id)){current=null;showList();return}
+  if(!joined(id)){openExplore();return}
   unreadSince[id]=lastRead[id]||'';
   current=id;forceScroll=true;hideBackToReply();
   try{localStorage.setItem('wetalk-ultimo-grupo',id)}catch(e){}
@@ -563,6 +591,7 @@ function openGroup(id,semHistorico){
   }
 }
 function markRead(){
+  if(!current)return;
   var list=messages.filter(function(m){return m.group_id===current});
   if(list.length)lastRead[current]=list[list.length-1].created_at;
   try{localStorage.setItem('chat-equipe-lido',JSON.stringify(lastRead))}catch(e){}
@@ -572,7 +601,7 @@ function localLoad(){
   try{settings=JSON.parse(localStorage.getItem('chat-equipe-cfg')||'{}')}catch(e){settings={}}
 }
 function localGroupsLoad(){
-  try{dynGroups=JSON.parse(localStorage.getItem('wetalk-grupos')||'[]')}catch(e){dynGroups=[]}
+  try{dynGroups=(JSON.parse(localStorage.getItem('wetalk-grupos')||'[]')||[]).filter(function(g){return g&&!isFixed(g.id)})}catch(e){dynGroups=[]}
   try{memberships=JSON.parse(localStorage.getItem('wetalk-membros')||'[]')}catch(e){memberships=[]}
 }
 function localGroupsSave(){
@@ -605,16 +634,19 @@ function loadRemote(){
   ]).then(function(res){
     messages=res[0]||[];settings={};
     (res[1]||[]).forEach(function(s){settings[s.group_id]=s});
-    if(res[2]){dynGroups=res[2];memberships=res[3]||[]}
+    if(res[2]){dynGroups=(res[2]||[]).filter(function(g){return g&&!isFixed(g.id)});memberships=res[3]||[]}
     else{localGroupsLoad();showGroupsBanner()}
     online=true;if(groupsOnline)$('localBanner').style.display='none';
     var sig=JSON.stringify([messages.map(function(m){return m.id+':'+m.body}),settings,dynGroups,memberships]);
     if(sig===lastSignature)return;
     lastSignature=sig;
-    if(isDyn(current)&&!joined(current))current='geral';
-    if(document.body.classList.contains('inThread')||window.innerWidth>760)markRead();
+    if(current&&!visibleGroups().some(function(g){return g.id===current})){
+      current=null;document.body.classList.remove('inThread');$('title').textContent='WETALK X';
+      restoreReply();syncComposer();
+    }
+    if(current&&(document.body.classList.contains('inThread')||window.innerWidth>760))markRead();
     render();renderQueueBanner();
-    if(pending.length)flushPending(false);
+    if(activePending().length)flushPending(false);
   });
 }
 function showGroupsBanner(){
@@ -651,6 +683,7 @@ function deleteMessage(id){
   else localSave();
 }
 function sendMessage(body){
+  if(!current||!canPost(current))return Promise.resolve();
   var msg={id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),group_id:current,
     user_id:me.id,author_name:me.name,sala:me.sala||null,funcao:me.funcao||null,
     body:body,created_at:new Date().toISOString()};
@@ -662,9 +695,13 @@ function sendMessage(body){
 }
 function openExplore(){
   var box=$('exploreList');box.innerHTML='';
-  var list=dynGroups.filter(function(g){return isOwner||!g.archived});
+  var list=allGroups().filter(function(g){return isOwner||!g.archived});
   if(searchTerm)list=list.filter(function(g){return fold(g.name+' '+(g.description||'')).indexOf(searchTerm)>-1});
-  if(!list.length)box.innerHTML='<div class="empty">Nenhum grupo novo ainda.'+(isOwner?'<br>Toque em ⚙️ Grupos pra criar o primeiro.':'')+'</div>';
+  if(!list.length){
+    box.innerHTML='<div class="empty">'+emptyStateHtml()+'</div>';
+    var eb=box.querySelector('.emptyCreateGroup');
+    if(eb)eb.onclick=function(){$('exploreDlg').close();fillAdmin();$('adminDlg').showModal()};
+  }
   list.forEach(function(g){
     var d=document.createElement('div');d.className='exploreCard';
     var inside=joined(g.id);
@@ -686,7 +723,7 @@ function joinGroup(g){
 function leaveGroup(g){
   if(!confirm('Sair do grupo '+g.name+'? Você para de ver as mensagens dele.'))return;
   memberships=memberships.filter(function(m){return !(m.group_id===g.id&&m.user_id===me.id)});
-  if(current===g.id&&!isOwner)current='geral';
+  if(current===g.id&&!isOwner){current=null;document.body.classList.remove('inThread');$('title').textContent='WETALK X';restoreReply();syncComposer()}
   render();openExplore();
   if(groupsOnline)api('/rest/v1/portal_chat_members?group_id=eq.'+encodeURIComponent(g.id)+'&user_id=eq.'+me.id,{method:'DELETE',headers:{Prefer:'return=minimal'}})
     .then(function(){loadRemote()}).catch(function(){alert('Não consegui sair no servidor. Tenta de novo.');loadRemote()});
@@ -697,6 +734,7 @@ function slugGroup(name){
   return base+'-'+Date.now().toString(36);
 }
 function createGroup(){
+  if(!isOwner)return;
   var name=$('newName').value.trim();
   if(name.length<2){alert('Dá um nome pro grupo primeiro.');return}
   var g={id:slugGroup(name),name:name.toUpperCase(),icon:$('newIcon').value.trim()||'💬',color:newColor,
@@ -752,13 +790,24 @@ function boot(){
           try{history.replaceState({wetalkLista:true},'',location.pathname+location.search);
               history.pushState({wetalkGrupo:doLink},'','#'+doLink)}catch(e){}
           openGroup(doLink,true);
-        }else if(window.innerWidth>760){
-          var ultimo=null;try{ultimo=localStorage.getItem('wetalk-ultimo-grupo')}catch(e){}
-          if(ultimo&&ultimo!==current&&visibleGroups().some(function(g){return g.id===ultimo}))openGroup(ultimo,true);
-          else if(findGroup(current)){$('title').textContent=findGroup(current).name}
+        }else{
+          if(location.hash){try{history.replaceState({wetalkLista:true},'',location.pathname+location.search)}catch(e){}}
+          if(window.innerWidth>760){
+            var ultimo=null;try{ultimo=localStorage.getItem('wetalk-ultimo-grupo')}catch(e){}
+            var vis=visibleGroups();
+            if(ultimo&&vis.some(function(g){return g.id===ultimo}))openGroup(ultimo,true);
+            else if(vis.length)openGroup(vis[0].id,true);
+            else{current=null;showList()}
+          }else{current=null;showList()}
         }
       }).catch(function(){
-        online=false;localLoad();showLocalBanner();markRead();render();
+        online=false;localLoad();localGroupsLoad();showLocalBanner();
+        if(location.hash&&!grupoDoEndereco()){try{history.replaceState({wetalkLista:true},'',location.pathname+location.search)}catch(e){}}
+        var doLink2=grupoDoEndereco();
+        if(doLink2)openGroup(doLink2,true);
+        else if(window.innerWidth>760&&visibleGroups().length)openGroup(visibleGroups()[0].id,true);
+        else{current=null;showList()}
+        render();
       });
     });
   }).catch(function(err){
@@ -810,6 +859,7 @@ $('text').addEventListener('paste',function(e){
   if(e.target.value.length-sel+pasted.length>2000)pasteCut=true;
 });
 $('text').addEventListener('input',function(e){
+  if(!current){e.target.value='';return}
   updateCharStatus();
   document.body.classList.toggle('typing',!!e.target.value.trim());
   if(e.target.value)drafts[current]=e.target.value;else delete drafts[current];
@@ -832,7 +882,8 @@ $('text').addEventListener('keydown',function(e){
 function fillAdmin(){
   var sel=$('cfgGroup');sel.innerHTML='';
   allGroups().forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.icon+' '+g.name+(g.archived?' (arquivado)':'');sel.appendChild(o)});
-  sel.value=findGroup(current)?current:'geral';syncAdminGroup();
+  if(!allGroups().length){var o0=document.createElement('option');o0.value='';o0.textContent='Nenhum grupo ainda — crie um acima';sel.appendChild(o0)}
+  sel.value=(current&&findGroup(current))?current:(allGroups().length?allGroups()[0].id:'');syncAdminGroup();
   var box=$('newColors');box.innerHTML='';
   COLORS.forEach(function(c){
     var b=document.createElement('button');b.type='button';b.className='colorDot'+(c===newColor?' sel':'');b.style.background=c;
@@ -845,6 +896,9 @@ function fillAdminColors(){
 }
 function syncAdminGroup(){
   var gid=$('cfgGroup').value,c=groupCfg(gid),g=findGroup(gid);
+  var semGrupo=!g;
+  $('avisoInput').disabled=semGrupo;$('cfgGroup').disabled=semGrupo;$('cfgQuem').disabled=semGrupo;$('cfgMute').disabled=semGrupo;$('adminSave').disabled=semGrupo;
+  if(semGrupo){$('avisoInput').value='';$('dynAdmin').style.display='none';return}
   $('avisoInput').value=c.aviso||'';
   $('cfgQuem').value=c.quem_posta||'todos';
   $('cfgMute').checked=!!c.silenciado;
@@ -867,7 +921,7 @@ $('deleteGroup').onclick=function(){
   dynGroups=dynGroups.filter(function(x){return x.id!==g.id});
   memberships=memberships.filter(function(m){return m.group_id!==g.id});
   messages=messages.filter(function(m){return m.group_id!==g.id});
-  if(current===g.id)current='geral';
+  if(current===g.id){current=null;document.body.classList.remove('inThread');$('title').textContent='WETALK X';restoreReply();syncComposer()}
   $('adminDlg').close();render();
   if(groupsOnline){
     api('/rest/v1/portal_chat_messages?group_id=eq.'+encodeURIComponent(g.id),{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(function(){})
@@ -877,6 +931,7 @@ $('deleteGroup').onclick=function(){
 };
 $('adminSave').onclick=function(){
   var gid=$('cfgGroup').value;
+  if(!gid||!findGroup(gid))return;
   settings[gid]=Object.assign({},groupCfg(gid),{group_id:gid,aviso:$('avisoInput').value.trim()||null,quem_posta:$('cfgQuem').value,silenciado:$('cfgMute').checked});
   var g=findGroup(gid);
   if(g&&isDyn(gid)){
@@ -1021,13 +1076,13 @@ renderMessages=function(){
   });
 };
 render=function(){renderAviso();renderGroups();renderMessages();updateTitleBadge()};
-$('replyCancel').onclick=function(){delete replies[current];saveReplies();restoreReply();renderGroups()};
+$('replyCancel').onclick=function(){if(current)delete replies[current];saveReplies();restoreReply();renderGroups()};
 var _sendMessage=sendMessage;
 sendMessage=function(body){
   if(replyTo&&body.indexOf('[arquivo:')!==0){body='↪ '+replyTo.author_name+': '+String(replyTo.body||'').replace(/\n/g,' ').slice(0,90)+'\n'+body;delete replies[current];saveReplies();restoreReply();}
   return _sendMessage(body);
 };
-$('attachBtn').onclick=function(){$('fileInput').click()};
+$('attachBtn').onclick=function(){if(!current||!canPost(current))return;$('fileInput').click()};
 $('fileInput').addEventListener('change',function(e){
   var f=e.target.files[0];e.target.value='';if(!f)return;
   if(f.size>15*1024*1024){alert('Arquivo maior que 15 MB.');return}
@@ -1056,12 +1111,13 @@ $('profSave').onclick=function(){
 };
 $('panelBtn').onclick=function(){
   var today=new Date().toDateString();
-  var msgsToday=messages.filter(function(m){return new Date(m.created_at).toDateString()===today}).length;
-  var users={};messages.forEach(function(m){users[m.user_id]=1});
+  var dynMsgs=messages.filter(function(m){return isDyn(m.group_id)});
+  var msgsToday=dynMsgs.filter(function(m){return new Date(m.created_at).toDateString()===today}).length;
+  var users={};dynMsgs.forEach(function(m){users[m.user_id]=1});
   $('panelMetrics').innerHTML=
    '<div><b>'+Object.keys(users).length+'</b>usuários que já falaram</div>'+
    '<div><b>'+presenceCount+'</b>online agora</div>'+
-   '<div><b>'+messages.length+'</b>mensagens</div>'+
+   '<div><b>'+dynMsgs.length+'</b>mensagens</div>'+
    '<div><b>'+msgsToday+'</b>mensagens hoje</div>'+
    '<div><b>'+allGroups().length+'</b>grupos</div>'+
    '<div><b>'+memberships.length+'</b>entradas em grupos</div>';
@@ -1139,7 +1195,7 @@ function renderSearchHits(nav){
     return vis[m.group_id]&&(fold(m.body).indexOf(searchTerm)>-1||fold(m.author_name).indexOf(searchTerm)>-1);
   }).map(function(m){return{m:m,pend:false}});
   pending.filter(function(x){
-    return vis[x.group_id]&&!sentIds[String(x.id)]&&
+    return !isFixed(x.group_id)&&vis[x.group_id]&&!sentIds[String(x.id)]&&
       (fold(x.body).indexOf(searchTerm)>-1||fold('Você').indexOf(searchTerm)>-1);
   }).forEach(function(x){
     hits.push({m:{id:x.id,group_id:x.group_id,author_name:'Você',body:x.body,created_at:x.created_at},pend:true});
@@ -1241,7 +1297,7 @@ function tsStep(dir){
   tsApply(true);
 }
 $('threadSearchBtn').onclick=function(){
-  if($('chatUI').style.display==='none')return;
+  if($('chatUI').style.display==='none'||!current||!findGroup(current))return;
   if(tsOpen){tsClose(false);return}
   if(searchTerm){searchTerm='';$('search').value='';$('searchClear').style.display='none';render()}
   tsOpen=true; tsRaw=''; tsTerm=''; tsIdx=0; tsCurrentId=null;
