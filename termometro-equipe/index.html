@@ -59,7 +59,7 @@ details{margin-top:12px}summary{cursor:pointer;color:#e8c47c;font-weight:800;pad
 .aureon-cover .ac-name{color:#fff;font-weight:900;font-size:clamp(20px,3.4vw,32px);letter-spacing:.06em;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.8);white-space:normal;overflow-wrap:break-word}
 .aureon-cover .ac-sub{color:#e8cf9a;font-size:clamp(12px,1.6vw,15px);margin-top:4px;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.85)}
 @media(max-width:600px){.aureon-cover{gap:12px;padding:12px 14px}.aureon-cover img{width:58px;height:58px;border-radius:13px}}
-</style><div class="aureon-cover" style="--ac-img:url(../artes/termometro-equipe.svg?v=81)"><img src="../artes/termometro-equipe.svg?v=81" alt="Capa TERMÔMETRO X"><div class="ac-txt"><div class="ac-name">TERMÔMETRO X</div><div class="ac-sub">Quem se paga: custo x retorno de cada profissional da equipe</div></div></div>
+</style><div class="aureon-cover" style="--ac-img:url(../artes/termometro-equipe.svg?v=81)"><img src="../artes/termometro-equipe.svg?v=81" alt="Capa TERMÔMETRO X"><div class="ac-txt"><div class="ac-name">TERMÔMETRO X</div><div class="ac-sub">Custo × retorno de cada profissional — quem já se paga e quem precisa de apoio</div></div></div>
 <div id="gate" class="card hidden"><div style="font-size:44px">🌡️</div><h1>TERMÔMETRO X</h1>
 <p class="sub">Ferramenta de gestão do Raphael. Entre pelo PORTAL X para abrir.</p>
 <p><a href="../">Abrir o PORTAL X</a></p></div>
@@ -67,14 +67,14 @@ details{margin-top:12px}summary{cursor:pointer;color:#e8c47c;font-weight:800;pad
 <main id="app" class="wrap hidden">
 <div class="top"><span class="badge">PORTAL X · GESTÃO · SÓ RAPHAEL</span>
 <a href="../" style="text-decoration:none"><button class="ghost">← Portal X</button></a></div>
-<p class="sub" style="margin:8px 0 0">Quem se paga, quem está no limite e quem precisa de desenvolvimento. Temperatura é leitura para cuidar e desenvolver — não é exposição.</p>
+<p class="sub" style="margin:8px 0 0">📸 Foto de dezembro/2026 (base até 21/12). Quem já se paga, quem está no limite e quem precisa de um empurrão agora. Temperatura é leitura para cuidar e desenvolver — não é exposição.</p>
 
 <section class="grid kpis" id="kpis"></section>
 <section class="card warn" id="atencao" style="margin-bottom:12px" aria-live="polite"></section>
 
 <section class="card warn" style="padding:6px 16px"><details style="margin:0"><summary>📖 Como ler — regras reais de custo (ditadas em 22/12/2026)</summary>
 <p class="note"><span class="green"><b>Verde / quente</b></span> = comissão gerada cobre o custo fixo da empresa com folga (cobertura ≥ 1,5×).
-<span class="yellow"><b>Amarelo</b></span> = no limite (0,8× a 1,5×). <span class="red"><b>Vermelho / frio</b></span> = abaixo de 0,8×, precisa de plano de desenvolvimento.</p>
+<span class="yellow"><b>Amarelo</b></span> = no limite (0,8× a 1,5×). <span class="red"><b>Vermelho / precisando de apoio</b></span> = abaixo de 0,8×, precisa de plano de desenvolvimento.</p>
 <div class="rule note"><b>Benefícios de todo profissional:</b> ajuda de custo <b>R$ 500</b> + fixo pela faixa de casais no mês —
 <b>22 casais = R$ 2.000</b>, <b>35 casais = R$ 2.500</b>, <b>50 casais = R$ 3.000</b> — ou <b>R$ 1.500 garantido nos 3 primeiros meses</b> (preencha “meses de casa” na pessoa).
 Mais <b>1% de comissão proporcional ao que o cliente pagou da entrada</b>: cota de R$ 85.000 com entrada de 2% paga = <b>R$ 850</b> à vista;
@@ -83,11 +83,12 @@ Carro que leva e busca em casa (transporte), pousada de parceria e adiantamento 
 <br><b>Custo total real</b> = fixo + ajuda + comissão paga + transporte + pousada − desconto do adiantamento. A temperatura compara a comissão gerada com o custo fixo sem a comissão, para não contar a comissão duas vezes. Brindes de dezembro entram no custo por casal.</div>
 <p class="note" id="sourceNote"></p></details></section>
 
+<p class="note" style="margin:0 0 10px"><b>Cobertura</b> = quanto a comissão da pessoa cobre o custo fixo dela. Acima de 1,5×, ela se paga com folga; abaixo de 0,8×, ela precisa de apoio.</p>
 <div class="chips" id="chips" role="group" aria-label="Filtrar por temperatura"></div>
 <div class="controls">
 <label>Sala<select id="sala"><option value="">Todas as salas</option><option>DREAMS HOUSE</option><option>ROMANTIC</option><option>SALA CAPITAL</option></select></label>
 <label>Buscar profissional<span class="busca-wrap"><input id="busca" placeholder="Nome, sem acento também acha"><button type="button" class="limpar-busca hidden" id="limparBusca" aria-label="Limpar busca">✕</button></span></label>
-<label>Ordem<select id="ordem"><option value="quente">Temperatura: quente → frio</option><option value="atencao">Precisa de atenção: frio → quente</option><option value="casais">Mais casais no mês</option><option value="custo">Maior custo no mês</option></select></label>
+<label>Ordem<select id="ordem"><option value="quente">Temperatura: quente → precisando de apoio</option><option value="atencao">Precisa de atenção: apoio primeiro</option><option value="casais">Mais casais no mês</option><option value="custo">Maior custo no mês</option></select></label>
 </div>
 <details id="paramsDetails" style="margin:0"><summary>⚙️ Parâmetros do cálculo e planilhas — comissão, ticket, entrada, importar</summary>
 <div class="controls" style="margin:8px 0">
@@ -104,7 +105,7 @@ Carro que leva e busca em casa (transporte), pousada de parceria e adiantamento 
 <section class="people" id="people"></section>
 
 <section class="card" style="margin-top:16px"><b>Fontes e régua</b>
-<p class="note">Produção: planilhas TSExplorer das 3 salas emitidas em 22/12/2026, atendimentos de 01 a 21/12/2026 — 474 registros nos arquivos (DREAMS HOUSE 377, ROMANTIC 89, SALA CAPITAL 8), 69 cotas ativas e R$ 5.994.837 de VGV ativo. O RAIO X publica 472 casais porque remove 6 duplicados da origem da Capital e soma 4 casais ditados que não estão no arquivo; por profissional, esta tela usa os registros dos arquivos, sem inventar os 4. Vendas = cotas com contrato ATIVO. Custo calculado pelas regras ditadas pelo Raphael em 22/12/2026 sobre a produção de dezembro até 21/12. Transporte, pousada e adiantamento começam zerados — só entram para quem o Raphael marcar. Valores nominais editados/importados ficam salvos só neste aparelho, atrás do login do portal; nada nominal novo vai para a página pública. A planilha de comissões importada entra como referência de comparação, sem trocar o motor de regras.</p></section>
+<p class="note">Produção: planilhas das 3 salas emitidas em 22/12/2026, atendimentos de 01 a 21/12/2026 — 474 registros nos arquivos (DREAMS HOUSE 377, ROMANTIC 89, SALA CAPITAL 8), 69 cotas ativas e R$ 5.994.837 de VGV ativo. O RAIO X publica 472 casais porque remove 6 duplicados da origem da Capital e soma 4 casais ditados que não estão no arquivo; por profissional, esta tela usa os registros dos arquivos, sem inventar os 4. Vendas = cotas com contrato ATIVO. Custo calculado pelas regras ditadas pelo Raphael em 22/12/2026 sobre a produção de dezembro até 21/12. Transporte, pousada e adiantamento começam zerados — só entram para quem o Raphael marcar. Valores nominais editados/importados ficam salvos só neste aparelho, atrás do login do portal; nada nominal novo vai para a página pública. A planilha de comissões importada entra como referência de comparação, sem trocar o motor de regras.</p></section>
 </main>
 <script>
 (function(){'use strict';
@@ -178,7 +179,7 @@ function resumoTendencia(salaKey){
  });
  return {retratos:retratos,subindo:subindo,caindo:caindo,estaveis:estaveis};
 }
-function rotuloTemp(cls){return cls==='green'?'🔥 quente':cls==='yellow'?'🌤️ no limite':'❄️ frio'}
+function rotuloTemp(cls){return cls==='green'?'🔥 quente':cls==='yellow'?'🌤️ no limite':'🤝 precisando de apoio'}
 function fmtCob(v){return v>=99?'sem custo fixo':v.toFixed(2).replace('.',',')+'×'}
 function deltaPessoa(nome,c){
  var sala=$('sala').value||'todas';var ant=(visitaCapturada[sala]||{}).pessoas;
@@ -234,10 +235,10 @@ function salaPrioritaria(){
 }
 function textoFriosSala(salaKey){
  var f=friosDaSala(salaKey);
- if(!f.frios.length)return '✅ nenhum frio nesta sala ('+f.total+' profissionais)';
+ if(!f.frios.length)return '✅ ninguém precisando de apoio nesta sala ('+f.total+' profissionais)';
  var nomes=f.frios.slice(0,3).map(function(x){return nomeCurto(x.nome)}).join(', ');
  var resto=f.frios.length-3;
- return '❄️ '+f.frios.length+(f.frios.length>1?' frios':' frio')+' de '+f.total+' profissionais da sala ('+pctFrios(f)+'% da sala): '+nomes+(resto>0?' +'+resto:'');
+ return '❄️ '+f.frios.length+(f.frios.length>1?' precisando de apoio':' precisando de apoio')+' de '+f.total+' profissionais da sala ('+pctFrios(f)+'% da sala): '+nomes+(resto>0?' +'+resto:'');
 }
 function textoFriosDaSala(salaKey,rotulo,subtitulo){
  // lista pronta só de uma sala da ordem de entrada, na mesma leitura do
@@ -249,18 +250,18 @@ function textoFriosDaSala(salaKey,rotulo,subtitulo){
  var vendasFrios=f.frios.reduce(function(a,x){return a+x.c.pr.vendas},0);
  var linhas=['🌡️ TERMÔMETRO X — '+rotulo+': '+salaKey,
   'Base: '+baseRotulo+' · '+subtitulo,
-  '❄️ '+f.frios.length+(f.frios.length>1?' frios':' frio')+' de '+f.total+' profissionais da sala ('+pctFrios(f)+'% da sala)','',
-  '❄️ Frios nesta sala — plano de desenvolvimento:'];
+  '❄️ '+f.frios.length+(f.frios.length>1?' precisando de apoio':' precisando de apoio')+' de '+f.total+' profissionais da sala ('+pctFrios(f)+'% da sala)','',
+  '🤝 Quem precisa de apoio nesta sala — plano de desenvolvimento:'];
  f.frios.forEach(function(x,i){
-  linhas.push((i+1)+'. '+x.nome+' — '+x.c.pr.casais+(x.c.pr.casais===1?' casal':' casais')+' nesta sala · '+x.c.pr.vendas+' vendas · cobertura '+x.c.cobertura.toFixed(2).replace('.',',')+'× · faltam '+brl(x.c.faltaFrio)+' de comissão pra sair do frio'+(x.c.faltaEq?' · faltam '+x.c.faltaEq+' casais pro equilíbrio':''));
+  linhas.push((i+1)+'. '+x.nome+' — '+x.c.pr.casais+(x.c.pr.casais===1?' casal':' casais')+' nesta sala · '+x.c.pr.vendas+' vendas · cobertura '+x.c.cobertura.toFixed(2).replace('.',',')+'× · faltam '+brl(x.c.faltaFrio)+' de comissão pra sair dessa faixa'+(x.c.faltaEq?' · faltam '+x.c.faltaEq+' casais pro equilíbrio':''));
  });
- linhas.push('','Custo estimado dos frios desta sala: '+brl(custoFrios)+' · '+casaisFrios+(casaisFrios===1?' casal':' casais')+' nesta sala · '+vendasFrios+' vendas',
+ linhas.push('','Custo estimado de quem precisa de apoio nesta sala: '+brl(custoFrios)+' · '+casaisFrios+(casaisFrios===1?' casal':' casais')+' nesta sala · '+vendasFrios+' vendas',
   'Temperatura é leitura pra cuidar e desenvolver — não é exposição.');
  return linhas.join('\n');
 }
 function textoFriosPrioritaria(){
  var prio=salaPrioritaria();if(!prio)return '';
- return textoFriosDaSala(prio.sala,'sala prioritária','👉 entrar aqui primeiro (maior proporção de frios)');
+ return textoFriosDaSala(prio.sala,'sala prioritária','👉 entrar aqui primeiro (maior proporção de quem precisa de apoio)');
 }
 function segundaSala(){
  // 2a da ordem de entrada (depois da prioritaria), so se tiver frio
@@ -270,7 +271,7 @@ function segundaSala(){
 }
 function textoFriosSegunda(){
  var seg=segundaSala();if(!seg)return '';
- return textoFriosDaSala(seg.sala,'2ª sala da ordem','entrar depois da sala prioritária (2ª maior proporção de frios)');
+ return textoFriosDaSala(seg.sala,'2ª sala da ordem','entrar depois da sala prioritária (2ª maior proporção de quem precisa de apoio)');
 }
 function terceiraSala(){
  // 3a da ordem de entrada (depois da prioritaria e da 2a), so se tiver frio
@@ -280,7 +281,7 @@ function terceiraSala(){
 }
 function textoFriosTerceira(){
  var ter=terceiraSala();if(!ter)return '';
- return textoFriosDaSala(ter.sala,'3ª sala da ordem','entrar depois da sala prioritária e da 2ª sala (3ª maior proporção de frios)');
+ return textoFriosDaSala(ter.sala,'3ª sala da ordem','entrar depois da sala prioritária e da 2ª sala (3ª maior proporção de quem precisa de apoio)');
 }
 function linhasTendenciaSalas(){
  return Object.keys(salas).map(function(k){
@@ -341,7 +342,7 @@ function calc(p,salaForcada){
   if(comN>=custoN&&comN>0){eq=n;break}
  }
  var cls=cobertura>=1.5?'green':cobertura>=0.8?'yellow':'red';
- var label=cobertura>=1.5?'🔥 Quente — se paga com folga':cobertura>=0.8?'🌤️ No limite — acompanhar':'❄️ Frio — plano de desenvolvimento';
+ var label=cobertura>=1.5?'🔥 Quente — se paga com folga':cobertura>=0.8?'🌤️ No limite — acompanhar':'🤝 Precisando de apoio — plano de desenvolvimento';
  var temp=Math.max(6,Math.min(100,cobertura/2*100));
  var faltaFrio=Math.max(0,0.8*custoSemComissao-comissao);
  var faltaQuente=Math.max(0,1.5*custoSemComissao-comissao);
@@ -364,14 +365,14 @@ function textoFrios(){
  var vendasFrios=frios.reduce(function(a,x){return a+x.c.pr.vendas},0);
  var linhas=['🌡️ TERMÔMETRO X — quem precisa de atenção',
   'Base: '+baseRotulo+' · '+(sala||'Todas as salas'),
-  '🔥 Quentes '+cont.green+' · 🌤️ No limite '+cont.yellow+' · ❄️ Frios '+cont.red+' de '+todos.length+' profissionais',''];
+  '🔥 Quentes '+cont.green+' · 🌤️ No limite '+cont.yellow+' · 🤝 Precisando de apoio '+cont.red+' de '+todos.length+' profissionais',''];
  if(frios.length){
-  linhas.push('❄️ Frios — plano de desenvolvimento:');
+  linhas.push('🤝 Quem precisa de um empurrão agora — plano de desenvolvimento:');
   frios.forEach(function(x,i){
-   linhas.push((i+1)+'. '+x.p.nome+' — '+x.c.pr.casais+' casais · '+x.c.pr.vendas+' vendas · cobertura '+x.c.cobertura.toFixed(2).replace('.',',')+'× · faltam '+brl(x.c.faltaFrio)+' de comissão pra sair do frio'+(x.c.faltaEq?' · faltam '+x.c.faltaEq+' casais pro equilíbrio':'')+(textoDelta(x.p.nome,x.c)?' · '+textoDelta(x.p.nome,x.c):'')+(textoTendencia(x.p.nome)?' · '+textoTendencia(x.p.nome):''));
+   linhas.push((i+1)+'. '+x.p.nome+' — '+x.c.pr.casais+' casais · '+x.c.pr.vendas+' vendas · cobertura '+x.c.cobertura.toFixed(2).replace('.',',')+'× · faltam '+brl(x.c.faltaFrio)+' de comissão pra sair dessa faixa'+(x.c.faltaEq?' · faltam '+x.c.faltaEq+' casais pro equilíbrio':'')+(textoDelta(x.p.nome,x.c)?' · '+textoDelta(x.p.nome,x.c):'')+(textoTendencia(x.p.nome)?' · '+textoTendencia(x.p.nome):''));
   });
-  linhas.push('','Custo estimado dos frios: '+brl(custoFrios)+' · '+casaisFrios+' casais · '+vendasFrios+' vendas');
- }else linhas.push('✅ Nenhum profissional frio neste recorte.');
+  linhas.push('','Custo estimado de quem precisa de apoio: '+brl(custoFrios)+' · '+casaisFrios+' casais · '+vendasFrios+' vendas');
+ }else linhas.push('✅ Ninguém precisando de apoio neste recorte.');
  linhas.push('Temperatura é leitura pra cuidar e desenvolver — não é exposição.');
  return linhas.join('\n');
 }
@@ -388,8 +389,8 @@ function textoResumo(){
   'Base: '+baseRotulo+' · '+(sala||'Todas as salas'),
   'Casais: '+num(tot.casais)+' · Vendas/cotas ativas: '+num(tot.vendas)+' · VGV ativo: '+brl(tot.vgv),
   'Custo total estimado no mês: '+brl(custo),
-  '🔥 Quentes '+cont.green+' · 🌤️ No limite '+cont.yellow+' · ❄️ Frios '+cont.red+' de '+todos.length+' profissionais',
-  'Custo estimado dos frios: '+brl(custoFrios)].concat((function(){var r=resumoVisita();var linhas=[];if(r)linhas.push('Desde a última visita neste aparelho: '+r.melhoraram+(r.melhoraram===1?' melhorou':' melhoraram')+' · '+r.pioraram+(r.pioraram===1?' piorou':' pioraram')+' · '+r.mudaram.length+(r.mudaram.length===1?' mudou':' mudaram')+' de temperatura');var t=resumoTendencia();if(t.retratos>=3)linhas.push('Tendência nos últimos '+t.retratos+' retratos neste aparelho: '+t.subindo+' subindo · '+t.caindo+' caindo · '+t.estaveis+' estáveis');var prio=salaPrioritaria();linhas.push('Salas da maior proporção de frios pra menor (ordem de entrada):');salasPorPrioridade().forEach(function(x){var f=friosDaSala(x.sala);linhas.push('Tendência '+x.sala+': '+(x.retratos>=3?x.subindo+' subindo · '+x.caindo+' caindo · '+x.estaveis+' estáveis ('+x.retratos+' retratos)':'guardando retratos ('+x.retratos+' de 3)')+' · '+(f.frios.length?'❄️ '+f.frios.length+(f.frios.length>1?' frios':' frio')+' de '+f.total+' profissionais da sala ('+pctFrios(f)+'% da sala)':'✅ nenhum frio nesta sala ('+f.total+' profissionais)')+(prio&&prio.sala===x.sala?' · 👉 entrar aqui primeiro (maior proporção de frios)':''))});return linhas})()).concat([
+  '🔥 Quentes '+cont.green+' · 🌤️ No limite '+cont.yellow+' · 🤝 Precisando de apoio '+cont.red+' de '+todos.length+' profissionais',
+  'Custo estimado de quem precisa de apoio: '+brl(custoFrios)].concat((function(){var r=resumoVisita();var linhas=[];if(r)linhas.push('Desde a última visita neste aparelho: '+r.melhoraram+(r.melhoraram===1?' melhorou':' melhoraram')+' · '+r.pioraram+(r.pioraram===1?' piorou':' pioraram')+' · '+r.mudaram.length+(r.mudaram.length===1?' mudou':' mudaram')+' de temperatura');var t=resumoTendencia();if(t.retratos>=3)linhas.push('Tendência nos últimos '+t.retratos+' retratos neste aparelho: '+t.subindo+' subindo · '+t.caindo+' caindo · '+t.estaveis+' estáveis');var prio=salaPrioritaria();linhas.push('Salas da maior proporção de quem precisa de apoio pra menor (ordem de entrada):');salasPorPrioridade().forEach(function(x){var f=friosDaSala(x.sala);linhas.push('Tendência '+x.sala+': '+(x.retratos>=3?x.subindo+' subindo · '+x.caindo+' caindo · '+x.estaveis+' estáveis ('+x.retratos+' retratos)':'guardando fotos dos números ('+x.retratos+' de 3)')+' · '+(f.frios.length?'❄️ '+f.frios.length+(f.frios.length>1?' precisando de apoio':' precisando de apoio')+' de '+f.total+' profissionais da sala ('+pctFrios(f)+'% da sala)':'✅ ninguém precisando de apoio nesta sala ('+f.total+' profissionais)')+(prio&&prio.sala===x.sala?' · 👉 entrar aqui primeiro (maior proporção de quem precisa de apoio)':''))});return linhas})()).concat([
   'Temperatura é leitura pra cuidar e desenvolver — não é exposição.']).join('\n');
 }
 async function copiarTexto(texto,btn,rotuloOk){
@@ -408,34 +409,34 @@ function blocoSalasTendencia(){
   var f=friosDaSala(t.sala);
   var ehPrio=!!(prio&&prio.sala===t.sala);
   var linhaFrios=f.frios.length
-   ?'<span class="frios-sala">❄️ <b>'+f.frios.length+(f.frios.length>1?' frios':' frio')+' de '+f.total+'</b> profissionais da sala (<b>'+pctFrios(f)+'% da sala</b>): '+f.frios.slice(0,3).map(function(x){return nomeCurto(x.nome)}).join(', ')+(f.frios.length>3?' +'+(f.frios.length-3):'')+'</span>'
+   ?'<span class="frios-sala">❄️ <b>'+f.frios.length+(f.frios.length>1?' precisando de apoio':' precisando de apoio')+' de '+f.total+'</b> profissionais da sala (<b>'+pctFrios(f)+'% da sala</b>): '+f.frios.slice(0,3).map(function(x){return nomeCurto(x.nome)}).join(', ')+(f.frios.length>3?' +'+(f.frios.length-3):'')+'</span>'
    :'<span class="sem-frios">✅ nenhum frio nesta sala ('+f.total+' profissionais)</span>';
-  if(ehPrio)linhaFrios+='<span class="prioridade-sala">👉 entrar aqui primeiro — maior proporção de frios</span>';
-  return '<button type="button" class="sala-tendencia'+(esta?' atual':'')+'" data-sala-tendencia="'+t.sala+'" aria-pressed="'+(esta?'true':'false')+'" aria-label="'+(esta?'Você está no recorte da sala ':'Abrir o recorte da sala ')+t.sala+', '+(idx+1)+'ª na ordem de entrada. '+textoFriosSala(t.sala)+(ehPrio?'. Entrar aqui primeiro: maior proporção de frios.':'')+'">🏠 <b>'+(idx+1)+'ª · '+t.sala+':</b> '+(t.retratos>=3
+  if(ehPrio)linhaFrios+='<span class="prioridade-sala">👉 entrar aqui primeiro — maior proporção de quem precisa de apoio</span>';
+  return '<button type="button" class="sala-tendencia'+(esta?' atual':'')+'" data-sala-tendencia="'+t.sala+'" aria-pressed="'+(esta?'true':'false')+'" aria-label="'+(esta?'Você está no recorte da sala ':'Abrir o recorte da sala ')+t.sala+', '+(idx+1)+'ª na ordem de entrada. '+textoFriosSala(t.sala)+(ehPrio?'. Entrar aqui primeiro: maior proporção de quem precisa de apoio.':'')+'">🏠 <b>'+(idx+1)+'ª · '+t.sala+':</b> '+(t.retratos>=3
    ?'<span class="green"><b>'+t.subindo+' subindo</b></span> · <span style="color:#ff8a7a"><b>'+t.caindo+' caindo</b></span> · '+t.estaveis+' estáveis ('+t.retratos+' retratos)'
-   :'guardando retratos neste aparelho ('+t.retratos+' de 3)')+' <span class="ir">'+(esta?'● você está aqui':'ver esta sala →')+'</span>'+linhaFrios+'</button>';
+   :'guardando fotos dos números neste aparelho ('+t.retratos+' de 3)')+' <span class="ir">'+(esta?'● você está aqui':'ver esta sala →')+'</span>'+linhaFrios+'</button>';
  }).join('');
  var todas=atual?'<button type="button" class="sala-tendencia" data-sala-tendencia="" aria-pressed="false" aria-label="Voltar para todas as salas">🏠 <b>Todas as salas</b> <span class="ir">voltar ao geral →</span></button>':'';
  var seg=segundaSala();var ter=terceiraSala();
  var botoesSalas='';
- if(prio&&atual!==prio.sala)botoesSalas+='<button type="button" id="copiarFriosPrioritaria">📋 Copiar só os frios da '+prio.sala+' ('+prio.frios+')</button>'
-  +'<a id="whatsFriosPrioritaria" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosPrioritaria())+'">💬 WhatsApp: frios da '+prio.sala+'</a>';
- if(seg&&atual!==seg.sala)botoesSalas+='<button type="button" id="copiarFriosSegunda">📋 Copiar só os frios da 2ª sala: '+seg.sala+' ('+seg.frios+')</button>'
-  +'<a id="whatsFriosSegunda" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosSegunda())+'">💬 WhatsApp: frios da 2ª sala '+seg.sala+'</a>';
- if(ter&&atual!==ter.sala)botoesSalas+='<button type="button" id="copiarFriosTerceira">📋 Copiar só os frios da 3ª sala: '+ter.sala+' ('+ter.frios+')</button>'
-  +'<a id="whatsFriosTerceira" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosTerceira())+'">💬 WhatsApp: frios da 3ª sala '+ter.sala+'</a>';
+ if(prio&&atual!==prio.sala)botoesSalas+='<button type="button" id="copiarFriosPrioritaria">📋 Copiar quem precisa de apoio na '+prio.sala+' ('+prio.frios+')</button>'
+  +'<a id="whatsFriosPrioritaria" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosPrioritaria())+'">💬 WhatsApp: quem precisa de apoio na '+prio.sala+'</a>';
+ if(seg&&atual!==seg.sala)botoesSalas+='<button type="button" id="copiarFriosSegunda">📋 Copiar quem precisa de apoio na 2ª sala: '+seg.sala+' ('+seg.frios+')</button>'
+  +'<a id="whatsFriosSegunda" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosSegunda())+'">💬 WhatsApp: quem precisa de apoio na 2ª sala '+seg.sala+'</a>';
+ if(ter&&atual!==ter.sala)botoesSalas+='<button type="button" id="copiarFriosTerceira">📋 Copiar quem precisa de apoio na 3ª sala: '+ter.sala+' ('+ter.frios+')</button>'
+  +'<a id="whatsFriosTerceira" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFriosTerceira())+'">💬 WhatsApp: quem precisa de apoio na 3ª sala '+ter.sala+'</a>';
  var acoesPrio=botoesSalas
   ?'<div class="atencao-acoes">'+botoesSalas+'</div>'
-   +'<p class="note" style="margin:6px 0 0">Sem abrir o recorte: a lista pronta dos frios da sala prioritária, da 2ª e da 3ª sala (com nomes), e você continua onde está. A sala em que você já está não repete o botão.</p>'
+   +'<p class="note" style="margin:6px 0 0">Sem abrir o recorte: a lista pronta de quem precisa de apoio na sala prioritária, da 2ª e da 3ª sala (com nomes), e você continua onde está. A sala em que você já está não repete o botão.</p>'
   :'';
- return '<div class="note" style="margin-top:8px"><b>📊 Tendência por sala, lado a lado</b> (quem atende em 2 salas conta nas duas; retrato de cada sala acumula sozinho, sem precisar abrir o recorte dela). <b>❄️ em cada sala mostra quantos estão frios ali e a proporção da sala; as salas já vêm ordenadas da maior proporção pra menor (1ª = entrar primeiro, com o selo 👉). Toque numa sala pra abrir o recorte dela direto:</b>'+linhas+todas+acoesPrio+'</div>';
+ return '<div class="note" style="margin-top:8px"><b>📊 Tendência por sala, lado a lado</b> (quem atende em 2 salas conta nas duas; retrato de cada sala acumula sozinho, sem precisar abrir o recorte dela). <b>❄️ em cada sala mostra quantos precisam de apoio ali e a proporção da sala; as salas já vêm ordenadas da maior proporção pra menor (1ª = entrar primeiro, com o selo 👉). Toque numa sala pra abrir o recorte dela direto:</b>'+linhas+todas+acoesPrio+'</div>';
 }
 function blocoTendencia(){
  var t=resumoTendencia();
- if(t.retratos<3)return '<p class="note" style="margin:8px 0 0">📊 <b>Tendência:</b> guardando retratos neste aparelho ('+t.retratos+' de 3) — quando a base mudar e juntar 3 retratos diferentes, mostro aqui quem vem subindo ou caindo, e a sequência no card de cada pessoa.</p>'+blocoSalasTendencia();
+ if(t.retratos<3)return '<p class="note" style="margin:8px 0 0">📊 <b>Tendência:</b> guardando fotos dos números neste aparelho ('+t.retratos+' de 3) — quando a base mudar e juntar 3 retratos diferentes, mostro aqui quem vem subindo ou caindo, e a sequência no card de cada pessoa.</p>'+blocoSalasTendencia();
  return '<p class="note" style="margin:8px 0 0">📊 <b>Tendência nos últimos '+t.retratos+' retratos neste aparelho:</b> <span class="green"><b>'+t.subindo+' subindo</b></span> · <span style="color:#ff8a7a"><b>'+t.caindo+' caindo</b></span> · '+t.estaveis+' estáveis. A sequência de cada pessoa está no card dela.</p>'+
   blocoSalasTendencia()+
-  '<button type="button" class="ghost" id="limparRetratos" style="margin-top:8px">🧹 Limpar retratos deste aparelho</button>';
+  '<button type="button" class="ghost" id="limparRetratos" style="margin-top:8px">🧹 Apagar as fotos antigas dos números salvas neste aparelho</button>';
 }
 function blocoVisita(){
  var r=resumoVisita();
@@ -458,19 +459,19 @@ function renderAtencao(){
  var vendasFrios=frios.reduce(function(a,x){return a+x.c.pr.vendas},0);
  $('atencao').innerHTML='<b>🎯 Atenção agora'+(sala?' — '+sala:'')+'</b>'+
   '<p class="note" style="margin:6px 0 0">'+(frios.length
-   ?'❄️ <b>'+frios.length+' frio'+(frios.length>1?'s':'')+'</b> de '+todos.length+' profissionais · '+casaisFrios+' casais · '+vendasFrios+' vendas · custo estimado dos frios <b>'+brl(custoFrios)+'</b>. Toque em ❄️ Frios abaixo pra ver um por um, com quanto falta pra cada um sair do frio.'
-   :'✅ Nenhum profissional frio neste recorte ('+todos.length+' profissionais).')+'</p>'+
+   ?'🤝 <b>'+frios.length+' precisando de apoio'+'</b> de '+todos.length+' profissionais · '+casaisFrios+' casais · '+vendasFrios+' vendas · custo estimado de quem precisa de apoio <b>'+brl(custoFrios)+'</b>. Toque em 🤝 Precisando de apoio abaixo pra ver um por um, com quanto falta pra cada um sair dessa faixa.'
+   :'✅ Ninguém precisando de apoio neste recorte ('+todos.length+' profissionais).')+'</p>'+
   '<div class="atencao-acoes">'+
-  '<button type="button" id="copiarFrios">📋 Copiar lista dos frios (com nomes)</button>'+
-  '<a id="whatsFrios" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFrios())+'">💬 WhatsApp: lista dos frios</a>'+
+  '<button type="button" id="copiarFrios">📋 Copiar quem precisa de apoio (com nomes)</button>'+
+  '<a id="whatsFrios" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(textoFrios())+'">💬 WhatsApp: quem precisa de apoio</a>'+
   '<button type="button" class="ghost" id="copiarResumo">📋 Copiar resumo (sem nomes)</button></div>'+
   blocoVisita()+
   '<p class="note" style="margin:8px 0 0">A lista com nomes só sai daqui se você copiar ou mandar. Este app é só seu.</p>';
- $('copiarFrios').onclick=function(){copiarTexto(textoFrios(),this,'✅ Lista dos frios copiada!')};
+ $('copiarFrios').onclick=function(){copiarTexto(textoFrios(),this,'✅ Lista de quem precisa de apoio copiada!')};
  $('copiarResumo').onclick=function(){copiarTexto(textoResumo(),this,'✅ Resumo copiado!')};
- var cfp=$('copiarFriosPrioritaria');if(cfp)cfp.onclick=function(){copiarTexto(textoFriosPrioritaria(),this,'✅ Frios da sala prioritária copiados!')};
- var cfs=$('copiarFriosSegunda');if(cfs)cfs.onclick=function(){copiarTexto(textoFriosSegunda(),this,'✅ Frios da 2ª sala copiados!')};
- var cft=$('copiarFriosTerceira');if(cft)cft.onclick=function(){copiarTexto(textoFriosTerceira(),this,'✅ Frios da 3ª sala copiados!')};
+ var cfp=$('copiarFriosPrioritaria');if(cfp)cfp.onclick=function(){copiarTexto(textoFriosPrioritaria(),this,'✅ Lista da sala prioritária copiada!')};
+ var cfs=$('copiarFriosSegunda');if(cfs)cfs.onclick=function(){copiarTexto(textoFriosSegunda(),this,'✅ Lista da 2ª sala copiada!')};
+ var cft=$('copiarFriosTerceira');if(cft)cft.onclick=function(){copiarTexto(textoFriosTerceira(),this,'✅ Lista da 3ª sala copiada!')};
  document.querySelectorAll('[data-sala-tendencia]').forEach(function(btn){
   btn.onclick=function(){
    var destino=btn.getAttribute('data-sala-tendencia');
@@ -482,13 +483,13 @@ function renderAtencao(){
  });
  var lr=$('limparRetratos');
  if(lr)lr.onclick=function(){
-  if(lr.getAttribute('data-confirmar')!=='1'){lr.setAttribute('data-confirmar','1');lr.textContent='Apagar mesmo os retratos deste recorte? Toque de novo pra confirmar';return}
+  if(lr.getAttribute('data-confirmar')!=='1'){lr.setAttribute('data-confirmar','1');lr.textContent='Apagar mesmo as fotos antigas dos números deste recorte? Toque de novo pra confirmar';return}
   var salaAtual=$('sala').value||'todas';
   delete historico[salaAtual];salvarHistorico();
   delete visitaCapturada[salaAtual];delete visitaAnterior[salaAtual];
   try{localStorage.setItem('termometro-x-visita-v1',JSON.stringify(visitaAnterior))}catch(e){}
   render();
-  $('status').textContent='🧹 Retratos deste recorte apagados neste aparelho — começou um retrato novo de hoje, do zero.';
+  $('status').textContent='🧹 Fotos antigas dos números apagadas neste aparelho — começou uma foto nova de hoje, do zero.';
  };
 }
 function render(){
@@ -500,7 +501,7 @@ function render(){
  var base=people.filter(function(p){return (!sala||p.salas[sala])&&semAcento(p.nome).includes(q)})
   .map(function(p){return {p:p,c:calc(p)}});
  var cont={green:0,yellow:0,red:0};base.forEach(function(x){cont[x.c.cls]++});
- var chipDef=[['','Todos · '+base.length],['green','🔥 Quentes · '+cont.green],['yellow','🌤️ No limite · '+cont.yellow],['red','❄️ Frios · '+cont.red]];
+ var chipDef=[['','Todos · '+base.length],['green','🔥 Quentes · '+cont.green],['yellow','🌤️ No limite · '+cont.yellow],['red','🤝 Precisando de apoio · '+cont.red]];
  $('chips').innerHTML=chipDef.map(function(d){return '<button type="button" class="chip'+(filtroTemp===d[0]?' ativo':'')+'" data-temp="'+d[0]+'" aria-pressed="'+(filtroTemp===d[0])+'">'+d[1]+'</button>'}).join('');
  document.querySelectorAll('[data-temp]').forEach(function(b){b.onclick=function(){filtroTemp=b.getAttribute('data-temp');try{localStorage.setItem('termometro-x-temp-v1',filtroTemp)}catch(e){}render()}});
  renderAtencao();
@@ -523,7 +524,7 @@ function render(){
   '<div class="thermo"><div class="fill bg-'+c.cls+'" style="width:'+c.temp+'%"></div></div>'+
   '<div class="verdict '+c.cls+'">'+c.label+' · cobertura '+(c.cobertura>=99?'sem custo fixo':c.cobertura.toFixed(2).replace('.',',')+'×')+'</div>'+
   '<div class="gap">'+(c.cls==='red'
-    ?'🎯 Faltam <b>'+brl(c.faltaFrio)+'</b> de comissão pra sair do frio (0,8×)'+(c.faltaEq?' · faltam <b>'+c.faltaEq+' casais</b> pro equilíbrio':'')
+    ?'🎯 Faltam <b>'+brl(c.faltaFrio)+'</b> de comissão pra sair dessa faixa (0,8×)'+(c.faltaEq?' · faltam <b>'+c.faltaEq+' casais</b> pro equilíbrio':'')
     :c.cls==='yellow'
     ?'🎯 Faltam <b>'+brl(c.faltaQuente)+'</b> de comissão pra ficar quente (1,5×)'+(c.faltaEq?' · faltam <b>'+c.faltaEq+' casais</b> pro equilíbrio':' · equilíbrio já alcançado nesta leitura')
     :'✅ Folga de <b>'+brl(c.folgaQuente)+'</b> de comissão acima do quente (1,5×)')+'</div>'+
@@ -554,7 +555,7 @@ function render(){
   campo('Pousada R$/mês','pousada',e.pousada,'0 = não tem')+
   campo('Adiantamento recebido R$','adiantamento',e.adiantamento,'ex.: 1500')+
   campo('Desconto do adiantamento neste mês R$','descontoAdiantamento',e.descontoAdiantamento,'0')+
-  campo('Fixo manual R$ (vazio = regra automática)','fixoManual',e.fixoManual,'automático')+
+  campo('Fixo combinado R$ (vazio = regra automática da faixa)','fixoManual',e.fixoManual,'automático')+
   '</div><p class="note">Adiantamento: marque o valor recebido e quanto desconta neste mês. Transporte e pousada só para quem tem. Fica salvo só neste aparelho.</p>'+
   (Object.keys(e).length?'<button type="button" class="ghost" data-limpar-edicao="'+nomeEsc+'">Limpar benefícios marcados desta pessoa</button>':'')+
   '</details></article>';
@@ -578,7 +579,7 @@ function applyCosts(rows,origem){
  var ok=0,semMatch=0;rows.forEach(function(r){var p=matchPerson(r.nome);if(!p){semMatch++;return}var custo=(r.fixo||0)+(r.minimo_pago||0)+(r.beneficios||0);
   if(custo>0){edits[p.nome]=edits[p.nome]||{};edits[p.nome].importado=Math.round(custo*100)/100;edits[p.nome].origem=origem;ok++}});
  save();render();
- $('status').textContent=ok?('✅ Custo de referência importado para '+ok+' profissionais ('+origem+')'+(semMatch?', '+semMatch+' nome(s) da planilha não casaram com a tela e ficaram de fora':'')+', para comparar com o motor de regras. Fica salvo só neste aparelho.')
+ $('status').textContent=ok?('✅ Custo de referência importado para '+ok+' profissionais ('+origem+')'+(semMatch?', '+semMatch+' nome(s) da planilha não casaram com a tela e ficaram de fora':'')+', para comparar com a regra de custo da tela. Fica salvo só neste aparelho.')
   :'⚠️ Nenhum nome dessa planilha casou com os profissionais da tela — nada foi importado. Confira se é a planilha de comissões/custos.';
 }
 async function lerTextoArquivo(f){
@@ -648,7 +649,7 @@ $('upSalas').onchange=async function(){
   var lines=text.split(/\r?\n/);var hdr=(lines[2]||'').split(';').map(function(c){return c.trim()});
   var ix=function(n){return hdr.indexOf(n)};
   if(ix('Data de atendimento')<0||ix('Promotor de marketing')<0||ix('Status do contrato')<0){
-   $('status').textContent='⚠️ "'+f.name+'" não parece a planilha TSExplorer da sala (faltam as colunas Data de atendimento / Promotor de marketing / Status do contrato na 3ª linha). Nada foi alterado — a tela continua como estava.';return}
+   $('status').textContent='⚠️ "'+f.name+'" não parece a planilha da sala (faltam as colunas Data de atendimento / Promotor de marketing / Status do contrato na 3ª linha). Nada foi alterado — a tela continua como estava.';return}
   novasSalas[sala]={casais:0,vendas:0,vgv:0};
   var registrosSala=0;
   lines.slice(3).forEach(function(line){

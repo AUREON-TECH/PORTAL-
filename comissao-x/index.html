@@ -148,6 +148,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <p class="eyebrow">Borderô · Equipe · Mês a mês</p>
   <h1>COMISSÃO <b>X</b></h1>
   <p class="sub">Seu borderô e as comissões da equipe de captação, conferidos linha a linha — o que já liberou, o que está travado e o que ainda pode pingar.</p>
+   <p style="margin:12px 0 0;padding:12px 14px;border:1px solid #d2a35b;border-radius:14px;background:rgba(210,163,91,.12);font-weight:700;line-height:1.55">📅 Novembro/2026 · mês fechado — quando o borderô de dezembro chegar, ele entra aqui.<br><span style="font-weight:600">Liberado = já pode cair na conta · Travado = ainda preso no borderô (confere com o financeiro) · Borderô = o demonstrativo que lista suas comissões, contrato por contrato.</span></p>
   <div class="chips">
    <span class="chip">Competência <b>novembro/2026</b></span>
    <span class="chip">Conferido em <b>14/12/2026</b></span>
@@ -210,7 +211,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 
 <section id="equipe">
  <h2 class="sec">Maiores totais da equipe · novembro/2026</h2>
- <p class="secsub">Coluna <b>total geral</b> da Planilha Final Comissões Captação Nov/26 — 46 pessoas, R$ 90.208,33 no total.</p>
+ <p class="secsub">Coluna <b>total geral</b> (o valor final de cada pessoa) da Planilha Final Comissões Captação Nov/26 — 46 pessoas, R$ 90.208,33 no total.</p>
  <div class="panel">
   <div class="rank-row"><div class="pos">1</div>
    <div><div class="rank-name">Jessica Gonçalves Barbosa</div><div class="rank-bar"><div class="fill gold" style="width:100%"></div></div></div>
@@ -237,10 +238,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 
 <section id="planilha">
- <h2 class="sec">Subir planilha nova (CSV)</h2>
- <p class="secsub">Quando fechar o mês, arraste o CSV aqui ou toque pra selecionar. A soma e o ranking aparecem na hora, <b>só neste aparelho</b> — nada é enviado pra servidor.</p>
+ <h2 class="sec">Subir planilha nova</h2>
+ <p class="secsub">Quando fechar o mês, arraste a planilha (arquivo CSV) aqui ou toque pra selecionar. A soma e o ranking aparecem na hora, <b>só neste aparelho</b> — nada é enviado pra servidor.</p>
  <label class="drop" id="drop">
-  <p class="t">Arraste o CSV pra cá</p>
+  <p class="t">Arraste a planilha (CSV) pra cá</p>
   <p>Arquivo com nome e valor por linha, separado por ; ou ,<br>Se tiver várias colunas de valor (comissão, total geral…), você escolhe qual somar — nada é somado no escuro.<br>No Excel: Arquivo → Salvar como → CSV. Acento de CSV do Excel entra certo aqui.</p>
   <span class="btn">Selecionar arquivo</span>
   <input type="file" id="f" accept=".csv,.txt">
@@ -248,7 +249,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
  <details class="paste-box" id="pasteBox">
   <summary>📋 Recebeu a planilha como texto? Cole aqui e some na hora</summary>
   <p class="small" style="margin:10px 0 0">Cole as linhas com nome e valor (do WhatsApp, e-mail ou Excel), separadas por ; , ou tabulação. A soma é a mesma do arquivo e fica <b>só neste aparelho</b>.</p>
-  <textarea id="pasteText" aria-label="Colar texto da planilha" placeholder="Nome;Total geral&#10;Ana Exemplo;1.000,00&#10;Bruno Branco;500,00"></textarea>
+  <textarea id="pasteText" aria-label="Colar texto da planilha" placeholder="Cola aqui as linhas da planilha (nome e valor) — eu somo pra você&#10;Ana Exemplo;1.000,00&#10;Bruno Branco;500,00"></textarea>
   <button type="button" class="btn" id="pasteBtn">Somar texto colado</button>
   <p class="conf-status" id="pasteStatus" aria-live="polite"></p>
  </details>
@@ -343,7 +344,7 @@ function comparacaoHtml(){
   return '<div class="comparacao"><h3>⚖️ Comparar com novembro/2026</h3>'+
    '<p class="small" style="margin:0">Novembro na tela é a coluna <b>total geral</b> ('+brl(NOV.total)+' · '+NOV.pessoas+' pessoas). '+
    'Você está somando <b>'+esc(colLabel(valueCol))+'</b> — comparar colunas diferentes engana. '+
-   (valueCols.length>1?'Troque pra coluna de total geral acima e a comparação aparece aqui.':'Suba a planilha com a coluna de total geral pra comparar.')+'</p></div>';
+   (valueCols.length>1?'Troca pra coluna do total geral (o valor final de cada pessoa) aqui em cima que a comparação aparece.':'Sobe a planilha com a coluna do total geral (valor final de cada pessoa) pra comparar.')+'</p></div>';
  }
  const media=total/items.length, mediaNov=NOV.total/NOV.pessoas;
  const top3=items.slice(0,3).reduce((a,i)=>a+i.value,0);
@@ -551,7 +552,7 @@ function render(filter){
   '<div class="mini"><b>'+brl(media)+'</b><span>média por pessoa</span></div>'+
    '<div class="mini"><b>'+(total?Math.round(top3/total*1000)/10:0).toString().replace('.',',')+'%</b><span>do total está no top 3 ('+brl(top3)+')'+(neg.length?' — passa de 100% porque negativo puxa o total pra baixo':'')+'</span></div>'+
   '<div class="mini"><b class="'+(neg.length?'red':'')+'">'+neg.length+'</b><span>negativo(s)'+(neg.length?' somando '+brl(neg.reduce((a,i)=>a+i.value,0)):'')+'</span></div>'+
-  '<div class="mini"><b class="'+(zer.length?'amber':'')+'">'+zer.length+'</b><span>zerado(s) na coluna somada</span></div></div>'+
+  '<div class="mini"><b class="'+(zer.length?'amber':'')+'">'+zer.length+'</b><span>pessoa(s) com R$ 0,00 na coluna somada</span></div></div>'+
   conferenciaHtml()+
   comparacaoHtml()+
   '<div class="upload-bar">'+selector+

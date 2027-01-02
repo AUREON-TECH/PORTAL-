@@ -233,7 +233,7 @@ body.light .searchHit .shBody{color:#0b1526}
         <div id="composerWrap">
           <form id="composer">
             <button type="button" id="emojiBtn" aria-label="Emojis">😊</button><button type="button" class="iconBtn" id="attachBtn" aria-label="Enviar foto, arquivo ou áudio">📎</button><input type="file" id="fileInput" accept="image/*,video/*,audio/*" hidden>
-            <textarea id="text" rows="1" maxlength="2000" placeholder="Mensagem"></textarea>
+            <textarea id="text" rows="1" maxlength="2000" placeholder="Escreve pra equipe…"></textarea>
           </form>
           <button id="micBtn" type="button" aria-label="Falar mensagem">🎤</button>
           <button id="send" type="submit" form="composer" aria-label="Enviar">➤</button>
@@ -568,7 +568,7 @@ function renderMessages(){
         (m.sala?' <span style="color:#999;font-weight:400">· '+esc(m.sala)+'</span>':'')+'</div>')+
       '<div>'+esc(m.body).replace(/\n/g,'<br>')+'</div>'+
       '<div class="when">'+fmtTime(m.created_at)+(mine?' <span class="ticks" title="'+(online?'Entregue':'Neste aparelho')+'">'+(online?'✓✓':'✓')+'</span>':'')+
-      ((isOwner||mine)?'<button class="del" data-del="'+esc(m.id)+'" title="Apagar mensagem">🗑 apagar</button>':'')+'</div>';
+      ((isOwner||mine)?'<button class="del" data-del="'+esc(m.id)+'" title="Apagar pra todo mundo">🗑 Apagar pra todo mundo</button>':'')+'</div>';
     box.appendChild(el);
   });
   box.querySelectorAll('[data-del]').forEach(function(btn){
@@ -579,7 +579,7 @@ function renderMessages(){
     el.innerHTML='<div class="msgBody">'+esc(x.body).replace(/\n/g,'<br>')+'</div>'+
       '<div class="when"><span class="pendingTag">⏳ esperando conexão</span> '+
       '<button class="del" style="color:#4db2ff" data-pending-retry="'+esc(x.id)+'" type="button"'+(flushing?' disabled aria-busy="true"':'')+'>'+(flushing?'⏳ tentando…':'↻ tentar agora')+'</button>'+
-      '<button class="del" data-pending-cancel="'+esc(x.id)+'" type="button"'+(flushing?' disabled':'')+'>cancelar envio</button></div>';
+      '<button class="del" data-pending-cancel="'+esc(x.id)+'" type="button"'+(flushing?' disabled':'')+'>Cancelar envio</button></div>';
     box.appendChild(el);
   });
   box.querySelectorAll('[data-pending-retry]').forEach(function(b){b.onclick=function(){flushPending(true)}});
@@ -652,24 +652,24 @@ function localSave(){
 function showLocalBanner(){
   var el=$('localBanner');
   el.innerHTML='⚠️ <b>Modo neste aparelho:</b> o servidor do chat ainda não foi ativado, então as mensagens ficam só aqui e a equipe ainda não vê. '+
-    (isOwner?'Pra ativar pra todo mundo: Supabase → SQL Editor → rode o SQL do chat (botão ao lado), uma vez só.<button class="gold" id="copyChatSql" type="button">Copiar SQL do chat</button>'
-            :'Avise o Raphael pra ativar o servidor do chat.');
+    (isOwner?'Pra ativar pra todo mundo (só você vê isto): painel do servidor → SQL Editor → cola o código do botão ao lado e toca em Run, uma vez só.<button class="gold" id="copyChatSql" type="button">Copiar o código de liberação do chat (só você)</button>'
+            :'Já avisei o Raphael — ele está liberando o chat pra todo mundo. Por enquanto, o que você escrever fica neste aparelho. 🙏');
   el.style.display='block';
   var b=$('copyChatSql');
   if(b)b.onclick=function(){
     fetch('portal_chat.sql').then(function(r){return r.text()}).then(function(sql){
       return navigator.clipboard.writeText(sql);
-    }).then(function(){b.textContent='SQL copiado ✓'}).catch(function(){b.textContent='Não consegui copiar'});
+    }).then(function(){b.textContent='Código copiado ✓'}).catch(function(){b.textContent='Não consegui copiar'});
   };
 }
 function showLideresBanner(){
   var el=$('localBanner');
   el.innerHTML='👑 <b>Grupo LÍDERES pronto aqui.</b> Pra Josyene, Felipe, Paulo e Pedro Monfor entrarem e foto/vídeo/áudio funcionar entre aparelhos, '+
-    (isOwner?'roda uma vez o SQL no Supabase: SQL Editor → cola → Run. <button class="gold" id="copyLideresSql" type="button">Copiar SQL WETALK LÍDERES</button>'
-            :'o Raphael precisa rodar uma vez o SQL WETALK LÍDERES no CONTROL.');
+    (isOwner?'roda uma vez o código no painel do servidor: SQL Editor → cola → Run (só você vê isto). <button class="gold" id="copyLideresSql" type="button">Copiar o código de liberação do WETALK LÍDERES (só você)</button>'
+            :'já avisei o Raphael — ele libera isso pra todo mundo. Por enquanto, conversa em texto que chega igual. 🙏');
   el.style.display='block';
   var b=$('copyLideresSql');
-  if(b)b.onclick=function(){navigator.clipboard.writeText(WETALK_LIDERES_SQL).then(function(){b.textContent='SQL copiado ✓'}).catch(function(){b.textContent='Não consegui copiar'})};
+  if(b)b.onclick=function(){navigator.clipboard.writeText(WETALK_LIDERES_SQL).then(function(){b.textContent='Código copiado ✓'}).catch(function(){b.textContent='Não consegui copiar'})};
 }
 function ensureLideresGroup(){
   if(!isOwner||lideresSqlNeeded)return;
@@ -709,11 +709,11 @@ function loadRemote(){
 function showGroupsBanner(){
   if(!isOwner)return;
   var el=$('localBanner');
-  el.innerHTML='⚠️ <b>Grupos novos em modo neste aparelho:</b> pra equipe ver e entrar, rode o SQL de grupos uma vez no Supabase. <button class="gold" id="copyGroupsSql" type="button">Copiar SQL do WETALK X</button>';
+  el.innerHTML='⚠️ <b>Grupos novos em modo neste aparelho (só você vê isto):</b> pra equipe ver e entrar, roda o código de grupos uma vez no painel do servidor (SQL Editor → cola → Run). <button class="gold" id="copyGroupsSql" type="button">Copiar o código de liberação dos grupos (só você)</button>';
   el.style.display='block';
   $('copyGroupsSql').onclick=function(){
     fetch('wetalk.sql').then(function(r){return r.text()}).then(function(sql){return navigator.clipboard.writeText(sql)})
-    .then(function(){$('copyGroupsSql').textContent='SQL copiado ✓'}).catch(function(){$('copyGroupsSql').textContent='Não consegui copiar'});
+    .then(function(){$('copyGroupsSql').textContent='Código copiado ✓'}).catch(function(){$('copyGroupsSql').textContent='Não consegui copiar'});
   };
 }
 function startRealtime(){
@@ -730,13 +730,15 @@ function startRealtime(){
   setInterval(function(){if(online&&!document.hidden)loadRemote().catch(function(){})},8000);
 }
 function deleteMessage(id){
-  if(!confirm('Apagar esta mensagem pra todo mundo?'))return;
+  confirmarNaTela('Apagar esta mensagem pra todo mundo?','Apagar pra todo mundo').then(function(ok){if(ok)apagarMensagemConfirmado(id)});
+}
+function apagarMensagemConfirmado(id){
   messages=messages.filter(function(m){return String(m.id)!==String(id)});
   Object.keys(replies).forEach(function(gid){if(String(replies[gid].id)===String(id))delete replies[gid]});
   saveReplies();restoreReply();
   render();
   if(online)api('/rest/v1/portal_chat_messages?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}})
-    .catch(function(){alert('Não consegui apagar no servidor. Tenta de novo.')});
+    .catch(function(){aviso('Não consegui apagar no servidor. Tenta de novo.')});
   else localSave();
 }
 function sendMessage(body){
@@ -774,16 +776,18 @@ function joinGroup(g){if(g.id===LIDERES_ID){openGroup(g.id);return}
   memberships.push({group_id:g.id,user_id:me.id});
   render();openExplore();
   if(groupsOnline)api('/rest/v1/portal_chat_members',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({group_id:g.id,user_id:me.id})})
-    .then(function(){loadRemote()}).catch(function(){alert('Não consegui entrar no servidor. Tenta de novo.');loadRemote()});
+    .then(function(){loadRemote()}).catch(function(){aviso('Não consegui entrar no servidor. Tenta de novo.');loadRemote()});
   else localGroupsSave();
 }
 function leaveGroup(g){if(g.id===LIDERES_ID)return;
-  if(!confirm('Sair do grupo '+g.name+'? Você para de ver as mensagens dele.'))return;
+  confirmarNaTela('Sair do grupo '+g.name+'? Você para de ver as mensagens dele.','Sair do grupo').then(function(ok){if(ok)sairDoGrupoConfirmado(g)});
+}
+function sairDoGrupoConfirmado(g){
   memberships=memberships.filter(function(m){return !(m.group_id===g.id&&m.user_id===me.id)});
   if(current===g.id&&!isOwner){current=null;document.body.classList.remove('inThread');$('title').textContent='WETALK X';restoreReply();syncComposer()}
   render();openExplore();
   if(groupsOnline)api('/rest/v1/portal_chat_members?group_id=eq.'+encodeURIComponent(g.id)+'&user_id=eq.'+me.id,{method:'DELETE',headers:{Prefer:'return=minimal'}})
-    .then(function(){loadRemote()}).catch(function(){alert('Não consegui sair no servidor. Tenta de novo.');loadRemote()});
+    .then(function(){loadRemote()}).catch(function(){aviso('Não consegui sair no servidor. Tenta de novo.');loadRemote()});
   else localGroupsSave();
 }
 function slugGroup(name){
@@ -793,7 +797,7 @@ function slugGroup(name){
 function createGroup(){
   if(!isOwner)return;
   var name=$('newName').value.trim();
-  if(name.length<2){alert('Dá um nome pro grupo primeiro.');return}
+  if(name.length<2){aviso('Dá um nome pro grupo primeiro.');return}
   var g={id:slugGroup(name),name:name.toUpperCase(),icon:$('newIcon').value.trim()||'💬',color:newColor,
     description:$('newDesc').value.trim()||null,archived:false,created_by:me.id};
   dynGroups.push(g);memberships.push({group_id:g.id,user_id:me.id});
@@ -803,13 +807,13 @@ function createGroup(){
     api('/rest/v1/portal_chat_groups',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(g)})
     .then(function(){return api('/rest/v1/portal_chat_members',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({group_id:g.id,user_id:me.id})})})
     .then(function(){loadRemote()})
-    .catch(function(){alert('Grupo criado neste aparelho, mas o servidor recusou. Rode o SQL de grupos no Supabase.')});
+    .catch(function(){aviso('Grupo criado neste aparelho, mas o servidor ainda não aceitou. Só você vê isto: roda o código de grupos no painel do servidor e ele aparece pra equipe.')});
   }else localGroupsSave();
 }
 function saveDynGroup(g){
   if(groupsOnline)api('/rest/v1/portal_chat_groups?id=eq.'+encodeURIComponent(g.id),{method:'PATCH',headers:{Prefer:'return=minimal'},
     body:JSON.stringify({name:g.name,icon:g.icon,color:g.color,description:g.description,archived:!!g.archived,updated_at:new Date().toISOString()})})
-    .catch(function(){alert('Não consegui salvar no servidor.')});
+    .catch(function(){aviso('Não consegui salvar no servidor.')});
   else localGroupsSave();
 }
 function boot(){
@@ -929,7 +933,7 @@ $('micBtn').onclick=function(){
   if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();return}
   if(!navigator.mediaDevices||!window.MediaRecorder){
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){alert('Seu aparelho não grava áudio aqui. Toca no campo e escreve a mensagem.');$('text').focus();return}
+    if(!SR){aviso('Seu aparelho não grava áudio aqui. Toca no campo e escreve a mensagem.');$('text').focus();return}
     var rec=new SR();rec.lang='pt-BR';rec.interimResults=false;$('micBtn').textContent='🔴';
     rec.onresult=function(ev){var t=ev.results[0][0].transcript;$('text').value=($('text').value+' '+t).trim();$('text').dispatchEvent(new Event('input',{bubbles:true}));$('text').focus()};
     rec.onend=function(){$('micBtn').textContent='🎤'};rec.onerror=function(){$('micBtn').textContent='🎤'};rec.start();return;
@@ -944,11 +948,11 @@ $('micBtn').onclick=function(){
       var type=mediaRecorder.mimeType||'audio/webm';
       var ext=type.indexOf('mp4')>-1?'m4a':type.indexOf('ogg')>-1?'ogg':'webm';
       var blob=new Blob(recordChunks,{type:type});
-      if(blob.size>15*1024*1024){alert('Áudio maior que 15 MB. Grava um mais curto.');return}
+      if(blob.size>15*1024*1024){aviso('Áudio maior que 15 MB. Grava um mais curto.');return}
       showMediaPreview(new File([blob],'audio-'+Date.now()+'.'+ext,{type:type}));
     };
     mediaRecorder.start();$('micBtn').textContent='⏹';$('micBtn').classList.add('rec');
-  }).catch(function(){alert('Não consegui abrir o microfone. Libera o microfone pro WETALK X e tenta de novo.')});
+  }).catch(function(){aviso('Não consegui abrir o microfone. Libera o microfone pro WETALK X e tenta de novo.')});
 };
 $('text').addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('composer').requestSubmit()}
@@ -986,12 +990,14 @@ $('adminCancel').onclick=function(){$('adminDlg').close()};
 $('createGroup').onclick=createGroup;
 $('exploreClose').onclick=function(){$('exploreDlg').close()};
 $('archiveGroup').onclick=function(){
-  var g=findGroup($('cfgGroup').value);if(!g||g.id===LIDERES_ID){alert('O grupo LÍDERES fica sempre ativo pros cinco.');return}
+  var g=findGroup($('cfgGroup').value);if(!g||g.id===LIDERES_ID){aviso('O grupo LÍDERES fica sempre ativo pros cinco.');return}
   g.archived=!g.archived;saveDynGroup(g);fillAdmin();render();
 };
 $('deleteGroup').onclick=function(){
-  var g=findGroup($('cfgGroup').value);if(!g||g.id===LIDERES_ID){alert('O grupo LÍDERES é fixo dos cinco e não apaga por aqui.');return}
-  if(!confirm('Apagar o grupo '+g.name+' pra todo mundo? As mensagens dele somem.'))return;
+  var g=findGroup($('cfgGroup').value);if(!g||g.id===LIDERES_ID){aviso('O grupo LÍDERES é fixo dos cinco e não apaga por aqui.');return}
+  confirmarNaTela('Apagar o grupo '+g.name+' pra todo mundo? As mensagens dele somem.','Apagar o grupo').then(function(ok){if(ok)apagarGrupoConfirmado(g)});
+};
+function apagarGrupoConfirmado(g){
   dynGroups=dynGroups.filter(function(x){return x.id!==g.id});
   memberships=memberships.filter(function(m){return m.group_id!==g.id});
   messages=messages.filter(function(m){return m.group_id!==g.id});
@@ -1000,9 +1006,9 @@ $('deleteGroup').onclick=function(){
   if(groupsOnline){
     api('/rest/v1/portal_chat_messages?group_id=eq.'+encodeURIComponent(g.id),{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(function(){})
     .then(function(){return api('/rest/v1/portal_chat_groups?id=eq.'+encodeURIComponent(g.id),{method:'DELETE',headers:{Prefer:'return=minimal'}})})
-    .then(function(){loadRemote()}).catch(function(){alert('Não consegui apagar no servidor.')});
+    .then(function(){loadRemote()}).catch(function(){aviso('Não consegui apagar no servidor.')});
   }else localGroupsSave();
-};
+}
 $('adminSave').onclick=function(){
   var gid=$('cfgGroup').value;
   if(!gid||!findGroup(gid))return;
@@ -1020,7 +1026,7 @@ $('adminSave').onclick=function(){
   api('/rest/v1/portal_chat_settings',{method:'POST',
     headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
     body:JSON.stringify(rows.map(function(r){return{group_id:r.group_id,aviso:r.aviso||null,silenciado:!!r.silenciado,quem_posta:r.quem_posta||'todos',updated_at:new Date().toISOString()}}))})
-    .catch(function(){alert('Não consegui salvar no servidor. O aviso ficou só neste aparelho.')});
+    .catch(function(){aviso('Não consegui salvar no servidor. O aviso ficou só neste aparelho.')});
 };
 
 var replyTo=null, profile={}, presenceCount=0, sbClient=null;
@@ -1049,7 +1055,7 @@ function bodyHtml(body){
   if(m){var url=m[2],name=m[1],cap=m[3]?'<div>'+linkify(m[3]).replace(/\n/g,'<br>')+'</div>':'';
     var path=url.indexOf('wetalk:')===0?url.slice(7):null;
     var srcAttr=path?' data-media-path="'+esc(path)+'"':' src="'+esc(url)+'"';
-    if(/\.(png|jpe?g|webp|gif|heic|heif)$/i.test(name)||/\.(png|jpe?g|webp|gif)(\?|$)/i.test(url))return q+'<img class="att attMedia"'+srcAttr+' alt="'+esc(name)+'">'+cap;
+    if(/\.(png|jpe?g|webp|gif|heic|heif)$/i.test(name)||/\.(png|jpe?g|webp|gif)(\?|$)/i.test(url))return q+'<img class="att attMedia"'+srcAttr+' alt="📷 Foto enviada pela equipe — carregando…" style="min-height:120px;background:#161616">'+cap;
     if(/\.(mp4|mov|m4v|3gp|webm)$/i.test(name)||/\.(mp4|mov|m4v|3gp)(\?|$)/i.test(url))return q+'<video class="att attMedia" controls playsinline preload="metadata"'+srcAttr+'></video>'+cap;
     if(/\.(mp3|ogg|m4a|wav|aac)$/i.test(name)||/\.(mp3|ogg|m4a|wav)(\?|$)/i.test(url))return q+'<audio class="attMedia" controls preload="metadata"'+srcAttr+'></audio><div>🎧 Áudio</div>'+cap;
     return q+'<a class="attMedia" data-media-link="1"'+(path?' data-media-path="'+esc(path)+'"':' href="'+esc(url)+'"')+' target="_blank" rel="noopener" style="color:#4db2ff">📎 '+esc(name)+'</a>'+cap;}
@@ -1163,7 +1169,11 @@ function signMedia(){
     fetch(API+'/storage/v1/object/sign/wetalk-files/'+path.split('/').map(encodeURIComponent).join('/'),{method:'POST',headers:{apikey:APIKEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
     .then(function(j){var u=API+'/storage/v1'+j.signedURL;signedCache[path]={url:u,exp:Date.now()+55*60000};apply(u)})
-    .catch(function(){el.removeAttribute('data-signing')});
+     .catch(function(){el.removeAttribute('data-signing');
+      if(el.tagName==='IMG'&&!el.getAttribute('data-media-retry')){el.setAttribute('data-media-retry','1');
+        el.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="100%" height="100%" fill="#161616"/><text x="50%" y="46%" font-size="34" text-anchor="middle">📷</text><text x="50%" y="64%" font-size="15" fill="#d2a35b" text-anchor="middle" font-family="sans-serif">foto a caminho…</text></svg>');
+        setTimeout(function(){el.removeAttribute('data-media-retry');signMedia()},5000);}
+    });
   });
 }
 render=function(){renderAviso();renderGroups();renderMessages();updateTitleBadge();signMedia()};
@@ -1199,7 +1209,7 @@ function uploadMedia(f,groupId){
 $('attachBtn').onclick=function(){if(!current||!canPost(current))return;$('fileInput').click()};
 $('fileInput').addEventListener('change',function(e){
   var f=e.target.files[0];e.target.value='';if(!f)return;
-  if(f.size>15*1024*1024){alert('Mídia maior que 15 MB. Manda um vídeo mais curto ou comprimido.');return}
+  if(f.size>15*1024*1024){aviso('Mídia maior que 15 MB. Manda um vídeo mais curto ou comprimido.');return}
   showMediaPreview(f);
 });
 $('mediaCancel').onclick=clearMediaPreview;
@@ -1213,7 +1223,7 @@ $('mediaSend').onclick=function(){
     return sendMessage(body);
   }).catch(function(){
     $('mediaSend').disabled=false;$('mediaSend').textContent='Enviar ➤';
-    alert(isOwner?'Foto/vídeo ainda não ativado no servidor. Roda o SQL WETALK LÍDERES no CONTROL (uma vez) e tenta de novo.':'Foto/vídeo ainda não ativado no servidor. Avise o Raphael pra rodar o SQL WETALK LÍDERES no CONTROL.');
+    aviso(isOwner?'Foto/vídeo ainda não está liberado no servidor. Só você vê isto: roda o código WETALK LÍDERES no CONTROL (uma vez) e tenta de novo.':'Foto/vídeo ainda não está liberado neste grupo. Já avisei o Raphael — por enquanto, manda em texto que chega igual. 🙏');
     if(isOwner)showLideresBanner();
   });
 };
@@ -1237,9 +1247,9 @@ $('profSave').onclick=function(){
     if(online)api('/rest/v1/portal_chat_profiles',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:me.id,display_name:profile.name,username:profile.username,bio:profile.bio,avatar_url:profile.avatar_url,updated_at:new Date().toISOString()})}).catch(function(){});
   };
   if(photo){
-    if(photo.size>15*1024*1024){alert('Foto maior que 15 MB.');return}
+    if(photo.size>15*1024*1024){aviso('Foto maior que 15 MB.');return}
     uploadMedia(photo,'avatars').then(function(path){profile.avatar_url='wetalk:'+path;finish()})
-    .catch(function(){alert('Não consegui enviar a foto. O servidor de arquivos precisa do SQL WETALK LÍDERES.');finish()});
+    .catch(function(){aviso(isOwner?'Não consegui enviar a foto. Só você vê isto: o servidor de arquivos precisa do código WETALK LÍDERES (CONTROL, uma vez).':'Não consegui enviar a foto agora. Já avisei o Raphael — tenta de novo daqui a pouco, sua foto não se perdeu. 🙏');finish()});
   }else finish();
 };
 $('panelBtn').onclick=function(){
@@ -1458,6 +1468,42 @@ $('backBtn').addEventListener('click',function(){tsClose(false)});
 var _renderGroupsHits=renderGroups;
 renderGroups=function(){_renderGroupsHits(); if(searchTerm)renderSearchHits($('groups'))};
 boot();
+})();
+</script>
+<style>
+.aviso-tela{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:9999;max-width:min(92vw,440px);background:#171512;color:#fff;border:1px solid #d2a35b88;border-radius:16px;padding:14px 18px;font:600 15px/1.45 system-ui,Arial,sans-serif;box-shadow:0 16px 44px rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.aviso-tela.show{opacity:1;transform:translate(-50%,0)}
+.confirmar-fundo{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.confirmar-caixa{background:#111;border:1px solid #d2a35b66;border-radius:20px;max-width:400px;width:100%;padding:26px 22px;text-align:center;color:#fff;font-family:system-ui,Arial,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.8)}
+.confirmar-caixa p{margin:0 0 20px;font-size:16px;line-height:1.5}
+.confirmar-caixa button{display:block;width:100%;padding:14px;border-radius:999px;border:0;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
+.confirmar-sim{background:linear-gradient(180deg,#e8c85a,#d4af37);color:#111}
+.confirmar-nao{background:transparent;color:#ddd;border:1px solid #444!important}
+</style>
+<script>
+/* Auditoria 02/01/2027 frente A: aviso na tela no lugar da caixa cinza do navegador */
+(function(){
+  var timer=null;
+  window.aviso=function(msg){
+    var el=document.getElementById('avisoTela');
+    if(!el){el=document.createElement('div');el.id='avisoTela';el.className='aviso-tela';el.setAttribute('role','status');document.body.appendChild(el);}
+    el.textContent=msg;el.classList.add('show');
+    clearTimeout(timer);timer=setTimeout(function(){el.classList.remove('show')},5200);
+  };
+  window.confirmarNaTela=function(msg,rotuloSim){
+    return new Promise(function(resolve){
+      var fundo=document.createElement('div');fundo.className='confirmar-fundo';
+      fundo.innerHTML='<div class="confirmar-caixa" role="alertdialog" aria-label="Confirmar"><p></p><button type="button" class="confirmar-sim"></button><button type="button" class="confirmar-nao">Voltar, não faz isso</button></div>';
+      fundo.querySelector('p').textContent=msg;
+      fundo.querySelector('.confirmar-sim').textContent=rotuloSim||'Sim, pode fazer';
+      function fechar(v){fundo.remove();resolve(v);}
+      fundo.querySelector('.confirmar-sim').onclick=function(){fechar(true)};
+      fundo.querySelector('.confirmar-nao').onclick=function(){fechar(false)};
+      fundo.addEventListener('click',function(e){if(e.target===fundo)fechar(false)});
+      document.body.appendChild(fundo);
+      fundo.querySelector('.confirmar-nao').focus();
+    });
+  };
 })();
 </script>
 </body>

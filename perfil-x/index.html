@@ -100,9 +100,10 @@ svg{width:100%;height:auto;display:block}
 </head>
 <body>
 <main>
-<div class="topbar"><p class="eyebrow">PERFIL X · Dezembro 2026 · Só Raphael</p><a href="../">← PORTAL X</a><a href="anual.html">Análise anual / upload</a></div>
+<div class="topbar"><p class="eyebrow">PERFIL X · 📸 Foto de dezembro/2026 · Só Raphael</p><a href="../">← PORTAL X</a><a href="anual.html">Análise anual / upload</a></div>
 <h1>Todas as salas:<br>quem entrou <span class="gold">fora do perfil</span> — e quem comprou?</h1>
-<p class="lead">Resposta direta em DREAMS, ROMANTIK e CAPITAL, com a regra corrigida: <b style="color:var(--txt)">carro 2011 ou mais novo</b>. Depois, filtros e gráficos pra você cruzar renda, carro, casa, cartão, Q/NQ, captador, local e dia.</p>
+<p class="lead">📸 <b style="color:var(--txt)">Foto de dezembro/2026</b> — é o retrato daquele mês, não de janeiro. Resposta direta em DREAMS, ROMANTIK e CAPITAL, com a regra corrigida: <b style="color:var(--txt)">carro 2011 ou mais novo</b>. Depois, filtros e gráficos pra você cruzar renda, carro, casa, cartão, Q/NQ, captador, local e dia.</p>
+<p class="note" style="margin:12px 0 0"><b>Como ler:</b> <b>Q</b> = dentro do perfil na ficha · <b>NQ</b> = fora do perfil na ficha. O perfil completo é renda de R$ 15 mil ou mais, carro 2011 ou mais novo, casa verificada, cartão de crédito e casado/união estável — com as duas exceções da regra abaixo.</p>
 
 <section class="rooms" id="rooms" aria-label="Resposta direta por sala"></section>
 
@@ -122,14 +123,14 @@ svg{width:100%;height:auto;display:block}
 <div class="insight"><b>DREAMS: fora converte menos que dentro</b>Fora: 18 compradores de 131 (13,7%). Dentro: 58 de 350 (16,6%). Exceção carro: 6 de 38 (15,8%).</div>
 <div class="insight"><b>ROMANTIK: volume fora é o alerta</b>52 de 131 entraram fora (39,7%); 4 compraram (7,7%), acima dos 4,7% de dentro nesta base.</div>
 <div class="insight"><b>CAPITAL: base cresceu</b>21 linhas analisáveis até 30/12: 7 fora e 1 comprou; dentro, 1 de 13 comprou.</div>
-<div class="insight"><b>Renda é o maior motivo</b>95 casais fora estavam abaixo de R$ 15 mil. Depois casa não verificada (82), carro antes de 2011/sem ano (27) e sem cartão de crédito (26). Um casal pode ter mais de um motivo.</div>
-<div class="insight"><b>Q/NQ não bate com os campos</b>68 casais marcados Q estavam fora pelos critérios e 69 marcados NQ estavam dentro. Vale conferir lançamento ou critério que não sai na planilha.</div>
+<div class="insight"><b>Renda é o maior motivo</b>95 casais fora estavam abaixo de R$ 15 mil. Depois casa não verificada (82), carro antes de 2011/sem ano entre os fora (27) e sem cartão de crédito (26). Quem só tinha o ano do carro fora, com o resto completo, entrou pela exceção (54 casais) — por isso o carro pesa menos aqui do que parece. Um casal pode ter mais de um motivo.</div>
+<div class="insight"><b>Q/NQ da ficha não bate com os campos</b>68 casais marcados Q (dentro) estavam fora pelos critérios e 69 marcados NQ (fora) estavam dentro. Vale conferir lançamento ou critério que não sai na planilha.</div>
 <div class="insight"><b>Brindes e cancelamentos</b>R$ 36.974,88 em brindes com os 190 fora. Na base há 10 cotas canceladas, todas na DREAMS; cancelamento conta como venda bruta.</div>
 </section>
 
 <section class="filters">
 <h2>Explorar e cruzar</h2>
-<p>Os filtros abaixo recalculam os números e todos os gráficos desta parte. A resposta direta lá em cima fica fixa na base completa.</p>
+<p>Solte ou aperte os filtros aqui embaixo: os números e gráficos desta parte mudam na hora. A resposta direta lá em cima não muda — ela é sempre a base completa de dezembro.</p>
 <div id="recortes-rapidos" aria-label="Recortes rápidos"></div>
 <div class="fgrid" id="fgrid"></div>
 <div class="frow"><button id="reset" type="button">Limpar filtros</button><button id="copiar-recorte" type="button">📋 Copiar resumo do recorte</button><span id="count"></span><span id="copiar-recorte-status" aria-live="polite"></span></div><div id="filtros-lembrados" hidden></div>
@@ -143,7 +144,7 @@ svg{width:100%;height:auto;display:block}
 <div class="card"><h3>Faixas de renda</h3><p class="sub">Casais e compradores por faixa de renda declarada.</p><div id="incomeChart"></div></div>
 <div class="card"><h3>Ano do carro</h3><p class="sub">A regra é 2011+. A faixa 2016+ aparece só como leitura, não como corte.</p><div id="carChart"></div></div>
 <div class="card"><h3>Casa, cartão e relacionamento</h3><p class="sub">Cada item separado: quantos casais e quantos compraram.</p><div id="itemsTable"></div></div>
-<div class="card"><h3>Q/NQ da ficha × auditoria dos campos</h3><p class="sub">Onde a marcação da planilha concorda ou diverge da regra aplicada.</p><div id="matrix"></div></div>
+<div class="card"><h3>Q/NQ da ficha × regra aplicada</h3><p class="sub">Q = dentro do perfil na ficha · NQ = fora do perfil na ficha. Aqui dá pra ver onde a marcação da planilha concorda ou diverge da regra.</p><div id="matrix"></div></div>
 <div class="card"><h3>Evolução por dia</h3><p class="sub">Casais por dia de dezembro no recorte, empilhados por perfil.</p><div id="dailyChart"></div><div class="legend" style="margin-top:8px"><span><i class="dot" style="background:var(--green)"></i>Dentro</span><span><i class="dot" style="background:var(--amber)"></i>Exceção carro</span><span><i class="dot" style="background:var(--red)"></i>Fora</span></div></div>
 <div class="card"><h3>Brindes por perfil</h3><p class="sub">Total e média por casal no recorte filtrado.</p><div id="brindeChart"></div></div>
 <div class="card" style="grid-column:1/-1"><h3>Captadores (agregado)</h3><p class="sub">Casais trazidos no recorte, quantos fora do perfil e quantos compraram. Ordenado por casais.</p><div id="captTable"></div></div>
@@ -338,7 +339,8 @@ document.getElementById("reset").addEventListener("click",function(){FILTERS.for
 function resumoRecorte(){
  var rs=filtered(), a=agg(rs);
  var ativos=filtrosAtivos();
- var linhas=["PERFIL X — dezembro 2026 (todas as salas)",
+ var linhas=["PERFIL X — 📸 foto de dezembro/2026 (todas as salas) — retrato daquele mês, não de janeiro",
+  "Q = dentro do perfil na ficha · NQ = fora do perfil na ficha",
   "Recorte: "+(ativos.length?ativos.join(" · "):"base completa, sem filtros"),
   "Casais no recorte: "+a.n+" de "+DATA.length+" analisáveis"];
  ["Dentro","Exceção carro","Fora"].forEach(function(p){
@@ -378,7 +380,7 @@ function bars(el,items){
  var max=Math.max.apply(null,items.map(function(i){return i.n;}).concat([1]));
  document.getElementById(el).innerHTML=items.length?items.map(function(i){
   return '<div class="bar-row"><div class="lab">'+esc(i.label)+'</div><div class="track"><div class="fill" style="background:'+i.color+';width:'+(100*i.n/max)+'%"></div></div><div class="val"><b>'+i.n+'</b>'+(i.extra?"<br>"+i.extra:"")+"</div></div>";
- }).join(""):'<div class="empty">Nenhum casal neste recorte.</div>';
+ }).join(""):'<div class="empty">Nenhum casal com esses filtros. Solta um filtro aqui embaixo que os casais voltam.</div>';
 }
 function groupAgg(rs,keyFn,order){
  var map={};rs.forEach(function(r){var k=keyFn(r);(map[k]=map[k]||[]).push(r);});
@@ -416,7 +418,7 @@ function render(){
    groupAgg(rs,pair[1]).forEach(function(g){items.push({item:pair[0],label:g.label,n:g.n,buyers:g.buyers,conv:g.conv});});
  });
  document.getElementById("itemsTable").innerHTML=items.length?'<table><tr><th>Item</th><th>Casais</th><th>Compr.</th><th>Conv.</th></tr>'+items.map(function(i){
-   return "<tr><td><b>"+esc(i.item)+":</b> "+esc(i.label)+"</td><td>"+i.n+"</td><td>"+i.buyers+"</td><td>"+i.conv+"</td></tr>";}).join("")+"</table>":'<div class="empty">Nenhum casal neste recorte.</div>';
+   return "<tr><td><b>"+esc(i.item)+":</b> "+esc(i.label)+"</td><td>"+i.n+"</td><td>"+i.buyers+"</td><td>"+i.conv+"</td></tr>";}).join("")+"</table>":'<div class="empty">Nenhum casal com esses filtros. Solta um filtro aqui embaixo que os casais voltam.</div>';
 
  var cell=function(p,q){return rs.filter(function(r){return r.profile===p&&r.q===q;}).length;};
  document.getElementById("matrix").innerHTML='<div class="matrix"><div class="head">Auditoria \\ Ficha</div><div class="head">Q</div><div class="head">NQ</div>'
@@ -435,7 +437,7 @@ function render(){
     ["Dentro","Exceção carro","Fora"].forEach(function(p){var n=rs.filter(function(r){return r.day===d&&r.profile===p;}).length;total+=n;if(!n)return;var h=(H-padB-padT)*n/maxN;y0-=h;svg+='<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="'+COLORS[p]+'"><title>'+d+'/12 · '+p+": "+n+"</title></rect>";});
     svg+='<text x="'+(x+w/2)+'" y="'+(y0-6)+'" fill="#f7f4ec" font-size="12" font-weight="700" text-anchor="middle">'+total+'</text><text x="'+(x+w/2)+'" y="'+(H-8)+'" fill="#b8b2a4" font-size="12" text-anchor="middle">'+d+"</text>";});
   document.getElementById("dailyChart").innerHTML=svg+"</svg>";
- }else document.getElementById("dailyChart").innerHTML='<div class="empty">Nenhum casal neste recorte.</div>';
+ }else document.getElementById("dailyChart").innerHTML='<div class="empty">Nenhum casal com esses filtros. Solta um filtro aqui embaixo que os casais voltam.</div>';
 
  bars("brindeChart",groupAgg(rs,function(r){return r.profile;},["Dentro","Exceção carro","Fora"]).map(function(g){
    return{label:g.label,n:Math.round(g.brinde),color:COLORS[g.label],extra:"média "+fmtBRL(g.n?g.brinde/g.n:0)};}).map(function(i){i.nLabel=i.n;return i;}));
@@ -445,7 +447,7 @@ function render(){
  var capt=groupAgg(rs,function(r){return r.captador;});
  document.getElementById("captTable").innerHTML=capt.length?'<table><tr><th>Captador</th><th>Casais</th><th>Fora</th><th>% fora</th><th>Compr.</th><th>Conv.</th><th>Brindes</th></tr>'+capt.map(function(g){
    var f=rs.filter(function(r){return r.captador===g.label&&r.profile==="Fora";}).length;
-   return "<tr><td>"+esc(g.label)+"</td><td>"+g.n+'</td><td class="bad"><b>'+f+"</b></td><td>"+pct(f,g.n)+'</td><td class="good"><b>'+g.buyers+"</b></td><td>"+g.conv+"</td><td>"+fmtBRL(g.brinde)+"</td></tr>";}).join("")+"</table>":'<div class="empty">Nenhum casal neste recorte.</div>';
+   return "<tr><td>"+esc(g.label)+"</td><td>"+g.n+'</td><td class="bad"><b>'+f+"</b></td><td>"+pct(f,g.n)+'</td><td class="good"><b>'+g.buyers+"</b></td><td>"+g.conv+"</td><td>"+fmtBRL(g.brinde)+"</td></tr>";}).join("")+"</table>":'<div class="empty">Nenhum casal com esses filtros. Solta um filtro aqui embaixo que os casais voltam.</div>';
 }
 render();
 </script>

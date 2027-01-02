@@ -1281,6 +1281,13 @@
 .app.locked .appicon{filter:saturate(.6);opacity:.9}
 .launcher-grid .appicon svg{width:27px!important;height:27px!important}
 </style>
+<style>
+/* Auditoria 02/01/2027 frente A: filtros indicam que rolam; nomes longos nao quebram feio */
+.chiprow{scroll-padding-right:36px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.appname{text-wrap:balance}
+.count{white-space:nowrap}
+@media (max-width:640px){.launcher-grid .appname-longo{font-size:9px!important;letter-spacing:-.02em;line-height:1.12!important;overflow-wrap:normal;word-break:normal}}
+</style>
 </head>
 <style id="apps-first-v7">
 
@@ -2112,10 +2119,10 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
 @media(max-width:700px){#install{padding:9px 10px!important;font-size:12.5px!important}}
 </style>
 <body class="portal-booting">
-    <div id="portalBoot" class="portal-boot" role="status" aria-label="Carregando o Portal X"><img class="boot-mark" src="./icon.svg?v=8" width="84" height="84" alt="" aria-hidden="true"><div class="boot-brand">PORTAL <b>X</b></div><div class="boot-bar" aria-hidden="true"><i></i></div><div class="boot-sub">Preparando seu ambiente de trabalho, só um instante…</div></div>
+    <div id="portalBoot" class="portal-boot" role="status" aria-label="Carregando o Portal X"><img class="boot-mark" onerror="this.style.display='none'" src="./icon.svg?v=8" width="84" height="84" alt="" aria-hidden="true"><div class="boot-brand">PORTAL <b>X</b></div><div class="boot-bar" aria-hidden="true"><i></i></div><div class="boot-sub">Preparando seu ambiente de trabalho, só um instante…</div></div>
     <main class="wrap">
         <header class="top">
-            <div class="brandrow"><img class="mark" src="./icon.svg?v=8" width="48" height="48" alt="" aria-hidden="true">
+            <div class="brandrow"><img class="mark" onerror="this.style.display='none'" src="./icon.svg?v=8" width="48" height="48" alt="" aria-hidden="true">
                 <div>
                     <div class="brand">PORTAL <b>X</b></div>
                     <div class="subtitle">by AUREON</div>
@@ -2197,7 +2204,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
     </div>
     <div id="loginBackdrop" class="backdrop hidden">
         <form id="loginForm" class="dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-            <img class="login-logo" src="./icon.svg?v=8" width="64" height="64" alt="PORTAL X">
+            <img class="login-logo" onerror="this.style.display='none'" src="./icon.svg?v=8" width="64" height="64" alt="PORTAL X">
             <div class="modalhead">
                 <h2 id="loginTitle">Que bom te ver de novo</h2><button type="button" id="loginClose" class="iconbtn" aria-label="Fechar">×</button>
             </div>
@@ -2212,7 +2219,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
 
     <div id="installHelpBackdrop" class="backdrop hidden">
         <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
-            <img class="login-logo" src="./icon.svg?v=8" width="64" height="64" alt="PORTAL X">
+            <img class="login-logo" onerror="this.style.display='none'" src="./icon.svg?v=8" width="64" height="64" alt="PORTAL X">
             <div class="modalhead"><h2 id="installHelpTitle">Instalar o PORTAL X</h2><button type="button" id="installHelpClose" class="iconbtn" aria-label="Fechar">×</button></div>
             <p>Se o botão não abriu a instalação direto, faz assim — leva menos de 1 minuto:</p>
             <div class="install-help-steps">
@@ -2262,7 +2269,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             <div class="access-filters" role="group" aria-label="Filtrar pessoas"><button type="button" data-access-filter="all" aria-pressed="true">Todos</button><button type="button" data-access-filter="active" aria-pressed="false">✅ Ativos</button><button type="button" data-access-filter="inactive" aria-pressed="false">⏸ Inativos</button></div>
             <div id="accessMembers"></div>
             <p id="accessMessage" role="status"></p><button id="newMember" class="btn" type="button">+ Pessoa</button>
-            <details class="base-status" aria-label="Aureon Base" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">✦ AUREON BASE e proteção de dados — tocar pra abrir</summary><p id="aureonBaseStatus">Identidade preparada para a Aureon Base. Hoje o login aprovado roda no servidor atual do PORTAL X; a conta da equipe será ligada ao projeto da Aureon Base quando Raphael ativar o projeto e o CORS dela.</p><p id="privateDataStatus">🔒 Proteção dos dados: aguardando conferência do administrador.</p><div class="row"><button type="button" class="btn" id="protectPrivateData">Proteger dados agora</button><button type="button" class="btn" id="copyAureonmailSql">Copiar SQL AUREONMAIL</button><button type="button" class="btn" id="copyFullAccessSql">Copiar SQL acesso completo (LX/DIÁRIO/CUSTO)</button><button type="button" class="btn" id="copyWetalkLideresSql">Copiar SQL WETALK LÍDERES</button><p style="margin:10px 0 0;line-height:1.55">👑 <b>WETALK LÍDERES:</b> 1) toca em <b>Copiar SQL WETALK LÍDERES</b> · 2) abre o Supabase do PORTAL X → <b>SQL Editor</b> · 3) cola e toca em <b>Run</b> uma vez. Isso cria o grupo só de Raphael, Josyene, Felipe, Paulo e Pedro Monfor e libera foto, vídeo e áudio entre aparelhos.</p><a class="btn" href="https://aureonbase.vercel.app/health" target="_blank" rel="noopener">Ver Aureon Base no ar</a></div></details>
+            <details class="base-status" aria-label="Aureon Base" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">✦ AUREON BASE e proteção de dados — tocar pra abrir</summary><p id="aureonBaseStatus">Identidade preparada para a Aureon Base. Hoje o login aprovado roda no servidor atual do PORTAL X; a conta da equipe será ligada ao projeto da Aureon Base quando o Raphael fizer a ligação dela (passo técnico só dele).</p><p id="privateDataStatus">🔒 Proteção dos dados: aguardando conferência do administrador.</p><div class="row"><button type="button" class="btn" id="protectPrivateData">Proteger dados agora</button><button type="button" class="btn" id="copyAureonmailSql">Copiar o código de liberação do AUREONMAIL (passo único, só você)</button><button type="button" class="btn" id="copyFullAccessSql">Copiar o código de acesso completo — LX/DIÁRIO/CUSTO (passo único, só você)</button><button type="button" class="btn" id="copyWetalkLideresSql">Copiar o código de liberação do WETALK LÍDERES (passo único, só você)</button><p style="margin:10px 0 0;line-height:1.55">👑 <b>WETALK LÍDERES (só você faz, uma vez):</b> 1) toca em <b>Copiar o código de liberação do WETALK LÍDERES</b> · 2) abre o painel do servidor do PORTAL X → <b>SQL Editor</b> · 3) cola e toca em <b>Run</b>. Isso cria o grupo só de Raphael, Josyene, Felipe, Paulo e Pedro Monfor e libera foto, vídeo e áudio entre aparelhos.</p><a class="btn" href="https://aureonbase.vercel.app/health" target="_blank" rel="noopener">Ver Aureon Base no ar</a></div></details>
         </section>
     </div>
     <div id="toast" role="status" class="toast hidden"></div>
@@ -2272,7 +2279,7 @@ body.portal-boot-done .portal-boot{opacity:0;pointer-events:none}
             const defaults = [{
                 "id": "raiox",
                 "name": "RAIO X",
-                "description": "Resultados, indicadores, metas e rankings",
+                "description": "Como a operação está: casais, vendas e quem está na frente",
                 "url": "https://aureon-tech.github.io/RAIO-X/",
                 "symbol": "RX",
                 "color": "#d2a35b",
@@ -2761,7 +2768,7 @@ create policy "acesso completo le paginas" on public.portal_pages
                     clearTimeout(timer)
                 }
                 const d = await r.json().catch(() => null);
-                if (!r.ok) throw Error(path.startsWith('/functions/') ? (d?.message || d?.error || 'Não foi possível salvar.') : (r.status === 400 || r.status === 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível conectar. Tente novamente.'));
+                if (!r.ok) throw Error(path.startsWith('/functions/') ? (d?.message || d?.error || 'Não foi possível salvar.') : (r.status === 400 || r.status === 401 ? 'Não reconheci esse AUREONMAIL ou a senha. Confere se digitou certinho e tenta de novo — se esqueceu, toca em “Esqueci a senha”.' : 'Não foi possível conectar. Tente novamente.'));
                 return d;
             }
 
@@ -2839,12 +2846,12 @@ on conflict do nothing;`;
 
             // Reserva do dono: se o catálogo do banco falhar/voltar vazio (RLS), o admin entra com a grade completa.
             const OWNER_FALLBACK_APPS = [
-                {id:'raiox',name:'RAIO X',description:'Resultados, indicadores, metas e rankings',url:'https://aureon-tech.github.io/RAIO-X/',symbol:'RX',color:'#d2a35b',category:'management',public_access:true},
+                {id:'raiox',name:'RAIO X',description:'Como a operação está: casais, vendas e quem está na frente',url:'https://aureon-tech.github.io/RAIO-X/',symbol:'RX',color:'#d2a35b',category:'management',public_access:true},
                 {id:'lx-strategic',name:'LX X',description:'Planejamento, líderes, metas e reuniões',url:'https://aureon-tech.github.io/LX-Strategic/',symbol:'LX',color:'#d2a35b',category:'management'},
                 {id:'agenda-task',name:'AGENDA X',description:'Agenda, tarefas, registros e organização num lugar só',url:'https://aureon-tech.github.io/PORTAL-/agenda-task/',symbol:'AT',color:'#d2a35b',category:'management'},
                 {id:'pulso-x',name:'PULSO X',description:'Cuidado emocional da equipe: check-in, termômetro das salas e elogios',url:'https://aureon-tech.github.io/PORTAL-/pulso-x/',symbol:'💛',color:'#eb5757',category:'management',public_access:true},
                 {id:'chat-equipe',name:'WETALK X',description:'O mundo começa com uma conversa: grupos, mensagens e equipe',url:'https://aureon-tech.github.io/PORTAL-/wetalk/',symbol:'💬',color:'#d2a35b',category:'management',area:'people'},
-                {id:'board',name:'BOARD X',description:'Quadro de gestão da captação',url:'https://aureon-tech.github.io/BOARD/',symbol:'BD',color:'#d2a35b',category:'management'},
+                {id:'board',name:'BOARD X',description:'Quadro pra desenhar ideias e planos da captação',url:'https://aureon-tech.github.io/BOARD/',symbol:'BD',color:'#d2a35b',category:'management'},
                 {id:'diario-de-bordo',name:'DIÁRIO X',description:'Rotina, reuniões e ocorrências do dia',url:'https://aureon-tech.github.io/LOGBOOK/',symbol:'DB',color:'#d2a35b',category:'management'},
                 {id:'repo-modulo-de-treinamentos',name:'CAPTA X',description:'Educação, aprendizado e evolução em captação e vendas',url:'https://aureon-tech.github.io/modulo-de-treinamentos/',symbol:'CE',color:'#f9c16a',category:'operation',public_access:true},
                 {id:'atlas',name:'ATLAS X',description:'Inteligência do ano inteiro da operação',url:'https://aureon-tech.github.io/ATLAS/',symbol:'AT',color:'#d2a35b',category:'management'},
@@ -2853,7 +2860,7 @@ on conflict do nothing;`;
                 {id:'custo-de-brindes',name:'CUSTO X',description:'Custo de brindes por sala e por casal',url:'https://aureon-tech.github.io/CUSTO-DE-BRINDES/',symbol:'CB',color:'#d2a35b',category:'management'},
                 {id:'termometro-equipe',name:'TERMÔMETRO X',description:'Quem se paga: custo x retorno de cada profissional',url:'https://aureon-tech.github.io/PORTAL-/termometro-equipe/',symbol:'🌡️',color:'#eb5757',category:'management'},
                 {id:'bmw',name:'ARENA X',description:'Campanha BMW X1 · BMW, pontuação e ranking',url:'https://aureon-tech.github.io/ARENA-X1/',symbol:'X1',color:'#f7d680',category:'management',public_access:true},
-                {id:'nexus',name:'NEXUS X',description:'Tudo da operação num lugar só, de forma diferente',url:'https://aureon-tech.github.io/PORTAL-/nexus/',symbol:'NX',color:'#d2a35b',category:'management'},
+                {id:'nexus',name:'NEXUS X',description:'O mapa de tudo: salas, apps e o que falta fechar',url:'https://aureon-tech.github.io/PORTAL-/nexus/',symbol:'NX',color:'#d2a35b',category:'management'},
                 {id:'jogo-multiproprietario',name:'MULTIPROPERTY X',description:'O Jogo dos Grandes Investidores: cotas em resorts, negociação e construção de patrimônio',url:'https://aureon-tech.github.io/PORTAL-/jogo-multiproprietario/',symbol:'JM',color:'#a855f7',category:'management'}
 ,
                 {id:'livro-x',name:'LIVRO X',description:'Livro do mês, lição do dia e desafio prático',url:'https://aureon-tech.github.io/PORTAL-/livro-x/',symbol:'📚',color:'#f59e0b',category:'management',area:'people',public_access:true},
@@ -3431,14 +3438,14 @@ on conflict do nothing;`;
             function cardMarkup(a) {
                 const sonhosCard = a.id === 'sonhos-2027';
                 const locked = !!a.locked && !portalOwner && !portalFullAccess;
-                return '<article class="app' + (locked ? ' locked' : '') + '" data-id="' + esc(a.id) + '" tabindex="0" role="link" aria-label="' + (locked ? 'Acesso restrito: ' : 'Abrir ') + esc(a.name) + '" style="--c:' + esc(a.color) + '">' + (sonhosCard || locked ? '' : '<button class="fav ' + (a.favorite ? 'on' : '') + '" type="button" aria-label="' + (a.favorite ? 'Remover dos' : 'Adicionar aos') + ' favoritos: ' + esc(a.name) + '" aria-pressed="' + !!a.favorite + '" data-fav="' + esc(a.id) + '">' + (a.favorite ? '★' : '☆') + '</button><button class="edit" type="button" title="Editar" aria-label="Editar ' + esc(a.name) + '" data-edit="' + esc(a.id) + '">✎</button>') + '<div class="appicon">' + svgIcon(a) + '</div><div class="appname">' + esc(a.name) + '</div><div class="appdesc">' + esc(a.description || '') + '</div>' + (locked ? '<div class="locked-badge">🔒 Restrito</div>' : '') + '</article>'
+                return '<article class="app' + (locked ? ' locked' : '') + '" data-id="' + esc(a.id) + '" tabindex="0" role="link" aria-label="' + (locked ? 'Acesso restrito: ' : 'Abrir ') + esc(a.name) + '" style="--c:' + esc(a.color) + '">' + (sonhosCard || locked ? '' : '<button class="fav ' + (a.favorite ? 'on' : '') + '" type="button" aria-label="' + (a.favorite ? 'Remover dos' : 'Adicionar aos') + ' favoritos: ' + esc(a.name) + '" aria-pressed="' + !!a.favorite + '" data-fav="' + esc(a.id) + '">' + (a.favorite ? '★' : '☆') + '</button><button class="edit" type="button" title="Editar" aria-label="Editar ' + esc(a.name) + '" data-edit="' + esc(a.id) + '">✎</button>') + '<div class="appicon">' + svgIcon(a) + '</div><div class="appname' + (String(a.name || '').length > 11 ? ' appname-longo' : '') + '">' + esc(a.name) + '</div><div class="appdesc">' + esc(a.description || '') + '</div>' + (locked ? '<div class="locked-badge">🔒 Restrito</div>' : '') + '</article>'
             }
 
             function launchApp(id) {
                 if (id === 'sonhos-2027') {
                     if (!portalOwner && !portalFullAccess) return;
                     if (SONHOS_2027_URL) { window.open(SONHOS_2027_URL, '_blank', 'noopener'); return }
-                    notify('🌟 SONHOS 2027: o App dos Sonhos ainda não tem link público — abra ele no Muse e publique o Share link pra este card abrir direto. O EVOLVE X continua na busca por “evolve”.');
+                    notify('🌟 Seu App dos Sonhos ainda não está ligado aqui. Quando você publicar o link dele, este card abre direto. O EVOLVE X continua na busca por “evolve”.');
                     return
                 }
                 const app = apps.find(a => a.id === id) || (id === 'agenda-task' ? { id: 'agenda-task', name: 'AGENDA X', url: 'https://aureon-tech.github.io/PORTAL-/agenda-task/' } : null);
@@ -3735,13 +3742,13 @@ on conflict do nothing;`;
                 })();
                 let gridApps = mergedApps.filter(a => fold(a.name) !== 'control');
                 const evolveApp = gridApps.find(a => a.id === 'evolve-x') || null;
-                if ((portalOwner || portalFullAccess) && evolveApp) gridApps = gridApps.map(a => a.id === 'evolve-x' ? {id:'sonhos-2027', name:'SONHOS 2027', description: SONHOS_2027_URL ? 'Seus sonhos e metas de 2027' : 'Seus sonhos e metas de 2027 · link público pendente', symbol:'🌟', color:'#f0c75e', category:'management', area:'people'} : a);
+                if ((portalOwner || portalFullAccess) && evolveApp) gridApps = gridApps.map(a => a.id === 'evolve-x' ? {id:'sonhos-2027', name:'SONHOS 2027', description: SONHOS_2027_URL ? 'Seus sonhos e metas de 2027' : 'Seus sonhos e metas de 2027 — falta só ligar o atalho', symbol:'🌟', color:'#f0c75e', category:'management', area:'people'} : a);
                 const ordered = [...gridApps].sort((a, b) => rank(a) - rank(b));
                 const searchAliases = {'lx-strategic':'lx strategic','agenda-task':'agenda task','chat-equipe':'wetalk zapou chat equipe','diario-de-bordo':'diario bordo','repo-modulo-de-treinamentos':'capta evolve','custo-de-brindes':'custo brindes','termometro-equipe':'termometro equipe pulsador','bmw':'arena x1 bmw','jogo-multiproprietario':'multiproperty jogo','sonhos-2027':'sonhos metas 2027 evolve app dos sonhos','palavra-x':'palavra biblia mensagem do dia versiculo deus fe','fama-x':'fama hall recordes'};
                 const exactNameApps = q ? ordered.filter(a => fold(a.name) === q) : [];
                 const found = (exactNameApps.length ? exactNameApps : ordered).filter(a => (filter === 'all' || (filter === 'favorite' && a.favorite) || (filter === areaFor(a))) && q.split(/\s+/).filter(Boolean).every(t => fold(a.name + ' ' + a.description + ' ' + (searchAliases[a.id] || '') + ' ' + (areaMeta[areaFor(a)]?.title || '')).includes(t)));
                 if ((portalOwner || portalFullAccess) && evolveApp && q && 'evolve x'.includes(q) && found.some(a => a.id === 'sonhos-2027') && !found.some(a => a.id === 'evolve-x')) found.push(evolveApp);
-                el('count').textContent = found.length === gridApps.length ? String(gridApps.length) : found.length + ' de ' + gridApps.length;
+                el('count').textContent = found.length === gridApps.length ? gridApps.length + ' aplicativos' : found.length + ' de ' + gridApps.length + ' aplicativos';
                 document.querySelectorAll('[data-filter]').forEach(b => {
                     b.hidden = !['all','favorite'].includes(b.dataset.filter) && !gridApps.some(a => areaFor(a) === b.dataset.filter);
                     const active = b.dataset.filter === filter;
@@ -3833,7 +3840,7 @@ on conflict do nothing;`;
                 if (a && confirm('Excluir ' + a.name + ' do catálogo? Todos os membros deixarão de vê-lo.')) {
                     const removed = await syncCatalogDelete(editing);
                     if (!removed) {
-                        notify('Não foi possível excluir do catálogo. Verifique as permissões da tabela portal_apps.');
+                        notify('Não consegui excluir esse aplicativo agora. Nada foi apagado — tenta de novo em instantes.');
                         return
                     }
                     if (persist(apps.filter(x => x.id !== editing))) {
@@ -3938,7 +3945,7 @@ on conflict do nothing;`;
                         notify('Backup importado.')
                     }
                 } catch (err) {
-                    notify('Backup inválido ou danificado.')
+                    notify('Esse arquivo não é um backup do Portal X (ou veio cortado). Escolhe o arquivo que você baixou aqui e tenta de novo — nada foi apagado.')
                 }
             };
             el('reset').onclick = () => {
@@ -4262,8 +4269,8 @@ on conflict do nothing;`;
                 try{
                     rows=await api('/rest/v1/portal_access_requests?select=id,user_id,display_name,email,aureonmail,auth_email,sala,funcao,status,aureon_base_project,aureon_base_status,created_at&status=eq.pendente&order=created_at.asc',{},portalSession.access_token);
                 }catch(err){
-                    box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><div class="access-request"><p style="margin:0">Falta ativar o registro AUREONMAIL no servidor (uma vez só): Supabase → SQL Editor → cole o SQL e rode. Depois recarregue o portal e os pedidos caem aqui no CONTROL.</p><div class="row"><button type="button" class="btn" id="copyAccessSql">Copiar SQL AUREONMAIL</button></div></div>';
-                    const b=el('copyAccessSql'); if(b) b.onclick=async()=>{ try{ await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); b.textContent='SQL copiado ✓'; }catch{ b.textContent='Não consegui copiar'; } };
+                    box.innerHTML='<h3 style="margin:4px 0">⏳ AUREONMAIL pendentes</h3><div class="access-request"><p style="margin:0">Falta um passo único seu pra liberar os pedidos AUREONMAIL: copia o código no botão abaixo, cola no SQL Editor do painel do servidor e toca em Run. Depois recarrega o portal e os pedidos caem aqui no CONTROL.</p><div class="row"><button type="button" class="btn" id="copyAccessSql">Copiar o código de liberação do AUREONMAIL (passo único, só você)</button></div></div>';
+                    const b=el('copyAccessSql'); if(b) b.onclick=async()=>{ try{ await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); b.textContent='Código copiado ✓'; }catch{ b.textContent='Não consegui copiar'; } };
                     return;
                 }
                 pendingAccessCount = rows.length; pendingBadgeCount = rows.length; pendingOldCount = rows.filter(r => (diasPendente(r.created_at) ?? 0) >= 7).length; updateAccessSummary(); paintPendingBadge();
@@ -4350,11 +4357,11 @@ on conflict do nothing;`;
             }
             const protectBtn = el('protectPrivateData'); if(protectBtn) protectBtn.onclick=()=>seedPrivatePages(true);
             const copyBaseSql = el('copyAureonmailSql');
-            if (copyBaseSql) copyBaseSql.onclick = async () => { try { await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); copyBaseSql.textContent = 'SQL copiado ✓'; } catch { copyBaseSql.textContent = 'Não consegui copiar'; } };
+            if (copyBaseSql) copyBaseSql.onclick = async () => { try { await navigator.clipboard.writeText(ACCESS_REQUEST_SQL); copyBaseSql.textContent = 'Código copiado ✓'; } catch { copyBaseSql.textContent = 'Não consegui copiar'; } };
             const copyFullSql = el('copyFullAccessSql');
-            if (copyFullSql) copyFullSql.onclick = async () => { try { await navigator.clipboard.writeText(FULL_ACCESS_SQL); copyFullSql.textContent = 'SQL acesso completo copiado ✓'; } catch { copyFullSql.textContent = 'Não consegui copiar'; } };
+            if (copyFullSql) copyFullSql.onclick = async () => { try { await navigator.clipboard.writeText(FULL_ACCESS_SQL); copyFullSql.textContent = 'Código de acesso completo copiado ✓'; } catch { copyFullSql.textContent = 'Não consegui copiar'; } };
             const copyWetalkSql = el('copyWetalkLideresSql');
-            if (copyWetalkSql) copyWetalkSql.onclick = async () => { try { await navigator.clipboard.writeText(WETALK_LIDERES_SQL); copyWetalkSql.textContent = 'SQL WETALK LÍDERES copiado ✓'; } catch { copyWetalkSql.textContent = 'Não consegui copiar'; } };
+            if (copyWetalkSql) copyWetalkSql.onclick = async () => { try { await navigator.clipboard.writeText(WETALK_LIDERES_SQL); copyWetalkSql.textContent = 'Código do WETALK LÍDERES copiado ✓'; } catch { copyWetalkSql.textContent = 'Não consegui copiar'; } };
             el('manageAccess').onclick = async () => {
                 if (!portalOwner) return;
                 el('accessBackdrop').classList.remove('hidden');

@@ -51,8 +51,8 @@
         '<section style="max-width:420px;width:100%;text-align:center;border:1px solid #d2a35b55;border-radius:20px;padding:36px 28px;background:#0d0d0d">' +
         '<div style="font-size:44px;line-height:1">🔒</div>' +
         '<h1 style="font-size:24px;margin:18px 0 10px">Acesso restrito</h1>' +
-        '<p style="color:#cfcfcf;line-height:1.55;margin:0 0 24px">Este aplicativo é restrito.<br>Entre no PORTAL X com a conta do Raphael — ou com o acesso completo do Paulo, Felipe ou Josyene — para abrir.</p>' +
-        '<a href="https://aureon-tech.github.io/PORTAL-/" style="display:inline-block;background:#d2a35b;color:#111;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px">Ir para o PORTAL X</a>' +
+        '<p style="color:#cfcfcf;line-height:1.55;margin:0 0 24px">Este espaço é só do Raphael (e de quem ele liberou com acesso completo).<br>Se você caiu aqui por engano, volta ao PORTAL X — seus aplicativos estão lá.</p>' +
+        '<a href="https://aureon-tech.github.io/PORTAL-/" style="display:inline-block;background:#d2a35b;color:#111;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px">← Voltar ao PORTAL X</a>' +
         '</section></main>';
       reveal();
     }

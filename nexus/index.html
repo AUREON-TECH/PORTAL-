@@ -114,7 +114,7 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
   <div class="kpis">
     <div class="kpi"><b>687</b><small>casais em dezembro até 31/12 (conhecido)</small></div>
     <div class="kpi"><b>130</b><small>cotas até 31/12 (conhecido)</small><span class="ctx">18,9 cotas a cada 100 casais</span></div>
-    <div class="kpi"><b>R$ 10,96 mi</b><small>VGV de dezembro até 31/12 (conhecido)</small></div>
+    <div class="kpi"><b>R$ 10,96 mi</b><small>VGV (valor total vendido) de dezembro até 31/12 (conhecido)</small></div>
   </div>
 
   <div class="falta" id="falta-arquivo">
@@ -135,10 +135,10 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
   <p class="count hidden" id="contagem" aria-live="polite"></p>
   <div class="empty hidden" id="vazio">Nenhum app ou sala com esse nome nesse filtro.<span class="sugestao hidden" id="sugestao-busca">Você quis dizer: <button id="sugestao-btn" class="sugestao-btn" type="button"></button></span><br><button id="limpar2" type="button">Limpar busca e filtro e ver tudo</button></div>
 
-  <div class="quemve" id="quemve" aria-label="Filtrar pelo que cada um vê"><span class="rotulo">👁 Quem vê:</span><button type="button" data-filtro="tudo" aria-pressed="true">Tudo (25)</button><button type="button" data-filtro="equipe" aria-pressed="false">🟢 Equipe (10)</button><button type="button" data-filtro="lider" aria-pressed="false">🟡 Líder pode receber (3)</button><button type="button" data-filtro="so" aria-pressed="false">🔴 Só você (7)</button></div>
+  <div class="quemve" id="quemve" aria-label="Filtrar pelo que cada um vê"><span class="rotulo">👁 Quem vê:</span><button type="button" data-filtro="tudo" aria-pressed="true">Tudo · 26 itens</button><button type="button" data-filtro="equipe" aria-pressed="false">🟢 Equipe · 11 apps</button><button type="button" data-filtro="lider" aria-pressed="false">🟡 Líder pode receber · 3 apps</button><button type="button" data-filtro="so" aria-pressed="false">🔴 Só você · 7 apps</button></div>
   <div class="chips" id="chips" aria-label="Ir direto pra uma parte do mapa"><button type="button" data-ir="sec-salas">🏠 As salas</button><button type="button" data-ir="sec-fluxo">🔁 Como a operação anda</button><button type="button" data-ir="sec-resultado">📊 Resultado e inteligência</button><button type="button" data-ir="sec-pessoas">👥 Pessoas e gestão</button><button type="button" data-ir="sec-dinheiro">💰 Dinheiro e controle</button><button type="button" data-ir="sec-equipe">💬 Equipe no dia a dia</button><button type="button" data-ir="sec-cuidado">🌱 Cuidado e evolução da equipe</button><button type="button" data-ir="sec-jogo">🎲 Jogo</button></div>
   <h2 id="sec-fixados" class="hidden">📌 Fixados por você</h2><div class="atalhos hidden" id="fixados"></div><p class="count hidden" id="fixados-ordem-hint">↔️ Toque nas setas ◀ ▶ de um fixado pra mudar a ordem — o primeiro fica sempre na frente. A ordem fica salva só neste aparelho.</p><p class="count hidden" id="fixados-status" aria-live="polite"></p><p class="hint" id="fixados-hint">📌 Toque no alfinete de um app pra ele ficar fixado aqui no topo, do seu jeito. Fica salvo só neste aparelho.</p>
-  <h2 id="sec-atalhos">⭐ Mais abertos por você<button type="button" class="limpar-atalhos hidden" id="limpar-atalhos">limpar</button></h2><div class="atalhos" id="atalhos"></div><p class="hint" id="atalhos-hint">Os apps que você mais abrir por aqui aparecem nesta parte, pra chegar neles em um toque. Fica salvo só neste aparelho.</p>
+  <h2 id="sec-atalhos">⭐ Mais abertos por você<button type="button" class="limpar-atalhos hidden" id="limpar-atalhos">Limpar atalhos</button></h2><div class="atalhos" id="atalhos"></div><p class="hint" id="atalhos-hint">Os apps que você mais abrir por aqui aparecem nesta parte, pra chegar neles em um toque. Fica salvo só neste aparelho.</p>
 
   <h2 id="sec-salas">🏠 As salas</h2>
   <div class="grid">
@@ -155,17 +155,17 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
   <div class="grid">
     <a class="card" href="https://aureon-tech.github.io/RAIO-X/" data-busca="ranking resultado casais vendas capitaes base atualizado 31/12"><b>RAIO X<span class="tag equipe">equipe</span></b><span>Resultado das salas, capitães e ranking</span><span class="base ok">🟢 Base: dezembro até 31/12 (conhecido)</span></a>
     <a class="card" href="https://aureon-tech.github.io/ATLAS/" data-busca="ano historico liners closers base atualizado 31/12"><b>ATLAS X<span class="tag so">só você</span></b><span>O ano inteiro: resultados, liners, closers e brindes</span><span class="base ok">🟢 Base: dezembro até 31/12 (conhecido)</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/perfil-x/" data-busca="qualificado q nq renda carro perfil base desatualizado atras 30/12"><b>PERFIL X<span class="tag so">só você</span></b><span>Q × NQ, renda, carro, venda e cancelamento</span><span class="base atras">🟡 Base das salas até 30/12 (analisável) — atrás do RAIO X (31/12)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/perfil-x/" data-busca="qualificado q nq renda carro perfil base desatualizado atras 30/12"><b>PERFIL X<span class="tag so">só você</span></b><span>Dentro × fora do perfil (Q/NQ), renda, carro, venda e cancelamento</span><span class="base atras">🟡 Base das salas até 30/12 (analisável) — atrás do RAIO X (31/12)</span></a>
     <a class="card" href="https://aureon-tech.github.io/ARENA-X1/" data-busca="bmw campanha pontuacao ranking premio"><b>ARENA X<span class="tag equipe">equipe</span></b><span>Campanha BMW X1 encerrada em 31/12 — resultado oficial após a sua homologação</span></a>
     <a class="card" href="https://aureon-tech.github.io/PORTAL-/fama-x/" data-busca="fama recorde hall destaques edson adriano capitaes premiacao base atualizado 31/12"><b>FAMA X<span class="tag equipe">equipe</span></b><span>Destaques e recordes: Edson Adriano, 18 cotas num dia (24/12)</span><span class="base ok">🟢 Base: dezembro até 31/12 (conhecido)</span></a>
-    <a class="card" href="https://aureon-tech.github.io/PORTAL-/termometro-equipe/" data-busca="custo retorno temperatura frio quente base desatualizado atras 21/12"><b>TERMÔMETRO X<span class="tag so">só você</span></b><span>Custo × retorno de cada profissional da equipe</span><span class="base atras">🟡 Base: dezembro até 21/12 — atrás do RAIO X (31/12)</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/termometro-equipe/" data-busca="custo retorno temperatura precisando de apoio quente base desatualizado atras 21/12"><b>TERMÔMETRO X<span class="tag so">só você</span></b><span>Custo × retorno de cada profissional da equipe</span><span class="base atras">🟡 Base: dezembro até 21/12 — atrás do RAIO X (31/12)</span></a>
   </div>
 
   <h2 id="sec-pessoas">👥 Pessoas e gestão</h2>
   <div class="grid">
     <a class="card" href="https://aureon-tech.github.io/LX-Strategic/" data-busca="lideres metas planejamento reunioes meta final base desatualizado atras 30/12"><b>LX X<span class="tag so">só você</span></b><span>Líderes, planejamento, metas e reuniões</span><span class="base atras">🟡 Meta final: realizado lançado até 30/12 — falta lançar 31/12</span></a>
     <a class="card" href="https://aureon-tech.github.io/BOARD/" data-busca="anotacoes quadro canvas swot"><b>BOARD X<span class="tag lider">líder pode receber</span></b><span>Suas anotações e quadro de gestão da captação</span></a>
-    <a class="card" href="https://aureon-tech.github.io/modulo-de-treinamentos/" data-busca="treinamento videos capta evolve aulas"><b>CAPTA X<span class="tag equipe">equipe</span></b><span>Treinamento da captação (CAPTA EVOLVE), seus vídeos por módulo</span></a>
+    <a class="card" href="https://aureon-tech.github.io/modulo-de-treinamentos/" data-busca="treinamento videos capta evolve aulas"><b>CAPTA X<span class="tag equipe">equipe</span></b><span>Treinamento da captação, seus vídeos por módulo — aprenda, pratique, evolua</span></a>
     <a class="card" href="https://aureon-tech.github.io/PORTAL-/agenda-task/" data-busca="agenda tarefas compromissos"><b>AGENDA X<span class="tag lider">líder pode receber</span></b><span>Agenda, tarefas, registros e organização</span></a>
     <a class="card" href="https://aureon-tech.github.io/PORTAL-/" data-busca="diario rotina ocorrencias logbook"><b>DIÁRIO X<span class="tag so">só você</span></b><span>Rotina, reuniões e ocorrências — abrir pelo PORTAL X</span></a>
   </div>
@@ -189,6 +189,7 @@ h2 .limpar-atalhos{margin-left:10px;background:none;border:0;color:#b8ab8d;font-
     <a class="card" href="https://aureon-tech.github.io/PORTAL-/mente-x/" data-busca="psicologico ansiedade respiracao nao"><b>MENTE X<span class="tag equipe">equipe</span></b><span>Respiração, diário de pensamentos e lidar com o “não”</span></a>
     <a class="card" href="https://aureon-tech.github.io/PORTAL-/estoico-x/" data-busca="estoicismo frase reflexao"><b>ESTOICO X<span class="tag equipe">equipe</span></b><span>Frase do dia, reflexões e desafio da semana</span></a>
     <a class="card" href="https://aureon-tech.github.io/PORTAL-/evolve-x/" data-busca="faixa meta casais evolucao"><b>EVOLVE X<span class="tag equipe">equipe</span></b><span>Faixas 22/35/50 casais e quanto falta pra próxima</span></a>
+    <a class="card" href="https://aureon-tech.github.io/PORTAL-/palavra-x/" data-busca="palavra mensagem dia versiculo biblia"><b>PALAVRA X<span class="tag equipe">equipe</span></b><span>Mensagem do dia feita pra você: um versículo e uma palavra pro seu dia</span></a>
   </div>
 
   <h2 id="sec-jogo">🎲 Jogo</h2>
@@ -206,7 +207,7 @@ var inp=document.getElementById('busca'),btn=document.getElementById('limpar'),
     cnt=document.getElementById('contagem'),vazio=document.getElementById('vazio');
 function norm(t){return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 var filtro='tudo';
-var FILTRO_TXT={equipe:'10 apps que a equipe vê',lider:'3 apps que o líder pode receber',so:'7 apps que só você vê'};
+var FILTRO_TXT={equipe:'11 apps que a equipe vê',lider:'3 apps que o líder pode receber',so:'7 apps que só você vê'};
 function filtrar(){
   var q=norm(inp.value.trim()),cards=document.querySelectorAll('#app .card'),vis=0,filtrando=!!q||filtro!=='tudo';
   cards.forEach(function(c){
